@@ -1,0 +1,14 @@
+# Aura · research notes
+
+Public site of **Aura**, a personal research project on curiosity-driven learning:
+a small agent (not a language model) that explores its world out of curiosity.
+
+The site is plain HTML, CSS and JavaScript with no build step, served by GitHub Pages.
+It contains texts and experiment data only; the agent's code lives in a separate private repository.
+
+- `index.html`: what Aura is and why
+- `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?
+- `roadmap.html`: milestones 0.1 to 1.0
+- `data/`: experiment data exported by the experiment runs
+
+Preview locally with any static server, for example `python3 -m http.server`.

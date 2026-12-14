@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.2 · Does curiosity help? · Aura</title>
+<meta name="description" content="Can a novelty bonus make a learning agent find and learn a hidden reward? Setup, results over 30 seeds, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.2: does curiosity help an agent find a hidden reward?">
+<meta property="og:description" content="With the right amount of curiosity the agent found a far-away prize about seven times sooner. Too much curiosity slowed it down.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="experiment-0.2.html" aria-current="page">Experiment 0.2</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <div class="kicker">Experiment 0.2 · run on 14 December 2026 · 1,470 training runs</div>
+      <h1>Does curiosity help an agent find a hidden reward?</h1>
+      <p class="lede">A small maze, a modest prize on the obvious road, a big prize hidden down a side branch.
+      Can a curious agent find the big one sooner, and learn that it is worth the trip?</p>
+    </div>
+    <div>
+      <p style="font-size:1.08rem;margin:0"><strong>In short.</strong> Curiosity helped the agent <strong>find</strong> the hidden prize much sooner,
+      but only in the right amount. Too much curiosity made discovery <em>slower</em>.
+      <strong>Learning</strong> to go back for the prize was much harder: only the most curious agent
+      managed it, on the small maze, in 8 runs out of 30.</p>
+    </div>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">median episode of the first G on the large maze: β 1 vs ε-greedy</div></div>
+      <div><div class="num">270</div><div class="lab">the same median with too much curiosity (β 5)</div></div>
+      <div><div class="num">8 <span class="vs">of 30</span></div><div class="lab">runs that learned the detour, all with β 5 on the small maze</div></div>
+      <div><div class="num">0</div><div class="lab">agents that learned the 84-step detour on the large maze</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <div class="kicker">On this page</div>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">The world</a></li>
+        <li><a href="#agents">Agents and conditions</a></li>
+        <li><a href="#finding">Result 1 · Finding G</a></li>
+        <li><a href="#coverage">Result 2 · Exploration</a></li>
+        <li><a href="#learning">Result 3 · Learning</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <section id="question">
+  <h2>The question</h2>
+  <p>Can an inner reward for novelty, which we call curiosity, make an agent:</p>
+  <ol>
+    <li><strong>find</strong> a reward that lies away from the obvious path, sooner than random exploration does;</li>
+    <li><strong>learn</strong> to take the detour to that reward, when the detour is worth it?</li>
+  </ol>
+
+    </section>
+  <section id="world">
+  <h2>The world</h2>
+  <p>A grid maze. The agent starts on <b>S</b> and moves up, down, left or right; the episode ends when it
+  reaches <b>F</b>. Each move costs −1 (−2 when it bumps into a wall), so shorter paths are better.
+  <b>g</b> is a small prize (+2) close to the road; <b>G</b> is the big prize. Each prize can be
+  collected once per episode.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>finish</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--wall)"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps" id="maps">
+    <figure class="map" data-map="control map">
+      <script type="text/plain">
+# # # # # # # # # #
+# S . G . g . F # #
+# . # # # # # # # #
+# . # . . . . # # #
+# . # . # # . # # #
+# . # . # . . # # #
+# . # . # # # # # #
+# . . . . . . . . #
+# # # # # # # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>control.</b> G lies on the road. Every agent should take it: a sanity check.</figcaption>
+    </figure>
+    <figure class="map" data-map="trap-small map">
+      <script type="text/plain">
+# # # # # # # # # #
+# S . . . g . F # #
+# . # # # # # # # #
+# . # . . . . # # #
+# . # . # # . # # #
+# . # . # G . # # #
+# . # . # # # # # #
+# . . . . . . . . #
+# # # # # # # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>trap-small.</b> The road S → g → F is 6 steps. G is 18 steps down a dead end.</figcaption>
+    </figure>
+    <figure class="map" data-map="trap-large map">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>trap-large</b> (15 × 15). The road is 9 steps. G is 84 steps away through a long winding branch.</figcaption>
+    </figure>
+  </div>
+
+    </section>
+  <section id="agents">
+  <h2>The agents</h2>
+  <p>All agents are the same simple learner (tabular Q-learning, learning rate 0.5, with a random move
+  10% of the time, which is what “ε-greedy” means). They differ only in the reward they receive:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agent</th><th>Reward</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ε-greedy</strong></td><td>the task reward only; it explores only through random moves</td></tr>
+      <tr><td><strong>curious β</strong></td><td>task reward + a novelty bonus <code>β / √n</code>, where <code>n</code> counts the visits to the cell. β sets how curious the agent is: 0.1, 0.5, 1, 2 or 5</td></tr>
+      <tr><td><strong>ablation β = 0</strong></td><td>the curious wiring with the bonus switched off</td></tr>
+    </tbody>
+  </table></div>
+  <p>The ablation is a bug check: it must give <em>exactly</em> the same numbers as ε-greedy, run by run,
+  and it does. That is why it does not appear separately in the charts.</p>
+  <p>The agent knows which cell it is on and how many big prizes it has already collected. Without the
+  second part it could not tell “on my way to G” from “coming back from G” on the same cell, and could never
+  learn a round trip into a dead end.</p>
+
+  <h3 style="margin-top:1.6rem">The conditions</h3>
+  <p>Whether the detour to G is <em>worth it</em> depends on how much G is worth and on how much the agent
+  values rewards far in the future (the discount γ). We tested both cases:</p>
+  <div class="table-scroll"><table class="wide">
+    <thead><tr><th>Condition</th><th class="num">G worth</th><th class="num">γ</th><th>Maps</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>G not worth it</td><td class="num">+10</td><td class="num">0.9</td><td>all three</td><td>the detour costs more than G gives: ignoring G is the correct choice</td></tr>
+      <tr><td>G worth it</td><td class="num">+50</td><td class="num">0.9</td><td>control, trap-small</td><td>on trap-small the path through G becomes the best one (G must be worth more than about 39.7)</td></tr>
+      <tr><td>far G, baseline</td><td class="num">+10</td><td class="num">0.99</td><td>trap-large</td><td>same as the next row with G not worth it, to isolate the effect of γ</td></tr>
+      <tr><td>far G worth it</td><td class="num">+200</td><td class="num">0.99</td><td>trap-large</td><td>with γ 0.9, G would need to be worth about 31,740; with γ 0.99 about 175</td></tr>
+    </tbody>
+  </table></div>
+  <p>Training lasts 300 episodes on control, 3000 on trap-small and 1000 or 3000 on trap-large; an episode
+  has at most 200 moves (450 on trap-large). Every configuration runs with <strong>30 seeds</strong>,
+  each with a fresh agent and a fresh curiosity counter.</p>
+
+  <h3 style="margin-top:1.6rem">What we measure</h3>
+  <ul>
+    <li><strong>Episode of the first G</strong>: in which training episode the agent collects G for the first
+    time. Runs that never find it count as the last episode, so they make the median worse instead of
+    disappearing.</li>
+    <li><strong>Final policy collects G</strong>: after training, one episode with no random moves and no learning.
+    Does the agent go and get G?</li>
+    <li><strong>Coverage</strong>: how many different cells the agent visits in an episode.</li>
+  </ul>
+
+    </section>
+  <section id="finding">
+  <h2>Result 1 · Finding G</h2>
+  <figure class="chart" id="chart-first-g">
+    <div class="chart-title">How many episodes until G is found for the first time</div>
+    <div class="chart-sub">Median over 30 seeds, log scale, lower is faster. Hover or tap a bar for details.</div>
+  </figure>
+  <p class="small">* β 5 with γ 0.99 found G in only 3 seeds out of 30; the median sits at the training cap (3000).
+  The γ 0.99 panel is the same for G = +10 and G = +200, since the agents have not met G yet.</p>
+  <ul>
+    <li>On <strong>trap-large</strong>, moderate curiosity finds G much sooner: median episode <strong>2</strong> with
+    β = 1, against <strong>15</strong> for ε-greedy; it finds G in 100% of the seeds against 93%.</li>
+    <li>On <strong>trap-small</strong>, G is close enough that every agent with β ≤ 1 finds it by the second episode.</li>
+    <li><strong>Too much curiosity slows discovery down.</strong> With β = 5 the median climbs to 30 (trap-small)
+    and 270 (trap-large).</li>
+  </ul>
+
+    </section>
+  <section id="coverage">
+  <h2>Result 2 · How much of the map is explored</h2>
+  <figure class="chart" id="chart-coverage">
+    <div class="chart-title">Distinct cells visited per episode, first 100 episodes</div>
+    <div class="chart-sub">Mean over 30 seeds, 5-episode moving average, G = +10.</div>
+  </figure>
+  <p>This chart explains the β = 5 surprise. In the first episodes β = 1 explores <em>more</em> than ε-greedy
+  (on trap-large up to about 57 cells per episode, against 35). β = 5 explores <em>less</em> at first, about
+  12 cells. A bonus of 5 is bigger than the cost of a move, so even a cell seen a few times still pays to step
+  on: the agent circles around cells it already knows instead of pushing towards new ones. With β = 1 the
+  bonus quickly drops below the cost of a move, and only truly new cells stay attractive.</p>
+
+    </section>
+  <section id="learning">
+  <h2>Result 3 · Learning to go back for G</h2>
+  <figure class="chart" id="chart-final">
+    <div class="chart-title">Share of trained agents whose final policy collects G</div>
+    <div class="chart-sub">One greedy episode after training, per seed; 30 seeds per bar.</div>
+  </figure>
+  <ul>
+    <li><strong>control</strong>: every agent takes G, as expected; it is on the road.</li>
+    <li><strong>trap-small, G = +50</strong>: only <strong>β = 5</strong> learns to take the detour, in
+    <strong>8 seeds out of 30 (27%)</strong>. Every other agent, ε-greedy included, ignores G even after 3000 episodes.</li>
+    <li><strong>trap-large, G = +200, γ 0.99</strong>: nobody learns it. The agents meet G once or twice early on,
+    but the value of G never travels back 84 cells to the start.</li>
+    <li><strong>G not worth it (+10)</strong>: nobody takes the detour on the trap maps, which is the correct
+    choice, and every final policy reaches F.</li>
+  </ul>
+
+  <details>
+    <summary>All numbers (49 configurations)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Download: <a href="data/0.2-curiosity-summary.csv">0.2-curiosity-summary.csv</a> ·
+    <a href="data/coverage-first-100.json">coverage-first-100.json</a></p>
+  </details>
+
+    </section>
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><div class="n">1</div><p><strong>Curiosity helps finding, with a sweet spot.</strong> β around 1 makes the agent find a far reward
+    about seven times sooner. Above that, curiosity becomes a distraction: the bonus is worth more than the cost
+    of moving, and the agent lingers instead of exploring. More curiosity is not better curiosity.</p></div>
+    <div class="tile"><div class="n">2</div><p><strong>Finding is not learning.</strong> Collecting G once or twice early on is not enough for the agent
+    to learn that G is worth the trip. This kind of learner passes the value of a reward back one cell per visit,
+    and an agent that has learned the road rarely walks 18 or 84 cells into a dead end again. Only strong
+    curiosity kept it going there often enough, and only on the small map.</p></div>
+    <div class="tile"><div class="n">3</div><p><strong>The baseline is stronger than it looks.</strong> ε-greedy finds G early because the agent starts
+    with every action valued at 0 while every move costs −1, so untried moves look better than tried ones.
+    That built-in optimism is already a form of exploration, and it is exactly what a too-large curiosity bonus
+    cancels out.</p></div>
+    <div class="tile"><div class="n">4</div><p><strong>What the agent can perceive matters.</strong> Before it could tell whether G had already been
+    collected, no agent could ever learn the round trip into a dead end, whatever G was worth. The change was
+    necessary, not sufficient.</p></div>
+  </div>
+
+    </section>
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>One small world.</strong> Three hand-made maps, one learning algorithm, one exploration rate.
+    The results say nothing yet about other environments.</li>
+    <li><strong>Fixed training lengths.</strong> 300, 1000 or 3000 episodes per map. Longer training might let
+    more agents learn the detour; we did not search for the minimum.</li>
+    <li><strong>The only positive result for learning</strong> (β = 5, trap-small, G = +50) holds in 8 seeds out of 30.
+    It is a signal, not a robust effect.</li>
+    <li><strong>The small prize g is not part of what the agent perceives</strong>, so the problem is still slightly
+    non-Markov.</li>
+    <li><strong>Coverage counts distinct cells</strong>, a coarse measure of exploration.</li>
+    <li><strong>Medians hide spread.</strong> The per-configuration numbers are in the table above.</li>
+  </ul>
+
+    </section>
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.3 replaces the cell-by-cell memory with a description of what the agent sees (walls, objects
+  nearby) and tests it on maps it has never seen. A replay of the agents' actual paths through the maze will
+  be added here once the experiment records them.</p>
+  <p><a href="roadmap.html">See the roadmap →</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 14 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderFirstG, renderCoverage, renderFinalPolicy, renderTable, renderMaps, initToc } from "./assets/charts.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.getElementById("maps"));
+  renderFirstG(document.getElementById("chart-first-g"));
+  renderCoverage(document.getElementById("chart-coverage"));
+  renderFinalPolicy(document.getElementById("chart-final"));
+  renderTable(document.getElementById("table-all"));
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Aura</title>
+<meta name="description" content="Aura grows one research milestone at a time, from a minimal runtime to an agent that discovers, remembers and reuses the rules of a new world.">
+<meta property="og:title" content="Aura roadmap">
+<meta property="og:description" content="One research milestone at a time, each closed by a measurable result.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="roadmap.html" aria-current="page">Roadmap</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <div class="kicker">Roadmap</div>
+      <h1>One measurable step at a time</h1>
+    </div>
+    <p class="lede" style="margin:0">Each version closes on an observable result, measured over many runs against a simpler
+    baseline, with the new component switched off as a check. There are no deadlines: a version is finished
+    when its result is there.</p>
+  </div></div>
+
+  <section class="band">
+    <div class="wrap">
+      <nav class="strip" aria-label="Versions"><a class="done" href="#v0-1"><b>0.1</b>Minimal runtime</a><a class="done" href="#v0-2"><b>0.2</b>First curiosity</a><a class="now" href="#v0-3"><b>0.3</b>Seeing</a><a class="" href="#v0-4"><b>0.4</b>A model of the world</a><a class="" href="#v0-5"><b>0.5</b>Discovering rules</a><a class="" href="#v0-6"><b>0.6</b>Memory that lasts</a><a class="" href="#v0-7"><b>0.7</b>Grounded language</a><a class="" href="#v0-8"><b>0.8</b>Controlled autonomy</a><a class="goal" href="#v1-0"><b>1.0</b>Aura 1.0</a></nav>
+      <p class="small">Filled: released. Outlined in blue: next.</p>
+      <div class="timeline" style="margin-top:2rem">
+      <article class="ms done" id="v0-1">
+        <div class="top"><span class="ver">0.1</span><span class="status done">✓ Done</span></div>
+        <h3>Minimal runtime</h3>
+        <p>The groundwork: a small runtime that executes tasks, a test suite with continuous integration, and a
+    first task that trains a learning agent on a grid maze.</p>
+    <p class="closes">Closed when the runtime ran a training as a task, with all tests green. Released 8 December 2026.</p>
+      </article>
+      <article class="ms done" id="v0-2">
+        <div class="top"><span class="ver">0.2</span><span class="status done">✓ Done</span></div>
+        <h3>First curiosity</h3>
+        <p>The agent receives an inner reward for visiting what it has rarely seen. Tested on mazes with a hidden
+    prize, against a plain agent, over 30 seeds, with the bonus switched off as a check.</p>
+    <p class="closes">Closed when, over 10+ seeds, the curious agent found a hidden reward before the plain one,
+    and removing the bonus removed the advantage. Released 14 December 2026. <a href="experiment-0.2.html">Read the results →</a></p>
+      </article>
+      <article class="ms now" id="v0-3">
+        <div class="top"><span class="ver">0.3</span><span class="status now">● Next</span></div>
+        <h3>Seeing, not memorising</h3>
+        <p>Today the agent memorises each cell by number, so nothing it learns can carry over to another maze.
+    In 0.3 it describes what it sees (walls, objects nearby), trains on randomly generated maps and is tested
+    on maps it has never seen.</p>
+    <p class="closes">Closes when the agent solves never-seen maps better than a random agent.</p>
+      </article>
+      <article class="ms " id="v0-4">
+        <div class="top"><span class="ver">0.4</span><span class="status">Planned</span></div>
+        <h3>A model of the world, and curiosity as surprise</h3>
+        <p>The agent learns to predict what happens after each action. Curiosity becomes the size of its
+    surprise: it is drawn to what it cannot yet predict. A cell with pure random noise checks that it does not
+    get hypnotised by things that can never be learned.</p>
+    <p class="closes">Closes when it learns with less experience thanks to the model, and is not captured by noise.</p>
+      </article>
+      <article class="ms " id="v0-5">
+        <div class="top"><span class="ver">0.5</span><span class="status">Planned</span></div>
+        <h3>Discovering rules</h3>
+        <p>Worlds with hidden rules, such as “the key opens the door” or “blue cells are dangerous”. What the agent
+    learns is turned into explicit rules that can be read and checked.</p>
+    <p class="closes">Closes when it discovers a rule and applies it on a new map.</p>
+      </article>
+      <article class="ms " id="v0-6">
+        <div class="top"><span class="ver">0.6</span><span class="status">Planned</span></div>
+        <h3>Memory that lasts</h3>
+        <p>Knowledge and rules are saved between sessions, labelled with where they came from. Neural networks
+    come in only where simpler descriptions are no longer enough.</p>
+    <p class="closes">Closes when a rule learned yesterday speeds up today's task.</p>
+      </article>
+      <article class="ms " id="v0-7">
+        <div class="top"><span class="ver">0.7</span><span class="status">Planned</span></div>
+        <h3>Grounded language</h3>
+        <p>Simple commands tied to the agent's world, like “take the prize, then go to the exit”. Language is an
+    added ability grounded in experience, never the core of Aura.</p>
+    <p class="closes">Closes when it carries out new instructions made of words it already knows.</p>
+      </article>
+      <article class="ms " id="v0-8">
+        <div class="top"><span class="ver">0.8</span><span class="status">Planned</span></div>
+        <h3>Controlled autonomy</h3>
+        <p>A continuous loop and “free time” in which Aura chooses what to explore, with safety and human
+    control in place.</p>
+    <p class="closes">Its closing result will be written in measurable terms before the work begins.</p>
+      </article>
+      <article class="ms goal" id="v1-0">
+        <div class="top"><span class="ver">1.0</span><span class="status">Goal</span></div>
+        <h3>Aura 1.0</h3>
+        <p>Placed in a <strong>new world it has never seen, with no task assigned</strong>, the agent:</p>
+    <ol>
+      <li>chooses by itself what to explore, driven by curiosity;</li>
+      <li>discovers at least one hidden rule and states it explicitly;</li>
+      <li>remembers the rule from one session to the next;</li>
+      <li>reuses it to solve a later task faster;</li>
+    </ol>
+    <p>and all of this is measured over many runs against a version without curiosity. Language is not required for 1.0.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 14 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+</body>
+</html>

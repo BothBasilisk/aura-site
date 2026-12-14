@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura · an agent that explores out of curiosity</title>
+<meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
+<meta property="og:title" content="Aura · an agent that explores out of curiosity">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. First result: with the right amount of curiosity, the agent found a hidden reward about seven times sooner.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./" aria-current="page">Home</a>
+    <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">A personal research project</div>
+        <h1>An agent that explores out of curiosity</h1>
+        <p class="lede">Aura is a small learning program that lives in simple worlds, tries things out, and is
+        driven not only by rewards but by the wish to see something new.</p>
+        <div class="btns">
+          <a class="btn primary" href="experiment-0.2.html">Read the first experiment</a>
+          <a class="btn ghost" href="roadmap.html">See the roadmap</a>
+        </div>
+      </div>
+      <figure class="hero-figure" data-map="The trap-large maze used in experiment 0.2">
+        <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+        </script>
+        <figcaption>One of Aura's worlds. The solid line is the road from the start S to the exit F, 9 steps.
+        The dashed line is the only way to the big prize G: 84 steps down a winding branch. Would you go and look?</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodes to find the hidden prize: curious agent vs plain agent</div></div>
+      <div><div class="num">30</div><div class="lab">independent runs behind every number</div></div>
+      <div><div class="num">1,470</div><div class="lab">training runs in experiment 0.2</div></div>
+      <div><div class="num">0.2</div><div class="lab">latest release, of eight steps towards Aura 1.0</div></div>
+    </div>
+  </div></div>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>What Aura is, in plain words</h2>
+        <p>Most of the AI people talk about today learns from huge amounts of text. Aura is a different kind of
+        experiment. It learns <strong>by doing</strong>: it is dropped into a world, it moves, it sees what
+        happens, and slowly it figures out what is worth doing.</p>
+        <p>For now the world is very small: a maze drawn on a grid, with a start, an exit and a few prizes.
+        That is on purpose. In a small world every result can be measured, repeated and checked.</p>
+      </div>
+      <div>
+        <h2>Why curiosity</h2>
+        <p>A plain learning agent explores only by chance: now and then it takes a random step. Aura also gets a
+        small inner reward for going where it has rarely been.</p>
+        <p>The question behind the whole project is simple to ask and hard to answer: <strong>does curiosity
+        make an agent discover more, and learn better?</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">
+          <h2>Learning the way children do</h2>
+        </div>
+        <p class="muted" style="margin:0">Children don't learn the world from a list of instructions. They poke at things, notice
+        patterns, form little theories and test them. Aura studies that loop from first principles, one step
+        at a time.</p>
+      </div>
+      <div class="cols-3" style="margin-top:2rem">
+        <div class="tile"><div class="n">Explore</div><h3>Without being told the goal</h3><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></div>
+        <div class="tile"><div class="n">Discover</div><h3>Notice the rules of a world</h3><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></div>
+        <div class="tile"><div class="n">Remember</div><h3>Reuse it on a new problem</h3><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></div>
+      </div>
+      <p class="small" style="margin-top:1.5rem">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
+      much later, and only as something tied to what the agent has actually experienced.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <div class="kicker">Latest result · Experiment 0.2 · December 2026</div>
+          <h3>The right amount of curiosity found a hidden prize about seven times sooner</h3>
+          <p class="muted">On the largest maze, a moderately curious agent found a far-away prize in episode 2,
+          against episode 15 for an agent that explores only at random. Too much curiosity made it slower,
+          and learning to go back for the prize turned out to be much harder than finding it.</p>
+          <a href="experiment-0.2.html">Read the experiment, the data and its limits →</a>
+        </div>
+        <div id="home-chart" aria-label="Median episode of the first big prize on the large maze, per agent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap split wide-left">
+      <div>
+        <h2>How results are reported</h2>
+        <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
+        <div class="cols-2" style="margin-top:1.4rem">
+          <div class="tile"><h3>Many runs, not one</h3><p class="muted">Each result is measured over 30 independent random runs, never from a single lucky one.</p></div>
+          <div class="tile"><h3>A baseline</h3><p class="muted">Curiosity is always compared with a simpler agent that explores at random.</p></div>
+          <div class="tile"><h3>An ablation</h3><p class="muted">Switching curiosity off must remove the effect. If it doesn't, the effect was not real.</p></div>
+          <div class="tile"><h3>Limits written down</h3><p class="muted">Every experiment page says what the result does <em>not</em> show.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>The far horizon</h2>
+        <p>Far ahead, I like to imagine a system that understands the world it lives in, learns on its own and
+        is genuinely useful to the people around it. That is a direction, not a promise and not a plan.</p>
+        <p>The actual plan is a sequence of small, measurable steps, each closed by a result anyone can check.</p>
+        <a href="roadmap.html">Follow it on the roadmap →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 14 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, renderHomeChart } from "./assets/charts.js";
+  renderMaps(document.body);
+  renderHomeChart(document.getElementById("home-chart"));
+</script>
+</body>
+</html>
