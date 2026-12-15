@@ -58,10 +58,10 @@
         <h3>Seeing, not memorising</h3>
         <p>Instead of memorising each cell by number, the agent describes what it sees in the 3×3 square around it,
     trains on randomly generated maps and is tested on 20 maps it has never seen.</p>
-    <p class="closes">Planned to close when the agent solves never-seen maps better than a random agent. Met while it
-    learns: trained on other maps, it reached the exit of a new map in 76 steps against 103 for a fresh agent, on all
-    20 maps. Not met on its very first look, where it got stuck in loops more often than a random walk. Released
-    15 December 2026. <a href="experiment-0.3.html">Read the results →</a></p>
+    <p class="closes">Goal: solve never-seen maps better than a random agent. <strong>Partly met.</strong> While it keeps
+    learning on a new map, the agent trained elsewhere beats a fresh one (76 steps to the exit against 103, on all 20
+    maps). On its very first look it does worse than random (12.5% of runs reach the exit against 45%), because many
+    places look the same through a 3×3 view. Released 15 December 2026. <a href="experiment-0.3.html">Read the results →</a></p>
       </article>
       <article class="ms now" id="v0-4">
         <div class="top"><span class="ver">0.4</span><span class="status now">● Next</span></div>
