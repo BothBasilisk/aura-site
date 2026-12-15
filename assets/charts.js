@@ -227,44 +227,45 @@ export async function renderTable(el) {
 }
 
 /* ---------- maps ---------- */
-// Shortest path on the map (breadth-first search over non-wall cells), used to draw
-// the road to F and the way to G. Computed from the map itself, not from agent runs.
-function shortestPath(cells, from, to) {
-  const H = cells.length, W = cells[0].length, key = (r, c) => r * W + c;
-  const prev = new Map([[key(...from), null]]);
-  const queue = [from];
-  while (queue.length) {
-    const [r, c] = queue.shift();
-    if (r === to[0] && c === to[1]) break;
-    for (const [dr, dc] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
-      const nr = r + dr, nc = c + dc;
-      if (nr < 0 || nc < 0 || nr >= H || nc >= W || cells[nr][nc] === "#" || prev.has(key(nr, nc))) continue;
-      prev.set(key(nr, nc), [r, c]);
-      queue.push([nr, nc]);
-    }
-  }
-  const path = [];
-  for (let p = to; p; p = prev.get(key(...p))) path.unshift(p);
-  return path;
-}
 const findCell = (cells, ch) => { for (let r = 0; r < cells.length; r++) { const c = cells[r].indexOf(ch); if (c >= 0) return [r, c]; } };
 
+// Breadth-first distance in steps from a cell to every reachable cell (-1 for walls and unreachable cells).
+function distances(cells, from) {
+  const H = cells.length, W = cells[0].length;
+  const d = cells.map(row => row.map(() => -1));
+  d[from[0]][from[1]] = 0;
+  const q = [from];
+  while (q.length) {
+    const [r, c] = q.shift();
+    for (const [dr, dc] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nc < 0 || nr >= H || nc >= W || cells[nr][nc] === "#" || d[nr][nc] >= 0) continue;
+      d[nr][nc] = d[r][c] + 1;
+      q.push([nr, nc]);
+    }
+  }
+  return d;
+}
+
+// Draws each map with every open cell shaded by its distance from S: the darker, the farther.
 export function renderMaps(el) {
   for (const fig of el.querySelectorAll("[data-map]")) {
     const cells = fig.querySelector("script").textContent.trim().split("\n").map(l => l.trim().split(/\s+/));
     const H = cells.length, W = cells[0].length;
-    const S = findCell(cells, "S"), F = findCell(cells, "F"), G = findCell(cells, "G");
-    const line = path => path.map(([r, c]) => `${c + .5},${r + .5}`).join(" ");
+    const S = findCell(cells, "S");
+    const d = distances(cells, S);
+    const max = Math.max(...d.flat());
     let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">`;
-    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
-      svg += `<rect class="${cells[r][c] === "#" ? "w" : "f"}" x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"/>`;
-    for (const [ch, p] of [["g", findCell(cells, "g")], ["G", G], ["F", F]])
-      if (p) svg += `<rect class="c-${ch}" x="${p[1] + .03}" y="${p[0] + .03}" width=".94" height=".94" rx=".08"/>`;
-    if (G) svg += `<polyline class="route-g" points="${line(shortestPath(cells, S, G))}"/>`;
-    svg += `<polyline class="route-f" points="${line(shortestPath(cells, S, F))}"/>`;
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+      const ch = cells[r][c];
+      const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
+      svg += `<rect class="${ch === "#" ? "w" : "f"}" ${at}/>`;
+      if (ch === "g" || ch === "G" || ch === "F") svg += `<rect class="c-${ch}" ${at}><title>${d[r][c]} steps from S</title></rect>`;
+      else if (d[r][c] > 0) svg += `<rect class="heat" ${at} style="fill-opacity:${(.06 + .6 * d[r][c] / max).toFixed(3)}"><title>${d[r][c]} steps from S</title></rect>`;
+    }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
-    for (const [ch, p] of [["S", S], ["g", findCell(cells, "g")], ["G", G], ["F", F]])
-      if (p) svg += `<text class="t-${ch}" x="${p[1] + .5}" y="${p[0] + .53}">${ch}</text>`;
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
+      if ("SgGF".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
     fig.insertAdjacentHTML("afterbegin", svg + "</svg>");
   }
 }

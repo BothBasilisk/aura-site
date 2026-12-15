@@ -198,18 +198,15 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .map-svg .c-G { fill: var(--cell-G); }
 .map-svg .c-F { fill: var(--paper); stroke: var(--ink); stroke-width: .1; }
 .map-svg .c-S { fill: var(--ink); }
-.map-svg polyline { fill: none; stroke-width: .2; stroke-linejoin: round; stroke-linecap: round; }
-.map-svg .route-f { stroke: var(--route-f); }
-.map-svg .route-g { stroke: var(--cell-G); stroke-dasharray: .4 .3; }
 .map-svg text { font: 700 .5px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
 .map-svg .t-S { fill: var(--paper); }
 .map-svg .t-g { fill: #191919; }
 .map-svg .t-G { fill: #fff; }
 .map-svg .t-F { fill: var(--ink); }
+.map-svg .heat { fill: var(--route-f); }
+.legend-cells i.heat-scale { width: 2.6rem; border: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--route-f) 6%, var(--floor)), color-mix(in srgb, var(--route-f) 66%, var(--floor))); }
 .legend-cells { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .88rem; color: var(--text-2); margin: .5rem 0 1rem; }
 .legend-cells span { display: inline-flex; align-items: center; gap: .4rem; }
-.legend-cells i.rf { border: 0; height: 3px; width: 1.1rem; background: var(--route-f); }
-.legend-cells i.rg { border: 0; height: 0; width: 1.1rem; border-top: 3px dashed var(--cell-G); }
 .legend-cells i { width: .95rem; height: .95rem; display: inline-grid; place-items: center; font: 700 .55rem/1 system-ui; font-style: normal; border: 1px solid var(--rule); }
 
 /* Charts */
