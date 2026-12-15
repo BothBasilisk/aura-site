@@ -1,0 +1,9 @@
+condition,runs,cold_reach_f_percent,cold_mean_steps,first_episode_mean_steps,first_episode_steps_over_shortest,mean_steps_first_10,mean_steps,reach_f_percent_all_episodes,g_found_percent,median_first_g_episode,last_reach_f_percent,last_mean_steps,first_episode_mean_coverage,mean_coverage
+linear trained beta=0.0,200,12.50,175.62,117.12,14.80,89.16,75.84,71.30,80.00,1.00,51.00,101.48,17.72,13.68
+linear newborn beta=0.0,200,45.00,144.57,114.45,14.52,115.77,103.31,55.02,85.50,1.00,49.50,104.14,21.93,11.85
+linear trained beta=1.0,200,13.00,174.61,122.85,16.29,80.46,69.39,77.42,84.00,1.00,50.00,103.86,17.36,15.04
+linear newborn beta=1.0,200,45.00,144.57,105.66,14.65,99.60,86.25,66.92,93.00,1.00,49.50,104.24,22.91,13.84
+linear bias-only beta=0.0,200,0.00,200.00,113.25,15.36,111.00,101.92,55.87,81.50,1.00,47.50,107.85,21.93,11.44
+linear bias-only beta=1.0,200,0.00,200.00,111.04,17.74,101.04,85.22,68.23,96.00,1.00,48.00,107.15,26.34,14.34
+tabular beta=0.0,200,45.00,144.57,112.76,14.16,89.40,51.36,93.98,94.50,1.00,65.50,74.31,27.66,19.83
+tabular beta=1.0,200,45.00,144.57,108.82,15.35,84.79,52.65,95.33,100.00,1.00,50.00,104.09,27.26,20.59

@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. First result: with the right amount of curiosity, the agent found a hidden reward about seven times sooner.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: what the agent learned on 50 random maps helped it learn never-seen maps faster.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,6 +17,7 @@
   <nav class="main" aria-label="Main">
     <a href="./" aria-current="page">Home</a>
     <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="experiment-0.3.html">Experiment 0.3</a>
     <a href="roadmap.html">Roadmap</a>
   </nav>
 </div></header>
@@ -30,7 +31,7 @@
         <p class="lede">Aura is a small learning program that lives in simple worlds, tries things out, and is
         driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.2.html">Read the first experiment</a>
+          <a class="btn primary" href="experiment-0.3.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -60,10 +61,10 @@
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodes to find the hidden prize: curious agent vs plain agent</div></div>
-      <div><div class="num">30</div><div class="lab">independent runs behind every number</div></div>
-      <div><div class="num">1,470</div><div class="lab">training runs in experiment 0.2</div></div>
-      <div><div class="num">0.2</div><div class="lab">latest release, of eight steps towards Aura 1.0</div></div>
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodes to find the hidden prize: curious agent vs plain agent (0.2)</div></div>
+      <div><div class="num">20 <span class="vs">of 20</span></div><div class="lab">never-seen maps learned faster after training on other maps (0.3)</div></div>
+      <div><div class="num">3,070</div><div class="lab">runs across experiments 0.2 and 0.3</div></div>
+      <div><div class="num">0.3</div><div class="lab">latest release, of eight steps towards Aura 1.0</div></div>
     </div>
   </div></div>
 
@@ -111,7 +112,23 @@
     <div class="wrap">
       <div class="feature">
         <div>
-          <div class="kicker">Latest result · Experiment 0.2 · December 2026</div>
+          <div class="kicker">Latest result · Experiment 0.3 · December 2026</div>
+          <h3>What it learned on 50 maps helped it learn new ones faster</h3>
+          <p class="muted">Now the agent sees only the cells around it, so what it learns can travel. Trained on 50 random maps,
+          it learned 20 never-seen maps faster than an agent starting from zero, on every one of them. Without learning on the
+          new map, though, it walked in circles, and an agent that simply memorizes each cell still did better on one map.</p>
+          <a href="experiment-0.3.html">Read the experiment, the data and its limits →</a>
+        </div>
+        <div id="home-chart-03" aria-label="Mean steps to reach the exit on unseen maps, per agent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <div class="kicker">Previous result · Experiment 0.2 · December 2026</div>
           <h3>The right amount of curiosity found a hidden prize about seven times sooner</h3>
           <p class="muted">On the largest maze, a moderately curious agent found a far-away prize in episode 2,
           against episode 15 for an agent that explores only at random. Too much curiosity made it slower,
@@ -123,13 +140,13 @@
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band">
     <div class="wrap split wide-left">
       <div>
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <div class="cols-2" style="margin-top:1.4rem">
-          <div class="tile"><h3>Many runs, not one</h3><p class="muted">Each result is measured over 30 independent random runs, never from a single lucky one.</p></div>
+          <div class="tile"><h3>Many runs, not one</h3><p class="muted">Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3), never from a single lucky one.</p></div>
           <div class="tile"><h3>A baseline</h3><p class="muted">Curiosity is always compared with a simpler agent that explores at random.</p></div>
           <div class="tile"><h3>An ablation</h3><p class="muted">Switching curiosity off must remove the effect. If it doesn't, the effect was not real.</p></div>
           <div class="tile"><h3>Limits written down</h3><p class="muted">Every experiment page says what the result does <em>not</em> show.</p></div>
@@ -149,15 +166,16 @@
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 14 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 15 December 2026.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="experiment-0.3.html">Experiment 0.3</a><a href="roadmap.html">Roadmap</a></nav>
 </div></footer>
 
 <script type="module">
-  import { renderMaps, renderHomeChart } from "./assets/charts.js";
+  import { renderMaps, renderHomeChart, renderGeneralizationBars } from "./assets/charts.js";
   renderMaps(document.body);
   renderHomeChart(document.getElementById("home-chart"));
+  renderGeneralizationBars(document.getElementById("home-chart-03"));
 </script>
 </body>
 </html>

@@ -8,6 +8,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 
 - `index.html`: what Aura is and why
 - `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?
+- `experiment-0.3.html`: experiment 0.3, does what it learns on some maps help on unseen ones?
 - `roadmap.html`: milestones 0.1 to 1.0
 - `data/`: experiment data exported by the experiment runs
 

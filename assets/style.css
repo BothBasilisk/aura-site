@@ -22,6 +22,9 @@
   --b1: #257de0;
   --b2: #1b64be;
   --b5: #0e3d7e;
+  --c-trained: #257de0;
+  --c-table: #f47230;
+  --c-bias: #00b894;
   --page: 74rem;
   --prose: 42rem;
 }
@@ -49,6 +52,9 @@
     --b1: #338ced;
     --b2: #6aabf1;
     --b5: #b6d5f8;
+    --c-trained: #338ced;
+    --c-table: #e76624;
+    --c-bias: #00a888;
   }
 }
 
@@ -274,3 +280,10 @@ footer.site a { color: var(--text-2); }
   nav.main { gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* experiment 0.3 */
+.panels.two { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.line-chart .end-label { font-size: 11px; fill: var(--text-2); }
+.map-svg .view-box { fill: none; stroke: var(--accent); stroke-width: .12; }
+.legend-cells i.vb { background: transparent; border: 2px solid var(--accent); }
+.sw { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; }

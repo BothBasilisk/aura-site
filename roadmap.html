@@ -17,6 +17,7 @@
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
     <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="experiment-0.3.html">Experiment 0.3</a>
     <a href="roadmap.html" aria-current="page">Roadmap</a>
   </nav>
 </div></header>
@@ -34,7 +35,7 @@
 
   <section class="band">
     <div class="wrap">
-      <nav class="strip" aria-label="Versions"><a class="done" href="#v0-1"><b>0.1</b>Minimal runtime</a><a class="done" href="#v0-2"><b>0.2</b>First curiosity</a><a class="now" href="#v0-3"><b>0.3</b>Seeing</a><a class="" href="#v0-4"><b>0.4</b>A model of the world</a><a class="" href="#v0-5"><b>0.5</b>Discovering rules</a><a class="" href="#v0-6"><b>0.6</b>Memory that lasts</a><a class="" href="#v0-7"><b>0.7</b>Grounded language</a><a class="" href="#v0-8"><b>0.8</b>Controlled autonomy</a><a class="goal" href="#v1-0"><b>1.0</b>Aura 1.0</a></nav>
+      <nav class="strip" aria-label="Versions"><a class="done" href="#v0-1"><b>0.1</b>Minimal runtime</a><a class="done" href="#v0-2"><b>0.2</b>First curiosity</a><a class="done" href="#v0-3"><b>0.3</b>Seeing</a><a class="now" href="#v0-4"><b>0.4</b>A model of the world</a><a class="" href="#v0-5"><b>0.5</b>Discovering rules</a><a class="" href="#v0-6"><b>0.6</b>Memory that lasts</a><a class="" href="#v0-7"><b>0.7</b>Grounded language</a><a class="" href="#v0-8"><b>0.8</b>Controlled autonomy</a><a class="goal" href="#v1-0"><b>1.0</b>Aura 1.0</a></nav>
       <p class="small">Filled: released. Outlined in blue: next.</p>
       <div class="timeline" style="margin-top:2rem">
       <article class="ms done" id="v0-1">
@@ -52,16 +53,18 @@
     <p class="closes">Closed when, over 10+ seeds, the curious agent found a hidden reward before the plain one,
     and removing the bonus removed the advantage. Released 14 December 2026. <a href="experiment-0.2.html">Read the results →</a></p>
       </article>
-      <article class="ms now" id="v0-3">
-        <div class="top"><span class="ver">0.3</span><span class="status now">● Next</span></div>
+      <article class="ms done" id="v0-3">
+        <div class="top"><span class="ver">0.3</span><span class="status done">✓ Done</span></div>
         <h3>Seeing, not memorising</h3>
-        <p>Today the agent memorises each cell by number, so nothing it learns can carry over to another maze.
-    In 0.3 it describes what it sees (walls, objects nearby), trains on randomly generated maps and is tested
-    on maps it has never seen.</p>
-    <p class="closes">Closes when the agent solves never-seen maps better than a random agent.</p>
+        <p>Until 0.2 the agent memorised each cell by number, so nothing it learned could carry over to another maze.
+    In 0.3 it sees its surroundings (the 8 cells around it), learns one weight per clue, trains on 50 randomly
+    generated maps and is tested on 20 maps it has never seen.</p>
+    <p class="closes">Closed when the agent, learning on never-seen maps, did better than an agent starting from zero:
+    faster on all 20 maps, with a control showing it learned real rules. Without learning on the new map it still loops,
+    and memorising each cell still wins on a single map. Released 15 December 2026. <a href="experiment-0.3.html">Read the results →</a></p>
       </article>
-      <article class="ms " id="v0-4">
-        <div class="top"><span class="ver">0.4</span><span class="status">Planned</span></div>
+      <article class="ms now" id="v0-4">
+        <div class="top"><span class="ver">0.4</span><span class="status now">● Next</span></div>
         <h3>A model of the world, and curiosity as surprise</h3>
         <p>The agent learns to predict what happens after each action. Curiosity becomes the size of its
     surprise: it is drawn to what it cannot yet predict. A cell with pure random noise checks that it does not
@@ -116,9 +119,9 @@
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 14 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 15 December 2026.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="experiment-0.3.html">Experiment 0.3</a><a href="roadmap.html">Roadmap</a></nav>
 </div></footer>
 </body>
 </html>

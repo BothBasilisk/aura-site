@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.3 · Does it work on maps it has never seen? · Aura</title>
+<meta name="description" content="Can an agent that sees only its surroundings carry what it learned on 50 random maps to maps it has never seen? Setup, results over 200 runs per condition, a control, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.3: does what it learns on some maps help on new ones?">
+<meta property="og:description" content="Trained on 50 random maps, the agent learned 20 unseen maps faster than from zero, on every one of them. Without learning on the new map, it got stuck.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="experiment-0.3.html" aria-current="page">Experiment 0.3</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <div class="kicker">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps</div>
+      <h1>Does what it learns on some maps help on maps it has never seen?</h1>
+      <p class="lede">Until now the agent only knew “I am on cell 17”, so everything it learned stayed on one map.
+      Now it looks around instead. Does that let it carry something to a brand-new map?</p>
+    </div>
+    <div>
+      <p style="font-size:1.08rem;margin:0"><strong>In short.</strong> Yes, partly. Trained on 50 random maps, the agent
+      <strong>learns a new map faster</strong> than the same agent starting from zero, on all 20 maps we tried, and a control shows
+      it learned real rules from what it sees. But <strong>without learning on the new map it gets stuck</strong>, and a simple
+      agent that memorizes every cell still does better on a single map.</p>
+    </div>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">76 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit over 30 episodes on a new map: trained vs from zero</div></div>
+      <div><div class="num">20 <span class="vs">of 20</span></div><div class="lab">unseen maps where the trained agent learned faster</div></div>
+      <div><div class="num">12.5% <span class="vs">vs 45%</span></div><div class="lab">cold episodes that reach the exit: trained vs a random walk</div></div>
+      <div><div class="num">51</div><div class="lab">steps for a table that memorizes each cell, still the best on one map</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <div class="kicker">On this page</div>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#seeing">What the agent sees</a></li>
+        <li><a href="#setup">Maps and protocol</a></li>
+        <li><a href="#learning">Result 1 · Learning a new map</a></li>
+        <li><a href="#cold">Result 2 · Cold start</a></li>
+        <li><a href="#control">Result 3 · The control</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <section id="question">
+  <h2>The question</h2>
+  <ol>
+    <li>Does an agent trained on many random maps reach the exit of an <strong>unseen</strong> map faster than the
+    same agent starting from zero?</li>
+    <li>If it does, is it because it learned <strong>rules from what it sees</strong>, or just that “every step costs”?</li>
+    <li>Does curiosity, the bonus from <a href="experiment-0.2.html">experiment 0.2</a>, change the picture?</li>
+  </ol>
+  </section>
+
+  <section id="seeing">
+  <h2>What the agent sees</h2>
+  <p>The agent no longer knows where it is. It sees only the <strong>8 cells around it</strong> (wall, small prize,
+  big prize, empty, exit), remembers its <strong>last move</strong>, and knows whether it has already taken the big prize.
+  That is 46 yes/no clues, always the same on any map.</p>
+  <p>It learns one weight per clue and per move. The value of a move is the sum of the weights of the clues that are
+  on right now. What it learns about “a wall on my right” counts on every map that has a wall on the right: that is
+  what can travel. It is a <em>linear</em> learner, the simplest one that can share knowledge between places.</p>
+  <p>There is deliberately <strong>no compass</strong>: the agent is not told where the exit is. Finding it is still a
+  matter of exploring.</p>
+  </section>
+
+  <section id="setup">
+  <h2>Maps and protocol</h2>
+  <p>Maps are generated at random from a number (the seed): 10 × 10 with a wall border, a quarter of the inner cells
+  are walls, two small prizes <b>g</b> (+2), one big prize <b>G</b> (+10) and an exit <b>F</b>. Free cells are always
+  connected, so every map can be solved. Each move costs −1, bumping into a wall −2.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--wall)"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="vb"></i>what the agent sees</span>
+  </div>
+  <div class="maps" id="maps">
+    <figure class="map" data-map="training map, seed 1">
+      <script type="text/plain">
+# # # # # # # # # #
+# . # . . . # # . #
+# . . . # . . . . #
+# . . . # . . . . #
+# . # # . . # # # #
+# . . . . . . S # #
+# g # . . # . . . #
+# . . . . g G # . #
+# . . # . F # . . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>Training map 1</b> of 50. The agent plays 10 episodes on each.</figcaption>
+    </figure>
+    <figure class="map" data-map="training map, seed 2">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . . # . . # . #
+# # . . # . . . G #
+# . . . . # . # . #
+# . . . . . . . . #
+# . # . . g # . # #
+# . . # g # . . . #
+# F . S . # . . . #
+# . # . . . # # # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>Training map 2.</b> Every map is different; only the kind of surroundings repeats.</figcaption>
+    </figure>
+    <figure class="map" data-map="unseen map, seed 10001, with the 3 by 3 view around the start" data-view="4,1">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>Unseen map 10001</b>, one of 20 never used in training. The box is all the agent sees at the start.</figcaption>
+    </figure>
+  </div>
+  <p>On each unseen map the agent plays:</p>
+  <ol>
+    <li>one <strong>cold</strong> episode: no learning, no random moves. What does it do with what it brought?</li>
+    <li><strong>30 learning episodes</strong>, with a random move 10% of the time;</li>
+    <li>one last episode without random moves.</li>
+  </ol>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agent</th><th>What it brings to the new map</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--c-trained)"></span><strong>Trained on 50 maps</strong></td><td>the weights learned on the training maps</td></tr>
+      <tr><td><span class="sw" style="background:var(--base)"></span><strong>Starts from zero</strong></td><td>nothing: all weights at zero, so its first moves are random</td></tr>
+      <tr><td><span class="sw" style="background:var(--c-bias)"></span><strong>Bias-only control</strong></td><td>only the trained “every step costs” part (the always-on clue), everything else at zero</td></tr>
+      <tr><td><span class="sw" style="background:var(--c-table)"></span><strong>Table, from zero</strong></td><td>the 0.2 agent, which memorizes a value for every cell; a table can not carry anything to a new map</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each agent runs with and without curiosity, with 10 random seeds on each of the 20 unseen maps: <strong>200 runs
+  per agent</strong>. We measure <strong>steps to reach the exit</strong> (200 when it does not), and compare agents on the
+  same map and seed.</p>
+  </section>
+
+  <section id="learning">
+  <h2>Result 1 · Learning a new map</h2>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Steps to reach the exit, episode by episode, on unseen maps</div>
+    <div class="chart-sub">Mean of 200 runs, 3-episode moving average, lower is faster. Hover or tap for the exact values.</div>
+  </figure>
+  <ul>
+    <li>The trained agent improves much faster than the one starting from zero: <strong>89 vs 116 steps</strong> over the
+    first 10 episodes, <strong>76 vs 103</strong> over all 30. It is better on <strong>20 maps out of 20</strong>.</li>
+    <li>The table, which memorizes each cell, ties with the trained agent over the first 10 episodes and then pulls
+    ahead: <strong>51 steps</strong> over 30 episodes.</li>
+    <li>With curiosity the gap stays, and every linear agent gets faster (trained 69, from zero 86).</li>
+  </ul>
+  </section>
+
+  <section id="cold">
+  <h2>Result 2 · The cold start</h2>
+  <figure class="chart" id="chart-bars">
+    <div class="chart-title">Learning vs cold start, no curiosity</div>
+    <div class="chart-sub">Left: mean steps over 30 learning episodes. Right: share of cold episodes that reach the exit. 200 runs per bar.</div>
+  </figure>
+  <p>Before learning anything on the new map, the trained agent does <strong>worse than chance</strong>: it reaches the
+  exit in 12.5% of the cold episodes, while the agent with all weights at zero, which walks at random, reaches it in
+  45%. Seeing only 3 × 3, many places look exactly the same; an agent that never takes a random step repeats the same
+  move there and walks in circles.</p>
+  </section>
+
+  <section id="control">
+  <h2>Result 3 · The control: rules, or just “steps cost”?</h2>
+  <p>A trained agent might look better only because it knows that every move costs, which alone makes it try new
+  moves sooner. The bias-only control keeps exactly that and nothing else.</p>
+  <ul>
+    <li>The control behaves like the agent from zero: 102 vs 103 steps over 30 episodes, a difference inside the noise.</li>
+    <li>The trained agent beats the control by <strong>26 steps</strong>, on <strong>19 maps out of 20</strong>.</li>
+  </ul>
+  <p>So the advantage comes from what the agent learned about its surroundings, not from the scale of its values.</p>
+
+  <details>
+    <summary>All numbers (8 conditions)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Download: <a href="data/0.3-generalization-summary.csv">0.3-generalization-summary.csv</a> ·
+    <a href="data/0.3-learning-curves.json">0.3-learning-curves.json</a></p>
+  </details>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><div class="n">1</div><p><strong>It generalizes, but only while learning.</strong> What it brings from
+    the training maps makes it learn a new map faster, every time. It does not make it solve the new map straight away.</p></div>
+    <div class="tile"><div class="n">2</div><p><strong>Cold, it loops.</strong> A 3 × 3 view makes different places look
+    identical. Without random moves the agent can not break the tie and goes round in circles. A wider view or a memory
+    would help; both are planned later.</p></div>
+    <div class="tile"><div class="n">3</div><p><strong>The rules are real.</strong> Keeping only the “steps cost” part
+    gives no advantage at all. Whatever the agent carries, it comes from the clues it sees.</p></div>
+    <div class="tile"><div class="n">4</div><p><strong>Memorizing still wins on one map.</strong> The table remembers every
+    cell; the linear agent can not. More training did not help either (3 to 4 times more training gave about the same):
+    the limit is what the agent sees, not how much it trains.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>No sense of direction.</strong> The agent is not told where the exit is, so it can only learn local rules
+    (avoid walls, do not go back, step on the exit when it is next to you), not how to find its way.</li>
+    <li><strong>A linear agent can not combine clues</strong> (“wall on the left <em>and</em> exit ahead”): each clue counts on its own.</li>
+    <li><strong>We know it learned rules, not which ones.</strong> Reading them means looking at the weights one by one.</li>
+    <li><strong>One map size and density</strong>, one curiosity level, 20 unseen maps.</li>
+    <li><strong>The small prizes already taken are not visible</strong> to the agent, as in 0.2.</li>
+  </ul>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.4 gives the agent a <strong>model of the world</strong>: it learns to predict what happens after each move,
+  and curiosity becomes <strong>surprise</strong>, the error of that prediction. A cell that changes at random will check that
+  noise does not hold its attention.</p>
+  <p><a href="roadmap.html">See the roadmap →</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 15 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="experiment-0.3.html">Experiment 0.3</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc, renderLearningCurves, renderGeneralizationBars, renderTable03 } from "./assets/charts.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.getElementById("maps"));
+  renderLearningCurves(document.getElementById("chart-curves"));
+  renderGeneralizationBars(document.getElementById("chart-bars"));
+  renderTable03(document.getElementById("table-all"));
+</script>
+</body>
+</html>
