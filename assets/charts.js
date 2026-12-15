@@ -229,7 +229,7 @@ export async function renderTable(el) {
 /* ---------- maps ---------- */
 const findCell = (cells, ch) => { for (let r = 0; r < cells.length; r++) { const c = cells[r].indexOf(ch); if (c >= 0) return [r, c]; } };
 
-// Walls are drawn hatched, so they stay recognisable next to shaded cells in light and dark themes.
+// Walls are drawn hatched, so they stay recognisable next to coloured path cells in light and dark themes.
 let hatchCount = 0;
 export function wallHatch() {
   const id = `wall-hatch-${++hatchCount}`;
@@ -258,22 +258,38 @@ function distances(cells, from) {
   return d;
 }
 
-// Draws each map with every open cell shaded by its distance from S: the darker, the farther.
+// Walks back from a target cell to S along decreasing distance: one shortest path, as a set of "r,c" keys.
+function pathTo(d, to) {
+  const path = new Set();
+  if (!to || d[to[0]][to[1]] < 0) return path;
+  let [r, c] = to;
+  while (d[r][c] > 0) {
+    path.add(`${r},${c}`);
+    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].find(([nr, nc]) => d[nr]?.[nc] === d[r][c] - 1);
+    [r, c] = next;
+  }
+  return path;
+}
+
+// Draws each map with the shortest road from S to the exit F and the shortest way from S to the big prize G
+// coloured cell by cell. Both are computed from the map itself, not from agent runs.
 export function renderMaps(el) {
   for (const fig of el.querySelectorAll("[data-map]")) {
     const cells = fig.querySelector("script").textContent.trim().split("\n").map(l => l.trim().split(/\s+/));
     const H = cells.length, W = cells[0].length;
     const S = findCell(cells, "S");
     const d = distances(cells, S);
-    const max = Math.max(...d.flat());
+    const roadF = pathTo(d, findCell(cells, "F"));
+    const wayG = pathTo(d, findCell(cells, "G"));
     const hatch = wallHatch();
     let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">${hatch.defs}`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
-      const ch = cells[r][c];
+      const ch = cells[r][c], k = `${r},${c}`;
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
-      svg += ch === "#" ? `<rect class="w" ${at} ${hatch.fill}/>` : `<rect class="f" ${at}/>`;
-      if (ch === "g" || ch === "G" || ch === "F") svg += `<rect class="c-${ch}" ${at}><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
-      else if (d[r][c] > 0) svg += `<rect class="heat" ${at} style="fill-opacity:${(.06 + .6 * d[r][c] / max).toFixed(3)}"><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
+      const title = d[r][c] >= 0 ? `<title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title>` : "";
+      if (ch === "#") { svg += `<rect class="w" ${at} ${hatch.fill}/>`; continue; }
+      const cls = "gGF".includes(ch) ? `c-${ch}` : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
+      svg += `<rect class="${cls}" ${at}>${title}</rect>`;
     }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)

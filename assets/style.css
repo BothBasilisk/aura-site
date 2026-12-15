@@ -225,8 +225,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .map-svg .t-g { fill: #191919; }
 .map-svg .t-G { fill: #fff; }
 .map-svg .t-F { fill: var(--ink); }
-.map-svg .heat { fill: var(--route-f); }
-.legend-cells i.heat-scale { width: 2.6rem; border: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--route-f) 6%, var(--floor)), color-mix(in srgb, var(--route-f) 66%, var(--floor))); }
+.map-svg .road-f { fill: color-mix(in srgb, var(--route-f) 38%, var(--floor)); }
+.map-svg .road-g { fill: color-mix(in srgb, var(--cell-G) 38%, var(--floor)); }
+.legend-cells i.rf { background: color-mix(in srgb, var(--route-f) 38%, var(--floor)); }
+.legend-cells i.rg { background: color-mix(in srgb, var(--cell-G) 38%, var(--floor)); }
 .legend-cells { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .88rem; color: var(--text-2); margin: .5rem 0 1rem; }
 .legend-cells span { display: inline-flex; align-items: center; gap: .4rem; }
 .legend-cells i { width: .95rem; height: .95rem; display: inline-grid; place-items: center; font: 700 .55rem/1 system-ui; font-style: normal; border: 1px solid var(--rule); }
