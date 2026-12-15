@@ -16,7 +16,7 @@ const tip = document.createElement("div");
 tip.className = "tip";
 tip.setAttribute("role", "status");
 document.body.appendChild(tip);
-function showTip(html, x, y) {
+export function showTip(html, x, y) {
   tip.innerHTML = html;
   tip.classList.add("on");
   const r = tip.getBoundingClientRect();
@@ -27,10 +27,10 @@ function showTip(html, x, y) {
   tip.style.left = left + "px";
   tip.style.top = top + "px";
 }
-function hideTip() { tip.classList.remove("on"); }
+export function hideTip() { tip.classList.remove("on"); }
 addEventListener("scroll", hideTip, { passive: true });
 
-function bindTip(el, htmlFn) {
+export function bindTip(el, htmlFn) {
   el.tabIndex = 0;
   const at = e => showTip(htmlFn(), e.clientX, e.clientY);
   el.addEventListener("pointerenter", at);
@@ -42,7 +42,7 @@ function bindTip(el, htmlFn) {
   });
   el.addEventListener("blur", hideTip);
 }
-const sw = c => `<span class="sw" style="background:${c}"></span>`;
+export const sw = c => `<span class="sw" style="background:${c}"></span>`;
 
 /* ---------- data ---------- */
 async function loadSummary() {
@@ -58,7 +58,7 @@ async function loadSummary() {
 }
 const find = (rows, cond, map, agent) => rows.find(r => r.condition === cond && r.map === map && r.agent === agent);
 
-function legendHTML(agents, line = false) {
+export function legendHTML(agents, line = false) {
   return `<div class="legend" aria-hidden="true">${agents.map(a =>
     `<span><i class="${line ? "line" : ""}" style="background:${a.color}"></i>${a.label}</span>`).join("")}</div>`;
 }

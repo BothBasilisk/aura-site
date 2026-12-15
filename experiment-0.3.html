@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.3 · Does Aura generalize to new maps? · Aura</title>
+<meta name="description" content="An agent that sees only the 3×3 square around it, trained on 50 random mazes and tested on 20 it has never seen. Setup, results over 200 runs per agent, a control, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.3: does an agent carry anything over to a maze it has never seen?">
+<meta property="og:description" content="Trained on other mazes, the agent learned a new one faster: 76 steps to the exit against 103, on all 20 new maps. On its very first look, though, it got stuck more often.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="experiment-0.3.html" aria-current="page">Experiment 0.3</a>
+    <a href="experiment-0.2.html">Experiment 0.2</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <div class="kicker">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps</div>
+      <h1>Does Aura carry anything over to a maze it has never seen?</h1>
+      <p class="lede">Until now the agent memorised every cell of one maze by its number. In 0.3 it only sees the
+      square around it, practises on 50 random mazes and is then dropped into 20 new ones.</p>
+    </div>
+    <div>
+      <p style="font-size:1.08rem;margin:0"><strong>In short.</strong> Yes, a little, and in a precise way.
+      The trained agent <strong>learned each new maze faster</strong> than a fresh one: 76 steps to the exit
+      against 103, on <strong>all 20</strong> new maps. But on its <strong>very first look</strong>, before
+      learning anything there, it got stuck more often than a fresh agent wandering at random. And an agent that
+      simply memorises each cell, starting from zero, still did better over 30 episodes.</p>
+    </div>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">76 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit on a new map over 30 episodes: trained vs newborn</div></div>
+      <div><div class="num">20 <span class="vs">of 20</span></div><div class="lab">new maps where the trained agent learned faster</div></div>
+      <div><div class="num">12.5% <span class="vs">vs 45%</span></div><div class="lab">first looks that reach the exit: trained vs newborn</div></div>
+      <div><div class="num">51</div><div class="lab">steps for the memorising agent, which starts from zero on every map</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <div class="kicker">On this page</div>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#sees">What the agent sees</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#agents">Agents and setup</a></li>
+        <li><a href="#learning">Result 1 · Learning a new map</a></li>
+        <li><a href="#first-look">Result 2 · The first look</a></li>
+        <li><a href="#control">Result 3 · The bias-only check</a></li>
+        <li><a href="#curiosity">Result 4 · Curiosity</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <section id="question">
+  <h2>The question</h2>
+  <p>In experiment 0.2 the agent knew exactly which cell it was on, by number, and learned a value for each one.
+  That works on one maze, but nothing of it can travel: on another maze cell 23 is a different place.</p>
+  <p>So 0.3 asks a different question. If the agent describes <strong>what it sees</strong> instead of
+  <strong>where it is</strong>, does practice on some mazes help it on mazes it has never seen?</p>
+  <ol>
+    <li>Does an agent trained on other maps reach the exit of a new map in fewer steps than a newborn one?</li>
+    <li>Is the advantage there at the first look, or only once it starts learning on the new map?</li>
+    <li>Does curiosity still help, now that the agent cannot tell two places apart if they look the same?</li>
+  </ol>
+  </section>
+
+  <section id="sees">
+  <h2>What the agent sees</h2>
+  <p>The agent sees only the <strong>8 cells around it</strong>, a 3×3 square with itself in the middle. It does
+  not know where it is, how big the map is, or where the exit lies. Each of the 8 cells can be a wall, empty,
+  a small prize, the big prize or the exit.</p>
+  <figure class="view-figure" data-view="Map 10001, never seen in training">
+    <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+    </script>
+    <div>
+      <h3>46 yes-or-no clues</h3>
+      <p class="muted">What the agent sees is turned into a list of clues, each either on or off:</p>
+      <dl class="cues">
+        <dt>40</dt><dd>one for each of the 8 neighbours and each of the 5 things it could be, like “wall above” or “exit on the right”</dd>
+        <dt>4</dt><dd>the last move it made, so it can tell coming from going</dd>
+        <dt>1</dt><dd>whether it has already taken the big prize in this episode</dd>
+        <dt>1</dt><dd>an always-on clue, the agent's baseline (the “bias”)</dd>
+      </dl>
+      <p class="muted" style="margin-top:1rem">For each of its 4 moves the agent keeps one weight per clue. The value of a move is the sum of
+      the weights of the clues that are on. Learning nudges those weights. Because the clues describe
+      surroundings and not places, a weight learned on one map means the same thing on any other.</p>
+    </div>
+  </figure>
+  <p class="small">The map above is one of the 20 test maps (number 10001), shown in full only for you. On it,
+  at the start, the agent sees three walls on its left, two small prizes and three empty cells.</p>
+  </section>
+
+  <section id="worlds">
+  <h2>The worlds</h2>
+  <p>Every map is generated at random: 10 × 10 cells with a wall all around, a quarter of the inside turned
+  into walls, a start <b>S</b>, an exit <b>F</b>, two small prizes <b>g</b> (+2) and one big prize <b>G</b> (+10).
+  The generator only adds a wall if every open cell stays reachable. The episode ends at <b>F</b> or after
+  200 moves; each move costs −1, bumping into a wall −2.</p>
+  <p>The agent practises on maps 1 to 50 and is tested on maps 10,001 to 10,020, which it never sees in
+  training. Three of the test maps:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--wall)"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps unseen">
+    <figure class="map" data-map="Test map 10001">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10001</b> · exit 12 steps</figcaption>
+    </figure>
+    <figure class="map" data-map="Test map 10002">
+      <script type="text/plain">
+# # # # # # # # # #
+# # F . . . . . # #
+# # . . # # . . . #
+# . . S # . # . . #
+# . G # . . . . # #
+# . . . . g . . . #
+# . . # . . # . . #
+# . . g . # . . . #
+# . # # . . # # . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10002</b> · exit 3 steps</figcaption>
+    </figure>
+    <figure class="map" data-map="Test map 10003">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . . . . . . . #
+# # . . # . . # . #
+# . . # . . # # . #
+# # . . # . . # # #
+# . . # . # S # . #
+# # . . . . G # . #
+# . . . . . . . . #
+# . F . . g g . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10003</b> · exit 7 steps</figcaption>
+    </figure>
+  </div>
+  <p class="small">On average the exit of a test map is 8 steps from the start; the farthest is 17.</p>
+  </section>
+
+  <section id="agents">
+  <h2>Agents and setup</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agent</th><th>What it starts a new map with</th></tr></thead>
+    <tbody>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>trained</strong></td><td>the weights learned on 50 practice maps, 10 episodes each (500 episodes)</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-newborn)"></span><strong>newborn</strong></td><td>all weights at zero: it has never seen a maze</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-bias)"></span><strong>bias only</strong></td><td>a check: the newborn plus only the always-on weights copied from the trained agent, every other weight at zero (explained in result 3)</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-tabular)"></span><strong>table</strong></td><td>the memorising agent of 0.2: one value per cell, starting from zero on every map, since nothing it knows can carry over</td></tr>
+    </tbody>
+  </table></div>
+  <p>On each test map, every agent plays:</p>
+  <ul>
+    <li><strong>one first look</strong>: one episode with no random moves and no learning, to see what it
+    brings to the map as it is;</li>
+    <li><strong>30 learning episodes</strong> on that map, with a random move 10% of the time;</li>
+    <li>one final episode with no random moves.</li>
+  </ul>
+  <p>Every test map starts again from the same weights, so the 20 maps are 20 separate tests. Each agent is
+  run with <strong>10 different random seeds</strong>, so every number below averages <strong>200 runs</strong>
+  (10 seeds × 20 maps). Every agent runs once without curiosity and once with the novelty bonus of 0.2
+  (β = 1, a fresh visit count on every map).</p>
+  <p class="small">Learning rate 0.05 for the clue-based agent and 0.5 for the table, discount 0.9. All agents of the same
+  seed meet the same maps in the same order.</p>
+  </section>
+
+  <section id="learning">
+  <h2>Result 1 · Learning a new map</h2>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Steps to reach the exit on a map never seen before, episode by episode</div>
+    <div class="chart-sub">Mean of 200 runs (10 agents × 20 maps), capped at 200 moves; lower is better. Hover or tap a chart for details.</div>
+  </figure>
+  <ul>
+    <li><strong>The trained agent learns the new map faster.</strong> Over the first 10 episodes it needs
+    89 steps on average against 116 for the newborn, and it is better on 17 maps of 20. Over all 30
+    episodes: <strong>76 against 103</strong>, better on <strong>20 maps of 20</strong>.</li>
+    <li><strong>At episode 1 there is no difference</strong> (117 against 114): the advantage appears only once it
+    starts learning on the new map.</li>
+    <li><strong>The table catches up and then wins.</strong> It matches the trained agent over the first 10 episodes
+    (89) and is far ahead by the end (51 over 30 episodes, about 20 steps per episode at the end). It can remember
+    each cell; the clue-based agent cannot tell apart two places that look the same.</li>
+  </ul>
+  <p class="small">More practice did not help: training on 50 maps for 30 episodes each, or on 200 maps for 10 episodes,
+  gave 82 steps over 30 episodes instead of 76. The limit is what the agent can see, not how much it practised.</p>
+  </section>
+
+  <section id="first-look">
+  <h2>Result 2 · The first look</h2>
+  <div class="split" style="gap:2rem">
+    <figure class="chart" id="chart-cold" style="margin-top:0">
+      <div class="chart-title">First looks that reach the exit</div>
+      <div class="chart-sub">One episode, no random moves, no learning; 200 runs each, no curiosity.</div>
+    </figure>
+    <div>
+      <p>Dropped into a new map and not allowed to learn, the trained agent reaches the exit in only
+      <strong>12.5%</strong> of the runs. The newborn does it in <strong>45%</strong>.</p>
+      <p>The reason is the 3×3 view. Without random moves the agent always does the same thing when it sees
+      the same thing, and in a maze many different places look identical. If two such places lead into each other,
+      it walks in a loop until the 200 moves run out. The newborn has all its weights at zero, so every move ties
+      and it ends up wandering at random, which sometimes finds the exit.</p>
+      <p class="small">The newborn and the table have exactly the same first look: with all values at zero they make
+      the same random choices. That is expected, not a bug.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="control">
+  <h2>Result 3 · The bias-only check</h2>
+  <p>There is a cheap way for practice to help without teaching anything about mazes. Every move costs −1,
+  and the always-on clue is on at every step, so its weights can soak up a plain “moving costs something”.
+  Carried to a new map, that alone would change how the agent explores, without it having learned
+  anything about walls, prizes or exits.</p>
+  <p>To rule it out, the <strong>bias-only</strong> agent copies just the always-on weights from the trained
+  agent and keeps every other weight at zero. If the advantage came from them alone, bias-only would do as well
+  as the trained agent.</p>
+  <figure class="chart" id="chart-paired">
+    <div class="chart-title">Difference in mean steps to the exit, paired on the same maps and seeds</div>
+    <div class="chart-sub">Dot: mean difference (first agent minus second). Bar: 95% interval over the 20 maps. Left of zero: the first agent needs fewer steps.</div>
+    <div class="forest-key" aria-hidden="true"><span><i class="better" style="background:var(--c-trained)"></i>clearly fewer steps</span><span><i style="background:var(--c-newborn)"></i>within the noise</span><span><i style="background:var(--c-tabular)"></i>clearly more steps</span></div>
+  </figure>
+  <p>It does not. Bias-only does as well as the newborn (102 against 103 steps over 30 episodes, within the
+  noise) and clearly worse than the trained agent, which is better on 19 maps of 20. So the trained agent
+  really did learn something from what it sees. On its first look bias-only never reaches the exit at all: with
+  no other clue it picks the same move everywhere and walks into a wall.</p>
+  </section>
+
+  <section id="curiosity">
+  <h2>Result 4 · Curiosity</h2>
+  <p>The same chart, lower block, compares each agent with and without the novelty bonus.</p>
+  <ul>
+    <li><strong>Curiosity helps the clue-based agent.</strong> The newborn needs 100 steps over the first 10
+    episodes with curiosity, 116 without, and finds the big prize sooner (on average in episode 4.4 against 6.9).
+    The trained agent: 80 against 89.</li>
+    <li><strong>For the table the effect is small</strong>: a little faster at the beginning (85 against 89), one step
+    slower over 30 episodes.</li>
+  </ul>
+  <details>
+    <summary>All numbers (8 agents)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Download: <a href="data/0.3-generalization-summary.csv">summary</a> ·
+    <a href="data/0.3-paired-comparisons.csv">paired comparisons</a> ·
+    <a href="data/0.3-curves.json">curves</a> ·
+    <a href="data/0.3-runs.csv">every run (1,600 rows)</a></p>
+  </details>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><div class="n">1</div><p><strong>Something carries over, but not a map.</strong> The trained agent
+    brings general habits to a new maze, and they make it learn that maze faster, on every one of the 20 maps.
+    The bias-only check shows the habits come from what it sees, not from a simple shift in its baseline.</p></div>
+    <div class="tile"><div class="n">2</div><p><strong>Habits are not enough on their own.</strong> Used blindly, with no
+    random moves, those habits trap it in loops. What it brings helps it <em>learn</em>; it does not yet
+    <em>solve</em> a new maze on its own.</p></div>
+    <div class="tile"><div class="n">3</div><p><strong>Seeing little has a price.</strong> The memorising agent, which
+    knows nothing in advance, ends far ahead after 30 episodes. A 3×3 view cannot tell apart places that look the
+    same, and no amount of practice fixed that. Seeing more, or remembering where it has been, is a problem for the next versions.</p></div>
+    <div class="tile"><div class="n">4</div><p><strong>Curiosity still pays off</strong> for the agent that generalizes:
+    it finds the big prize sooner and needs fewer steps. With the table, which already explores well by itself,
+    the effect almost disappears.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The agent does not know where the exit is.</strong> It sees 3×3 cells only, so “generalizing” here means
+    local habits (avoid walls, don't turn back, step into the exit when it is next to you), not finding its way.</li>
+    <li><strong>Places that look alike are the same to it.</strong> This is the main reason for the loops on the first
+    look and for the gap with the table.</li>
+    <li><strong>We don't yet know which habits it learned.</strong> The bias-only check says the clues matter, not which
+    ones; that would need reading the weights one by one.</li>
+    <li><strong>One kind of map.</strong> One size (10 × 10), one wall density, one curiosity strength, one learning
+    rate per agent, 20 test maps.</li>
+    <li><strong>The small prizes taken are not part of what the agent knows</strong>, for both agents, as in 0.2.</li>
+  </ul>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.4 gives the agent a model of its world: it learns to predict what happens after each move, and
+  curiosity becomes the size of its surprise. A replay of the agents' actual paths will be added here once the
+  experiments record them.</p>
+  <p><a href="experiment-0.2.html">← Experiment 0.2</a> · <a href="roadmap.html">See the roadmap →</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 15 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.3.html">Experiment 0.3</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderCurves, renderColdLook, renderPaired, renderTable03, renderLocalView } from "./assets/charts-0.3.js";
+  initToc(document.querySelector(".toc"));
+  renderLocalView(document.querySelector("[data-view]"));
+  renderMaps(document.querySelector(".maps"));
+  renderCurves(document.getElementById("chart-curves"));
+  renderColdLook(document.getElementById("chart-cold"));
+  renderPaired(document.getElementById("chart-paired"));
+  renderTable03(document.getElementById("table-all"));
+</script>
+</body>
+</html>
