@@ -9,6 +9,16 @@
 <meta property="og:description" content="Trained on other mazes, the agent learned a new one faster: 76 steps to the exit against 103, on all 20 new maps. On its very first look, though, it got stuck more often.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.3.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.3.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -21,22 +31,36 @@
     <a href="roadmap.html">Roadmap</a>
   </nav>
 </div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
 
 <main>
   <div class="hero"><div class="wrap">
     <div>
-      <div class="kicker">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps</div>
       <h1>Does Aura carry anything over to a maze it has never seen?</h1>
+      <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps</p>
       <p class="lede">Until now the agent memorised every cell of one maze by its number. In 0.3 it only sees the
       square around it, practises on 50 random mazes and is then dropped into 20 new ones.</p>
-    </div>
-    <div>
-      <p style="font-size:1.08rem;margin:0"><strong>In short.</strong> Yes, a little, and in a precise way.
+      <p class="summary"><strong>In short.</strong> Yes, a little, and in a precise way.
       The trained agent <strong>learned each new maze faster</strong> than a fresh one: 76 steps to the exit
       against 103, on <strong>all 20</strong> new maps. But on its <strong>very first look</strong>, before
       learning anything there, it got stuck more often than a fresh agent wandering at random. And an agent that
       simply memorises each cell, starting from zero, still did better over 30 episodes.</p>
     </div>
+    <figure class="hero-map" data-map="Test map 10001">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+      </script>
+      <figcaption>Test map 10001, never seen in training, shaded by distance from the start S.</figcaption>
+    </figure>
   </div></div>
 
   <div class="figures-band"><div class="wrap">
@@ -50,7 +74,7 @@
 
   <div class="wrap doc">
     <nav class="toc" aria-label="On this page">
-      <div class="kicker">On this page</div>
+      <p class="toc-title">On this page</p>
       <ol>
         <li><a href="#question">The question</a></li>
         <li><a href="#sees">What the agent sees</a></li>
@@ -66,6 +90,22 @@
       </ol>
     </nav>
     <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#sees">What the agent sees</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#agents">Agents and setup</a></li>
+        <li><a href="#learning">Result 1 · Learning a new map</a></li>
+        <li><a href="#first-look">Result 2 · The first look</a></li>
+        <li><a href="#control">Result 3 · The bias-only check</a></li>
+        <li><a href="#curiosity">Result 4 · Curiosity</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
   <section id="question">
   <h2>The question</h2>
   <p>In experiment 0.2 the agent knew exactly which cell it was on, by number, and learned a value for each one.
@@ -290,16 +330,16 @@
   <section id="reading">
   <h2>An honest reading</h2>
   <div class="cols-2">
-    <div class="tile"><div class="n">1</div><p><strong>Something carries over, but not a map.</strong> The trained agent
+    <div class="tile"><p><strong>Something carries over, but not a map.</strong> The trained agent
     brings general habits to a new maze, and they make it learn that maze faster, on every one of the 20 maps.
     The bias-only check shows the habits come from what it sees, not from a simple shift in its baseline.</p></div>
-    <div class="tile"><div class="n">2</div><p><strong>Habits are not enough on their own.</strong> Used blindly, with no
+    <div class="tile"><p><strong>Habits are not enough on their own.</strong> Used blindly, with no
     random moves, those habits trap it in loops. What it brings helps it <em>learn</em>; it does not yet
     <em>solve</em> a new maze on its own.</p></div>
-    <div class="tile"><div class="n">3</div><p><strong>Seeing little has a price.</strong> The memorising agent, which
+    <div class="tile"><p><strong>Seeing little has a price.</strong> The memorising agent, which
     knows nothing in advance, ends far ahead after 30 episodes. A 3×3 view cannot tell apart places that look the
     same, and no amount of practice fixed that. Seeing more, or remembering where it has been, is a problem for the next versions.</p></div>
-    <div class="tile"><div class="n">4</div><p><strong>Curiosity still pays off</strong> for the agent that generalises:
+    <div class="tile"><p><strong>Curiosity still pays off</strong> for the agent that generalises:
     it finds the big prize sooner and needs fewer steps. With the table, which already explores well by itself,
     the effect almost disappears.</p></div>
   </div>
@@ -343,6 +383,7 @@
   import { renderMaps, initToc } from "./assets/charts.js";
   import { renderCurves, renderColdLook, renderPaired, renderTable03, renderLocalView } from "./assets/charts-0.3.js";
   initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
   renderLocalView(document.querySelector("[data-view]"));
   renderMaps(document.querySelector(".maps"));
   renderCurves(document.getElementById("chart-curves"));

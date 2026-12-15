@@ -9,6 +9,16 @@
 <meta property="og:description" content="With the right amount of curiosity the agent found a far-away prize about seven times sooner. Too much curiosity slowed it down.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.2.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.2.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -21,21 +31,40 @@
     <a href="roadmap.html">Roadmap</a>
   </nav>
 </div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
 
 <main>
   <div class="hero"><div class="wrap">
     <div>
-      <div class="kicker">Experiment 0.2 · run on 14 December 2026 · 1,470 training runs</div>
       <h1>Does curiosity help an agent find a hidden reward?</h1>
+      <p class="meta">Experiment 0.2 · run on 14 December 2026 · 1,470 training runs</p>
       <p class="lede">A small maze, a modest prize on the obvious road, a big prize hidden down a side branch.
       Can a curious agent find the big one sooner, and learn that it is worth the trip?</p>
-    </div>
-    <div>
-      <p style="font-size:1.08rem;margin:0"><strong>In short.</strong> Curiosity helped the agent <strong>find</strong> the hidden prize much sooner,
+      <p class="summary"><strong>In short.</strong> Curiosity helped the agent <strong>find</strong> the hidden prize much sooner,
       but only in the right amount. Too much curiosity made discovery <em>slower</em>.
       <strong>Learning</strong> to go back for the prize was much harder: only the most curious agent
       managed it, on the small maze, in 8 runs out of 30.</p>
     </div>
+    <figure class="hero-map" data-map="trap-large map">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>The large maze of this experiment, shaded by distance from the start S.</figcaption>
+    </figure>
   </div></div>
 
   <div class="figures-band"><div class="wrap">
@@ -49,7 +78,7 @@
 
   <div class="wrap doc">
     <nav class="toc" aria-label="On this page">
-      <div class="kicker">On this page</div>
+      <p class="toc-title">On this page</p>
       <ol>
         <li><a href="#question">The question</a></li>
         <li><a href="#world">The world</a></li>
@@ -63,6 +92,20 @@
       </ol>
     </nav>
     <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">The world</a></li>
+        <li><a href="#agents">Agents and conditions</a></li>
+        <li><a href="#finding">Result 1 · Finding G</a></li>
+        <li><a href="#coverage">Result 2 · Exploration</a></li>
+        <li><a href="#learning">Result 3 · Learning</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
   <section id="question">
   <h2>The question</h2>
   <p>Can an inner reward for novelty, which we call curiosity, make an agent:</p>
@@ -242,18 +285,18 @@
   <section id="reading">
   <h2>An honest reading</h2>
   <div class="cols-2">
-    <div class="tile"><div class="n">1</div><p><strong>Curiosity helps finding, with a sweet spot.</strong> β around 1 makes the agent find a far reward
+    <div class="tile"><p><strong>Curiosity helps finding, with a sweet spot.</strong> β around 1 makes the agent find a far reward
     about seven times sooner. Above that, curiosity becomes a distraction: the bonus is worth more than the cost
     of moving, and the agent lingers instead of exploring. More curiosity is not better curiosity.</p></div>
-    <div class="tile"><div class="n">2</div><p><strong>Finding is not learning.</strong> Collecting G once or twice early on is not enough for the agent
+    <div class="tile"><p><strong>Finding is not learning.</strong> Collecting G once or twice early on is not enough for the agent
     to learn that G is worth the trip. This kind of learner passes the value of a reward back one cell per visit,
     and an agent that has learned the road rarely walks 18 or 84 cells into a dead end again. Only strong
     curiosity kept it going there often enough, and only on the small map.</p></div>
-    <div class="tile"><div class="n">3</div><p><strong>The baseline is stronger than it looks.</strong> ε-greedy finds G early because the agent starts
+    <div class="tile"><p><strong>The baseline is stronger than it looks.</strong> ε-greedy finds G early because the agent starts
     with every action valued at 0 while every move costs −1, so untried moves look better than tried ones.
     That built-in optimism is already a form of exploration, and it is exactly what a too-large curiosity bonus
     cancels out.</p></div>
-    <div class="tile"><div class="n">4</div><p><strong>What the agent can perceive matters.</strong> Before it could tell whether G had already been
+    <div class="tile"><p><strong>What the agent can perceive matters.</strong> Before it could tell whether G had already been
     collected, no agent could ever learn the round trip into a dead end, whatever G was worth. The change was
     necessary, not sufficient.</p></div>
   </div>
@@ -297,6 +340,7 @@
 <script type="module">
   import { renderFirstG, renderCoverage, renderFinalPolicy, renderTable, renderMaps, initToc } from "./assets/charts.js";
   initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
   renderMaps(document.getElementById("maps"));
   renderFirstG(document.getElementById("chart-first-g"));
   renderCoverage(document.getElementById("chart-coverage"));

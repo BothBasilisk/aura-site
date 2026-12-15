@@ -9,6 +9,16 @@
 <meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: trained on other mazes, the agent learned mazes it had never seen faster than a fresh one.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -21,15 +31,15 @@
     <a href="roadmap.html">Roadmap</a>
   </nav>
 </div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
 
 <main>
   <div class="hero">
     <div class="wrap">
       <div>
-        <div class="kicker">A personal research project</div>
         <h1>An agent that explores out of curiosity</h1>
-        <p class="lede">Aura is a small learning program that lives in simple worlds, tries things out, and is
-        driven not only by rewards but by the wish to see something new.</p>
+        <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
+        tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
           <a class="btn primary" href="experiment-0.3.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
@@ -99,12 +109,12 @@
         patterns, form little theories and test them. Aura studies that loop from first principles, one step
         at a time.</p>
       </div>
-      <div class="cols-3" style="margin-top:2rem">
-        <div class="tile"><div class="n">Explore</div><h3>Without being told the goal</h3><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></div>
-        <div class="tile"><div class="n">Discover</div><h3>Notice the rules of a world</h3><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></div>
-        <div class="tile"><div class="n">Remember</div><h3>Reuse it on a new problem</h3><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></div>
-      </div>
-      <p class="small" style="margin-top:1.5rem">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
+      <ol class="path">
+        <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
+        <li><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-5">0.5 · planned</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
+        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-6">0.6 · planned</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
+      </ol>
+      <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
       much later, and only as something tied to what the agent has actually experienced.</p>
     </div>
   </section>
@@ -113,20 +123,19 @@
     <div class="wrap">
       <div class="feature">
         <div>
-          <div class="kicker">Latest result · Experiment 0.3 · December 2026</div>
-          <h3>Practice on other mazes made the agent learn a new one faster</h3>
-          <p class="muted">Seeing only the 3×3 square around it, an agent trained on 50 random mazes reached the exit of a
-          never-seen maze in 76 steps on average over 30 episodes, against 103 for a fresh agent, on all 20 test mazes.
-          On its very first look, though, it got stuck in loops more often, and an agent that memorises every cell still
-          did better by the end.</p>
-          <a href="experiment-0.3.html">Read the experiment, the data and its limits →</a>
+          <h2 class="feature-title">Latest result: practice on other mazes made the agent learn a new one faster</h2>
+          <p class="meta">Experiment 0.3 · December 2026</p>
+          <p class="muted">Seeing only the 3×3 square around it, an agent trained on 50 random mazes needed fewer steps
+          than a fresh agent on mazes it had never seen, from the second episode on. On its very first look, though, it got
+          stuck in loops more often, and an agent that memorises every cell still did better by the end.</p>
+          <a class="more" href="experiment-0.3.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div id="home-chart" class="chart-inline" aria-label="Mean steps to the exit on never-seen mazes, episode by episode"></div>
       </div>
       <div class="earlier">
-        <div class="kicker">Earlier · Experiment 0.2</div>
-        <p><strong>The right amount of curiosity found a hidden prize about seven times sooner</strong>: episode 2
-        against 15 on the largest maze. Too much curiosity made it slower. <a href="experiment-0.2.html">Read experiment 0.2 →</a></p>
+        <p><strong>Earlier, in experiment 0.2:</strong> the right amount of curiosity found a hidden prize about seven
+        times sooner on the largest maze, and too much curiosity made it slower.
+        <a class="more" href="experiment-0.2.html">Read experiment 0.2<span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
@@ -136,19 +145,19 @@
       <div>
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
-        <div class="cols-2" style="margin-top:1.4rem">
-          <div class="tile"><h3>Many runs, not one</h3><p class="muted">Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3), never from a single lucky one.</p></div>
-          <div class="tile"><h3>A baseline</h3><p class="muted">Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</p></div>
-          <div class="tile"><h3>A control</h3><p class="muted">Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</p></div>
-          <div class="tile"><h3>Limits written down</h3><p class="muted">Every experiment page says what the result does <em>not</em> show.</p></div>
-        </div>
+        <dl class="rules">
+          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3), never from a single lucky one.</dd></div>
+          <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
+          <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
+          <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
+        </dl>
       </div>
       <div>
         <h2>The far horizon</h2>
         <p>Far ahead, I like to imagine a system that understands the world it lives in, learns on its own and
         is genuinely useful to the people around it. That is a direction, not a promise and not a plan.</p>
         <p>The actual plan is a sequence of small, measurable steps, each closed by a result anyone can check.</p>
-        <a href="roadmap.html">Follow it on the roadmap →</a>
+        <a class="more" href="roadmap.html">Follow it on the roadmap<span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
