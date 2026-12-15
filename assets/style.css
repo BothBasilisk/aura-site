@@ -197,7 +197,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .map-svg .w { fill: var(--wall); }
 .map-svg .hatch-bg { fill: var(--wall); }
 .map-svg .hatch-line { stroke: var(--wall-hatch); stroke-width: .06; }
-.legend-cells i.wall-i { background: repeating-linear-gradient(45deg, var(--wall) 0 2px, var(--wall-hatch) 2px 3.5px) !important; }
+.legend-cells i.wall-i { background: repeating-linear-gradient(-45deg, var(--wall) 0 2px, var(--wall-hatch) 2px 3.5px) !important; }
 .map-svg .f { fill: var(--floor); stroke: var(--rule); stroke-width: .02; }
 .map-svg .c-g { fill: var(--cell-g); }
 .map-svg .c-G { fill: var(--cell-G); }
@@ -301,6 +301,7 @@ table.wrap-head { min-width: 0; }
 .view-pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .view-pair .cap { font-size: .85rem; color: var(--text-2); margin-top: .5rem; text-align: center; }
 .map-svg .fog { fill: var(--bg); opacity: .62; }
+@media (prefers-color-scheme: dark) { .map-svg .fog { opacity: .4; } }
 .map-svg .window { fill: none; stroke: var(--accent); stroke-width: .09; }
 .map-svg.zoom { max-width: 15rem; margin: 0 auto; }
 .map-svg.zoom .lbl { font: 600 .2px system-ui, sans-serif; fill: var(--text); }
