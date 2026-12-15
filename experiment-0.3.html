@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiment 0.3 · Does Aura generalize to new maps? · Aura</title>
+<title>Experiment 0.3 · Does Aura generalise to new maps? · Aura</title>
 <meta name="description" content="An agent that sees only the 3×3 square around it, trained on 50 random mazes and tested on 20 it has never seen. Setup, results over 200 runs per agent, a control, an honest reading and known limits.">
 <meta property="og:title" content="Aura experiment 0.3: does an agent carry anything over to a maze it has never seen?">
 <meta property="og:description" content="Trained on other mazes, the agent learned a new one faster: 76 steps to the exit against 103, on all 20 new maps. On its very first look, though, it got stuck more often.">
@@ -211,7 +211,7 @@
   <h2>Result 1 · Learning a new map</h2>
   <figure class="chart" id="chart-curves">
     <div class="chart-title">Steps to reach the exit on a map never seen before, episode by episode</div>
-    <div class="chart-sub">Mean of 200 runs (10 agents × 20 maps), capped at 200 moves; lower is better. Hover or tap a chart for details.</div>
+    <div class="chart-sub">Mean of 200 runs (10 seeds × 20 maps), capped at 200 moves; lower is better. Hover or tap a chart for details.</div>
   </figure>
   <ul>
     <li><strong>The trained agent learns the new map faster.</strong> Over the first 10 episodes it needs
@@ -299,7 +299,7 @@
     <div class="tile"><div class="n">3</div><p><strong>Seeing little has a price.</strong> The memorising agent, which
     knows nothing in advance, ends far ahead after 30 episodes. A 3×3 view cannot tell apart places that look the
     same, and no amount of practice fixed that. Seeing more, or remembering where it has been, is a problem for the next versions.</p></div>
-    <div class="tile"><div class="n">4</div><p><strong>Curiosity still pays off</strong> for the agent that generalizes:
+    <div class="tile"><div class="n">4</div><p><strong>Curiosity still pays off</strong> for the agent that generalises:
     it finds the big prize sooner and needs fewer steps. With the table, which already explores well by itself,
     the effect almost disappears.</p></div>
   </div>
@@ -308,7 +308,7 @@
   <section id="limits">
   <h2>Known limits</h2>
   <ul>
-    <li><strong>The agent does not know where the exit is.</strong> It sees 3×3 cells only, so “generalizing” here means
+    <li><strong>The agent does not know where the exit is.</strong> It sees 3×3 cells only, so “generalising” here means
     local habits (avoid walls, don't turn back, step into the exit when it is next to you), not finding its way.</li>
     <li><strong>Places that look alike are the same to it.</strong> This is the main reason for the loops on the first
     look and for the gap with the table.</li>
@@ -316,7 +316,7 @@
     ones; that would need reading the weights one by one.</li>
     <li><strong>One kind of map.</strong> One size (10 × 10), one wall density, one curiosity strength, one learning
     rate per agent, 20 test maps.</li>
-    <li><strong>The small prizes taken are not part of what the agent knows</strong>, for both agents, as in 0.2.</li>
+    <li><strong>The small prizes taken are not part of what the agent knows</strong>, for any of the agents, as in 0.2.</li>
   </ul>
   </section>
 

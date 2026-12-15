@@ -113,7 +113,7 @@ export async function renderFirstG(el) {
       title: p.title, sub: p.sub, rows: data,
       value: r => r.median_first_g_episode,
       scale: logScale, ticks: [1, 10, 100, 1000],
-      fmt: (v, r) => (r.g_found_percent < 50 ? "never*" : fmtEp(v)),
+      fmt: (v, r) => (r.g_found_percent < 50 ? `${Math.round(r.g_found_percent * r.seeds / 100)}/${r.seeds}*` : fmtEp(v)),
       tipFn: (r, a) => `${sw(a.color)}<b>${a.label}</b> · ${p.title} ${p.sub ? "(" + p.sub + ")" : ""}<br>` +
         `Median episode of first G: <b>${fmtEp(r.median_first_g_episode)}</b>${r.median_first_g_episode >= 3000 ? " (training cap)" : ""}<br>` +
         `Seeds that found G: <b>${Math.round(r.g_found_percent)}%</b> of ${r.seeds}`,
@@ -260,8 +260,8 @@ export function renderMaps(el) {
       const ch = cells[r][c];
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
       svg += `<rect class="${ch === "#" ? "w" : "f"}" ${at}/>`;
-      if (ch === "g" || ch === "G" || ch === "F") svg += `<rect class="c-${ch}" ${at}><title>${d[r][c]} steps from S</title></rect>`;
-      else if (d[r][c] > 0) svg += `<rect class="heat" ${at} style="fill-opacity:${(.06 + .6 * d[r][c] / max).toFixed(3)}"><title>${d[r][c]} steps from S</title></rect>`;
+      if (ch === "g" || ch === "G" || ch === "F") svg += `<rect class="c-${ch}" ${at}><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
+      else if (d[r][c] > 0) svg += `<rect class="heat" ${at} style="fill-opacity:${(.06 + .6 * d[r][c] / max).toFixed(3)}"><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
     }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)

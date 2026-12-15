@@ -41,8 +41,8 @@
     --accent: #6aabf1;
     --hero: #0b2140;
     --hero-2: #9fb6d6;
-    --wall: #475060;
-    --floor: #1b1e23;
+    --wall: #6b7480;
+    --floor: #2a313b;
     --cell-g: #d28e05;
     --cell-G: #00a888;
     --cell-F: #eef0f3;
@@ -288,7 +288,9 @@ td.agent { white-space: nowrap; }
 .legend i.line.dash { background: none; height: 0; border-top: 3px dashed; }
 .line-chart .series.dash { stroke-dasharray: 5 4; }
 .line-chart .ref { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 1 3; }
-.line-chart .ref-t { font-size: 10px; }
+.line-chart .ref-t { font-size: 11px; }
+table.wrap-head th.num { white-space: normal; }
+table.wrap-head { min-width: 0; }
 .line-chart text.end { fill: var(--text); font-size: 11px; }
 .panels.one { grid-template-columns: minmax(0, 1fr); }
 .view-pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
@@ -300,7 +302,7 @@ td.agent { white-space: nowrap; }
 .map-svg.zoom .lbl.on-G { fill: #fff; }
 .map-svg.zoom .lbl.on-wall { fill: #fff; }
 .map-svg.zoom .lbl.on-g { fill: #191919; }
-.view-figure { margin: 1.4rem 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.view-figure { margin: 1.4rem 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .cues { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem .9rem; font-size: .93rem; margin: 0; }
 .cues dt { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
 .cues dd { margin: 0; }
@@ -333,9 +335,7 @@ td.agent { white-space: nowrap; }
   .forest .f-row > .f-lab { grid-column: 1 / -1; font-weight: 600; }
   .forest .f-row > div:first-child:empty { display: none; }
   .forest .f-ticks .minor { display: none; }
-  .maps.unseen .map:last-child { grid-column: auto; max-width: none; }
-  .maps.unseen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
-  .maps.unseen .map figcaption { font-size: .78rem; }
+  .maps.unseen .map:last-child { grid-column: 1 / -1; max-width: calc(50% - .75rem); justify-self: center; }
   nav.main { gap: .9rem; font-size: .9rem; }
   nav.main a { white-space: nowrap; }
 }

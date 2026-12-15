@@ -1,4 +1,4 @@
-// Charts for experiment 0.3 (generalization to unseen maps). Plain JavaScript, no dependencies.
+// Charts for experiment 0.3 (generalising to unseen maps). Plain JavaScript, no dependencies.
 // Data comes from the files in /data, exported by the experiment runs.
 import { showTip, hideTip, bindTip, sw, legendHTML } from "./charts.js";
 
@@ -177,7 +177,7 @@ export async function renderTable03(el) {
   const rows = await summary();
   const name = c => c.replace("linear ", "linear, ").replace("tabular", "table").replace(" beta=0.0", ", β 0").replace(" beta=1.0", ", β 1");
   const n = v => Number(v);
-  el.innerHTML = `<table class="wide"><thead><tr><th>Agent</th><th class="num">First look reaches F</th><th class="num">Steps, episode 1</th>
+  el.innerHTML = `<table class="wide wrap-head"><thead><tr><th>Agent</th><th class="num">First look reaches F</th><th class="num">Steps, episode 1</th>
     <th class="num">Steps, first 10</th><th class="num">Steps, all 30</th><th class="num">Episodes reaching F</th><th class="num">Runs that find G</th><th class="num">Cells visited per episode</th></tr></thead><tbody>${
     rows.map(r => `<tr><td>${name(r.condition)}</td><td class="num">${n(r.cold_reach_f_percent).toFixed(1)}%</td>
       <td class="num">${n(r.first_episode_mean_steps).toFixed(0)}</td><td class="num">${n(r.mean_steps_first_10).toFixed(0)}</td>
@@ -201,7 +201,7 @@ export function renderLocalView(fig) {
     big += `<rect class="${cls(ch)}" x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"/>`;
     if ("gGF".includes(ch)) big += `<rect class="c-${ch}" x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"/><text class="t-${ch}" x="${c + .5}" y="${r + .53}">${ch}</text>`;
   }
-  big += `<circle class="c-S" cx="${A[1] + .5}" cy="${A[0] + .5}" r=".36"/>`;
+  big += `<circle class="c-S" cx="${A[1] + .5}" cy="${A[0] + .5}" r=".42"/><text class="t-S" x="${A[1] + .5}" y="${A[0] + .53}">S</text>`;
   big += `<path class="fog" fill-rule="evenodd" d="M0 0H${W}V${H}H0Z M${A[1] - 1} ${A[0] - 1}h3v3h-3Z"/>`;
   big += `<rect class="window" x="${A[1] - 1}" y="${A[0] - 1}" width="3" height="3" rx=".12"/></svg>`;
 
@@ -225,5 +225,5 @@ export function renderLocalView(fig) {
 /* ---------- home: one compact chart ---------- */
 export async function renderHome03(el) {
   await renderCurves(el, { kinds: ["trained", "newborn", "tabular"], betas: ["0.0"], compact: true });
-  el.insertAdjacentHTML("beforeend", `<p class="small" style="margin:.6rem 0 0">Mean steps to the exit on 20 maps never seen before, 10 agents each, episode by episode. Lower is better.</p>`);
+  el.insertAdjacentHTML("beforeend", `<p class="small" style="margin:.6rem 0 0">Mean steps to the exit on 20 maps never seen before, 10 seeds each, episode by episode. Lower is better.</p>`);
 }
