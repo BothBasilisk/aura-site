@@ -229,6 +229,17 @@ export async function renderTable(el) {
 /* ---------- maps ---------- */
 const findCell = (cells, ch) => { for (let r = 0; r < cells.length; r++) { const c = cells[r].indexOf(ch); if (c >= 0) return [r, c]; } };
 
+// Walls are drawn hatched, so they stay recognisable next to shaded cells in light and dark themes.
+let hatchCount = 0;
+export function wallHatch() {
+  const id = `wall-hatch-${++hatchCount}`;
+  return {
+    defs: `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width=".22" height=".22" patternTransform="rotate(45)">` +
+      `<rect class="hatch-bg" width=".22" height=".22"/><line class="hatch-line" x1=".11" y1="0" x2=".11" y2=".22"/></pattern></defs>`,
+    fill: `style="fill:url(#${id})"`,
+  };
+}
+
 // Breadth-first distance in steps from a cell to every reachable cell (-1 for walls and unreachable cells).
 function distances(cells, from) {
   const H = cells.length, W = cells[0].length;
@@ -255,11 +266,12 @@ export function renderMaps(el) {
     const S = findCell(cells, "S");
     const d = distances(cells, S);
     const max = Math.max(...d.flat());
-    let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">`;
+    const hatch = wallHatch();
+    let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">${hatch.defs}`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
       const ch = cells[r][c];
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
-      svg += `<rect class="${ch === "#" ? "w" : "f"}" ${at}/>`;
+      svg += ch === "#" ? `<rect class="w" ${at} ${hatch.fill}/>` : `<rect class="f" ${at}/>`;
       if (ch === "g" || ch === "G" || ch === "F") svg += `<rect class="c-${ch}" ${at}><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
       else if (d[r][c] > 0) svg += `<rect class="heat" ${at} style="fill-opacity:${(.06 + .6 * d[r][c] / max).toFixed(3)}"><title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title></rect>`;
     }

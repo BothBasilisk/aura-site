@@ -1,6 +1,6 @@
 // Charts for experiment 0.3 (generalising to unseen maps). Plain JavaScript, no dependencies.
 // Data comes from the files in /data, exported by the experiment runs.
-import { showTip, hideTip, bindTip, sw, legendHTML } from "./charts.js";
+import { showTip, hideTip, bindTip, sw, legendHTML, wallHatch } from "./charts.js";
 
 const COND = {
   trained: { label: "trained", color: "var(--c-trained)" },
@@ -194,11 +194,12 @@ export function renderLocalView(fig) {
   const H = cells.length, W = cells[0].length;
   let A; for (let r = 0; r < H; r++) { const c = cells[r].indexOf("S"); if (c >= 0) A = [r, c]; }
   const near = (r, c) => Math.abs(r - A[0]) <= 1 && Math.abs(c - A[1]) <= 1;
-  const cls = ch => ch === "#" ? "w" : "f";
-  let big = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="A never-seen map; only the 3 by 3 square around the agent is visible to it">`;
+  const h1 = wallHatch(), h2 = wallHatch();
+  const cell = (h, ch, at) => ch === "#" ? `<rect class="w" ${at} ${h.fill}/>` : `<rect class="f" ${at}/>`;
+  let big = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="A never-seen map; only the 3 by 3 square around the agent is visible to it">${h1.defs}`;
   for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
     const ch = cells[r][c];
-    big += `<rect class="${cls(ch)}" x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"/>`;
+    big += cell(h1, ch, `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`);
     if ("gGF".includes(ch)) big += `<rect class="c-${ch}" x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"/><text class="t-${ch}" x="${c + .5}" y="${r + .53}">${ch}</text>`;
   }
   big += `<circle class="c-S" cx="${A[1] + .5}" cy="${A[0] + .5}" r=".42"/><text class="t-S" x="${A[1] + .5}" y="${A[0] + .53}">S</text>`;
@@ -206,11 +207,11 @@ export function renderLocalView(fig) {
   big += `<rect class="window" x="${A[1] - 1}" y="${A[0] - 1}" width="3" height="3" rx=".12"/></svg>`;
 
   const word = ch => ({ "#": "wall", ".": "empty", S: "empty", g: "small prize", G: "big prize", F: "exit" })[ch];
-  let zoom = `<svg class="map-svg zoom" viewBox="-0.05 -0.05 3.1 3.1" role="img" aria-label="The agent's view: ${OFFS.map(([dr, dc]) => word(cells[A[0] + dr][A[1] + dc])).join(", ")}">`;
+  let zoom = `<svg class="map-svg zoom" viewBox="-0.05 -0.05 3.1 3.1" role="img" aria-label="The agent's view: ${OFFS.map(([dr, dc]) => word(cells[A[0] + dr][A[1] + dc])).join(", ")}">${h2.defs}`;
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
     const ch = cells[A[0] + r - 1][A[1] + c - 1];
     const self = r === 1 && c === 1;
-    zoom += `<rect class="${self ? "f" : cls(ch)}" x="${c + .04}" y="${r + .04}" width=".92" height=".92" rx=".08"/>`;
+    zoom += cell(h2, self ? "." : ch, `x="${c + .04}" y="${r + .04}" width=".92" height=".92" rx=".08"`);
     if (!self && "gGF".includes(ch)) zoom += `<rect class="c-${ch}" x="${c + .04}" y="${r + .04}" width=".92" height=".92" rx=".08"/>`;
     if (!self) {
       const words = word(ch).split(" ");
