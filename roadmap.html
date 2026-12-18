@@ -50,8 +50,8 @@
         <li class="done"><a href="#v0-2"><span class="dot" aria-hidden="true"></span><span class="v">0.2</span><span class="t">First curiosity</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-3"><span class="dot" aria-hidden="true"></span><span class="v">0.3</span><span class="t">Seeing</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-4"><span class="dot" aria-hidden="true"></span><span class="v">0.4</span><span class="t">A model of the world</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, in progress</span></a></li>
-        <li><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, planned</span></a></li>
+        <li class="done"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, released</span></a></li>
+        <li class="now"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, in progress</span></a></li>
         <li><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Memory that lasts</span><span class="sr-only">, planned</span></a></li>
         <li><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
         <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
@@ -117,27 +117,31 @@
           <a class="go" href="experiment-0.4.html">Read the results of 0.4<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-5">
+      <article class="stop done" id="v0-5">
         <div>
-          <p class="st">● In progress</p>
+          <p class="st">✓ Released 18 December 2026</p>
           <h3><span class="ver">0.5</span> Planning with the model</h3>
           <p>The agent uses its model of the world to try out moves in its head between real steps, so every real
           experience is used many times over. This is the idea behind a method known as Dyna.</p>
         </div>
         <div>
-          <p class="closes">Closes when it learns with less experience thanks to the model.</p>
-          <p class="go muted">The results page will appear here when the version is released.</p>
+          <p class="closes">Closed when it learned with less experience thanks to the model, measured on new mazes over many
+          runs with rules fixed before the data. <strong>Met.</strong> With a little imagination after each real step,
+          half of the runs became good within 1,300 real steps instead of 6,900; on the largest mazes 73% of the runs
+          became good against 47%.</p>
+          <a class="go" href="experiment-0.5.html">Read the results of 0.5<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="v0-6">
+      <article class="stop now" id="v0-6">
         <div>
-          <p class="st">Planned</p>
+          <p class="st">● In progress</p>
           <h3><span class="ver">0.6</span> Discovering rules</h3>
           <p>Worlds with hidden rules, such as “the key opens the door” or “blue cells are dangerous”. What the agent
           learns is turned into explicit rules that can be read and checked.</p>
         </div>
         <div>
           <p class="closes">Closes when it discovers a rule and applies it on a new map.</p>
+          <p class="go muted">The results page will appear here when the version is released.</p>
         </div>
       </article>
       <article class="stop" id="v0-7">

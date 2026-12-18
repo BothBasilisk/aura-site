@@ -8,6 +8,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 
 - `index.html`: what Aura is and why
 - `versions.html`: every released version, with what it showed and a link to its results
+- `experiment-0.5.html`: experiment 0.5, does planning with the model of the world need less experience?
 - `experiment-0.4.html`: experiment 0.4, is surprise a better curiosity than counting visits, and does noise capture it?
 - `experiment-0.3.html`: experiment 0.3, does the agent generalize to mazes it has never seen?
 - `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?

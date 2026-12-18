@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.5 · Does planning let Aura learn with less experience? · Aura</title>
+<meta name="description" content="Aura uses its model of the world to imagine steps between real ones. On 60 random mazes, 9,000 runs, with the rules fixed before the data: setup, survival curves, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.5: does planning let an agent learn with less experience?">
+<meta property="og:description" content="Yes. With a little imagination after each real step, half of the runs became good within 1,300 real steps instead of 6,900. The gain is largest on the biggest mazes.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.5.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.5.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.5.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Does planning let Aura learn with less experience?</h1>
+      <p class="meta">Experiment 0.5 · run on 18 December 2026 · 9,000 runs on 60 random maps · rules fixed before the data</p>
+      <p class="lede">Since 0.4 the agent learns a model of what each move does. In 0.5 it also uses that model to
+      imagine steps between the real ones, and learns from them too.</p>
+      <p class="summary"><strong>In short.</strong> Yes. With a little imagination after each real step,
+      <strong>half of the runs became good within 1,300 real steps instead of 6,900</strong>. The gain is largest on
+      the biggest mazes. It has two costs: on a few large mazes the planning agent settles on a road slightly longer
+      than the best, and with curiosity as surprise it spends a little more time on the slippery cell.</p>
+    </div>
+    <figure class="hero-map" data-map="Map 20001, 20 by 20, with its slippery cell T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # #
+# . . . # . . . . . # . . . . . # # . #
+# # # . . # # . . . # . . . . # . # . #
+# g . . . . . . . . . . # . . # . . . #
+# . . . . . # T G . . . . . . . . . . #
+# . # . . . . . # # . . . . # # . # . #
+# # . # . . . . # # . . . . . # . . . #
+# . . . . . . . # . # # . S . . # # . #
+# # # . . . # # . . . . . . . . # # . #
+# . # . # . . # # # . . . . . . . . # #
+# g # . # . . . # . . # . . . . . . # #
+# . . # . . . . . . . . # . . . . . # #
+# # . . . . . # . # # . # . . . # . . #
+# . . . . . . . # . . . # . . . # . . #
+# . . . . # . . . . . . . . . . . # # #
+# # . . # . . . . # . . # . . # . . # #
+# # . . . . # . # # . . . . . # . # . #
+# # # . # . . . . . . # . # . . . . . #
+# . . . . . . . . . # . . . # . . . F #
+# # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 20001, one of the twenty 20 × 20 mazes. On these, only 47% of the runs without planning became
+      good within 20,000 real steps; with planning, 73%.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: with planning (c = 1%) vs without</div></div>
+      <div><div class="num">3,400</div><div class="lab">real steps with the smallest amount of planning, one or two imagined steps per real one</div></div>
+      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">runs on the 20 × 20 mazes that became good within 20,000 real steps</div></div>
+      <div><div class="num">6.2% <span class="vs">→ 8.8%</span></div><div class="lab">real steps spent on the slippery cell with surprise: without planning, with it</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#planning">How the agent plans</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#setup">Agents and setup</a></li>
+        <li><a href="#main">Result 1 · Less experience</a></li>
+        <li><a href="#amount">Result 2 · A little is enough</a></li>
+        <li><a href="#groups">Result 3 · Every group</a></li>
+        <li><a href="#t">Result 4 · The slippery cell</a></li>
+        <li><a href="#exploratory">Looked at afterwards</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#planning">How the agent plans</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#setup">Agents and setup</a></li>
+        <li><a href="#main">Result 1 · Less experience</a></li>
+        <li><a href="#amount">Result 2 · A little is enough</a></li>
+        <li><a href="#groups">Result 3 · Every group</a></li>
+        <li><a href="#t">Result 4 · The slippery cell</a></li>
+        <li><a href="#exploratory">Looked at afterwards</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>A real step costs something: time, energy, risk. An imagined one costs only thinking. In 0.4 the agent learned a
+  model of its world but used it only to be curious. In 0.5 it uses it to <strong>plan</strong>: after each real
+  step it also learns from a few imagined ones. Does it then need fewer <strong>real</strong> steps to become good?</p>
+  <p>Two more questions, secondary:</p>
+  <ol>
+    <li>How much imagination is needed?</li>
+    <li>In 0.4 strong surprise was captured by the slippery cell T. Planning spreads value to the cells around: does it
+    make the capture worse?</li>
+  </ol>
+  </section>
+
+  <section id="planning">
+  <h2>How the agent plans</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>Imagined steps</h3>
+      <p>For every place <var>s</var> and move <var>a</var> it has tried, the model knows where it may arrive and with
+      which reward. From that, the agent can work out what the value of the move should be:</p>
+      <p class="formula">target(<var>s</var>, <var>a</var>) = Σ<sub><var>s′</var></sub> <var>P</var>(<var>s′</var> | <var>s</var>, <var>a</var>) · [ <var>R</var> + <var>I</var> + γ · max <var>Q</var>(<var>s′</var>, ·) ]</p>
+      <p class="muted"><var>R</var> is the reward of the world, <var>I</var> the curiosity bonus as it is now. An
+      imagined step moves the value a little towards that target, Q ← Q + α · (target − Q), exactly as a real
+      step would. It is not an experience: the model and the curiosity do not learn from it. This idea is known as
+      Dyna.</p>
+    </div>
+    <div>
+      <h3>Which steps to imagine</h3>
+      <p>Not at random: first the moves whose value is <strong>most wrong</strong>, |target − Q|. When one is
+      corrected, the moves that lead to it are checked again, so a discovery, like finding the exit, travels backwards
+      along the road in a few real steps instead of many. This is called <em>prioritized sweeping</em>.</p>
+      <p class="muted">The amount is <var>c</var>: after each real step the agent imagines at most
+      ⌈<var>c</var> · pairs seen⌉ steps, where the pairs are the (place, move) it has tried at least once.
+      <var>c</var> = 0 means no planning at all, the agent of 0.4: that is the check.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="rules">
+  <h2>Rules fixed before the data</h2>
+  <p>The rules below were written and saved in the project before the experiment was run, and not changed after.
+  That way the result could not be shaped by choosing, afterwards, the measure that looks best.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>When is a run good?</strong> Every 100 real steps the agent plays one episode
+    without exploring and without learning, on a separate copy of the map. A run becomes good when this check equals
+    the best reward ever seen on that map, by any agent, for 3 checks in a row. It counts from the first of the three.</p></div>
+    <div class="tile"><p><strong>Runs that never get there.</strong> They are not given a made-up value. The result is
+    a <strong>survival curve</strong>: the share of runs already good after <var>x</var> real steps. From it we read
+    the real steps at which half of the runs are good, and the share that is good within the limit.</p></div>
+    <div class="tile"><p><strong>The main comparison</strong> is planning with <var>c</var> = 1% against no planning,
+    all maps and curiosities together. Planning "needs less experience" only if the 95% interval of the difference
+    in steps at 50% is entirely below zero. The interval resamples the 60 maps.</p></div>
+    <div class="tile"><p><strong>A fallback, decided in advance.</strong> If fewer than 70% of all runs reached the
+    exact target, a looser one would become the main one. 83.3% reached it, so the exact target stands. The looser
+    targets are reported anyway.</p></div>
+  </div>
+  </section>
+
+  <section id="worlds">
+  <h2>The worlds</h2>
+  <p>60 random mazes never used before: 20 of 10 × 10, 20 of 15 × 15 and 20 of 20 × 20 (seeds 20,001 to 20,020 for
+  each size). The recipe is the one of 0.4: a wall all around, a quarter of the inside turned into walls, a start
+  <b>S</b>, an exit <b>F</b>, two small prizes <b>g</b> (+2) and one big prize <b>G</b> (+10). Each maze has two
+  versions, without and with one slippery cell <b>T</b>. The first maze of each size, with T:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--cell-T);color:#fff">T</i>slippery cell</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps sizes">
+    <figure class="map" data-map="Map 20001, 10 by 10">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . . . # # G . #
+# . S . . g . # . #
+# . . # . . # # . #
+# . . . . . # . . #
+# . . . g . . T . #
+# # . . . . . . . #
+# # F # . # . . . #
+# # # # . . # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10 × 10</b> · map 20001</figcaption>
+    </figure>
+    <figure class="map" data-map="Map 20001, 15 by 15">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G . . . . # . . . . #
+# . . # # g . . . . . # . # #
+# # g . . # . . # . . . # . #
+# . . . # . . . . . # # . . #
+# . # . # . # . . . . . . . #
+# . . # # # . . . . . . # # #
+# . . . . . . . # . . . # # #
+# # # . . . F # . . . # . . #
+# . . . . . . . . . . . . . #
+# # . . . . # . # T # . # . #
+# . . . . . # . # . . . . . #
+# . . # . . # . . . . . . . #
+# . # # . # . . . . # S . # #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>15 × 15</b> · map 20001</figcaption>
+    </figure>
+    <figure class="map" data-map="Map 20001, 20 by 20">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # #
+# . . . # . . . . . # . . . . . # # . #
+# # # . . # # . . . # . . . . # . # . #
+# g . . . . . . . . . . # . . # . . . #
+# . . . . . # T G . . . . . . . . . . #
+# . # . . . . . # # . . . . # # . # . #
+# # . # . . . . # # . . . . . # . . . #
+# . . . . . . . # . # # . S . . # # . #
+# # # . . . # # . . . . . . . . # # . #
+# . # . # . . # # # . . . . . . . . # #
+# g # . # . . . # . . # . . . . . . # #
+# . . # . . . . . . . . # . . . . . # #
+# # . . . . . # . # # . # . . . # . . #
+# . . . . . . . # . . . # . . . # . . #
+# . . . . # . . . . . . . . . . . # # #
+# # . . # . . . . # . . # . . # . . # #
+# # . . . . # . # # . . . . . # . # . #
+# # # . # . . . . . . # . # . . . . . #
+# . . . . . . . . . # . . . # . . . F #
+# # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>20 × 20</b> · map 20001</figcaption>
+    </figure>
+  </div>
+  <p class="small">The maps are drawn from the generator's output, not by hand. The coloured roads are computed from
+  the map, not from the agent's runs.</p>
+  </section>
+
+  <section id="setup">
+  <h2>Agents and setup</h2>
+  <p>The agent is the memorising agent of 0.2 and 0.4: it learns one value per place and move. It is run with three
+  curiosities (none, visits and surprise, both at β = 1) and five amounts of planning:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th class="num">c</th><th>Imagined steps after each real one</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td>none: the agent of 0.4, the check</td></tr>
+      <tr><td class="num">0.1%</td><td>at most ⌈c · pairs seen⌉: usually one or two</td></tr>
+      <tr><td class="num"><strong>1%</strong></td><td>the same; <strong>the main comparison is 1% against 0</strong></td></tr>
+      <tr><td class="num">5%</td><td>the same</td></tr>
+      <tr><td class="num">10%</td><td>the same</td></tr>
+    </tbody>
+  </table></div>
+  <p>That makes <strong>3 curiosities × 5 amounts × 60 maps × 2 versions × 5 agent seeds = 9,000 independent runs</strong>.
+  Each run lasts exactly <strong>20,000 real steps</strong>, whatever the size of the map. Agents are compared for the
+  same number of real steps, not of episodes: an agent that learns sooner has shorter episodes, and for the same number
+  of episodes it would get less experience.</p>
+  <p class="small">Learning rate 0.5, discount 0.9, a random move 10% of the time; −1 per move, −2 for bumping into a
+  wall. An episode ends at F or after 2 × rows × columns moves. The checks cost no real step and change nothing in the
+  training.</p>
+  </section>
+
+  <section id="main">
+  <h2>Result 1 · Planning needs less experience</h2>
+  <figure class="chart" id="chart-survival">
+    <div class="chart-title">How many runs have become good, real step by real step</div>
+    <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; all curiosities, with
+    and without T. The dotted line marks half of the runs. Hover or tap a chart for details.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>All maps and curiosities</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Difference (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>Real steps at which half of the runs are good</td><td class="num">6,900</td><td class="num"><strong>1,300</strong></td><td class="num"><strong>−5,600</strong> (−9,000 to −3,000)</td></tr>
+      <tr><td>Runs good within 20,000 real steps</td><td class="num">74.6%</td><td class="num">85.4%</td><td class="num">+10.8 points (+4.3 to +18.3)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>The interval is entirely below zero</strong>, so by the rule fixed before the data planning needs less
+    experience: about five times fewer real steps until half of the runs are good.</li>
+    <li><strong>The gain grows with the size of the maze.</strong> On 10 × 10 mazes, 1,800 real steps become 700. On
+    15 × 15, 5,800 become 1,200. On 20 × 20 mazes, without planning half of the runs never become good within the limit
+    (47%); with planning half are good after 2,800 steps and 73% by the end (+26 points, 95% interval +9.7 to +44.3).</li>
+    <li><strong>On the smaller mazes planning makes the agent faster, not more successful:</strong> there, 20,000 steps
+    are enough for most agents anyway, and the interval of the share that arrives is not clearly above zero.</li>
+  </ul>
+  </section>
+
+  <section id="amount">
+  <h2>Result 2 · A little imagination is enough</h2>
+  <div class="split" style="gap:2rem">
+    <div class="table-scroll"><table>
+      <thead><tr><th class="num">c</th><th class="num">Real steps at 50%</th><th class="num">Runs that become good</th><th class="num">Mean reward of the checks</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td class="num">6,900</td><td class="num">74.6%</td><td class="num">−370</td></tr>
+        <tr><td class="num">0.1%</td><td class="num">3,400</td><td class="num">85.0%</td><td class="num">−176</td></tr>
+        <tr><td class="num">1%</td><td class="num">1,300</td><td class="num">85.4%</td><td class="num">−88</td></tr>
+        <tr><td class="num">5%</td><td class="num">1,100</td><td class="num">85.6%</td><td class="num">−77</td></tr>
+        <tr><td class="num">10%</td><td class="num">1,000</td><td class="num">86.0%</td><td class="num">−74</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <p>At 0.1% the agent imagines only one or two steps after each real one, and that already halves the real steps
+      needed. From 1% on there is little left to gain: ten times more imagination saves another 300 real steps.</p>
+      <p class="small">The mean reward of the checks averages every check of every run, including the early ones, so it
+      says how well the agent did along the way, not only at the end.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="groups">
+  <h2>Result 3 · It helps in every group</h2>
+  <p>Real steps until half of the runs are good, and in brackets the share good within 20,000 real steps:</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Group</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Difference in steps (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 10</td><td class="num">1,800 (88.8%)</td><td class="num">700 (91.3%)</td><td class="num">−1,100 (−2,000 to −600)</td></tr>
+      <tr><td>15 × 15</td><td class="num">5,800 (88.2%)</td><td class="num">1,200 (92.2%)</td><td class="num">−4,600 (−7,200 to −3,600)</td></tr>
+      <tr><td>20 × 20</td><td class="num">never (46.7%)</td><td class="num">2,800 (72.7%)</td><td class="num">half never reached without planning</td></tr>
+      <tr><td>No curiosity</td><td class="num">5,300 (77.2%)</td><td class="num">1,100 (86.5%)</td><td class="num">−4,200 (−7,700 to −2,400)</td></tr>
+      <tr><td>Visits</td><td class="num">5,700 (77.0%)</td><td class="num">1,400 (87.2%)</td><td class="num">−4,300 (−8,200 to −2,100)</td></tr>
+      <tr><td>Surprise</td><td class="num">9,200 (69.5%)</td><td class="num">1,400 (82.5%)</td><td class="num">−7,800 (−13,400 to −4,000)</td></tr>
+      <tr><td>Without T</td><td class="num">5,400 (78.2%)</td><td class="num">1,200 (89.3%)</td><td class="num">−4,200 (−7,800 to −2,600)</td></tr>
+      <tr><td>With T</td><td class="num">8,200 (70.9%)</td><td class="num">1,500 (81.4%)</td><td class="num">−6,700 (−10,400 to −3,700)</td></tr>
+    </tbody>
+  </table></div>
+  <p>The answer does not depend on the target either. With a looser target, a check within 2 points of the best, the
+  steps at 50% go from 5,500 to 1,200 (−4,300, −7,200 to −2,500). With a gap of 10% of the shortest road, which on these
+  mazes is almost the same as the exact one, from 6,900 to 1,300.</p>
+  </section>
+
+  <section id="t">
+  <h2>Result 4 · Planning and the slippery cell</h2>
+  <p>Share of the real steps made from T, on the mazes that have it:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Curiosity</th><th class="num">c = 0</th><th class="num">0.1%</th><th class="num">1%</th><th class="num">5%</th><th class="num">10%</th></tr></thead>
+    <tbody>
+      <tr><td>none</td><td class="num">0.9%</td><td class="num">0.9%</td><td class="num">0.9%</td><td class="num">0.8%</td><td class="num">0.8%</td></tr>
+      <tr><td>visits</td><td class="num">0.9%</td><td class="num">0.9%</td><td class="num">0.9%</td><td class="num">0.9%</td><td class="num">0.9%</td></tr>
+      <tr><td>surprise</td><td class="num">6.2%</td><td class="num">10.3%</td><td class="num">8.8%</td><td class="num">8.1%</td><td class="num">7.7%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>With surprise, planning makes the capture a little worse:</strong> +2.6 points at c = 1% (95% interval
+    +0.3 to +5.3) and +4.0 at c = 0.1% (+2.0 to +6.3). At 5% and 10% the interval includes zero.</li>
+    <li><strong>Without curiosity and with visits nothing changes.</strong></li>
+    <li><strong>The surprised agent still gains from planning:</strong> with T it is good after 1,600 real steps at 50%
+    instead of 12,300. But fewer of these runs become good than on the mazes without T (76% against 89%).</li>
+  </ul>
+  <p class="small">Surprise here uses β = 1, half the strength that captured 0.4's agent most, so the shares are lower
+  than in 0.4.</p>
+  </section>
+
+  <section id="exploratory">
+  <h2>Looked at afterwards</h2>
+  <p>These were not part of the rules: they were looked at after the results, to understand them, and prove nothing on
+  their own.</p>
+  <ul>
+    <li><strong>Planning can settle on a road that is good but not the best.</strong> On five 20 × 20 mazes (20,005,
+    20,008, 20,011, 20,013 and 20,017) no run with c = 1% reaches the exact target, with or without T. Without T most
+    of them end on a road 2 to 8 points worse than the best. Most runs without planning do not reach it there either,
+    but on 20,011 they do more often (7 runs of 15).</li>
+    <li><strong>Good once is not good forever.</strong> In the last 10 checks, on 10 × 10 mazes, 82% of the runs without
+    planning are at the best reward against 74% with c = 1%. On 20 × 20 mazes it is the other way round: 33% against 64%.</li>
+    <li><strong>Some runs stay lost.</strong> On 20 × 20 mazes 13% of the runs with c = 1% still average less than −100
+    in their last 10 checks, against 62% without planning.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The model pays for itself.</strong> In 0.4 the model was only a source of curiosity,
+    and not a good one. Used to imagine, it makes every real experience count several times: one discovery spreads
+    back along the road without walking it again.</p></div>
+    <div class="tile"><p><strong>Very little imagination does most of the work.</strong> One or two imagined steps per
+    real one halve the experience needed; ten times more saves little. What matters is imagining the right steps, the
+    ones whose value is most wrong.</p></div>
+    <div class="tile"><p><strong>Planning trusts the model, for better and worse.</strong> It reaches a good road
+    sooner, but sometimes stops there, slightly short of the best. And where the model keeps being surprised, as on the
+    slippery cell, planning spreads that surprise around.</p></div>
+    <div class="tile"><p><strong>Bigger worlds need it most.</strong> On the 20 × 20 mazes, without planning more than
+    half of the runs are still not good after 20,000 real steps. With planning almost three in four are.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>One strength of curiosity.</strong> β is always 1. Nothing here says which curiosity is better, or what
+    happens with a weaker one.</li>
+    <li><strong>The main number mixes</strong> sizes, curiosities and versions of the mazes, and depends on that mix; the
+    table by group shows how much it changes.</li>
+    <li><strong>The bar is the best reward seen, not the best possible.</strong> On some mazes it was reached in only one
+    or two checks of all the runs, and with T a lucky slip can raise it. This is hard for every agent and lowers all the
+    shares.</li>
+    <li><strong>20,000 real steps cut the 20 × 20 mazes short.</strong> More than half of the runs without planning are
+    "not yet" there; how many steps they would need is not known.</li>
+    <li><strong>Many roads are short.</strong> S and F are placed at random, so even on big mazes the shortest road is
+    often about 10 cells.</li>
+    <li><strong>The agent does not see which prizes it has taken</strong>, so the model remembers for a g an average of
+    "there" and "already taken", and planning learns from that average.</li>
+    <li><strong>Only real steps are counted.</strong> Planning costs computing time, which was not measured.</li>
+    <li><strong>Small tabular worlds</strong>, one agent and one way of planning. The result does not cover the agent that
+    sees only its surroundings (0.3).</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.5-planning-summary.csv">every comparison with its interval</a> (three
+    targets, every group and amount of planning) · <a href="data/0.5-survival.json">survival curves</a> ·
+    <a href="data/0.5-planning-runs.csv">every run (9,000 rows)</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.6 moves to worlds with hidden rules, such as "the key opens the door" or "blue cells are dangerous". What
+  the agent learns is turned into explicit rules that can be read and checked, and it closes when the agent discovers a
+  rule and applies it on a new map.</p>
+  <p><a href="experiment-0.4.html">← Experiment 0.4</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderSurvival } from "./assets/charts-0.5.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderSurvival(document.getElementById("chart-survival"));
+</script>
+</body>
+</html>

@@ -496,3 +496,15 @@ table.wrap-head { min-width: 0; }
 .earlier p + p { margin-top: .7rem; }
 .capture .cg-lab, .capture .cg-corner { position: sticky; left: 0; background: var(--bg); z-index: 1; }
 .doc .callout + section { margin-top: 2.5rem; }
+
+/* experiment 0.5: survival small multiples, maps at their relative size */
+.panels.survival { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 40rem) { .panels.survival { grid-template-columns: minmax(0, 1fr); } }
+.maps.sizes { grid-template-columns: 10fr 15fr 20fr; align-items: end; }
+.maps.sizes .map figcaption { text-align: center; }
+@media (max-width: 48rem) {
+  .maps.sizes { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .maps.sizes .map:nth-child(1) { width: 100%; max-width: 11rem; }
+  .maps.sizes .map:nth-child(2) { width: 100%; max-width: 16.5rem; }
+  .maps.sizes .map:last-child { grid-column: auto; width: 100%; max-width: 22rem; }
+}
