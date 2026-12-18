@@ -263,7 +263,7 @@
   </ul>
   <p>Every test map starts again from the same weights, so the 20 maps are 20 separate tests. Each agent is
   run with <strong>10 different random seeds</strong>, so every number below averages <strong>200 runs</strong>
-  (10 seeds × 20 maps). Every agent runs once without curiosity and once with the novelty bonus of 0.2
+  (10 seeds × 20 maps). Every agent runs once without curiosity and once with the novelty bonus from experiment 0.2
   (β = 1, a fresh visit count on every map, counting only the visits made while learning).</p>
   <p class="small">Learning rate 0.05 for the clue-based agent and 0.5 for the table, discount 0.9. All agents of the same
   seed meet the same maps in the same order.</p>
@@ -335,7 +335,7 @@
   <ul>
     <li><strong>Curiosity helps the newborn clearly.</strong> With curiosity it needs 97 steps over the first 10
     episodes against 116 without, and 85 against 103 over all 30. It also tends to find the big prize sooner
-    (on average in episode 4.8 against 6.9), though that interval just touches zero.</li>
+    (on average in episode 4.8 against 6.9), though that interval barely includes zero.</li>
     <li><strong>For the trained agent it helps early, then fades.</strong> 79 against 89 steps over the first 10
     episodes; over all 30, 72 against 76, a gap within the noise.</li>
     <li><strong>For the table it does not pay.</strong> No clear gain at the beginning (88 against 89), and about
@@ -398,7 +398,7 @@
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 15 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="experiment-0.3.html">Experiment 0.3</a><a href="experiment-0.2.html">Experiment 0.2</a><a href="roadmap.html">Roadmap</a></nav>
 </div></footer>
