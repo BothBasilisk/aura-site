@@ -31,8 +31,8 @@ const legend = () => `<div class="legend" aria-hidden="true">${KINDS.map(k =>
   `<span><i class="line${k.dash ? " dash" : ""}" style="${k.dash ? `border-top-color:${k.color}` : `background:${k.color}`}"></i>${k.label}</span>`).join("")}` +
   `<span><i class="line dash" style="border-top-color:${NONE.color}"></i>${NONE.label}</span></div>`;
 
-const fmt = (v, d = 1) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
-const fmtSigned = (v, d = 1) => (v > 0 ? "+" : "") + fmt(v, d);
+const fmt = (v, d = 1) => { const t = Math.abs(v).toFixed(d); return (v < 0 && Number(t) !== 0 ? "−" : "") + t; };
+const fmtSigned = (v, d = 1) => (v > 0 && Number(Math.abs(v).toFixed(d)) !== 0 ? "+" : "") + fmt(v, d);
 
 /* ---------- the effect of T, β by β ---------- */
 // Two panels on their own axes: share of actions made from T, and what T costs in episodes that reach F.
@@ -41,11 +41,11 @@ export async function renderNoise(el) {
   const rows = await pairs();
   const get = (c, metric) => rows.find(r => r.question === "noise" && r.condition === c && r.metric === metric);
   const panels = [
-    { metric: "t_percent", title: "Actions made from T", sub: "share of all learning actions, maps with T",
+    { metric: "t_percent", title: "Moves made from T", sub: "share of all learning moves",
       lo: 0, hi: 45, ticks: [0, 10, 20, 30, 40], unit: "%", value: r => r.mean_a,
-      tip: (r, k, b) => `Actions from T: <b>${r.mean_a.toFixed(1)}%</b> (95%: ${r.ci_low.toFixed(1)} to ${r.ci_high.toFixed(1)})` },
-    { metric: "reach_f_percent", title: "What T costs", sub: "learning episodes that reach F, with T minus without, points",
-      lo: -62, hi: 5, ticks: [0, -20, -40, -60], unit: "", value: r => r.mean_diff,
+      tip: (r, k, b) => `Moves from T: <b>${r.mean_a.toFixed(1)}%</b> (95%: ${r.ci_low.toFixed(1)} to ${r.ci_high.toFixed(1)})` },
+    { metric: "reach_f_percent", title: "What T costs", sub: "episodes reaching F, with T minus without",
+      lo: -70, hi: 5, ticks: [0, -20, -40, -60], unit: "", value: r => r.mean_diff,
       tip: (r, k, b) => `Episodes at F: ${r.mean_b.toFixed(1)}% without T → <b>${r.mean_a.toFixed(1)}%</b> with T<br>` +
         `Difference: <b>${fmtSigned(r.mean_diff)}</b> points (95%: ${fmt(r.ci_low)} to ${fmt(r.ci_high)})` },
   ];
@@ -157,15 +157,15 @@ export async function renderCapture(el, { highlight = [] } = {}) {
 /* ---------- full table ---------- */
 export async function renderTable04(el) {
   const rows = await summary();
-  const name = c => c === "none" ? "none" : c.replace(" beta=", ", β ").replace(/\.0$/, "");
+  const name = c => c === "none" ? "none" : c.replace(" beta=", ", β\u00a0").replace(/\.0$/, "");
   const by = new Map(rows.map(r => [`${r.condition}|${r.noise}`, r]));
   const conds = [...new Set(rows.map(r => r.condition))];
   const n = (v, d = 1) => Number(v).toFixed(d);
-  el.innerHTML = `<table class="wide wrap-head"><thead><tr><th>Curiosity</th><th class="num">First G, median episode</th><th class="num">Coverage, first 10 episodes</th>
+  el.innerHTML = `<table class="wide wrap-head"><thead><tr><th>Curiosity</th><th class="num">First G, median episode (without T)</th><th class="num">Coverage, first 10 episodes (without T)</th>
     <th class="num">Steps per episode, without → with T</th><th class="num">Episodes at F, without → with T</th>
-    <th class="num">Actions from T, all / last 50</th><th class="num">Final episode at F, without → with T</th></tr></thead><tbody>${
+    <th class="num">Moves from T, all / last 50</th><th class="num">Final episode at F, without → with T</th></tr></thead><tbody>${
     conds.map(c => { const a = by.get(`${c}|false`), b = by.get(`${c}|true`); return `<tr><td>${name(c)}</td>
-      <td class="num">${n(a.median_first_g_episode, 0)}</td><td class="num">${n(a.coverage_first)}%</td>
+      <td class="num">${Number.isInteger(a.median_first_g_episode) ? a.median_first_g_episode : n(a.median_first_g_episode)}</td><td class="num">${n(a.coverage_first)}%</td>
       <td class="num">${n(a.steps)} → ${n(b.steps)}</td><td class="num">${n(a.reach_f_percent)}% → ${n(b.reach_f_percent)}%</td>
       <td class="num">${n(b.t_percent)}% / ${n(b.t_percent_last)}%</td><td class="num">${n(a.final_reach_f_percent)}% → ${n(b.final_reach_f_percent)}%</td></tr>`; }).join("")
   }</tbody></table>`;
@@ -183,7 +183,7 @@ export async function renderHome04(el) {
   const sub = document.createElement("p");
   sub.className = "small";
   sub.style.margin = ".6rem 0 0";
-  sub.textContent = "Share of learning actions made from the slippery cell T, mean of 200 runs on maps with T, by curiosity strength β.";
+  sub.textContent = "Share of learning moves made from the slippery cell T, mean of 200 runs on maps with T, by curiosity strength β.";
   el.appendChild(sub);
   const draw = () => {
     const W = Math.max(260, box.clientWidth), H = 210;
@@ -191,7 +191,7 @@ export async function renderHome04(el) {
     const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
     const x = i => pad.l + 10 + (i / (BETAS.length - 1)) * (iw - 20);
     const y = v => pad.t + ih - (v / 40) * ih;
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Share of actions made from T by curiosity strength">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Share of moves made from T by curiosity strength">`;
     for (const t of [0, 10, 20, 30, 40]) s += `<line class="gridline" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
     BETAS.forEach((b, i) => { s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">β ${betaLabel(b)}</text>`; });
     const none = get("none", "t_percent").mean_a;
@@ -201,7 +201,7 @@ export async function renderHome04(el) {
       const pts = BETAS.map(b => get(cond(k.id, b), "t_percent").mean_a);
       s += `<polyline class="series${k.dash ? " dash" : ""}" points="${pts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" style="stroke:${k.color}"/>`;
       pts.forEach((v, i) => { s += `<circle class="pt" cx="${x(i)}" cy="${y(v)}" r="3.5" style="fill:${k.color}"><title>${k.label}, β ${betaLabel(BETAS[i])}: ${v.toFixed(1)}%</title></circle>`; });
-      ends.push({ t: `${k.label} ${pts.at(-1).toFixed(0)}%`, yy: y(pts.at(-1)) });
+      ends.push({ t: `${k.label} ${pts.at(-1).toFixed(1)}%`, yy: y(pts.at(-1)) });
     }
     ends.push({ t: NONE.label, yy: y(none) });
     ends.sort((m, n) => m.yy - n.yy);

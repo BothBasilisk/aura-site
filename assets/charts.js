@@ -248,6 +248,7 @@ function distances(cells, from) {
   const q = [from];
   while (q.length) {
     const [r, c] = q.shift();
+    if (cells[r][c] === "F") continue; // reaching the exit ends the episode: nothing lies beyond it
     for (const [dr, dc] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
       const nr = r + dr, nc = c + dc;
       if (nr < 0 || nc < 0 || nr >= H || nc >= W || cells[nr][nc] === "#" || d[nr][nc] >= 0) continue;
