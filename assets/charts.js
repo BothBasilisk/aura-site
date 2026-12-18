@@ -260,13 +260,14 @@ function distances(cells, from) {
 }
 
 // Walks back from a target cell to S along decreasing distance: one shortest path, as a set of "r,c" keys.
-function pathTo(d, to) {
+function pathTo(cells, d, to) {
   const path = new Set();
   if (!to || d[to[0]][to[1]] < 0) return path;
   let [r, c] = to;
   while (d[r][c] > 0) {
     path.add(`${r},${c}`);
-    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].find(([nr, nc]) => d[nr]?.[nc] === d[r][c] - 1);
+    // never step back through the exit: reaching F ends the episode
+    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].find(([nr, nc]) => d[nr]?.[nc] === d[r][c] - 1 && cells[nr][nc] !== "F");
     [r, c] = next;
   }
   return path;
@@ -280,8 +281,8 @@ export function renderMaps(el) {
     const H = cells.length, W = cells[0].length;
     const S = findCell(cells, "S");
     const d = distances(cells, S);
-    const roadF = pathTo(d, findCell(cells, "F"));
-    const wayG = pathTo(d, findCell(cells, "G"));
+    const roadF = pathTo(cells, d, findCell(cells, "F"));
+    const wayG = pathTo(cells, d, findCell(cells, "G"));
     const hatch = wallHatch();
     let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">${hatch.defs}`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {

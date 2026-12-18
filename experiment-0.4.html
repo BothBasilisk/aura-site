@@ -36,7 +36,7 @@
   <div class="hero"><div class="wrap">
     <div>
       <h1>Is surprise a better curiosity than counting visits?</h1>
-      <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps · <a href="#correction">corrected in 0.4.1</a></p>
+      <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps · <a href="#correction">corrected 18 December 2026</a></p>
       <p class="lede">Until now the agent was curious about places it had rarely visited. In 0.4 it also learns
       what usually happens after each move, and it is curious about whatever it did not expect.</p>
       <p class="summary"><strong>In short.</strong> Not here. Without noise, curiosity as surprise
@@ -111,7 +111,7 @@
   </details>
 
   <aside class="callout" id="correction">
-  <p><strong>Correction, 18 December 2026 (version 0.4.1).</strong> On two of the 20 maps of the first run, 18 and 19,
+  <p><strong>Correction, 18 December 2026 (Aura 0.4.1, a fix to the map generator).</strong> On two of the 20 maps of the first run, 18 and 19,
   the exit F closed the only passage to the rest of the map. Reaching F ends the episode, so the big prize could never
   be found there, and on map 19 not even T could be reached. The map generator counted F as a cell you can walk
   through. It is fixed, the experiment was run again, and every number on this page is now the corrected one. The other
@@ -119,16 +119,18 @@
   <div class="table-scroll"><table>
     <thead><tr><th></th><th class="num">Published</th><th class="num">Corrected</th></tr></thead>
     <tbody>
-      <tr><td>Runs that find G, no curiosity, without T</td><td class="num">87%</td><td class="num">97%</td></tr>
+      <tr><td>Runs finding G, no curiosity</td><td class="num">87%</td><td class="num">97%</td></tr>
       <tr><td>First G, mean episode, no curiosity</td><td class="num">48.6</td><td class="num">18.7</td></tr>
-      <tr><td>First G, visits β&nbsp;1 minus no curiosity</td><td class="num">−13.1</td><td class="num">−13.1</td></tr>
-      <tr><td>Episodes at F, surprise β&nbsp;1, without → with T</td><td class="num">97.2% → 85.5%</td><td class="num">96.6% → 80.6%</td></tr>
-      <tr><td>Episodes at F, surprise β&nbsp;2, without → with T</td><td class="num">95.3% → 55.3%</td><td class="num">94.5% → 50.3%</td></tr>
+      <tr><td>First G, visits β&nbsp;1 minus none</td><td class="num">−13.1</td><td class="num">−13.1</td></tr>
+      <tr><td>Episodes at F with T, surprise β&nbsp;1</td><td class="num">85.5%</td><td class="num">80.6%</td></tr>
+      <tr><td>Episodes at F with T, surprise β&nbsp;2</td><td class="num">55.3%</td><td class="num">50.3%</td></tr>
     </tbody>
   </table></div>
-  <p>The answers to both questions do not change. The big prize is even easier to find than it looked, because each run
-  on the two faulty maps counted as 300; the differences between curiosities hardly move. The capture is a little
-  stronger, since on map 19 T can now be reached.</p>
+  <p class="small">The first three rows are on the maps without T. Episodes at F without T barely change (surprise
+  β&nbsp;2: 95.3% before, 94.5% now).</p>
+  <p>The answers to both questions do not change. The big prize only looked harder to find because every run on the two
+  faulty maps counted as 300; the differences between curiosities hardly move. The capture is a little stronger: on
+  map 18 the agent can now reach the rest of the map, and on map 19 it can now reach T.</p>
   </aside>
 
   <section id="question">
