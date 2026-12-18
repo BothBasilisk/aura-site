@@ -180,15 +180,15 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-.track { --n: 10; --fill: 35%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0; list-style: none; }
+.track { --n: 10; --fill: 35%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 .track::before, .track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
-.track::before { left: 5%; right: 1.2rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
+.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 .track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
 .track > li { margin: 0; position: relative; z-index: 1; }
 .track > li.now::after { content: ""; position: absolute; z-index: -1; top: 20px; left: 50%; width: 50%; height: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 9px); }
 .track > li:last-child::before { content: ""; position: absolute; top: 14px; right: -1.2rem; border-left: 14px solid var(--rule); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 .track a { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: .6rem .2rem .6rem; border-radius: 10px; text-align: center; text-decoration: none; color: var(--text); -webkit-tap-highlight-color: transparent; transition: background-color .15s ease-out, transform .1s ease-out; }
-.track a:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.track a:hover .t { color: var(--text); }
 .track a:active { transform: scale(.97); }
 .track .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 3px solid var(--rule); flex: none; transition: transform .15s ease-out; }
 .track a:hover .dot { transform: scale(1.08); }
@@ -197,8 +197,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .track .goal .dot { border-radius: 6px; background: var(--text); border-color: var(--text); }
 .track .v { font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; line-height: 1; }
 .track .t { font-size: .8rem; color: var(--text-2); line-height: 1.25; }
-.track .sel a, .track a[aria-current] { background: var(--surface); }
-.track .sel .t { color: var(--text); }
+.track .sel .dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
+.track .sel .t { color: var(--text); font-weight: 600; }
+.track .sel .v { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); }
 .track-key { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.3rem; margin: 0 0 1.6rem; }
 .track-key span { display: inline-flex; align-items: center; gap: .45rem; }
 .track-key .k { width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid var(--rule); display: inline-block; }
@@ -220,6 +221,7 @@ html:not(.js-roadmap) .track-key .hint { display: none; }
 .stop .go { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
 .stop p.go.muted { font-weight: 400; font-size: .92rem; min-height: 0; }
 .stop ol { margin-bottom: 0; }
+.stop > div > :last-child { margin-bottom: 0; }
 .stop.goal { background: var(--hero); }
 .stop.goal, .stop.goal h3 { color: var(--hero-text); }
 .stop.goal p, .stop.goal li { color: #e6edf6; }
@@ -227,13 +229,14 @@ html:not(.js-roadmap) .track-key .hint { display: none; }
 .stop.goal .closes { color: var(--hero-2); border-left-color: color-mix(in srgb, var(--hero-2) 40%, transparent); }
 
 @media (max-width: 48rem) {
-  .track { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .track { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; padding-right: 0; }
   .track::before { left: 19px; right: auto; top: 5%; bottom: 5%; width: 4px; height: auto; background: repeating-linear-gradient(180deg, var(--rule) 0 10px, transparent 10px 16px); }
   .track::after { left: 19px; top: 5%; width: 4px; height: calc(var(--fill) - 5%); }
   .track > li.now::after { top: 50%; left: 19px; width: 4px; height: 50%; background: repeating-linear-gradient(180deg, var(--accent) 0 5px, transparent 5px 9px); }
   .track > li:last-child::before { display: none; }
   .track a { flex-direction: row; gap: .9rem; text-align: left; padding: .3rem .6rem .3rem 8px; min-height: 44px; }
   .track .dot { width: 26px; height: 26px; }
+  .track .sel .v { text-underline-offset: 3px; }
   .track .v { min-width: 2rem; }
   .track .t { font-size: .92rem; }
   .track-key .hint { margin-left: 0; flex-basis: 100%; }

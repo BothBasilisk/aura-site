@@ -38,7 +38,7 @@
     e.preventDefault();
     const next = links[Math.max(0, Math.min(links.length - 1, i + step))];
     next.focus();
-    show(next.hash.slice(1));
+    show(next.hash.slice(1), { scroll: true });
     history.replaceState(null, "", next.hash);
   });
 
