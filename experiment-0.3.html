@@ -37,7 +37,7 @@
   <div class="hero"><div class="wrap">
     <div>
       <h1>Does Aura carry anything over to a maze it has never seen?</h1>
-      <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps</p>
+      <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps · <a href="#correction">corrected 18 December 2026</a></p>
       <p class="lede">Until now the agent memorised every cell of one maze by its number. In 0.3 it only sees the
       square around it, practises on 50 random mazes and is then dropped into 20 new ones.</p>
       <p class="summary"><strong>In short.</strong> Yes, a little, and in a precise way.
@@ -106,6 +106,27 @@
         <li><a href="#next">What comes next</a></li>
       </ol>
   </details>
+  <aside class="callout" id="correction">
+  <p><strong>Correction, 18 December 2026.</strong> The runs with curiosity (β = 1) contained a mistake and
+  were run again; every number on this page is now the corrected one. The novelty bonus counted visits in
+  every episode, including the first look and the final episode, where the agent does not learn. So the first
+  look used up part of the curiosity meant for the learning episodes that follow it. Visits now count only
+  while the agent learns. The runs without curiosity are unchanged, and so are results 1 to 3.</p>
+  <p>What changed, in mean steps to the exit over 30 episodes with curiosity:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agent</th><th class="num">Published</th><th class="num">Corrected</th></tr></thead>
+    <tbody>
+      <tr><td>trained</td><td class="num">69.4</td><td class="num">72.3</td></tr>
+      <tr><td>newborn</td><td class="num">86.3</td><td class="num">85.5</td></tr>
+      <tr><td>bias only</td><td class="num">85.2</td><td class="num">86.9</td></tr>
+      <tr><td>table</td><td class="num">52.7</td><td class="num">54.8</td></tr>
+    </tbody>
+  </table></div>
+  <p>One conclusion got weaker. For the trained agent, curiosity still helps over the first 10 episodes, but over
+  all 30 its advantage shrinks from 6.5 to 3.6 steps and is now within the noise. For the table, curiosity no
+  longer helps at the start and costs about 3 steps over 30 episodes.</p>
+  </aside>
+
   <section id="question">
   <h2>The question</h2>
   <p>In experiment 0.2 the agent knew exactly which cell it was on, by number, and learned a value for each one.
@@ -243,7 +264,7 @@
   <p>Every test map starts again from the same weights, so the 20 maps are 20 separate tests. Each agent is
   run with <strong>10 different random seeds</strong>, so every number below averages <strong>200 runs</strong>
   (10 seeds × 20 maps). Every agent runs once without curiosity and once with the novelty bonus of 0.2
-  (β = 1, a fresh visit count on every map).</p>
+  (β = 1, a fresh visit count on every map, counting only the visits made while learning).</p>
   <p class="small">Learning rate 0.05 for the clue-based agent and 0.5 for the table, discount 0.9. All agents of the same
   seed meet the same maps in the same order.</p>
   </section>
@@ -312,11 +333,13 @@
   <h2>Result 4 · Curiosity</h2>
   <p>The same chart, lower block, compares each agent with and without the novelty bonus.</p>
   <ul>
-    <li><strong>Curiosity helps the clue-based agent.</strong> The newborn needs 100 steps over the first 10
-    episodes with curiosity, 116 without, and finds the big prize sooner (on average in episode 4.4 against 6.9).
-    The trained agent: 80 against 89.</li>
-    <li><strong>For the table the effect is small</strong>: a little faster at the beginning (85 against 89), one step
-    slower over 30 episodes.</li>
+    <li><strong>Curiosity helps the newborn clearly.</strong> With curiosity it needs 97 steps over the first 10
+    episodes against 116 without, and 85 against 103 over all 30. It also tends to find the big prize sooner
+    (on average in episode 4.8 against 6.9), though that interval just touches zero.</li>
+    <li><strong>For the trained agent it helps early, then fades.</strong> 79 against 89 steps over the first 10
+    episodes; over all 30, 72 against 76, a gap within the noise.</li>
+    <li><strong>For the table it does not pay.</strong> No clear gain at the beginning (88 against 89), and about
+    3 steps slower over 30 episodes (55 against 51).</li>
   </ul>
   <details>
     <summary>All numbers (8 agents)</summary>
@@ -340,9 +363,9 @@
     <div class="tile"><p><strong>Seeing little has a price.</strong> The memorising agent, which
     knows nothing in advance, ends far ahead after 30 episodes. A 3×3 view cannot tell apart places that look the
     same, and no amount of practice fixed that. Seeing more, or remembering where it has been, is a problem for the next versions.</p></div>
-    <div class="tile"><p><strong>Curiosity still pays off</strong> for the agent that generalises:
-    it finds the big prize sooner and needs fewer steps. With the table, which already explores well by itself,
-    the effect almost disappears.</p></div>
+    <div class="tile"><p><strong>Curiosity pays off when the agent knows little.</strong> It clearly helps the
+    newborn clue-based agent. For the trained agent it helps only in the first episodes, and for the table, which
+    already explores well by itself, it costs a few steps.</p></div>
   </div>
   </section>
 
