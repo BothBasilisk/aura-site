@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions · Aura</title>
+<meta name="description" content="Every released version of Aura, with what its experiment showed and a link to the full results.">
+<meta property="og:title" content="Aura versions">
+<meta property="og:description" content="Every released version of Aura and what it showed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/versions.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/versions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/versions.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="page">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Versions</h1>
+    </div>
+    <p class="lede" style="margin:0">Every released version of Aura and what it showed, newest first. Each one links to
+    its full results: the setup, the data and the limits.</p>
+  </div></div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="sr-only">Released versions</h2>
+      <ol class="vlist" reversed>
+        <li class="soon">
+          <span class="v">0.4</span>
+          <div class="name"><h3>A model of the world, and curiosity as surprise</h3><p class="d">In progress</p></div>
+          <p class="sum">Results will appear here when the version is released.</p>
+          <a class="go" href="roadmap.html#v0-4">On the roadmap<span aria-hidden="true"> →</span></a>
+        </li>
+        <li>
+          <span class="v">0.3</span>
+          <div class="name"><h3>Seeing, not memorising</h3><p class="d">Released 15 December 2026</p></div>
+          <p class="sum">Practice on other mazes made the agent learn a new one faster: 76 steps to the exit against 103
+          for a fresh agent. On its very first look it did worse than a random agent.</p>
+          <a class="go" href="experiment-0.3.html">Results of 0.3<span aria-hidden="true"> →</span></a>
+        </li>
+        <li>
+          <span class="v">0.2</span>
+          <div class="name"><h3>First curiosity</h3><p class="d">Released 14 December 2026</p></div>
+          <p class="sum">The right amount of curiosity found a hidden prize about seven times sooner on the largest maze,
+          and too much curiosity made it slower.</p>
+          <a class="go" href="experiment-0.2.html">Results of 0.2<span aria-hidden="true"> →</span></a>
+        </li>
+        <li>
+          <span class="v">0.1</span>
+          <div class="name"><h3>Minimal runtime</h3><p class="d">Released 8 December 2026</p></div>
+          <p class="sum">The groundwork: a runtime that runs a training as a task, with tests and continuous integration.
+          No experiment, so no results page.</p>
+          <a class="go" href="roadmap.html#v0-1">On the roadmap<span aria-hidden="true"> →</span></a>
+        </li>
+      </ol>
+      <p class="note">What comes next, and how each version will be judged, is on the <a href="roadmap.html">roadmap</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+</body>
+</html>

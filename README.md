@@ -7,9 +7,10 @@ The site is plain HTML, CSS and JavaScript with no build step, served by GitHub 
 It contains texts and experiment data only; the agent's code lives in a separate private repository.
 
 - `index.html`: what Aura is and why
+- `versions.html`: every released version, with what it showed and a link to its results
 - `experiment-0.3.html`: experiment 0.3, does the agent generalize to mazes it has never seen?
 - `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?
-- `roadmap.html`: milestones 0.1 to 1.0
+- `roadmap.html`: milestones 0.1 to 1.0 on a track; selecting a version shows its details (`assets/roadmap.js`)
 - `data/`: experiment data exported by the experiment runs
 
 Preview locally with any static server, for example `python3 -m http.server`.
