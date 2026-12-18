@@ -49,8 +49,8 @@
         <li class="done"><a href="#v0-1"><span class="dot" aria-hidden="true"></span><span class="v">0.1</span><span class="t">Minimal runtime</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-2"><span class="dot" aria-hidden="true"></span><span class="v">0.2</span><span class="t">First curiosity</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-3"><span class="dot" aria-hidden="true"></span><span class="v">0.3</span><span class="t">Seeing</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-4"><span class="dot" aria-hidden="true"></span><span class="v">0.4</span><span class="t">A model of the world</span><span class="sr-only">, in progress</span></a></li>
-        <li><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, planned</span></a></li>
+        <li class="done"><a href="#v0-4"><span class="dot" aria-hidden="true"></span><span class="v">0.4</span><span class="t">A model of the world</span><span class="sr-only">, released</span></a></li>
+        <li class="now"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, in progress</span></a></li>
         <li><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, planned</span></a></li>
         <li><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Memory that lasts</span><span class="sr-only">, planned</span></a></li>
         <li><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
@@ -100,29 +100,33 @@
           <a class="go" href="experiment-0.3.html">Read the results of 0.3<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-4">
+      <article class="stop done" id="v0-4">
         <div>
-          <p class="st">● In progress</p>
+          <p class="st">✓ Released 18 December 2026</p>
           <h3><span class="ver">0.4</span> A model of the world, and curiosity as surprise</h3>
           <p>The agent learns to predict what happens after each action. Curiosity becomes the size of its
           surprise: it is drawn to what it cannot yet predict. A slippery cell, where a move can end up somewhere
           random, checks that it does not get hypnotised by things that can never be learned.</p>
         </div>
         <div>
-          <p class="closes">Closes when curiosity driven by surprise has been measured against curiosity driven by
-          visits and against no curiosity at all, on mazes with and without the slippery cell, over many runs.</p>
-          <p class="go muted">The results page will appear here when the version is released.</p>
+          <p class="closes">Closed when curiosity driven by surprise had been measured against curiosity driven by
+          visits and against no curiosity at all, on mazes with and without the slippery cell, over many runs.
+          <strong>Measured, and the answer was not the one hoped for.</strong> Without noise, surprise explored no better
+          than visits. With the slippery cell, strong surprise got hypnotised: with β = 2 almost a third of all moves started
+          from it, and the episodes that reached the exit fell from 95% to 55%. Visits were never captured.</p>
+          <a class="go" href="experiment-0.4.html">Read the results of 0.4<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="v0-5">
+      <article class="stop now" id="v0-5">
         <div>
-          <p class="st">Planned</p>
+          <p class="st">● In progress</p>
           <h3><span class="ver">0.5</span> Planning with the model</h3>
           <p>The agent uses its model of the world to try out moves in its head between real steps, so every real
           experience is used many times over. This is the idea behind a method known as Dyna.</p>
         </div>
         <div>
           <p class="closes">Closes when it learns with less experience thanks to the model.</p>
+          <p class="go muted">The results page will appear here when the version is released.</p>
         </div>
       </article>
       <article class="stop" id="v0-6">

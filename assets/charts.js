@@ -272,7 +272,7 @@ function pathTo(d, to) {
 }
 
 // Draws each map with the shortest road from S to the exit F and the shortest way from S to the big prize G
-// coloured cell by cell. Both are computed from the map itself, not from agent runs.
+// coloured cell by cell. A slippery cell T is walked like an empty one, so roads may cross it. Both are computed from the map itself, not from agent runs.
 export function renderMaps(el) {
   for (const fig of el.querySelectorAll("[data-map]")) {
     const cells = fig.querySelector("script").textContent.trim().split("\n").map(l => l.trim().split(/\s+/));
@@ -288,12 +288,12 @@ export function renderMaps(el) {
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
       const title = d[r][c] >= 0 ? `<title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title>` : "";
       if (ch === "#") { svg += `<rect class="w" ${at} ${hatch.fill}/>`; continue; }
-      const cls = "gGF".includes(ch) ? `c-${ch}` : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
+      const cls = "gGFT".includes(ch) ? `c-${ch}` : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
       svg += `<rect class="${cls}" ${at}>${title}</rect>`;
     }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
-      if ("SgGF".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
+      if ("SgGFT".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
     fig.insertAdjacentHTML("afterbegin", svg + "</svg>");
   }
 }

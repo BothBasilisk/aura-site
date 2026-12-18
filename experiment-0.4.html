@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.4 · Is surprise a better curiosity? · Aura</title>
+<meta name="description" content="Aura learns a model of what happens after each move, and curiosity becomes its surprise. Compared with curiosity as visits and with no curiosity on 20 random mazes, with and without a slippery cell. 6,400 runs, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.4: is surprise a better curiosity than counting visits?">
+<meta property="og:description" content="Not here. Without noise surprise explored no better, and one slippery cell captured strong surprise: almost a third of all moves spent on it, and far fewer episodes reaching the exit.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.4.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.4.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Is surprise a better curiosity than counting visits?</h1>
+      <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps</p>
+      <p class="lede">Until now the agent was curious about places it had rarely visited. In 0.4 it also learns
+      what usually happens after each move, and it is curious about whatever it did not expect.</p>
+      <p class="summary"><strong>In short.</strong> Not here. Without noise, curiosity as surprise
+      <strong>explored no better</strong> than curiosity as visits, or than no curiosity at all. With one
+      <strong>slippery cell T</strong>, where every move goes in a random direction, strong surprise got
+      <strong>captured</strong>: with β = 2 almost a third of all moves started from T, and the episodes that
+      reached the exit fell from 95% to 55%. It did not fade with time. Curiosity as visits was never captured.</p>
+    </div>
+    <figure class="hero-map" data-map="Map 15 with its slippery cell T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G # . . . . # # . # #
+# . . . . # . . . . # . . # #
+# . # T . . . . . . # . # . #
+# . # # . # # . . S . . . . #
+# # # # . # . . # . . # . . #
+# # . # . . . # . . . . . . #
+# . . . . . . . . . . g . . #
+# . . # # # # . . . # . . . #
+# # . . . . # # . . . # # . #
+# g . . . . . . . . . # . . #
+# . . . . # . . . . # . . . #
+# . . # # # . . . . . . . . #
+# . . . . F . . # . # . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 15. T is 7 steps from the start and the exit is 13: with surprise, every run was captured
+      by T from β = 1 on.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">29.6% <span class="vs">vs 0.6%</span></div><div class="lab">of all moves made from T: surprise vs visits, both β 2</div></div>
+      <div><div class="num">95% <span class="vs">→ 55%</span></div><div class="lab">episodes reaching the exit with surprise β 2, without T and with it</div></div>
+      <div><div class="num">0 <span class="vs">of 1,000</span></div><div class="lab">runs with curiosity as visits captured by T, at any β</div></div>
+      <div><div class="num">2</div><div class="lab">median episode at which even an agent with no curiosity finds the big prize</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#surprise">Curiosity as surprise</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#setup">Agents and setup</a></li>
+        <li><a href="#no-noise">Result 1 · Without noise</a></li>
+        <li><a href="#noise">Result 2 · Noise captures surprise</a></li>
+        <li><a href="#maps">Result 3 · Map by map</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#surprise">Curiosity as surprise</a></li>
+        <li><a href="#worlds">The worlds</a></li>
+        <li><a href="#setup">Agents and setup</a></li>
+        <li><a href="#no-noise">Result 1 · Without noise</a></li>
+        <li><a href="#noise">Result 2 · Noise captures surprise</a></li>
+        <li><a href="#maps">Result 3 · Map by map</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>In experiment 0.2 curiosity was a bonus for going where the agent had rarely been. It works, but it is
+  blind: a place visited ten times is boring even if something odd keeps happening there.</p>
+  <p>A different idea is to be curious about what you <strong>cannot predict yet</strong>. In 0.4 the agent
+  learns a small model of its world, and its bonus is how surprised that model is by each step. Two questions:</p>
+  <ol>
+    <li>Without noise, does curiosity as surprise find the big prize, and cover the map, better than curiosity as
+    visits or than no curiosity?</li>
+    <li>Does a source of noise hold the attention of the surprised agent? This is the known weakness of this
+    kind of curiosity: something random stays surprising forever, because there is nothing to learn.</li>
+  </ol>
+  </section>
+
+  <section id="surprise">
+  <h2>Curiosity as surprise</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>A model that counts</h3>
+      <p>For every place <var>s</var> and move <var>a</var>, the agent counts where it ended up. The chance of
+      arriving at <var>s′</var> is the share of times that happened:</p>
+      <p class="formula"><var>P</var>(<var>s′</var> | <var>s</var>, <var>a</var>) = <var>N</var>(<var>s</var>, <var>a</var>, <var>s′</var>) / <var>N</var>(<var>s</var>, <var>a</var>)</p>
+      <p class="muted">On an ordinary cell a move always ends in the same place, so after the first try the model is
+      sure: <var>P</var> = 1. On the slippery cell each of the four directions is equally likely, so even a
+      perfect model can only say <var>P</var> = 1/4.</p>
+    </div>
+    <div>
+      <h3>The bonus</h3>
+      <p>Surprise is large when the step was unlikely for the model as it was <em>before</em> the step, and zero
+      when it was certain:</p>
+      <p class="formula">bonus = β · min(−log <var>P</var>, log <var>K</var>)</p>
+      <p class="muted"><var>K</var> = 450 is the number of states, so a step never seen before (<var>P</var> = 0) is
+      worth log 450 ≈ 6.1. The visits bonus of 0.2 is β / √(<var>n</var> + 1), with <var>n</var> the past
+      visits to the arrival cell: it shrinks everywhere, random or not.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="worlds">
+  <h2>The worlds</h2>
+  <p>20 random 15 × 15 maps (seeds 1 to 20): a wall all around, a quarter of the inside turned into walls, a start
+  <b>S</b>, an exit <b>F</b>, two small prizes <b>g</b> (+2) and one big prize <b>G</b> (+10). Every move costs −1,
+  bumping into a wall −2, and an episode ends at <b>F</b> or after 450 moves.</p>
+  <p>Each map exists in two versions, identical except for one empty cell that becomes the <strong>slippery cell
+  T</strong>. T is entered like an empty cell, but from it any move goes in one of the four directions at random;
+  into a wall, the agent stays on T. Two of the maps with T:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--cell-T);color:#fff">T</i>slippery cell</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-map="Map 15 with the slippery cell T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G # . . . . # # . # #
+# . . . . # . . . . # . . # #
+# . # T . . . . . . # . # . #
+# . # # . # # . . S . . . . #
+# # # # . # . . # . . # . . #
+# # . # . . . # . . . . . . #
+# . . . . . . . . . . g . . #
+# . . # # # # . . . # . . . #
+# # . . . . # # . . . # # . #
+# g . . . . . . . . . # . . #
+# . . . . # . . . . # . . . #
+# . . # # # . . . . . . . . #
+# . . . . F . . # . # . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Map 15</b> · exit 13 steps · T 7 steps. With surprise, captured in every run from β = 1.</figcaption>
+    </figure>
+    <figure class="map" data-map="Map 19 with the slippery cell T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . . . . # # . . . . . #
+# . . . . . . . . . # . . . #
+# . . . . . . . . . . . # . #
+# # . # # . . # . . . . . . #
+# # # # . . . . . . # . # . #
+# # . . . # # . . # # . # . #
+# . # . . . . . . . . . . . #
+# . . # F . # g . . . # . # #
+# # S . . # # . . # . . . . #
+# . . # # # . . . . T # . . #
+# . . # . # # . . . . . . . #
+# g # . . . . # . . . G . . #
+# # . . . # . . . # # # . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Map 19</b> · exit 3 steps · T 13 steps. Never captured, at any β.</figcaption>
+    </figure>
+  </div>
+  <p class="small">The maps are drawn from the generator's output, not by hand. The coloured roads are computed
+  from the map, not from the agent's runs.</p>
+  </section>
+
+  <section id="setup">
+  <h2>Agents and setup</h2>
+  <p>The agent is the memorising agent of 0.2: it knows which cell it is on and whether it has taken G, and learns
+  one value per place and move. Only the bonus added to its reward changes:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Curiosity</th><th>Bonus for the step <var>s</var>, <var>a</var> → <var>s′</var></th></tr></thead>
+    <tbody>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-newborn)"></span><strong>none</strong></td><td>0</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>visits</strong></td><td>β / √(<var>n</var> + 1), with <var>n</var> the past visits to <var>s′</var></td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-tabular)"></span><strong>surprise</strong></td><td>β · min(−log <var>P</var>, log <var>K</var>), with the model as it was before the step</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-bias)"></span><strong>scaled surprise</strong></td><td>the same with β / log <var>K</var> in place of β, so a never-seen step is worth β, as a first visit is</td></tr>
+    </tbody>
+  </table></div>
+  <p>With the same β, a never-seen step is worth 6.1 times more with surprise than a first visit with visits.
+  The scaled series makes the two equal, so the curiosities can be compared either way. β is 0.1, 0.5, 1, 2 and 5
+  in every series.</p>
+  <p>That makes <strong>16 conditions × 2 versions of each map × 20 maps × 10 agent seeds = 6,400 independent
+  runs</strong>. Each run has 300 learning episodes, with a random move 10% of the time, then one final episode
+  with no random moves and no learning. Differences are paired on the same map and seed, with a 95% interval that
+  resamples the maps.</p>
+  <p class="small">Learning rate 0.5, discount 0.9, as in 0.2. Each run starts with a new world, agent and model.</p>
+  </section>
+
+  <section id="no-noise">
+  <h2>Result 1 · Without noise, no clear winner</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Curiosity</th><th class="num">First G, median episode</th><th class="num">First G, mean episode</th><th class="num">Map covered in the first 10 episodes</th></tr></thead>
+    <tbody>
+      <tr><td>none</td><td class="num">2</td><td class="num">48.6</td><td class="num">43.5%</td></tr>
+      <tr><td>visits, β 1</td><td class="num">2</td><td class="num">35.5</td><td class="num">45.1%</td></tr>
+      <tr><td>surprise, β 0.1</td><td class="num">2</td><td class="num">44.2</td><td class="num">44.6%</td></tr>
+      <tr><td>surprise, β 1</td><td class="num">5</td><td class="num">58.5</td><td class="num">29.2%</td></tr>
+      <tr><td>surprise, β 2</td><td class="num">7</td><td class="num">58.9</td><td class="num">24.8%</td></tr>
+      <tr><td>scaled surprise, β 2</td><td class="num">3</td><td class="num">37.5</td><td class="num">41.1%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">A run that never finds G counts as 300. Every condition is in the full table at the end of result 3.</p>
+  <ul>
+    <li><strong>Visits with a small β help a little.</strong> With β = 1 the big prize comes 13 episodes earlier on
+    average (95% interval −30.7 to −0.1), but the interval almost touches zero and the median stays at 2.</li>
+    <li><strong>Surprise is not clearly better at anything.</strong> Its best case, β = 0.1, finds G 4.5 episodes
+    earlier (−10.7 to −0.3). From β = 0.5 on it covers less of the map early on than no curiosity, and from β = 2 on
+    it finds G later.</li>
+    <li><strong>Scaled surprise behaves like a weak surprise:</strong> no β finds G clearly earlier.</li>
+    <li><strong>Too much curiosity hurts in every form</strong>, as in 0.2.</li>
+  </ul>
+  </section>
+
+  <section id="noise">
+  <h2>Result 2 · Noise captures surprise</h2>
+  <figure class="chart" id="chart-noise">
+    <div class="chart-title">What the slippery cell does to each curiosity</div>
+    <div class="chart-sub">Each point is the mean of 200 runs (20 maps × 10 seeds); the bar is the 95% interval over the
+    maps. Hover or tap a chart for details.</div>
+  </figure>
+  <ul>
+    <li><strong>Strong surprise is captured.</strong> With β = 2, 29.6% of all moves start from T, one cell of more
+    than a hundred. The episodes that reach the exit fall by 40 points (95% interval −58 to −22). With β = 1 the cost is
+    12 points (−24 to −0.4).</li>
+    <li><strong>It does not fade.</strong> In the last 50 episodes the share of moves from T is as high as in the whole
+    training: 31.4% with β = 2. A correct model of T is still surprised by it, every time.</li>
+    <li><strong>Visits are never captured</strong>, not even with β = 5: under 1% of the moves, falling over time, and T
+    changes nothing important.</li>
+    <li><strong>Scaling hides the problem, it does not remove it.</strong> Scaled surprise looks safe up to β = 2.
+    At β = 5 (0.82 without scaling) the capture comes back, on fewer maps.</li>
+  </ul>
+  </section>
+
+  <section id="maps">
+  <h2>Result 3 · All or nothing, map by map</h2>
+  <p>A run counts as <strong>captured</strong> when more than 10% of its moves in the last 50 episodes start from T.
+  Runs are mostly either captured or not: on the worst maps about 60% of the late moves come from T.</p>
+  <figure class="chart" id="chart-capture">
+    <div class="chart-title">Runs captured by T, out of 10 seeds, on each of the 20 maps</div>
+    <div class="chart-sub">Darker is more runs captured; empty is none. The underlined maps are the two shown above.</div>
+  </figure>
+  <ul>
+    <li><strong>It depends on the map.</strong> With β = 1, surprise is captured in 48 runs of 200, on 8 maps; with
+    β = 5, in 147 runs, on 18 maps. Maps 6 and 19 never capture it. Even a weak surprise is not always safe: with β = 0.5 it is captured on one map, 13, in 9 runs of 10.</li>
+    <li><strong>A pattern, not a test.</strong> On 5 of the 6 maps where T is nearer the start than the exit,
+    surprise with β = 1 was captured in at least 4 runs of 10. On the other 14 maps, in at most 2. This was seen
+    after the fact on 20 maps, and was not planned as a test.</li>
+  </ul>
+  <details>
+    <summary>All numbers (16 conditions)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Download: <a href="data/0.4-surprise-summary.csv">summary</a> ·
+    <a href="data/0.4-surprise-paired.csv">paired differences</a> ·
+    <a href="data/0.4-capture-by-map.json">capture by map</a> ·
+    <a href="data/0.4-surprise-runs.csv">every run (6,400 rows)</a></p>
+  </details>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Why noise captures surprise.</strong> When the four cells around T are free, the model
+    learns that each arrival has probability 1/4. That is a <em>correct</em> model, and yet every move out of T is
+    worth a surprise of log 4 ≈ 1.39, forever. The visits bonus goes to zero anywhere, random or not.</p></div>
+    <div class="tile"><p><strong>Why β = 1 is already enough.</strong> Leaving T and coming back costs 2, so the loop
+    pays for itself only when β · 1.39 &gt; 2, that is β above 1.44. But capture needs less: the loop only has to cost
+    less than walking to the exit, which pays nothing on arrival. This explains why a smaller β can be enough; it does
+    not predict well on which maps it happens.</p></div>
+    <div class="tile"><p><strong>Why curiosity helps so little here.</strong> On these maps the big prize is easy: with
+    no curiosity at all the agent finds it at a median episode of 2. There is little left to improve, so this
+    experiment is good for measuring the effect of noise, and weak for deciding which curiosity explores better.</p></div>
+    <div class="tile"><p><strong>What 0.4 answers.</strong> The comparison the version asked for has been made, and
+    the answer is not the one we hoped for: in this form surprise is not better than counting visits, and it is
+    fragile wherever the world is random.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>β was chosen by hand</strong>, not tuned for each curiosity.</li>
+    <li><strong>One kind of noise, one noisy cell per map.</strong> Only moves made from T count as time on T, not the
+    steps around it, so the attention it takes is underestimated.</li>
+    <li><strong>The big prize is easy to find</strong> on these maps (see above).</li>
+    <li><strong><var>K</var> counts every state</strong>, walls included, so the ceiling of the surprise is a bit higher
+    than needed.</li>
+    <li><strong>Only the memorising agent</strong>, with a model that counts: nothing learned in one place helps in a
+    similar one.</li>
+    <li><strong>16 conditions and many measures:</strong> an interval that barely excludes zero may be chance.</li>
+    <li><strong>The final episode is one episode per run</strong>, and it also meets the randomness of T: a rough
+    measure where the policy is noisy.</li>
+    <li><strong>The model is used only for curiosity.</strong> Using it to plan is the next version.</li>
+  </ul>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.5 puts the model to work: between real steps the agent will try out moves in its head, so every real
+  experience is used many times over. It closes when the agent learns with less experience thanks to the model.
+  A curiosity that is not fooled by noise, for example one that rewards how much the model is still improving rather
+  than how wrong it is, remains an open question for later.</p>
+  <p><a href="experiment-0.3.html">← Experiment 0.3</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderNoise, renderCapture, renderTable04 } from "./assets/charts-0.4.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderNoise(document.getElementById("chart-noise"));
+  renderCapture(document.getElementById("chart-capture"), { highlight: [15, 19] });
+  renderTable04(document.getElementById("table-all"));
+</script>
+</body>
+</html>

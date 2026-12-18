@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: trained on other mazes, the agent learned mazes it had never seen faster than a fresh one.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: curiosity as surprise was not better than curiosity about rarely visited places, and one random cell captured it.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -40,7 +40,7 @@
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.3.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-0.4.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -70,10 +70,10 @@
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">76 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one</div></div>
-      <div><div class="num">20 <span class="vs">of 20</span></div><div class="lab">new mazes where practice elsewhere made it learn faster</div></div>
+      <div><div class="num">29.6% <span class="vs">vs 0.6%</span></div><div class="lab">of all moves spent on one random cell: curiosity as surprise vs as visits (0.4)</div></div>
+      <div><div class="num">76 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div></div>
       <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodes to find a hidden prize: curious agent vs plain agent (0.2)</div></div>
-      <div><div class="num">0.3</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
+      <div><div class="num">0.4</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
     </div>
   </div></div>
 
@@ -91,7 +91,8 @@
       <div>
         <h2>Why curiosity</h2>
         <p>A plain learning agent explores only by chance: now and then it takes a random step. Aura also gets a
-        small inner reward for going where it has rarely been.</p>
+        small inner reward for going where it has rarely been. In 0.4 it also tried being curious about what it could
+        not yet predict.</p>
         <p>The question behind the whole project is simple to ask and hard to answer: <strong>does curiosity
         make an agent discover more, and learn better?</strong></p>
       </div>
@@ -122,17 +123,21 @@
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: practice on other mazes made the agent learn a new one faster</h2>
-          <p class="meta">Experiment 0.3 · December 2026</p>
-          <p class="muted">Seeing only the 3×3 square around it, an agent trained on 50 random mazes needed fewer steps
-          than a fresh agent on mazes it had never seen, from the second episode on. On its very first look, though, it got
-          stuck in loops more often, and an agent that memorises every cell still did better by the end.</p>
-          <a class="more" href="experiment-0.3.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: surprise was not a better curiosity, and noise captured it</h2>
+          <p class="meta">Experiment 0.4 · December 2026</p>
+          <p class="muted">The agent learned to predict what happens after each move and was rewarded for its surprise.
+          Without noise it explored no better than an agent curious about rarely visited places. With one slippery cell,
+          where every move goes in a random direction, strong surprise kept coming back to it until the end of the training.
+          Curiosity about visits never did.</p>
+          <a class="more" href="experiment-0.4.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Mean steps to the exit on never-seen mazes, episode by episode"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Share of moves made from the slippery cell, by curiosity strength"></div>
       </div>
       <div class="earlier">
-        <p><strong>Earlier, in experiment 0.2:</strong> the right amount of curiosity found a hidden prize about seven
+        <p><strong>Earlier, in experiment 0.3:</strong> practice on other mazes made the agent learn a new one faster,
+        76 steps to the exit against 103, though on its very first look it got stuck more often.
+        <a class="more" href="experiment-0.3.html">Read experiment 0.3<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>In experiment 0.2:</strong> the right amount of curiosity found a hidden prize about seven
         times sooner on the largest maze, and too much curiosity made it slower.
         <a class="more" href="experiment-0.2.html">Read experiment 0.2<span class="arr" aria-hidden="true">→</span></a></p>
       </div>
@@ -145,7 +150,7 @@
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -172,9 +177,9 @@
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHome03 } from "./assets/charts-0.3.js";
+  import { renderHome04 } from "./assets/charts-0.4.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome03(document.getElementById("home-chart"));
+  renderHome04(document.getElementById("home-chart"));
 </script>
 </body>
 </html>
