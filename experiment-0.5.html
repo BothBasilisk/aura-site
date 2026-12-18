@@ -41,8 +41,8 @@
       imagine steps between the real ones, and learns from them too.</p>
       <p class="summary"><strong>In short.</strong> Yes. With a little imagination after each real step,
       <strong>half of the runs became good within 1,300 real steps instead of 6,900</strong>. The gain is largest on
-      the biggest mazes. It has two costs: on a few large mazes the planning agent settles on a road slightly longer
-      than the best, and with curiosity as surprise it spends a little more time on the slippery cell.</p>
+      the biggest mazes. With curiosity as surprise it spends a little more time on the slippery cell, and on a few
+      large mazes it seems to settle on a road slightly worse than the best (seen only afterwards).</p>
     </div>
     <figure class="hero-map" data-map="Map 20001, 20 by 20, with its slippery cell T">
       <script type="text/plain">
@@ -77,7 +77,7 @@
       <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: with planning (c = 1%) vs without</div></div>
       <div><div class="num">3,400</div><div class="lab">real steps with the smallest amount of planning, one or two imagined steps per real one</div></div>
       <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">runs on the 20 × 20 mazes that became good within 20,000 real steps</div></div>
-      <div><div class="num">6.2% <span class="vs">→ 8.8%</span></div><div class="lab">real steps spent on the slippery cell with surprise: without planning, with it</div></div>
+      <div><div class="num">6.2% <span class="vs">→ 8.8%</span></div><div class="lab">real steps spent on the slippery cell, on the mazes with T, with surprise: no planning vs c = 1%</div></div>
     </div>
   </div></div>
 
@@ -153,7 +153,7 @@
       along the road in a few real steps instead of many. This is called <em>prioritized sweeping</em>.</p>
       <p class="muted">The amount is <var>c</var>: after each real step the agent imagines at most
       ⌈<var>c</var> · pairs seen⌉ steps, where the pairs are the (place, move) it has tried at least once.
-      <var>c</var> = 0 means no planning at all, the agent of 0.4: that is the check.</p>
+      <var>c</var> = 0 means no planning at all, the agent of 0.4: that is the baseline.</p>
     </div>
   </div>
   </section>
@@ -180,7 +180,7 @@
 
   <section id="worlds">
   <h2>The worlds</h2>
-  <p>60 random mazes never used before: 20 of 10 × 10, 20 of 15 × 15 and 20 of 20 × 20 (seeds 20,001 to 20,020 for
+  <p>60 random mazes never used before: 20 of 10 × 10, 20 of 15 × 15 and 20 of 20 × 20 (seeds 20001 to 20020 for
   each size). The recipe is the one of 0.4: a wall all around, a quarter of the inside turned into walls, a start
   <b>S</b>, an exit <b>F</b>, two small prizes <b>g</b> (+2) and one big prize <b>G</b> (+10). Each maze has two
   versions, without and with one slippery cell <b>T</b>. The first maze of each size, with T:</p>
@@ -195,7 +195,7 @@
     <span><i class="rg"></i>shortest way to G</span>
   </div>
   <div class="maps sizes">
-    <figure class="map" data-map="Map 20001, 10 by 10">
+    <figure class="map" data-map="Map 20001, 10 by 10, with its slippery cell T">
       <script type="text/plain">
 # # # # # # # # # #
 # . . . . # # G . #
@@ -210,7 +210,7 @@
       </script>
       <figcaption><b>10 × 10</b> · map 20001</figcaption>
     </figure>
-    <figure class="map" data-map="Map 20001, 15 by 15">
+    <figure class="map" data-map="Map 20001, 15 by 15, with its slippery cell T">
       <script type="text/plain">
 # # # # # # # # # # # # # # #
 # . . # G . . . . # . . . . #
@@ -230,7 +230,7 @@
       </script>
       <figcaption><b>15 × 15</b> · map 20001</figcaption>
     </figure>
-    <figure class="map" data-map="Map 20001, 20 by 20">
+    <figure class="map" data-map="Map 20001, 20 by 20, with its slippery cell T">
       <script type="text/plain">
 # # # # # # # # # # # # # # # # # # # #
 # . . . # . . . . . # . . . . . # # . #
@@ -262,16 +262,16 @@
 
   <section id="setup">
   <h2>Agents and setup</h2>
-  <p>The agent is the memorising agent of 0.2 and 0.4: it learns one value per place and move. It is run with three
+  <p>The agent is the memorising agent of 0.2 and 0.4: it learns one value per move for each place, and whether it has taken G. It is run with three
   curiosities (none, visits and surprise, both at β = 1) and five amounts of planning:</p>
   <div class="table-scroll"><table>
     <thead><tr><th class="num">c</th><th>Imagined steps after each real one</th></tr></thead>
     <tbody>
-      <tr><td class="num">0</td><td>none: the agent of 0.4, the check</td></tr>
+      <tr><td class="num">0</td><td>none: the agent of 0.4, the baseline</td></tr>
       <tr><td class="num">0.1%</td><td>at most ⌈c · pairs seen⌉: usually one or two</td></tr>
-      <tr><td class="num"><strong>1%</strong></td><td>the same; <strong>the main comparison is 1% against 0</strong></td></tr>
-      <tr><td class="num">5%</td><td>the same</td></tr>
-      <tr><td class="num">10%</td><td>the same</td></tr>
+      <tr><td class="num"><strong>1%</strong></td><td>at most ⌈c · pairs seen⌉; <strong>the main comparison is 1% against 0</strong></td></tr>
+      <tr><td class="num">5%</td><td>at most ⌈c · pairs seen⌉</td></tr>
+      <tr><td class="num">10%</td><td>at most ⌈c · pairs seen⌉</td></tr>
     </tbody>
   </table></div>
   <p>That makes <strong>3 curiosities × 5 amounts × 60 maps × 2 versions × 5 agent seeds = 9,000 independent runs</strong>.
@@ -310,7 +310,7 @@
 
   <section id="amount">
   <h2>Result 2 · A little imagination is enough</h2>
-  <div class="split" style="gap:2rem">
+  <div class="split amount" style="gap:2rem">
     <div class="table-scroll"><table>
       <thead><tr><th class="num">c</th><th class="num">Real steps at 50%</th><th class="num">Runs that become good</th><th class="num">Mean reward of the checks</th></tr></thead>
       <tbody>
@@ -369,8 +369,8 @@
     <li><strong>The surprised agent still gains from planning:</strong> with T it is good after 1,600 real steps at 50%
     instead of 12,300. But fewer of these runs become good than on the mazes without T (76% against 89%).</li>
   </ul>
-  <p class="small">Surprise here uses β = 1, half the strength that captured 0.4's agent most, so the shares are lower
-  than in 0.4.</p>
+  <p class="small">Surprise here uses β = 1, which already got captured in 0.4 (12.4% of the moves from T there). The
+  shares are not directly comparable with 0.4: maps, training length and measure are different.</p>
   </section>
 
   <section id="exploratory">
@@ -378,10 +378,10 @@
   <p>These were not part of the rules: they were looked at after the results, to understand them, and prove nothing on
   their own.</p>
   <ul>
-    <li><strong>Planning can settle on a road that is good but not the best.</strong> On five 20 × 20 mazes (20,005,
-    20,008, 20,011, 20,013 and 20,017) no run with c = 1% reaches the exact target, with or without T. Without T most
+    <li><strong>Planning can settle on a road that is good but not the best.</strong> On five 20 × 20 mazes (20005,
+    20008, 20011, 20013 and 20017) no run with c = 1% reaches the exact target, with or without T. Without T most
     of them end on a road 2 to 8 points worse than the best. Most runs without planning do not reach it there either,
-    but on 20,011 they do more often (7 runs of 15).</li>
+    but on 20011 they do more often (7 of 15 runs in each version).</li>
     <li><strong>Good once is not good forever.</strong> In the last 10 checks, on 10 × 10 mazes, 82% of the runs without
     planning are at the best reward against 74% with c = 1%. On 20 × 20 mazes it is the other way round: 33% against 64%.</li>
     <li><strong>Some runs stay lost.</strong> On 20 × 20 mazes 13% of the runs with c = 1% still average less than −100
@@ -420,7 +420,7 @@
     "not yet" there; how many steps they would need is not known.</li>
     <li><strong>Many roads are short.</strong> S and F are placed at random, so even on big mazes the shortest road is
     often about 10 cells.</li>
-    <li><strong>The agent does not see which prizes it has taken</strong>, so the model remembers for a g an average of
+    <li><strong>The agent does not see which small prizes g it has taken</strong>, so the model remembers for a g an average of
     "there" and "already taken", and planning learns from that average.</li>
     <li><strong>Only real steps are counted.</strong> Planning costs computing time, which was not measured.</li>
     <li><strong>Small tabular worlds</strong>, one agent and one way of planning. The result does not cover the agent that

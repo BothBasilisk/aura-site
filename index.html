@@ -73,7 +73,7 @@
       <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div></div>
       <div><div class="num">31.6% <span class="vs">vs 0.7%</span></div><div class="lab">of all moves made from the slippery cell: curiosity as surprise vs visits, both at β 2 (0.4)</div></div>
       <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div></div>
-            <div><div class="num">0.5</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
+      <div><div class="num">0.5</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
     </div>
   </div></div>
 
@@ -111,7 +111,7 @@
       </div>
       <ol class="path">
         <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
-        <li><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">0.6 · planned</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
+        <li><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">0.6 · in progress</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
         <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-7">0.7 · planned</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
       </ol>
       <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
@@ -128,7 +128,7 @@
           <p class="muted">After each real step the agent replayed a few imagined ones with its model of the world,
           starting where its estimates were most wrong. On 60 new mazes, half of the runs became good within 1,300 real
           steps instead of 6,900. The gain was largest on the biggest mazes, where without planning fewer than half of
-          the runs ever became good.</p>
+          the runs became good within 20,000 real steps.</p>
           <a class="more" href="experiment-0.5.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div id="home-chart" class="chart-inline" aria-label="Share of runs that became good by real step, with and without planning"></div>
@@ -153,7 +153,7 @@
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 1,800 per amount of planning in 0.5), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>

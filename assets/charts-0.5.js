@@ -54,7 +54,7 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
       const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
       const x = v => pad.l + (v / LIMIT) * iw;
       const y = v => pad.t + ih - (v / 100) * ih;
-      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: share of runs that became good by real step, with and without planning">`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: share of runs that became good by real step. ${lines.map(l => { const h = half(l.share, every); return `${l.s.label}: half good ${h === null ? "never" : "at " + num(h) + " steps"}, ${l.share.at(-1).toFixed(0)}% by 20,000`; }).join("; ")}">`;
       for (const t of [0, 25, 50, 75, 100]) {
         s += `<line class="${t === 50 ? "ref" : "gridline"}" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/>` +
           `<text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
@@ -89,7 +89,7 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
           lines.slice().reverse().map(l => {
             const h = half(l.share, every);
             return `${sw(l.s.color)}${l.s.label}: <b>${l.share[i].toFixed(1)}%</b> good` +
-              ` <span class="muted">(half at ${h === null ? "never" : num(h)})</span>`;
+              ` <span class="muted nw">(${h === null ? "never reaches half" : "half at " + num(h)})</span>`;
           }).join("<br>"), e.clientX, e.clientY);
       };
       hit.addEventListener("pointermove", move);
