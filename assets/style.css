@@ -495,3 +495,4 @@ table.wrap-head { min-width: 0; }
 @media (max-width: 36rem) { .maps.two { grid-template-columns: minmax(0, 1fr); max-width: 22rem; margin-inline: auto; } }
 .earlier p + p { margin-top: .7rem; }
 .capture .cg-lab, .capture .cg-corner { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.doc .callout + section { margin-top: 2.5rem; }

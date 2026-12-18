@@ -36,14 +36,14 @@
   <div class="hero"><div class="wrap">
     <div>
       <h1>Is surprise a better curiosity than counting visits?</h1>
-      <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps</p>
+      <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps · <a href="#correction">corrected in 0.4.1</a></p>
       <p class="lede">Until now the agent was curious about places it had rarely visited. In 0.4 it also learns
       what usually happens after each move, and it is curious about whatever it did not expect.</p>
       <p class="summary"><strong>In short.</strong> Not here. Without noise, curiosity as surprise
       <strong>explored no clearly better</strong> than curiosity as visits, or than no curiosity at all. With one
       <strong>slippery cell T</strong>, where every move goes in a random direction, strong surprise got
       <strong>captured</strong>: with β = 2 almost a third of all moves started from T, and the episodes that
-      reached the exit fell from 95% to 55%. It did not fade with time. Curiosity as visits was never captured.</p>
+      reached the exit fell from 95% to 50%. It did not fade with time. Curiosity as visits was never captured.</p>
     </div>
     <figure class="hero-map" data-map="Map 15 with its slippery cell T">
       <script type="text/plain">
@@ -70,8 +70,8 @@
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">29.6% <span class="vs">vs 0.6%</span></div><div class="lab">of all moves made from T: surprise vs visits, both β 2</div></div>
-      <div><div class="num">95% <span class="vs">→ 55%</span></div><div class="lab">episodes reaching the exit with surprise β 2, without T and with it</div></div>
+      <div><div class="num">31.6% <span class="vs">vs 0.7%</span></div><div class="lab">of all moves made from T: surprise vs visits, both β 2</div></div>
+      <div><div class="num">94.5% <span class="vs">→ 50.3%</span></div><div class="lab">episodes reaching the exit with surprise β 2, without T and with it</div></div>
       <div><div class="num">0 <span class="vs">of 1,000</span></div><div class="lab">runs with curiosity as visits captured by T, at any β</div></div>
       <div><div class="num">2</div><div class="lab">median episode at which even an agent with no curiosity finds the big prize</div></div>
     </div>
@@ -109,6 +109,27 @@
         <li><a href="#next">What comes next</a></li>
       </ol>
   </details>
+
+  <aside class="callout" id="correction">
+  <p><strong>Correction, 18 December 2026 (version 0.4.1).</strong> On two of the 20 maps of the first run, 18 and 19,
+  the exit F closed the only passage to the rest of the map. Reaching F ends the episode, so the big prize could never
+  be found there, and on map 19 not even T could be reached. The map generator counted F as a cell you can walk
+  through. It is fixed, the experiment was run again, and every number on this page is now the corrected one. The other
+  18 maps and their runs are identical.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th></th><th class="num">Published</th><th class="num">Corrected</th></tr></thead>
+    <tbody>
+      <tr><td>Runs that find G, no curiosity, without T</td><td class="num">87%</td><td class="num">97%</td></tr>
+      <tr><td>First G, mean episode, no curiosity</td><td class="num">48.6</td><td class="num">18.7</td></tr>
+      <tr><td>First G, visits β&nbsp;1 minus no curiosity</td><td class="num">−13.1</td><td class="num">−13.1</td></tr>
+      <tr><td>Episodes at F, surprise β&nbsp;1, without → with T</td><td class="num">97.2% → 85.5%</td><td class="num">96.6% → 80.6%</td></tr>
+      <tr><td>Episodes at F, surprise β&nbsp;2, without → with T</td><td class="num">95.3% → 55.3%</td><td class="num">94.5% → 50.3%</td></tr>
+    </tbody>
+  </table></div>
+  <p>The answers to both questions do not change. The big prize is even easier to find than it looked, because each run
+  on the two faulty maps counted as 300; the differences between curiosities hardly move. The capture is a little
+  stronger, since on map 19 T can now be reached.</p>
+  </aside>
 
   <section id="question">
   <h2>The question</h2>
@@ -240,18 +261,18 @@
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Curiosity</th><th class="num">First G, median episode</th><th class="num">First G, mean episode</th><th class="num">Map covered in the first 10 episodes</th></tr></thead>
     <tbody>
-      <tr><td>none</td><td class="num">2</td><td class="num">48.6</td><td class="num">43.5%</td></tr>
-      <tr><td>visits, β&nbsp;1</td><td class="num">2</td><td class="num">35.5</td><td class="num">45.1%</td></tr>
-      <tr><td>surprise, β&nbsp;0.1</td><td class="num">2</td><td class="num">44.2</td><td class="num">44.6%</td></tr>
-      <tr><td>surprise, β&nbsp;1</td><td class="num">5</td><td class="num">58.5</td><td class="num">29.2%</td></tr>
-      <tr><td>surprise, β&nbsp;2</td><td class="num">7</td><td class="num">58.9</td><td class="num">24.8%</td></tr>
-      <tr><td>scaled surprise, β&nbsp;2</td><td class="num">3</td><td class="num">37.5</td><td class="num">41.1%</td></tr>
+      <tr><td>none</td><td class="num">2</td><td class="num">18.7</td><td class="num">51.2%</td></tr>
+      <tr><td>visits, β&nbsp;1</td><td class="num">2</td><td class="num">5.6</td><td class="num">52.8%</td></tr>
+      <tr><td>surprise, β&nbsp;0.1</td><td class="num">2</td><td class="num">14.3</td><td class="num">52.1%</td></tr>
+      <tr><td>surprise, β&nbsp;1</td><td class="num">4</td><td class="num">28.8</td><td class="num">33.4%</td></tr>
+      <tr><td>surprise, β&nbsp;2</td><td class="num">6</td><td class="num">29.3</td><td class="num">27.7%</td></tr>
+      <tr><td>scaled surprise, β&nbsp;2</td><td class="num">2</td><td class="num">7.6</td><td class="num">47.8%</td></tr>
     </tbody>
   </table></div>
-  <p class="small">A run that never finds G counts as 300, which weighs heavily on the means: on two maps G cannot be reached at all (see the <a href="#limits">known limits</a>). Every condition is in the full table at the end of result 3.</p>
+  <p class="small">A run that never finds G counts as 300, so the means are pulled up by the few runs that never find it. Every condition is in the full table at the end of result 3.</p>
   <ul>
     <li><strong>Visits with a small β help a little.</strong> With β = 1 the big prize comes 13 episodes earlier on
-    average (95% interval −30.7 to −0.1), but the interval almost touches zero and the median stays at 2.</li>
+    average (95% interval −30.6 to −0.1), but the interval almost touches zero and the median stays at 2.</li>
     <li><strong>Surprise is not clearly better at anything.</strong> Its best case, β = 0.1, finds G 4.5 episodes
     earlier (−10.7 to −0.3). From β = 0.5 on it covers less of the map early on than no curiosity, and from β = 2 on
     it finds G later.</li>
@@ -268,11 +289,11 @@
     maps. Hover or tap a chart for details.</div>
   </figure>
   <ul>
-    <li><strong>Strong surprise is captured.</strong> With β = 2, 29.6% of all moves start from T, one cell of more
-    than a hundred. The episodes that reach the exit fall by 40 points (95% interval −58 to −22). With β = 1 the cost is
-    12 points (−24 to −0.4).</li>
+    <li><strong>Strong surprise is captured.</strong> With β = 2, 31.6% of all moves start from T, one cell of more
+    than a hundred. The episodes that reach the exit fall by 44 points (95% interval −62 to −26). With β = 1 the cost is
+    16 points (−31 to −4).</li>
     <li><strong>It does not fade.</strong> In the last 50 episodes the share of moves from T is as high as in the whole
-    training: 31.4% with β = 2. A correct model of T is still surprised by it, every time.</li>
+    training: 33.7% with β = 2. A correct model of T is still surprised by it, every time.</li>
     <li><strong>Visits are never captured</strong>, not even with β = 5: under 1% of the moves, falling over time, and T
     changes nothing important.</li>
     <li><strong>Scaling hides the problem, it does not remove it.</strong> Scaled surprise looks safe up to β = 2.
@@ -289,10 +310,10 @@
     <div class="chart-sub">Stronger colour is more runs captured; empty is none. The underlined maps are the two shown above.</div>
   </figure>
   <ul>
-    <li><strong>Different maps, different stories.</strong> With β = 1, surprise is captured in 48 runs of 200, on 8 maps; with
-    β = 5, in 147 runs, on 18 maps. Map 6 never captures it; nor does map 19, but there T cannot be reached (see the known limits). Even a weak surprise is not always safe: with β = 0.5 it is captured on one map, 13, in 9 runs of 10.</li>
-    <li><strong>A pattern, not a test.</strong> On 5 of the 7 maps where T is nearer the start than the exit,
-    surprise with β = 1 was captured in at least 4 runs of 10. On the other 13 maps, in at most 2. This was seen
+    <li><strong>Different maps, different stories.</strong> With β = 1, surprise is captured in 59 runs of 200, on 10 maps; with
+    β = 5, in 157 runs, on 19 maps. Map 6 never captures it. Even a weak surprise is not always safe: with β = 0.5 it is captured in 13 runs, on 2 maps (13 and 18), at almost no cost in episodes reaching the exit.</li>
+    <li><strong>A pattern, not a test.</strong> On 6 of the 9 maps where T is nearer the start than the exit,
+    surprise with β = 1 was captured in at least 4 runs of 10. On the other 11 maps, in at most 2. This was seen
     after the fact on 20 maps, and was not planned as a test.</li>
   </ul>
   <details>
@@ -339,12 +360,6 @@
     <li><strong>16 conditions and many measures:</strong> an interval that barely excludes zero may be chance.</li>
     <li><strong>The final episode is one episode per run</strong>, and it also meets the randomness of T: a rough
     measure where the policy is noisy.</li>
-    <li><strong>Two of the 20 maps are flawed.</strong> On maps 18 and 19 the exit F closes the only passage to the rest
-    of the map, and reaching F ends the episode, so the big prize can never be found there (on map 19 not even T). The
-    generator's check counted F as a cell you can walk through. Those runs count as 300 in the mean episode of the first G,
-    which makes the means much larger: without the two maps, no curiosity finds G at 20.7 on average and visits with
-    β = 1 at 6.1. The medians, and every finding about T, hold either way (surprise with β = 2: 29.4% of the moves from T,
-    episodes at F from 95% to 56%).</li>
     <li><strong>The model is used only for curiosity.</strong> Using it to plan is the next version.</li>
   </ul>
   </section>

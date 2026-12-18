@@ -6,7 +6,7 @@
 <title>Experiment 0.3 · Does Aura generalise to new maps? · Aura</title>
 <meta name="description" content="An agent that sees only the 3×3 square around it, trained on 50 random mazes and tested on 20 it has never seen. Setup, results over 200 runs per agent, a control, an honest reading and known limits.">
 <meta property="og:title" content="Aura experiment 0.3: does an agent carry anything over to a maze it has never seen?">
-<meta property="og:description" content="Trained on other mazes, the agent learned a new one faster: 76 steps to the exit against 103, on all 20 new maps. On its very first look, though, it got stuck more often.">
+<meta property="og:description" content="Trained on other mazes, the agent learned a new one faster: 79 steps to the exit against 103, on 16 of the 20 new maps. On its very first look, though, it got stuck more often.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.3.html">
@@ -36,12 +36,12 @@
   <div class="hero"><div class="wrap">
     <div>
       <h1>Does Aura carry anything over to a maze it has never seen?</h1>
-      <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps · <a href="#correction">corrected 18 December 2026</a></p>
+      <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps · <a href="#correction">corrected twice on 18 December 2026</a></p>
       <p class="lede">Until now the agent memorised every cell of one maze by its number. In 0.3 it only sees the
       square around it, practises on 50 random mazes and is then dropped into 20 new ones.</p>
       <p class="summary"><strong>In short.</strong> Yes, a little, and in a precise way.
-      The trained agent <strong>learned each new maze faster</strong> than a fresh one: 76 steps to the exit
-      against 103, on <strong>all 20</strong> new maps. But on its <strong>very first look</strong>, before
+      The trained agent <strong>learned new mazes faster</strong> than a fresh one: 79 steps to the exit
+      against 103, faster on <strong>16 of the 20</strong> new maps. But on its <strong>very first look</strong>, before
       learning anything there, it got stuck more often than a fresh agent wandering at random. And an agent that
       simply memorises each cell, starting from zero, still did better over 30 episodes.</p>
     </div>
@@ -64,9 +64,9 @@
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">76 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit on a new map over 30 episodes: trained vs newborn</div></div>
-      <div><div class="num">20 <span class="vs">of 20</span></div><div class="lab">new maps where the trained agent learned faster</div></div>
-      <div><div class="num">12.5% <span class="vs">vs 45%</span></div><div class="lab">first looks that reach the exit: trained vs newborn</div></div>
+      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit on a new map over 30 episodes: trained vs newborn</div></div>
+      <div><div class="num">16 <span class="vs">of 20</span></div><div class="lab">new maps where the trained agent learned faster</div></div>
+      <div><div class="num">18.5% <span class="vs">vs 45%</span></div><div class="lab">first looks that reach the exit: trained vs newborn</div></div>
       <div><div class="num">51</div><div class="lab">steps for the memorising agent, which starts from zero on every map</div></div>
     </div>
   </div></div>
@@ -106,14 +106,32 @@
       </ol>
   </details>
   <aside class="callout" id="correction">
-  <p><strong>Correction, 18 December 2026.</strong> The runs with curiosity (β = 1) contained a mistake and
-  were run again; every number on this page is now the corrected one. The novelty bonus counted visits in
+  <p><strong>Second correction, 18 December 2026 (version 0.4.1).</strong> On 3 of the 50 practice maps (numbers 3,
+  36 and 50) the exit F closed the only way to a prize. Reaching F ends the episode, so that prize could never be
+  taken there. The map generator counted F as a cell you can walk through; it is fixed, and the experiment was run
+  again. The 20 test maps were already right, so the newborn agent and the table are unchanged; the trained and the
+  bias-only agents, which practise on those maps, change. Every number on this page is now the new one.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Mean steps to the exit over 30 episodes</th><th class="num">Before</th><th class="num">Now</th></tr></thead>
+    <tbody>
+      <tr><td>trained, no curiosity</td><td class="num">75.8</td><td class="num">78.7</td></tr>
+      <tr><td>bias only, no curiosity</td><td class="num">101.9</td><td class="num">99.5</td></tr>
+      <tr><td>trained, with curiosity</td><td class="num">72.3</td><td class="num">69.6</td></tr>
+      <tr><td>bias only, with curiosity</td><td class="num">86.9</td><td class="num">86.1</td></tr>
+    </tbody>
+  </table></div>
+  <p>The answers to the questions do not change, but the trained agent is now faster than the newborn on 16 of the
+  20 maps, not on all 20, and its first look reaches the exit in 18.5% of the runs instead of 12.5%. One result
+  moved a lot: curiosity for the trained agent over 30 episodes went from within the noise to a clear gain of 9 steps.
+  A result that moves this much when 3 practice maps change should be read with caution.</p>
+  <p><strong>First correction, 18 December 2026.</strong> The runs with curiosity (β = 1) contained a mistake and
+  were run again. The novelty bonus counted visits in
   every episode, including the first look and the final episode, where the agent does not learn. So the first
   look used up part of the curiosity meant for the learning episodes that follow it. Visits now count only
-  while the agent learns. The runs without curiosity are unchanged, and so are results 1 to 3.</p>
-  <p>What changed, in mean steps to the exit over 30 episodes with curiosity:</p>
+  while the agent learns. The runs without curiosity were unchanged. What that correction changed, in mean steps
+  to the exit over 30 episodes with curiosity:</p>
   <div class="table-scroll"><table>
-    <thead><tr><th>Agent</th><th class="num">Published</th><th class="num">Corrected</th></tr></thead>
+    <thead><tr><th>Agent</th><th class="num">Published</th><th class="num">First correction</th></tr></thead>
     <tbody>
       <tr><td>trained</td><td class="num">69.4</td><td class="num">72.3</td></tr>
       <tr><td>newborn</td><td class="num">86.3</td><td class="num">85.5</td></tr>
@@ -121,9 +139,7 @@
       <tr><td>table</td><td class="num">52.7</td><td class="num">54.8</td></tr>
     </tbody>
   </table></div>
-  <p>One conclusion got weaker. For the trained agent, curiosity still helps over the first 10 episodes, but over
-  all 30 its advantage shrinks from 6.5 to 3.6 steps and is now within the noise. For the table, curiosity no
-  longer helps at the start and costs about 3 steps over 30 episodes.</p>
+  <p>For the table, curiosity no longer helped at the start and cost about 3 steps over 30 episodes; that still holds.</p>
   </aside>
 
   <section id="question">
@@ -276,16 +292,16 @@
   </figure>
   <ul>
     <li><strong>The trained agent learns the new map faster.</strong> Over the first 10 episodes it needs
-    89 steps on average against 116 for the newborn, and it is better on 17 maps of 20. Over all 30
-    episodes: <strong>76 against 103</strong>, better on <strong>20 maps of 20</strong>.</li>
-    <li><strong>At episode 1 there is no difference</strong> (117 against 114): the advantage appears only once it
+    95 steps on average against 116 for the newborn, and it is better on 15 maps of 20. Over all 30
+    episodes: <strong>79 against 103</strong>, better on <strong>16 maps of 20</strong>.</li>
+    <li><strong>At episode 1 there is no difference</strong> (123 against 114): the advantage appears only once it
     starts learning on the new map.</li>
-    <li><strong>The table catches up and then wins.</strong> It matches the trained agent over the first 10 episodes
-    (89) and is far ahead by the end (51 over 30 episodes, about 20 steps per episode at the end). It can remember
+    <li><strong>The table catches up and then wins.</strong> It is close to the trained agent over the first 10 episodes
+    (89 against 95, within the noise) and is far ahead by the end (51 over 30 episodes, about 20 steps per episode at the end). It can remember
     each cell; the clue-based agent cannot tell apart two places that look the same.</li>
   </ul>
   <p class="small">More practice did not help: training on 50 maps for 30 episodes each, or on 200 maps for 10 episodes,
-  gave 82 steps over 30 episodes instead of 76. The limit is what the agent can see, not how much it practised.</p>
+  gave 90 and 82 steps over 30 episodes instead of 79. The limit is what the agent can see, not how much it practised.</p>
   </section>
 
   <section id="first-look">
@@ -297,7 +313,7 @@
     </figure>
     <div>
       <p>Dropped into a new map and not allowed to learn, the trained agent reaches the exit in only
-      <strong>12.5%</strong> of the runs. The newborn does it in <strong>45%</strong>.</p>
+      <strong>18.5%</strong> of the runs. The newborn does it in <strong>45%</strong>.</p>
       <p>The reason is the 3×3 view. Without random moves the agent always does the same thing when it sees
       the same thing, and in a maze many different places look identical. If two such places lead into each other,
       it walks in a loop until the 200 moves run out. The newborn has all its weights at zero, so every move ties
@@ -322,10 +338,10 @@
     <div class="chart-sub">Dot: mean difference (first agent minus second). Bar: 95% interval over the 20 maps. Left of zero: the first agent needs fewer steps.</div>
     <div class="forest-key" aria-hidden="true"><span><i class="better" style="background:var(--c-trained)"></i>clearly fewer steps</span><span><i style="background:var(--c-newborn)"></i>within the noise</span><span><i style="background:var(--c-tabular)"></i>clearly more steps</span></div>
   </figure>
-  <p>It does not. Bias-only does as well as the newborn (102 against 103 steps over 30 episodes, within the
-  noise) and clearly worse than the trained agent, which is better on 19 maps of 20. So the trained agent
-  really did learn something from what it sees. On its first look bias-only never reaches the exit at all: with
-  no other clue it picks the same move everywhere and walks into a wall.</p>
+  <p>It does not. Bias-only does as well as the newborn (100 against 103 steps over 30 episodes, within the
+  noise) and clearly worse than the trained agent, which is better on 18 maps of 20. So the trained agent
+  really did learn something from what it sees. On its first look bias-only almost never reaches the exit (3.5% of
+  the runs): with no other clue it picks the same move almost everywhere and walks into a wall.</p>
   </section>
 
   <section id="curiosity">
@@ -335,8 +351,10 @@
     <li><strong>Curiosity helps the newborn clearly.</strong> With curiosity it needs 97 steps over the first 10
     episodes against 116 without, and 85 against 103 over all 30. It also tends to find the big prize sooner
     (on average in episode 4.8 against 6.9), though that interval barely includes zero.</li>
-    <li><strong>For the trained agent it helps early, then fades.</strong> 79 against 89 steps over the first 10
-    episodes; over all 30, 72 against 76, a gap within the noise.</li>
+    <li><strong>For the trained agent it helps, but the result is fragile.</strong> 81 against 95 steps over the first
+    10 episodes; over all 30, 70 against 79. Before 3 practice maps were replaced (see the correction) the gap over 30
+    episodes was within the noise. With curiosity the trained agent also finds the big prize later than the newborn
+    (episode 9.1 against 4.8).</li>
     <li><strong>For the table it does not pay.</strong> No clear gain at the beginning (88 against 89), and about
     3 steps slower over 30 episodes (55 against 51).</li>
   </ul>
@@ -354,7 +372,7 @@
   <h2>An honest reading</h2>
   <div class="cols-2">
     <div class="tile"><p><strong>Something carries over, but not a map.</strong> The trained agent
-    brings general habits to a new maze, and they make it learn that maze faster, on every one of the 20 maps.
+    brings general habits to a new maze, and they make it learn that maze faster, on 16 of the 20 maps.
     The bias-only check shows the habits come from what it sees, not from a simple shift in its baseline.</p></div>
     <div class="tile"><p><strong>Habits are not enough on their own.</strong> Used blindly, with no
     random moves, those habits trap it in loops. What it brings helps it <em>learn</em>; it does not yet
@@ -362,9 +380,9 @@
     <div class="tile"><p><strong>Seeing little has a price.</strong> The memorising agent, which
     knows nothing in advance, ends far ahead after 30 episodes. A 3×3 view cannot tell apart places that look the
     same, and no amount of practice fixed that. Seeing more, or remembering where it has been, is a problem for the next versions.</p></div>
-    <div class="tile"><p><strong>Curiosity pays off when the agent knows little.</strong> It clearly helps the
-    newborn clue-based agent. For the trained agent it helps only in the first episodes, and for the table, which
-    already explores well by itself, it costs a few steps.</p></div>
+    <div class="tile"><p><strong>Curiosity pays off most when the agent knows little.</strong> It clearly helps the
+    newborn clue-based agent. For the trained agent it helps too, but that result changed when 3 practice maps were
+    replaced, so it is not solid. For the table, which already explores well by itself, it costs a few steps.</p></div>
   </div>
   </section>
 
@@ -377,6 +395,8 @@
     look and for the gap with the table.</li>
     <li><strong>We don't yet know which habits it learned.</strong> The bias-only check says the clues matter, not which
     ones; that would need reading the weights one by one.</li>
+    <li><strong>The result depends on the practice maps.</strong> Replacing 3 of the 50 moved the trained agent's
+    averages by about 3 steps.</li>
     <li><strong>One kind of map.</strong> One size (10 × 10), one wall density, one curiosity strength, one learning
     rate per agent, 20 test maps.</li>
     <li><strong>The small prizes taken are not part of what the agent knows</strong>, for any of the agents, as in 0.2.</li>
