@@ -520,3 +520,4 @@ table.wrap-head { min-width: 0; }
 .formula.prose { white-space: normal; }
 pre.rules { margin: 1rem 0; padding: .9rem 1.1rem; background: var(--surface); border-radius: 8px; overflow-x: auto; line-height: 1.5; }
 pre.rules code { background: none; padding: 0; font-size: .85rem; }
+@media (max-width: 40rem) { pre.rules { white-space: pre-wrap; } }

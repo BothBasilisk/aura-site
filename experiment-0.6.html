@@ -71,7 +71,7 @@
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div></div>
-      <div><div class="num">1.75 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div></div>
+      <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div></div>
       <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div></div>
       <div><div class="num">−700</div><div class="lab">the same when the dreams grow with what the rules can imagine; looked at afterwards, with more dreams</div></div>
     </div>
@@ -171,7 +171,7 @@
   <section id="part1">
   <h2>Result 1 · The rule holds on maps never seen</h2>
   <p>An agent learns on 15 × 15 mazes with six slippery cells while a scientist watches. From time to time the
-  scientist's rules predict where 20,000 steps on 20 other maps will end, maps nobody has seen. Ten runs train on one map
+  scientist's rules predict where 40,000 steps on 20 other maps will end (2,000 on each), maps nobody has seen. Ten runs train on one map
   each; ten more train on ten maps one after the other. The measure is the log-loss, −ln <var>P</var>(where it really
   ended): lower is better.</p>
   <figure class="chart" id="chart-prediction">
@@ -181,7 +181,7 @@
   <div class="table-scroll"><table>
     <thead><tr><th>Log-loss after 20,000 steps</th><th class="num">on T, 1 map</th><th class="num">on T, 10 maps</th><th class="num">off T</th></tr></thead>
     <tbody>
-      <tr><td>Decision tree</td><td class="num">1.75</td><td class="num">1.53</td><td class="num">0.005</td></tr>
+      <tr><td>Decision tree</td><td class="num">1.74</td><td class="num">1.53</td><td class="num">0.005</td></tr>
       <tr><td><strong>Symbolic scientist</strong></td><td class="num"><strong>1.235</strong></td><td class="num"><strong>1.232</strong></td><td class="num">0.000</td></tr>
       <tr><td>Knows nothing (1/5 each)</td><td class="num">1.61</td><td class="num">1.61</td><td class="num">1.61</td></tr>
       <tr><td>The true rule</td><td class="num">1.226</td><td class="num">1.226</td><td class="num">0</td></tr>
@@ -190,7 +190,7 @@
   <ul>
     <li><strong>Off T both scientists know the world</strong> after about 1,000 steps.</li>
     <li><strong>On T the symbolic scientist finds the rule</strong>, already after one map, and it holds on maps it has
-    never seen. This is what it writes at the end of a run:</li>
+    never seen. This is what it writes at the end of a run on ten maps:</li>
   </ul>
   <pre class="rules"><code>What is attempted:
   IF here: empty THEN the move chosen 100%
@@ -233,7 +233,7 @@ What follows an attempt toward z:
         </tbody>
       </table></div>
       <p class="small">Also with a 3 × 3 mental map, reported in the data. All with the same budget of dreams as 0.5:
-      after each real step at most 1% of the moves really made.</p>
+      after each real step about 1% of the moves really made.</p>
     </div>
   </div>
   <p>60 new mazes, 20 of 10 × 10, 15 × 15 and 20 × 20 (seeds 40001 to 40020 for each size), each with six slippery cells;
@@ -310,8 +310,8 @@ What follows an attempt toward z:
     <tbody>
       <tr><td>counts</td><td class="num">2,200</td><td class="num"></td></tr>
       <tr><td>rules found, as in the main runs</td><td class="num">2,900</td><td class="num">+700 (+200 to +1,200)</td></tr>
-      <tr><td>rules found, prior worth 1 or 20 tries instead of 5</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
-      <tr><td>rules only where a move was never tried</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
+      <tr><td>rules found or carried, prior worth 1 or 20 tries instead of 5</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
+      <tr><td>rules found or carried, only where a move was never tried</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
       <tr><td>the true rule, same budget</td><td class="num">2,800</td><td class="num">+600 (+200 to +1,400)</td></tr>
       <tr><td><strong>rules found, budget on what they can imagine</strong></td><td class="num">1,500</td><td class="num"><strong>−700</strong> (−900 to −300)</td></tr>
       <tr><td><strong>rules carried, the same</strong></td><td class="num">1,400</td><td class="num"><strong>−800</strong> (−1,100 to −500)</td></tr>
