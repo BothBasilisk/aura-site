@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.6 · Can Aura discover a rule, write it down and use it? · Aura</title>
+<meta name="description" content="A hidden rule on the slippery cells: Aura watches its own steps, writes the rule in words, checks it on 20 maps never seen, and dreams with it on 60 new mazes. Setup, results, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.6: can an agent discover a rule, write it down and use it?">
+<meta property="og:description" content="It found the hidden rule of the slippery cell and wrote it in words; on maps never seen it predicts as well as the true rule. Dreaming with it did not save experience at the same budget.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.6.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.6.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.6.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Can Aura discover a rule, write it down and use it?</h1>
+      <p class="meta">Experiment 0.6 · run on 19 December 2026 · rules checked on 20 maps never seen · 7,200 runs on 60 new maps, rules fixed before the data</p>
+      <p class="lede">The slippery cell T has a rule nobody tells the agent: on T the move chosen does not count. In 0.6 a
+      <em>scientist</em> watches the agent's steps and writes the rules of its world in words that can be read and checked.</p>
+      <p class="summary"><strong>In short.</strong> <strong>It found the rule</strong> and wrote it down: on 20 maps never
+      seen, its rules predict the slippery cells as well as the true rule. A decision tree, the usual tool, did not.
+      Then the agent <strong>dreamed with the rules</strong> to learn new mazes, and here the answer is no: with the same
+      budget of dreams they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
+      what the rules can imagine, they do.</p>
+    </div>
+    <figure class="hero-map" data-map="Map 40001, 15 by 15, with six slippery cells T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . # # . # . . . . T . #
+# # T . . . . . . # . . . . #
+# . . # . . # . T . . . . . #
+# . # . . . T . . . . . . . #
+# . # . . . . . . . g . . . #
+# # # . . . . # . # . . # . #
+# # . G . F . . # . . . T . #
+# # # . . # # . # # # # . # #
+# . . . . . # # . # . # . . #
+# . . . . # . . . T . # . # #
+# . . . . . S . . . # # # . #
+# . . # # . . . . . . # . . #
+# . # # # g . . . # . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 40001, one of the twenty 15 × 15 mazes of part 2, with its six slippery cells T. Every maze in
+      0.6 has six, so that their rule matters.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div></div>
+      <div><div class="num">1.75 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div></div>
+      <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div></div>
+      <div><div class="num">−700</div><div class="lab">the same when the dreams grow with what the rules can imagine; looked at afterwards, with more dreams</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#rule">The hidden rule</a></li>
+        <li><a href="#scientists">Two scientists</a></li>
+        <li><a href="#part1">Result 1 · The rule on new maps</a></li>
+        <li><a href="#dreams">Dreaming with the rules</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#part2">Result 2 · No experience saved</a></li>
+        <li><a href="#t">Result 3 · The slippery cells</a></li>
+        <li><a href="#exploratory">Looked at afterwards</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#rule">The hidden rule</a></li>
+        <li><a href="#scientists">Two scientists</a></li>
+        <li><a href="#part1">Result 1 · The rule on new maps</a></li>
+        <li><a href="#dreams">Dreaming with the rules</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#part2">Result 2 · No experience saved</a></li>
+        <li><a href="#t">Result 3 · The slippery cells</a></li>
+        <li><a href="#exploratory">Looked at afterwards</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>Until 0.5 everything the agent knew about its world was numbers: values, counts, probabilities for each place it
+  had been. Useful, but they cannot be read, and they say nothing about a place never visited. In 0.6 the agent tries to
+  <strong>discover a rule</strong>: something short, written in words, that holds everywhere. Two questions:</p>
+  <ol>
+    <li><strong>Are the rules right</strong>, also on maps the agent has never seen?</li>
+    <li><strong>Are they useful?</strong> If the planner of 0.5 dreams with them, does the agent need less real
+    experience than when it dreams with what it counted? And does it help to bring the rules from other maps?</li>
+  </ol>
+  </section>
+
+  <section id="rule">
+  <h2>The hidden rule</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>The slippery cell T has been in Aura's worlds since 0.4. Since 0.6 the agent sees it as a cell of its own, but
+      nobody tells it what T does:</p>
+      <p class="formula prose">on T the move chosen does not count: the agent goes up, down, left or right, 1/4 each; a wall in
+      that direction keeps it where it is.</p>
+      <p>Everywhere else the move chosen is the move made, and a wall stops it. What the agent can see is its own steps:
+      the cell it stands on, the four cells next to it, the move it chose and where it ended up.</p>
+    </div>
+    <div>
+      <p class="muted">The rule is simple to say but not simple to find from the outside. From T, choosing "up" may end
+      with the agent still on T, and the reason is not "up was blocked": maybe it slid left into a wall. The scientist
+      never sees the direction it really tried, only where it arrived.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="scientists">
+  <h2>Two scientists</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>A decision tree</h3>
+      <p>The usual tool for writing rules from examples. It asks one question at a time about what the agent sees ("is
+      the cell to the north a wall?", "which move was chosen?") and at the end of each branch it says where the agent
+      will go. It is grown the way C4.5 does and pruned the way CART does, so that it keeps only the questions that are
+      worth it.</p>
+      <p class="muted">Its questions are about fixed directions: north, south, east, west.</p>
+    </div>
+    <div>
+      <h3>A symbolic scientist</h3>
+      <p>It writes rules with a hidden cause: the direction the agent <em>attempted</em>, <var>z</var>, which may not be
+      the move chosen. Two lists of rules, one for what is attempted and one for what follows an attempt:</p>
+      <p class="formula"><var>P</var>(<var>e</var> | <var>s</var>, <var>a</var>) = Σ<sub><var>z</var></sub> <var>P</var>(<var>z</var> | <var>s</var>, <var>a</var>) · <var>P</var>(<var>e</var> | <var>z</var>, <var>s</var>)</p>
+      <p class="muted"><var>s</var> is what it sees, <var>a</var> the move chosen, <var>e</var> where it ends. Its words are about directions relative to the attempt: "toward <var>z</var> there is a wall".
+      Since <var>z</var> is never seen, it is guessed with a standard method, EM. The rules are picked one condition at
+      a time and kept only if they make the description of the steps shorter (minimum description length).</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="part1">
+  <h2>Result 1 · The rule holds on maps never seen</h2>
+  <p>An agent learns on 15 × 15 mazes with six slippery cells while a scientist watches. From time to time the
+  scientist's rules predict where 20,000 steps on 20 other maps will end, maps nobody has seen. Ten runs train on one map
+  each; ten more train on ten maps one after the other. The measure is the log-loss, −ln <var>P</var>(where it really
+  ended): lower is better.</p>
+  <figure class="chart" id="chart-prediction">
+    <div class="chart-title">How wrong the predictions on the slippery cells are, on maps never seen</div>
+    <div class="chart-sub">Log-loss on T, median of ten runs, by steps of training. Hover or tap a chart for details.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Log-loss after 20,000 steps</th><th class="num">on T, 1 map</th><th class="num">on T, 10 maps</th><th class="num">off T</th></tr></thead>
+    <tbody>
+      <tr><td>Decision tree</td><td class="num">1.75</td><td class="num">1.53</td><td class="num">0.005</td></tr>
+      <tr><td><strong>Symbolic scientist</strong></td><td class="num"><strong>1.235</strong></td><td class="num"><strong>1.232</strong></td><td class="num">0.000</td></tr>
+      <tr><td>Knows nothing (1/5 each)</td><td class="num">1.61</td><td class="num">1.61</td><td class="num">1.61</td></tr>
+      <tr><td>The true rule</td><td class="num">1.226</td><td class="num">1.226</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Off T both scientists know the world</strong> after about 1,000 steps.</li>
+    <li><strong>On T the symbolic scientist finds the rule</strong>, already after one map, and it holds on maps it has
+    never seen. This is what it writes at the end of a run:</li>
+  </ul>
+  <pre class="rules"><code>What is attempted:
+  IF here: empty THEN the move chosen 100%
+  OTHERWISE the move chosen 26%, its opposite 25%, right of it 25%, left of it 24%
+What follows an attempt toward z:
+  IF toward z: wall THEN stay 100%
+  IF here: T THEN move 98%, stay 2%
+  OTHERWISE move 100%</code></pre>
+  <ul>
+    <li><strong>The decision tree does not.</strong> With questions about north and east it has to split the rule by move
+    and by walls, into many small pieces, and it learns the walls of the map it trained on. After one map it predicts T
+    worse than someone who knows nothing; ten maps help, but not enough.</li>
+  </ul>
+  <p class="small">The rules of part 1 were not fixed before the data: this part was run during development, and two
+  choices were changed on the way. A capped version of the log-loss was dropped because it is not a proper score (a
+  scientist that ignored T could "win" it), and the symbolic scientist got five alternate rounds between its two lists
+  of rules: without them it stayed at 1.49 on T.</p>
+  </section>
+
+  <section id="dreams">
+  <h2>Dreaming with the rules</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>In 0.5 the agent learned also from imagined steps, but it could only imagine moves it had already made, from
+      places it had been. With rules it can imagine a move it never made, from a cell it has only <strong>seen</strong>.
+      Its picture of the maze, the <em>mental map</em>, holds the cells it stood on and the four next to each.</p>
+      <p>Where it has been, the rules and the counts are mixed: the rules count as five imagined tries, then the real
+      ones take over.</p>
+    </div>
+    <div>
+      <p>The agent of 0.5, with the three curiosities of 0.5 (none, visits and surprise, β = 1), dreams in one of these ways:</p>
+      <div class="table-scroll"><table class="wrap-head">
+        <thead><tr><th>Dreams</th><th>With what</th></tr></thead>
+        <tbody>
+          <tr><td>none</td><td>no dreams: the baseline of 0.5</td></tr>
+          <tr><td>counts</td><td>what it counted, as in 0.5</td></tr>
+          <tr><td><strong>rules found</strong></td><td>the rules its scientist finds on this map</td></tr>
+          <tr><td><strong>rules carried</strong></td><td>the same, but the scientist starts with the steps of ten other maps</td></tr>
+          <tr><td>whole map</td><td>the rules on the whole maze, known from the start: an upper bound, not a real agent</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Also with a 3 × 3 mental map, reported in the data. All with the same budget of dreams as 0.5:
+      after each real step at most 1% of the moves really made.</p>
+    </div>
+  </div>
+  <p>60 new mazes, 20 of 10 × 10, 15 × 15 and 20 × 20 (seeds 40001 to 40020 for each size), each with six slippery cells;
+  5 agent seeds; <strong>7,200 independent runs</strong> of exactly 20,000 real steps.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Rules fixed before the data</h2>
+  <p>The rules of part 2 were written and saved in the project before it was run, and not changed after. The measures
+  are those of 0.5.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>When is a run good?</strong> Every 100 real steps the agent plays one episode without
+    exploring and without learning, on a separate copy of the map. A run becomes good when this check reaches the best
+    reward seen on that map, for 3 checks in a row.</p></div>
+    <div class="tile"><p><strong>Runs that never get there</strong> are not given a made-up value: the result is a
+    survival curve, the share of runs already good after <var>x</var> real steps, and from it the real steps at which
+    half of the runs are good.</p></div>
+    <div class="tile"><p><strong>Two main comparisons</strong>, every curiosity and size together: rules found against
+    counts, and rules carried against counts. "Less experience" only if the 95% interval of the difference is entirely
+    below zero. The interval resamples the 60 maps.</p></div>
+    <div class="tile"><p><strong>A fallback, decided in advance.</strong> If fewer than 70% of the runs reached the exact
+    best reward, the target would allow a gap of a tenth of the shortest road. Only 59.6% reached it, so <strong>the
+    looser target is the main one</strong>.</p></div>
+  </div>
+  </section>
+
+  <section id="part2">
+  <h2>Result 2 · Dreaming with the rules saved no experience</h2>
+  <figure class="chart" id="chart-dreams">
+    <div class="chart-title">How many runs have become good, real step by real step</div>
+    <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; all curiosities. The
+    dotted line marks half of the runs.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Dreams</th><th class="num">Good within 20,000 steps</th><th class="num">Real steps at 50%</th><th class="num">Against counts (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>none</td><td class="num">53.6%</td><td class="num">17,100</td><td class="num">+13,500 (+8,500 to never)</td></tr>
+      <tr><td>counts</td><td class="num">61.8%</td><td class="num">3,600</td><td class="num"></td></tr>
+      <tr><td><strong>rules found</strong></td><td class="num">61.0%</td><td class="num">4,600</td><td class="num"><strong>+1,000</strong> (−400 to +2,200)</td></tr>
+      <tr><td><strong>rules carried</strong></td><td class="num">62.4%</td><td class="num">4,700</td><td class="num"><strong>+1,100</strong> (−800 to +2,000)</td></tr>
+      <tr><td>whole map (upper bound)</td><td class="num">61.2%</td><td class="num">5,300</td><td class="num">+1,700 (+100 to +2,700)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Neither main comparison is clear.</strong> Both intervals include zero, and the point estimate is about
+    1,000 real steps <em>slower</em> than the counts.</li>
+    <li><strong>Carrying the rules from other maps does not help:</strong> found and carried are almost equal.</li>
+    <li><strong>The upper bound, which knows the whole maze, is the slowest</strong>, and its interval is above zero.</li>
+    <li><strong>Every way of dreaming is still far better than not dreaming</strong>, as in 0.5.</li>
+    <li>By size: on 10 × 10 everyone who dreams is good at about 1,000 steps; on 15 × 15 nobody reaches half within
+    20,000 steps; on 20 × 20 the counts reach it at 3,400 and the rules at 4,900 to 5,500.</li>
+  </ul>
+  </section>
+
+  <section id="t">
+  <h2>Result 3 · The slippery cells</h2>
+  <p>Dreaming with the rules made the agent spend a little more of its real steps on T: 12.9% with the counts, 13.4% with
+  the rules found (+0.5 points, 95% interval +0.2 to +0.7). With curiosity as surprise, which since 0.4 is drawn to the
+  slippery cells, 31.8% against 33.5% (+1.7, +1.0 to +2.5).</p>
+  </section>
+
+  <section id="exploratory">
+  <h2>Looked at afterwards</h2>
+  <p>These runs were chosen <strong>after</strong> seeing the results, to test three possible explanations. They prove
+  nothing on their own. Only without curiosity, on the same mazes and seeds (3,000 more runs). On 2 of the 20 × 20 mazes
+  they found a better reward than the main runs, which would have moved the target after the fact, so those 2 are left
+  out: 58 mazes, 290 runs per line.</p>
+  <figure class="chart" id="chart-exploration">
+    <div class="chart-title">The budget, not the rule</div>
+    <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; no curiosity, 58 mazes.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Dreams, no curiosity</th><th class="num">Real steps at 50%</th><th class="num">Against counts (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>counts</td><td class="num">2,200</td><td class="num"></td></tr>
+      <tr><td>rules found, as in the main runs</td><td class="num">2,900</td><td class="num">+700 (+200 to +1,200)</td></tr>
+      <tr><td>rules found, prior worth 1 or 20 tries instead of 5</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
+      <tr><td>rules only where a move was never tried</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
+      <tr><td>the true rule, same budget</td><td class="num">2,800</td><td class="num">+600 (+200 to +1,400)</td></tr>
+      <tr><td><strong>rules found, budget on what they can imagine</strong></td><td class="num">1,500</td><td class="num"><strong>−700</strong> (−900 to −300)</td></tr>
+      <tr><td><strong>rules carried, the same</strong></td><td class="num">1,400</td><td class="num"><strong>−800</strong> (−1,100 to −500)</td></tr>
+      <tr><td><strong>whole map, the same</strong></td><td class="num">1,300</td><td class="num"><strong>−900</strong> (−1,200 to −500)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Even the true rule is no faster</strong> at the same budget. So the rules the agent found were not the
+    problem.</li>
+    <li><strong>The budget was.</strong> It counted the moves really made, so the many cells the rules can reach competed
+    for the same few dreams. When the budget counts the moves the rules can imagine, the rules become faster than the
+    counts, and the upper bound, which imagines the most, becomes the fastest. On 20 × 20 the gain is about 1,000 steps.</li>
+    <li><strong>But it is not a fair race:</strong> with that budget the agent dreams more than the counts, and there is no
+    run of the counts with as many dreams. In 0.5, ten times more dreams with the counts saved only about 300 steps,
+    which suggests the rules make the extra dreams useful, but this was not tested.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The agent can discover a rule.</strong> From its own steps, without being told, it wrote
+    the rule of the slippery cell in words that a person can read and check, and the rule holds on maps it has never
+    seen.</p></div>
+    <div class="tile"><p><strong>How the rule is said matters more than how much data there is.</strong> The decision
+    tree had the same steps, and ten maps, and did not find it. The scientist that thinks in terms of "the direction I
+    tried" found it after one map.</p></div>
+    <div class="tile"><p><strong>A true rule is not automatically a useful one.</strong> On these mazes what the agent
+    counted where it had been was already enough to find the road; knowing the rule of cells far away did not shorten
+    it, at the same budget.</p></div>
+    <div class="tile"><p><strong>What it would take is a different use.</strong> The rules pay off when the agent is
+    allowed to imagine where they reach. Whether that is worth the extra thinking is an open question.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The words were given.</strong> The scientist chooses among 14 conditions on what it sees, and the idea of
+    a hidden attempted direction was built in. It found the rule within that language; it did not invent the language.</li>
+    <li><strong>One rule, one kind of cell.</strong> The slippery cell is the only hidden rule in these worlds.</li>
+    <li><strong>Part 1 was run during development</strong>, with two choices changed on the way, as said above.</li>
+    <li><strong>The looked-at-afterwards runs dream more</strong> than the counts; without a run of the counts with as
+    many dreams, the gain cannot be put on the rules alone.</li>
+    <li><strong>The target is the looser one</strong> (a gap of a tenth of the shortest road), because fewer than 70% of
+    the runs reached the exact best reward. With the exact target the picture is the same; with a gap of 2 points the
+    rules are slightly slower than the counts (+600 steps, +100 to +1,100).</li>
+    <li><strong>Only real steps are counted.</strong> A run with the rules costs about 25 times as much computing as one
+    with the counts; this was not measured as part of the result.</li>
+    <li><strong>The mental map assumes</strong> at most one big prize G per maze, and the trial runs used one maze of the
+    experiment.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.6-predictions-one-map.csv">predictions, one map</a> ·
+    <a href="data/0.6-predictions-ten-maps.csv">predictions, ten maps</a> ·
+    <a href="data/0.6-dreams-summary.csv">every comparison of the dreams with its interval</a> ·
+    <a href="data/0.6-dreams-runs.csv">every run (7,200 rows)</a> ·
+    <a href="data/0.6-exploration-summary.csv">comparisons looked at afterwards</a> ·
+    <a href="data/0.6-exploration-runs.csv">their runs (3,000 rows)</a> ·
+    <a href="data/0.6-survival.json">survival curves</a> · <a href="data/0.6-prediction.json">prediction curves</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.7 is about memory that lasts: knowledge and rules are saved between sessions, labelled with where they
+  came from, and neural networks come in only where simpler descriptions are no longer enough. It closes when a rule
+  learned yesterday speeds up today's task.</p>
+  <p><a href="experiment-0.5.html">← Experiment 0.5</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderPrediction, renderDreamSurvival } from "./assets/charts-0.6.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderPrediction(document.getElementById("chart-prediction"));
+  renderDreamSurvival(document.getElementById("chart-dreams"));
+  renderDreamSurvival(document.getElementById("chart-exploration"), { part: "exploration" });
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -51,8 +51,8 @@
         <li class="done"><a href="#v0-3"><span class="dot" aria-hidden="true"></span><span class="v">0.3</span><span class="t">Seeing</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-4"><span class="dot" aria-hidden="true"></span><span class="v">0.4</span><span class="t">A model of the world</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, in progress</span></a></li>
-        <li><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Memory that lasts</span><span class="sr-only">, planned</span></a></li>
+        <li class="done"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, released</span></a></li>
+        <li class="now"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Memory that lasts</span><span class="sr-only">, in progress</span></a></li>
         <li><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
         <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, the goal</span></a></li>
@@ -132,21 +132,24 @@
           <a class="go" href="experiment-0.5.html">Read the results of 0.5<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-6">
+      <article class="stop done" id="v0-6">
         <div>
-          <p class="st">● In progress</p>
+          <p class="st">✓ Released 19 December 2026</p>
           <h3><span class="ver">0.6</span> Discovering rules</h3>
-          <p>Worlds with hidden rules, such as “the key opens the door” or “blue cells are dangerous”. What the agent
-          learns is turned into explicit rules that can be read and checked.</p>
+          <p>A world with a hidden rule: on the slippery cell the move chosen does not count. A scientist watches the
+          agent's steps and writes the rules of its world in words that can be read and checked.</p>
         </div>
         <div>
-          <p class="closes">Closes when it discovers a rule and applies it on a new map.</p>
-          <p class="go muted">The results page will appear here when the version is released.</p>
+          <p class="closes">Closed when it discovered a rule and applied it on a new map. <strong>Met for the rule, not
+          for its use.</strong> It wrote the rule of the slippery cell, and on 20 maps never seen the rule predicts as
+          well as the true one. Dreaming with it did not make learning faster at the same budget, not even with the true
+          rule; it did when the dreams grew with what the rules can imagine, looked at afterwards.</p>
+          <a class="go" href="experiment-0.6.html">Read the results of 0.6<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="v0-7">
+      <article class="stop now" id="v0-7">
         <div>
-          <p class="st">Planned</p>
+          <p class="st">● In progress</p>
           <h3><span class="ver">0.7</span> Memory that lasts</h3>
           <p>Knowledge and rules are saved between sessions, labelled with where they came from. Neural networks
           come in only where simpler descriptions are no longer enough.</p>
@@ -202,7 +205,7 @@
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>

@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: imagining a few steps with its own model of the world, the agent needed about five times less real experience.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: the agent found a hidden rule of its world and wrote it down in words; on maps never seen it predicts as well as the true rule.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -40,7 +40,7 @@
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.5.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-0.6.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -70,10 +70,10 @@
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6)</div></div>
       <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div></div>
-      <div><div class="num">31.6% <span class="vs">vs 0.7%</span></div><div class="lab">of all moves made from the slippery cell: curiosity as surprise vs visits, both at β 2 (0.4)</div></div>
       <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div></div>
-      <div><div class="num">0.5</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
+      <div><div class="num">0.6</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
     </div>
   </div></div>
 
@@ -92,7 +92,8 @@
         <h2>Why curiosity</h2>
         <p>A plain learning agent explores only by chance: now and then it takes a random step. Aura also gets a
         small inner reward for going where it has rarely been. In 0.4 it also tried being curious about what it could
-        not yet predict, and in 0.5 it learned to plan with its own model of the world.</p>
+        not yet predict; in 0.5 it learned to plan with its own model of the world, and in 0.6 to write down a rule it
+        discovered.</p>
         <p>The question behind the whole project is simple to ask and hard to answer: <strong>does curiosity
         make an agent discover more, and learn better?</strong></p>
       </div>
@@ -111,8 +112,8 @@
       </div>
       <ol class="path">
         <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
-        <li><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">0.6 · in progress</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
-        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-7">0.7 · planned</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
+        <li class="done"><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">Since 0.6 · done</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
+        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-7">0.7 · in progress</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
       </ol>
       <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
       much later, and only as something tied to what the agent has actually experienced.</p>
@@ -123,18 +124,21 @@
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: a little imagination saves a lot of experience</h2>
-          <p class="meta">Experiment 0.5 · December 2026</p>
-          <p class="muted">After each real step the agent replayed a few imagined ones with its model of the world,
-          starting where its estimates were most wrong. On 60 new mazes, half of the runs became good within 1,300 real
-          steps instead of 6,900. The gain was largest on the biggest mazes, where without planning fewer than half of
-          the runs became good within 20,000 real steps.</p>
-          <a class="more" href="experiment-0.5.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: Aura found a hidden rule and wrote it down</h2>
+          <p class="meta">Experiment 0.6 · December 2026</p>
+          <p class="muted">Nobody told it that on the slippery cell the move chosen does not count. Watching its own
+          steps, a scientist inside Aura wrote that rule in words, and on 20 maps never seen it predicts as well as the
+          true rule; a decision tree, the usual tool, did not. Dreaming with the rule to learn new mazes did not save
+          experience at the same budget, not even with the true rule.</p>
+          <a class="more" href="experiment-0.6.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Share of runs that became good by real step, with and without planning"></div>
+        <div id="home-chart" class="chart-inline" aria-label="How wrong the predictions on the slippery cell are on maps never seen, by steps of training"></div>
       </div>
       <div class="earlier">
-        <p><strong>Earlier, in experiment 0.4:</strong> curiosity as surprise explored no better than curiosity
+        <p><strong>Earlier, in experiment 0.5:</strong> imagining a few steps with its model after each real one, the
+        agent needed far less experience: half of the runs became good within 1,300 real steps instead of 6,900.
+        <a class="more" href="experiment-0.5.html">Read experiment 0.5<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>In experiment 0.4:</strong> curiosity as surprise explored no better than curiosity
         about rarely visited places, and one slippery cell captured it.
         <a class="more" href="experiment-0.4.html">Read experiment 0.4<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In experiment 0.3:</strong> practice on other mazes made the agent learn a new one faster,
@@ -153,7 +157,7 @@
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -173,7 +177,7 @@
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
@@ -181,9 +185,9 @@
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHome05 } from "./assets/charts-0.5.js";
+  import { renderHome06 } from "./assets/charts-0.6.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome05(document.getElementById("home-chart"));
+  renderHome06(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
