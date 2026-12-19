@@ -305,7 +305,7 @@ What follows an attempt toward z:
   <figure class="chart" id="chart-exploration">
     <div class="chart-title">The budget, not the rule</div>
     <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; no curiosity, 58 mazes.
-    Dashed: the budget of 0.5. Solid: a budget that grows with what the rules can imagine.</div>
+    Dashed: the budget used in 0.5. Solid: a budget that grows with what the rules can imagine.</div>
   </figure>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Dreams, no curiosity</th><th class="num">Real steps at 50%</th><th class="num">Against counts (95% interval)</th></tr></thead>
@@ -328,9 +328,10 @@ What follows an attempt toward z:
     for the same few dreams. When the budget counts the moves the rules can imagine, the rules become faster than the
     counts, and the upper bound, which imagines the most, becomes the fastest. On 20 × 20 the gain is about 1,000 steps.</li>
     <li><strong>It is the rules, not only the extra dreams.</strong> With that budget the agent dreams more, so a control
-    was run afterwards: the counts with the same budget, the rules never used (300 more runs). They gain only about
-    200 steps. Against that control the rules are faster by 500 steps (95% interval −800 to −100), rules carried from
-    other maps by 600 (−1,000 to −300) and the whole map by 700 (−1,100 to −300).</li>
+    was run afterwards: the counts with the same budget as the rules found on the map, without the rules (300 more
+    runs). They gain only about 200 steps. Against that control the rules found on the map are faster by 500 steps
+    (95% interval −800 to −100). Rules carried from other maps and the whole map are faster still, but they can imagine
+    more from the start, so their budget is larger than the control's.</li>
   </ul>
   </section>
 
@@ -359,7 +360,7 @@ What follows an attempt toward z:
     a hidden attempted direction was built in. It found the rule within that language; it did not invent the language.</li>
     <li><strong>One rule, one kind of cell.</strong> The slippery cell is the only hidden rule in these worlds.</li>
     <li><strong>Part 1 was run during development</strong>, with two choices changed on the way, as said above.</li>
-    <li><strong>The control gives the counts the same budget, not the same number of dreams done:</strong> the agent
+    <li><strong>The control gives the counts the same budget rule, not the same number of dreams done:</strong> the agent
     stops dreaming when nothing is left to correct, and the counts, which cannot imagine a move never made, may stop
     sooner. That is the point: the rules give the extra dreams something to imagine.</li>
     <li><strong>The target is the looser one</strong> (a gap of a tenth of the shortest road), because fewer than 70% of
