@@ -115,10 +115,10 @@ const SURVIVAL = {
     { key: "carried-cross", label: "rules carried from other maps", color: "var(--c-bias)" },
   ],
   exploration: [
-    { key: "counts", label: "counts", color: "var(--c-tabular)" },
-    { key: "rules-cross", label: "rules, same budget", color: "var(--c-trained)", dash: true },
-    { key: "x4-true-cross", label: "true rule, same budget", color: "var(--c-newborn)", dash: true },
-    { key: "x1-rules-cross", label: "rules, budget on what they can imagine", color: "var(--c-trained)" },
+    { key: "counts", label: "counts", color: "var(--c-tabular)", dash: true },
+    { key: "rules-cross", label: "rules", color: "var(--c-trained)", dash: true },
+    { key: "x5-counts-imaginable-cross", label: "counts, larger budget", color: "var(--c-tabular)" },
+    { key: "x1-rules-cross", label: "rules, larger budget", color: "var(--c-trained)" },
   ],
 };
 const PANELS = [

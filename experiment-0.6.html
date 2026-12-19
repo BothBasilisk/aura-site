@@ -43,7 +43,7 @@
       seen, its rules predict the slippery cells as well as the true rule. A decision tree, the usual tool, did not.
       Then the agent <strong>dreamed with the rules</strong> to learn new mazes, and here the answer is no: with the same
       budget of dreams they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
-      what the rules can imagine, they do.</p>
+      what the rules can imagine, they do, and a control shows the gain comes from the rules, not only from dreaming more.</p>
     </div>
     <figure class="hero-map" data-map="Map 40001, 15 by 15, with six slippery cells T">
       <script type="text/plain">
@@ -73,7 +73,7 @@
       <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div></div>
       <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div></div>
       <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div></div>
-      <div><div class="num">−700</div><div class="lab">the same when the dreams grow with what the rules can imagine; looked at afterwards, with more dreams</div></div>
+      <div><div class="num">−500</div><div class="lab">the same when the dreams grow with what the rules can imagine, against counts with as large a budget; looked at afterwards</div></div>
     </div>
   </div></div>
 
@@ -298,12 +298,14 @@ What follows an attempt toward z:
   <section id="exploratory">
   <h2>Looked at afterwards</h2>
   <p>These runs were chosen <strong>after</strong> seeing the results, to test three possible explanations. They prove
-  nothing on their own. Only without curiosity, on the same mazes and seeds (3,000 more runs). On 2 of the 20 × 20 mazes
+  nothing on their own. Only without curiosity, on the same mazes and seeds (3,000 more runs, and 300 for the control
+  added last). On 2 of the 20 × 20 mazes
   they found a better reward than the main runs, which would have moved the target after the fact, so those 2 are left
   out: 58 mazes, 290 runs per line.</p>
   <figure class="chart" id="chart-exploration">
     <div class="chart-title">The budget, not the rule</div>
-    <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; no curiosity, 58 mazes.</div>
+    <div class="chart-sub">Share of the runs that reached the target within <var>x</var> real steps; no curiosity, 58 mazes.
+    Dashed: the budget of 0.5. Solid: a budget that grows with what the rules can imagine.</div>
   </figure>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Dreams, no curiosity</th><th class="num">Real steps at 50%</th><th class="num">Against counts (95% interval)</th></tr></thead>
@@ -313,6 +315,7 @@ What follows an attempt toward z:
       <tr><td>rules found or carried, prior worth 1 or 20 tries instead of 5</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
       <tr><td>rules found or carried, only where a move was never tried</td><td class="num">2,800 to 2,900</td><td class="num">+600 to +700</td></tr>
       <tr><td>the true rule, same budget</td><td class="num">2,800</td><td class="num">+600 (+200 to +1,400)</td></tr>
+      <tr><td>counts, with the budget of the next row (the control)</td><td class="num">2,000</td><td class="num">−200 (−400 to +100)</td></tr>
       <tr><td><strong>rules found, budget on what they can imagine</strong></td><td class="num">1,500</td><td class="num"><strong>−700</strong> (−900 to −300)</td></tr>
       <tr><td><strong>rules carried, the same</strong></td><td class="num">1,400</td><td class="num"><strong>−800</strong> (−1,100 to −500)</td></tr>
       <tr><td><strong>whole map, the same</strong></td><td class="num">1,300</td><td class="num"><strong>−900</strong> (−1,200 to −500)</td></tr>
@@ -324,9 +327,10 @@ What follows an attempt toward z:
     <li><strong>The budget was.</strong> It counted the moves really made, so the many cells the rules can reach competed
     for the same few dreams. When the budget counts the moves the rules can imagine, the rules become faster than the
     counts, and the upper bound, which imagines the most, becomes the fastest. On 20 × 20 the gain is about 1,000 steps.</li>
-    <li><strong>But it is not a fair race:</strong> with that budget the agent dreams more than the counts, and there is no
-    run of the counts with as many dreams. In 0.5, ten times more dreams with the counts saved only about 300 steps,
-    which suggests the rules make the extra dreams useful, but this was not tested.</li>
+    <li><strong>It is the rules, not only the extra dreams.</strong> With that budget the agent dreams more, so a control
+    was run afterwards: the counts with the same budget, the rules never used (300 more runs). They gain only about
+    200 steps. Against that control the rules are faster by 500 steps (95% interval −800 to −100), rules carried from
+    other maps by 600 (−1,000 to −300) and the whole map by 700 (−1,100 to −300).</li>
   </ul>
   </section>
 
@@ -343,7 +347,8 @@ What follows an attempt toward z:
     counted where it had been was already enough to find the road; knowing the rule of cells far away did not shorten
     it, at the same budget.</p></div>
     <div class="tile"><p><strong>What it would take is a different use.</strong> The rules pay off when the agent is
-    allowed to imagine where they reach. Whether that is worth the extra thinking is an open question.</p></div>
+    allowed to imagine where they reach; the same budget does little for the counts. Whether that is worth the extra
+    thinking is an open question.</p></div>
   </div>
   </section>
 
@@ -354,8 +359,9 @@ What follows an attempt toward z:
     a hidden attempted direction was built in. It found the rule within that language; it did not invent the language.</li>
     <li><strong>One rule, one kind of cell.</strong> The slippery cell is the only hidden rule in these worlds.</li>
     <li><strong>Part 1 was run during development</strong>, with two choices changed on the way, as said above.</li>
-    <li><strong>The looked-at-afterwards runs dream more</strong> than the counts; without a run of the counts with as
-    many dreams, the gain cannot be put on the rules alone.</li>
+    <li><strong>The control gives the counts the same budget, not the same number of dreams done:</strong> the agent
+    stops dreaming when nothing is left to correct, and the counts, which cannot imagine a move never made, may stop
+    sooner. That is the point: the rules give the extra dreams something to imagine.</li>
     <li><strong>The target is the looser one</strong> (a gap of a tenth of the shortest road), because fewer than 70% of
     the runs reached the exact best reward. With the exact target the picture is the same; with a gap of 2 points the
     rules are slightly slower than the counts (+600 steps, +100 to +1,100).</li>
@@ -372,6 +378,8 @@ What follows an attempt toward z:
     <a href="data/0.6-dreams-runs.csv">every run (7,200 rows)</a> ·
     <a href="data/0.6-exploration-summary.csv">comparisons looked at afterwards</a> ·
     <a href="data/0.6-exploration-runs.csv">their runs (3,000 rows)</a> ·
+    <a href="data/0.6-control-summary.csv">the control, with every comparison</a> ·
+    <a href="data/0.6-control-runs.csv">its runs (300 rows)</a> ·
     <a href="data/0.6-survival.json">survival curves</a> · <a href="data/0.6-prediction.json">prediction curves</a></p>
   </details>
   </section>
