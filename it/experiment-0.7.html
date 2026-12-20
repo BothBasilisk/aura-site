@@ -79,8 +79,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In parole semplici</h2>
-        <p>Un bambino si annoia davanti a una TV che mostra solo rumore, perché non c'è niente da imparare. Finora Aura
-        no: la sua curiosità per le sorprese la teneva sulle caselle che la spostano a caso. Nella 0.7 Aura è curiosa di
+        <p>Un bambino si annoia davanti a una TV che mostra solo rumore, perché non c'è niente da imparare. Finora per Aura
+        non era così: la sua curiosità per le sorprese la teneva sulle caselle che la spostano a caso. Nella 0.7 Aura è curiosa di
         dove sta imparando, non di dove viene sorpresa. L'abbiamo lasciata esplorare labirinti senza compito e poi abbiamo
         controllato quanto conosceva le regole di labirinti mai visti. Ha perso molto meno tempo nel rumore e conosceva le
         regole meglio che con la curiosità per le sorprese. Ma non meglio di un agente senza nessuna curiosità, e le regole
@@ -172,8 +172,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p>I labirinti sono stati progettati per la domanda: 15 × 15, generati a caso, ognuno con due cose di cui l'agente non
       sa niente.</p>
       <ul>
-        <li><strong>20 <a href="glossary.html#conveyor">nastri</a></strong> (↑ ↓ ← →), presenti in ogni direzione, prima di
-        tutto sulla strada da S all'uscita F. Da un nastro l'agente va dove punta la freccia, qualunque cosa scelga. Una
+        <li><strong>20 <a href="glossary.html#conveyor">nastri</a></strong> (↑ ↓ ← →), presenti in ogni direzione, messi per
+        primi sulla strada da S all'uscita F. Da un nastro l'agente va dove punta la freccia, qualunque cosa scelga. Una
         regola che si può imparare.</li>
         <li><strong>Una <a href="glossary.html#noise-room">stanza del rumore</a></strong>: sei celle scivolose T accanto
         alla partenza. Da T l'agente scivola a caso. Lì non c'è niente da imparare oltre a “è casuale”: la prova nota come
@@ -198,7 +198,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <tbody>
       <tr><td>nessuna</td><td>niente: solo le mosse a caso (il 10% delle volte)</td></tr>
       <tr><td>visite</td><td>più grande dove l'agente è stato poche volte, come dalla 0.2</td></tr>
-      <tr><td>sorpresa, conteggi</td><td>quanto era inatteso il passo, contato posto per posto, come nella 0.4–0.6</td></tr>
+      <tr><td>sorpresa, conteggi</td><td>quanto era inatteso il passo, contato posto per posto, come dalla 0.4 alla 0.6</td></tr>
       <tr><td>sorpresa, scienziato</td><td>quanto sbagliavano le regole dello scienziato su quel passo</td></tr>
       <tr><td><strong>progresso di apprendimento</strong></td><td>quanto quell'errore <em>sta cambiando</em> in questo tipo di situazione</td></tr>
     </tbody>
@@ -217,8 +217,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     paga solo la curiosità. Ogni 250 passi le regole dello scienziato prevedono ogni cella e ogni mossa di 10 labirinti mai
     visti. Il voto è l'<a href="glossary.html#log-loss">errore di previsione</a>, più basso è meglio.</p></div>
     <div class="tile"><p><strong>Fase 2, il compito.</strong> 6.000 passi in un labirinto nuovo dello stesso tipo, curiosità
-    spenta: ogni passo costa, i premi pagano, l'uscita chiude il giro. Dalla fase 1 l'agente porta niente, oppure le regole
-    che ha trovato (l'agente che vede può portare anche i suoi pesi). Ogni 100 passi una prova fa un giro senza mosse a caso.</p></div>
+    spenta: ogni passo costa, i premi pagano, l'uscita chiude il giro. Dalla fase 1 l'agente non porta niente, oppure porta le
+    regole che ha trovato (l'agente che vede può portare anche i suoi pesi). Ogni 100 passi una prova fa un giro senza mosse a caso.</p></div>
   </div>
   <p style="margin-top:1.2rem">Due agenti: <strong>l'agente che vede</strong> (lineare, sulla vista 3 × 3), il riferimento, e
   <strong>la tabella</strong>, il controllo. 30 coppie di labirinti nuovi (uno da esplorare, uno per il compito), 2 seed
@@ -259,6 +259,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td><strong>progresso di apprendimento</strong></td><td class="num"><strong>0,139</strong></td><td class="num">0,141</td></tr>
     </tbody>
   </table></div>
+  <p class="small">La tabella mostra le mediane; le differenze sono la media delle differenze corsa per corsa, quindi il loro
+  segno può non coincidere con quello delle mediane.</p>
   <ul>
     <li><strong>Il confronto principale è chiaro:</strong> progresso di apprendimento contro sorpresa dello scienziato,
     <strong>+0,0098</strong> (intervallo al 95% da +0,0028 a +0,0180), progresso migliore in 37 corse su 60.</li>
@@ -286,7 +288,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     senza curiosità (459) e con le visite (252). Il progresso di una zona rumorosa è la differenza tra due medie rumorose,
     e non è mai esattamente zero, quindi un po' della TV rientra attraverso il rumore della misura.</li>
     <li><strong>Ha visitato meno celle</strong> (68 contro 93 senza curiosità). La tabella, che non ha una vista, resta
-    ancora più vicina a casa con ogni curiosità.</li>
+    ancora più vicina a casa con ogni altra curiosità.</li>
   </ul>
   </section>
 
@@ -335,8 +337,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="zones">
   <h2>Le zone che ha fatto crescere</h2>
   <p>Alla fine dell'esplorazione il progresso di apprendimento aveva diviso le sue situazioni in una mediana di
-  <strong>13 zone</strong> con l'agente che vede (da 6 a 20) e 12 con la tabella (da 5 a 19). La prima divisione è quasi
-  sempre sul muro: “mi muovo verso un muro” oppure no. Poi viene la mossa scelta. La zona con più progresso alla fine cambia
+  <strong>13 zone</strong> con l'agente che vede (da 6 a 20) e 12 con la tabella (da 5 a 19). La prima divisione è il più
+  delle volte sul muro: “mi muovo verso un muro” oppure no. Poi viene la mossa scelta. La zona con più progresso alla fine cambia
   da corsa a corsa; con la tabella è stata due volte “sono su T”, la stanza del rumore.</p>
   <p class="small">Le zone non erano nei dati dell'esperimento, quindi le 120 corse del progresso di apprendimento sono state
   rifatte con gli stessi seed; gli errori sono usciti identici a quelli dell'esperimento, tutti i 1.560 valori.</p>

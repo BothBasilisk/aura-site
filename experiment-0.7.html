@@ -151,7 +151,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>The question</h2>
   <p>Since 0.4 two kinds of curiosity have been tried. <strong>Visits</strong> counts places: it knows where the agent
   has been, not what it has understood. <strong>Surprise</strong> rewards what the agent did not expect, and so it is
-  captured by what can never be expected, like the slippery cell. In 0.7 the agent is curious where the rules of its
+  captured by what can never be expected, like the slippery cell. In 0.7 the agent is curious about where the rules of its
   <a href="glossary.html#scientist">scientist</a> (from 0.6) are still improving: its <strong>learning progress</strong>, an idea of
   Oudeyer and colleagues (2007). Where nothing can be learned the errors stay high but stop changing, so the progress
   should fall to zero. Two questions:</p>
@@ -170,8 +170,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p>The mazes were designed for the question: 15 × 15, generated at random, each with two things the agent is not told
       about.</p>
       <ul>
-        <li><strong>20 <a href="glossary.html#conveyor">conveyors</a></strong> (↑ ↓ ← →), each direction present, first on the
-        way from S to the exit F. From a conveyor the agent goes where it points, whatever it chooses. A rule that
+        <li><strong>20 <a href="glossary.html#conveyor">conveyors</a></strong> (↑ ↓ ← →), each direction present, placed first
+        along the road from S to the exit F. From a conveyor the agent goes where it points, whatever it chooses. A rule that
         can be learned.</li>
         <li><strong>A <a href="glossary.html#noise-room">noise room</a></strong>: six slippery cells T next to the start.
         From T the agent slides at random. Nothing there can be learned beyond “it is random”: the test known as the
@@ -257,6 +257,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td><strong>learning progress</strong></td><td class="num"><strong>0.139</strong></td><td class="num">0.141</td></tr>
     </tbody>
   </table></div>
+  <p class="small">The table shows medians; the differences are the average of the run-by-run differences, so their sign can
+  differ from that of the medians.</p>
   <ul>
     <li><strong>The main comparison is clear:</strong> learning progress against surprise of the scientist,
     <strong>+0.0098</strong> (95% interval +0.0028 to +0.0180), progress better in 37 of 60 runs.</li>
@@ -284,7 +286,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     curiosity (459) and visits (252). The progress of a noisy zone is the difference between two noisy averages, and
     that is never exactly zero, so a little of the TV comes back through the noise of the measure.</li>
     <li><strong>It visited fewer cells</strong> (68 against 93 with no curiosity). The table, which sees no view, stays even
-    closer to home with every curiosity.</li>
+    closer to home with every other curiosity.</li>
   </ul>
   </section>
 

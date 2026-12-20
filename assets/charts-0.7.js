@@ -125,7 +125,7 @@ export async function renderWhere(el, { learner = "linear" } = {}) {
   const maxCells = Math.max(...rows.map(r => r.cells));
   const bar = (v, max, color) => `<span class="bar-track"><span class="bar-fill" style="width:${(v / max * 100).toFixed(1)}%;background:${color}"></span></span>`;
   el.insertAdjacentHTML("beforeend", `<div class="bars-07" role="table" aria-label="${tr("Where the 3,000 steps of exploring went, agent that sees, medians of 60 runs", "Dove sono andati i 3.000 passi di esplorazione, agente che vede, mediane di 60 corse")}">
-    <div class="b-row b-head" role="row"><span role="columnheader">${tr("Curiosity", "Curiosità")}</span><span role="columnheader">${tr("Steps on the noise room, of 3,000", "Passi nella stanza del rumore, su 3.000")}</span><span role="columnheader">${tr("Cells visited", "Celle visitate")}</span></div>
+    <div class="b-row b-head" role="row"><span role="columnheader">${tr("Curiosity", "Curiosità")}</span><span role="columnheader">${tr("Steps in the noise room, of 3,000", "Passi nella stanza del rumore, su 3.000")}</span><span role="columnheader">${tr("Cells visited", "Celle visitate")}</span></div>
     ${rows.map(r => `<div class="b-row" role="row"><span role="cell">${sw(r.s.color)}${r.s.label}</span>
       <span role="cell" class="b-cell">${bar(r.on_T, 3000, r.s.color)}<b>${num(Math.round(r.on_T))}</b></span>
       <span role="cell" class="b-cell">${bar(r.cells, maxCells, r.s.color)}<b>${num(Math.round(r.cells))}</b></span></div>`).join("")}
@@ -145,7 +145,7 @@ const TASK = [
 export async function renderPhase2(el, { height = 250 } = {}) {
   const d = await load("0.7-phase2.json");
   const wrap = panelsBox(el, TASK, 1);
-  const title = tr("The table, task on a new map", "La tabella, compito su una mappa nuova");
+  const title = tr("The table, task on a new maze", "La tabella, compito in un labirinto nuovo");
   const box = addPanel(wrap, title, tr("mean of 60 runs", "media di 60 corse"));
   responsive(wrap, () => {
     const lines = TASK.map(s => ({ s, v: d.curves[s.key] }));
