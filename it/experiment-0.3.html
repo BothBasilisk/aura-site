@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.3 · Aura generalizza a mappe nuove? · Aura</title>
+<meta name="description" content="Un agente che vede solo il quadrato 3×3 intorno a sé, addestrato su 50 labirinti casuali e provato su 20 mai visti. Impostazione, risultati su 200 corse per agente, un controllo, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.3 di Aura: un agente porta qualcosa con sé in un labirinto mai visto?">
+<meta property="og:description" content="Addestrato su altri labirinti, l'agente ha imparato prima quello nuovo: 79 passi fino all'uscita contro 103, su 16 delle 20 mappe nuove. Al primissimo sguardo, però, è rimasto bloccato più spesso.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.3.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.3.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.3.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.3.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.3.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.3.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.3.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura porta qualcosa con sé in un labirinto mai visto?</h1>
+      <p class="meta">Esperimento 0.3 · eseguito il 15 dicembre 2026 · 1.600 corse su mappe mai viste · <a href="#correction">corretto il 18 dicembre 2026</a></p>
+      <p class="lede">Finora l'agente memorizzava ogni cella di un labirinto con il suo numero. Nella 0.3 vede solo il
+      quadrato intorno a sé, si allena su 50 labirinti casuali e poi viene messo in 20 labirinti nuovi.</p>
+      <p class="summary"><strong>In breve.</strong> Sì, un po', e in un modo preciso.
+      L'agente addestrato <strong>ha imparato i labirinti nuovi più in fretta</strong> di uno nuovo: 79 passi fino all'uscita
+      contro 103, più veloce su <strong>16 delle 20</strong> mappe nuove. Ma al suo <strong>primissimo sguardo</strong>, prima
+      di imparare qualcosa lì, è rimasto bloccato più spesso di un agente nuovo che vaga a caso. E un agente che
+      memorizza semplicemente ogni cella, partendo da zero, ha fatto comunque meglio in 30 episodi.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa di prova 10001">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+      </script>
+      <figcaption>La mappa di prova 10001, mai vista in addestramento, con colorate una strada più breve per F e una via più breve per G.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">passi medi fino all'uscita su una mappa nuova in 30 episodi: addestrato vs neonato</div></div>
+      <div><div class="num">16 <span class="vs">su 20</span></div><div class="lab">mappe nuove in cui l'agente addestrato ha imparato più in fretta</div></div>
+      <div><div class="num">18,5% <span class="vs">vs 45%</span></div><div class="lab">primi sguardi che arrivano all'uscita: addestrato vs neonato</div></div>
+      <div><div class="num">51</div><div class="lab">passi per l'agente che memorizza, che parte da zero su ogni mappa</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#sees">Cosa vede l'agente</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#agents">Agenti e impostazione</a></li>
+        <li><a href="#learning">Risultato 1 · Imparare una mappa nuova</a></li>
+        <li><a href="#first-look">Risultato 2 · Il primo sguardo</a></li>
+        <li><a href="#control">Risultato 3 · Il controllo “solo bias”</a></li>
+        <li><a href="#curiosity">Risultato 4 · La curiosità</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#sees">Cosa vede l'agente</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#agents">Agenti e impostazione</a></li>
+        <li><a href="#learning">Risultato 1 · Imparare una mappa nuova</a></li>
+        <li><a href="#first-look">Risultato 2 · Il primo sguardo</a></li>
+        <li><a href="#control">Risultato 3 · Il controllo “solo bias”</a></li>
+        <li><a href="#curiosity">Risultato 4 · La curiosità</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+  <aside class="callout" id="correction">
+  <p><strong>Seconda correzione, 18 dicembre 2026 (Aura 0.4.1, una correzione al generatore di mappe).</strong> In 3 delle 50 mappe di allenamento (numeri 3,
+  36 e 50) l'uscita F chiudeva l'unica via verso un premio. Arrivare a F termina l'episodio, quindi lì quel premio non si poteva mai
+  prendere. Il generatore di mappe contava F come una cella attraversabile; è stato corretto e l'esperimento è stato rifatto.
+  Le 20 mappe di prova erano già giuste, quindi l'agente neonato e l'agente che memorizza (la tabella) non cambiano; cambiano l'agente addestrato e
+  quello “solo bias”, che si allenano su quelle mappe. Ogni numero di questa pagina è ora quello nuovo.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Passi medi fino all'uscita in 30 episodi</th><th class="num">Prima</th><th class="num">Ora</th></tr></thead>
+    <tbody>
+      <tr><td>addestrato, senza curiosità</td><td class="num">75,8</td><td class="num">78,7</td></tr>
+      <tr><td>solo bias, senza curiosità</td><td class="num">101,9</td><td class="num">99,5</td></tr>
+      <tr><td>addestrato, con curiosità</td><td class="num">72,3</td><td class="num">69,6</td></tr>
+      <tr><td>solo bias, con curiosità</td><td class="num">86,9</td><td class="num">86,1</td></tr>
+    </tbody>
+  </table></div>
+  <p>La direzione delle risposte non cambia, ma ora l'agente addestrato è più veloce del neonato su 16 delle
+  20 mappe, non su tutte e 20, e il suo primo sguardo arriva all'uscita nel 18,5% delle corse invece che nel 12,5%. Un risultato
+  si è spostato molto: la curiosità per l'agente addestrato in 30 episodi è passata da dentro il rumore a un guadagno di 9 passi il cui intervallo esclude lo zero per poco.
+  Un risultato che si sposta così tanto quando cambiano 3 mappe di allenamento va letto con cautela.</p>
+  <p><strong>Prima correzione, 18 dicembre 2026.</strong> Le corse con curiosità (β = 1) contenevano un errore e
+  sono state rifatte. Il bonus di novità contava le visite in
+  ogni episodio, compresi il primo sguardo e l'episodio finale, dove l'agente non impara. Così il primo
+  sguardo consumava parte della curiosità destinata agli episodi di apprendimento che lo seguono. Ora le visite contano solo
+  mentre l'agente impara. Le corse senza curiosità non erano cambiate. Cosa ha cambiato quella correzione, in passi medi
+  fino all'uscita in 30 episodi con curiosità:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agente</th><th class="num">Pubblicato</th><th class="num">Prima correzione</th></tr></thead>
+    <tbody>
+      <tr><td>addestrato</td><td class="num">69,4</td><td class="num">72,3</td></tr>
+      <tr><td>neonato</td><td class="num">86,3</td><td class="num">85,5</td></tr>
+      <tr><td>solo bias</td><td class="num">85,2</td><td class="num">86,9</td></tr>
+      <tr><td>tabella</td><td class="num">52,7</td><td class="num">54,8</td></tr>
+    </tbody>
+  </table></div>
+  <p>Per la tabella la curiosità non aiutava più all'inizio e costava circa 3 passi in 30 episodi; questo vale ancora.</p>
+  </aside>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Nell'esperimento 0.2 l'agente sapeva esattamente su quale cella si trovava, per numero, e imparava un valore per ciascuna.
+  Funziona su un labirinto, ma niente di tutto questo si può portare altrove: in un altro labirinto la cella 23 è un posto diverso.</p>
+  <p>Così la 0.3 fa una domanda diversa. Se l'agente descrive <strong>ciò che vede</strong> invece di
+  <strong>dove si trova</strong>, allenarsi su alcuni labirinti lo aiuta su labirinti che non ha mai visto?</p>
+  <ol>
+    <li>Un agente addestrato su altre mappe arriva all'uscita di una mappa nuova in meno passi di uno neonato?</li>
+    <li>Il vantaggio c'è al primo sguardo, o solo quando inizia a imparare sulla mappa nuova?</li>
+    <li>La curiosità aiuta ancora, ora che l'agente non sa distinguere due posti che sembrano uguali?</li>
+  </ol>
+  </section>
+
+  <section id="sees">
+  <h2>Cosa vede l'agente</h2>
+  <p>L'agente vede solo le <strong>8 celle intorno a sé</strong>, un quadrato 3×3 con lui al centro. Non
+  sa dove si trova, quanto è grande la mappa né dove sia l'uscita. Ognuna delle 8 celle può essere un muro, vuota,
+  un premio piccolo, il premio grande o l'uscita.</p>
+  <figure class="view-figure" data-view="Mappa 10001, mai vista in addestramento">
+    <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+    </script>
+    <div>
+      <h3>46 indizi sì o no</h3>
+      <p class="muted">Ciò che l'agente vede diventa una lista di indizi, ognuno acceso o spento:</p>
+      <dl class="cues">
+        <dt>40</dt><dd>uno per ciascuno degli 8 vicini e ciascuna delle 5 cose che potrebbe essere, come “muro sopra” o “uscita a destra”</dd>
+        <dt>4</dt><dd>l'ultima mossa che ha fatto, così distingue l'andare dal tornare</dd>
+        <dt>1</dt><dd>se ha già preso il premio grande in questo episodio</dd>
+        <dt>1</dt><dd>un indizio sempre acceso, il valore di base dell'agente (il “bias”)</dd>
+      </dl>
+      <p class="muted" style="margin-top:1rem">Per ciascuna delle sue 4 mosse l'agente tiene un peso per indizio. Il valore di una mossa è la somma
+      dei pesi degli indizi accesi. Imparare significa spostare un po' quei pesi. Poiché gli indizi descrivono
+      i dintorni e non i posti, un peso imparato su una mappa significa la stessa cosa su qualunque altra.</p>
+    </div>
+  </figure>
+  <p class="small">La mappa qui sopra è una delle 20 mappe di prova (la numero 10001), mostrata per intero solo a te. Su di essa,
+  alla partenza, l'agente vede tre muri alla sua sinistra, due premi piccoli e tre celle vuote.</p>
+  </section>
+
+  <section id="worlds">
+  <h2>I mondi</h2>
+  <p>Ogni mappa è generata a caso: 10 × 10 celle con un muro tutto intorno, un quarto dell'interno trasformato
+  in muri, una partenza <b>S</b>, un'uscita <b>F</b>, due premi piccoli <b>g</b> (+2) e un premio grande <b>G</b> (+10).
+  Il generatore aggiunge un muro solo se ogni cella libera resta raggiungibile senza passare dall'uscita F. L'episodio finisce a <b>F</b> o dopo
+  200 mosse; ogni mossa costa −1, sbattere contro un muro −2.</p>
+  <p>L'agente si allena sulle mappe da 1 a 50 e viene provato sulle mappe da 10.001 a 10.020, che non vede mai
+  in addestramento. Tre delle mappe di prova:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps unseen">
+    <figure class="map" data-map="Mappa di prova 10001">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . # . . . . . #
+# # . # . . . # # #
+# . g . # . . . # #
+# S . . . # . . # #
+# . g . # . . . F #
+# # . . . # . . . #
+# . . . . . . # # #
+# . . # # . . G . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10001</b> · uscita a 12 passi</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa di prova 10002">
+      <script type="text/plain">
+# # # # # # # # # #
+# # F . . . . . # #
+# # . . # # . . . #
+# . . S # . # . . #
+# . G # . . . . # #
+# . . . . g . . . #
+# . . # . . # . . #
+# . . g . # . . . #
+# . # # . . # # . #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10002</b> · uscita a 3 passi</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa di prova 10003">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . . . . . . . #
+# # . . # . . # . #
+# . . # . . # # . #
+# # . . # . . # # #
+# . . # . # S # . #
+# # . . . . G # . #
+# . . . . . . . . #
+# . F . . g g . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10003</b> · uscita a 7 passi</figcaption>
+    </figure>
+  </div>
+  <p class="small">In media l'uscita di una mappa di prova è a 8 passi dalla partenza; la più lontana a 17.</p>
+  </section>
+
+  <section id="agents">
+  <h2>Agenti e impostazione</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agente</th><th>Con cosa inizia una mappa nuova</th></tr></thead>
+    <tbody>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>addestrato</strong></td><td>i pesi imparati su 50 mappe di allenamento, 10 episodi ciascuna (500 episodi)</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-newborn)"></span><strong>neonato</strong></td><td>tutti i pesi a zero: non ha mai visto un labirinto</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-bias)"></span><strong>solo bias</strong></td><td>un controllo: il neonato più i soli pesi sempre accesi copiati dall'agente addestrato, ogni altro peso a zero (spiegato nel risultato 3)</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-tabular)"></span><strong>tabella</strong></td><td>l'agente che memorizza della 0.2: un valore per cella, partendo da zero su ogni mappa, perché niente di ciò che sa si può portare altrove</td></tr>
+    </tbody>
+  </table></div>
+  <p>Su ogni mappa di prova, ogni agente gioca:</p>
+  <ul>
+    <li><strong>un primo sguardo</strong>: un episodio senza mosse casuali e senza apprendimento, per vedere cosa
+    porta sulla mappa così com'è;</li>
+    <li><strong>30 episodi di apprendimento</strong> su quella mappa, con una mossa casuale il 10% delle volte;</li>
+    <li>un episodio finale senza mosse casuali.</li>
+  </ul>
+  <p>Ogni mappa di prova riparte dagli stessi pesi, quindi le 20 mappe sono 20 prove separate. Ogni agente viene
+  eseguito con <strong>10 seed casuali diversi</strong>, quindi ogni numero qui sotto è la media di <strong>200 corse</strong>
+  (10 seed × 20 mappe). Ogni agente gira una volta senza curiosità e una volta con il bonus di novità dell'esperimento 0.2
+  (β = 1, un conteggio delle visite nuovo su ogni mappa, che conta solo le visite fatte mentre impara).</p>
+  <p class="small">Tasso di apprendimento 0,05 per l'agente a indizi e 0,5 per la tabella, sconto 0,9. Tutti gli agenti dello stesso
+  seed incontrano le stesse mappe nello stesso ordine.</p>
+  </section>
+
+  <section id="learning">
+  <h2>Risultato 1 · Imparare una mappa nuova</h2>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Passi per arrivare all'uscita su una mappa mai vista, episodio per episodio</div>
+    <div class="chart-sub">Media di 200 corse (10 seed × 20 mappe), con un massimo di 200 mosse; più basso è meglio. Passa sopra o tocca un grafico per i dettagli.</div>
+  </figure>
+  <ul>
+    <li><strong>L'agente addestrato impara la mappa nuova più in fretta.</strong> Nei primi 10 episodi gli servono
+    in media 95 passi contro 116 per il neonato, ed è migliore su 15 mappe su 20. Su tutti i 30
+    episodi: <strong>79 contro 103</strong>, migliore su <strong>16 mappe su 20</strong>.</li>
+    <li><strong>All'episodio 1 non c'è una differenza chiara</strong> (123 contro 114): il vantaggio compare solo quando
+    inizia a imparare sulla mappa nuova.</li>
+    <li><strong>La tabella recupera e poi vince.</strong> È vicina all'agente addestrato nei primi 10 episodi
+    (89 contro 95, dentro il rumore) ed è molto avanti alla fine (51 in 30 episodi, circa 20 passi per episodio alla fine). Può ricordare
+    ogni cella; l'agente a indizi non sa distinguere due posti che sembrano uguali.</li>
+  </ul>
+  <p class="small">Allenarsi di più non ha aiutato: allenarsi su 50 mappe per 30 episodi ciascuna, o su 200 mappe per 10 episodi,
+  ha dato 90 e 82 passi in 30 episodi invece di 79. Il limite è ciò che l'agente può vedere, non quanto si è allenato.</p>
+  </section>
+
+  <section id="first-look">
+  <h2>Risultato 2 · Il primo sguardo</h2>
+  <div class="split" style="gap:2rem">
+    <figure class="chart" id="chart-cold" style="margin-top:0">
+      <div class="chart-title">Primi sguardi che arrivano all'uscita</div>
+      <div class="chart-sub">Un episodio, senza mosse casuali, senza apprendimento; 200 corse ciascuno, senza curiosità.</div>
+    </figure>
+    <div>
+      <p>Messo in una mappa nuova senza poter imparare, l'agente addestrato arriva all'uscita solo nel
+      <strong>18,5%</strong> delle corse. Il neonato ci riesce nel <strong>45%</strong>.</p>
+      <p>La ragione è la vista 3×3. Senza mosse casuali l'agente fa sempre la stessa cosa quando vede
+      la stessa cosa, e in un labirinto molti posti diversi sembrano identici. Se due di questi posti portano l'uno nell'altro,
+      cammina in tondo finché le 200 mosse finiscono. Il neonato ha tutti i pesi a zero, quindi ogni mossa è alla pari
+      e finisce per vagare a caso, cosa che a volte trova l'uscita.</p>
+      <p class="small">Il neonato e la tabella hanno esattamente lo stesso primo sguardo: con tutti i valori a zero fanno
+      le stesse scelte casuali. È previsto, non è un bug.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="control">
+  <h2>Risultato 3 · Il controllo “solo bias”</h2>
+  <p>C'è un modo economico in cui l'allenamento può aiutare senza insegnare niente sui labirinti. Ogni mossa costa −1,
+  e l'indizio sempre acceso è acceso a ogni passo, quindi i suoi pesi possono assorbire un semplice “muoversi costa qualcosa”.
+  Portato su una mappa nuova, questo da solo cambierebbe il modo in cui l'agente esplora, senza che abbia imparato
+  niente su muri, premi o uscite.</p>
+  <p>Per escluderlo, l'agente <strong>solo bias</strong> copia dall'agente addestrato soltanto i pesi sempre accesi
+  e tiene ogni altro peso a zero. Se il vantaggio venisse solo da quelli, “solo bias” andrebbe bene
+  quanto l'agente addestrato.</p>
+  <figure class="chart" id="chart-paired">
+    <div class="chart-title">Differenza nei passi medi fino all'uscita, appaiata sulle stesse mappe e sugli stessi seed</div>
+    <div class="chart-sub">Punto: differenza media (primo agente meno secondo). Barra: intervallo al 95% sulle 20 mappe. A sinistra dello zero: al primo agente servono meno passi.</div>
+    <div class="forest-key" aria-hidden="true"><span><i class="better" style="background:var(--c-trained)"></i>chiaramente meno passi</span><span><i style="background:var(--c-newborn)"></i>dentro il rumore</span><span><i style="background:var(--c-tabular)"></i>chiaramente più passi</span></div>
+  </figure>
+  <p>Non è così. “Solo bias” va come il neonato (100 contro 103 passi in 30 episodi, dentro il
+  rumore) e chiaramente peggio dell'agente addestrato, che è migliore su 18 mappe su 20. Quindi l'agente addestrato
+  ha davvero imparato qualcosa da ciò che vede. Al suo primo sguardo “solo bias” non arriva quasi mai all'uscita (3,5% delle
+  corse): senza altri indizi sceglie quasi ovunque la stessa mossa e finisce contro un muro.</p>
+  </section>
+
+  <section id="curiosity">
+  <h2>Risultato 4 · La curiosità</h2>
+  <p>Lo stesso grafico, nel blocco in basso, confronta ogni agente con e senza il bonus di novità.</p>
+  <ul>
+    <li><strong>La curiosità aiuta chiaramente il neonato.</strong> Con curiosità gli servono 97 passi nei primi 10
+    episodi contro 116 senza, e 85 contro 103 su tutti i 30. Tende anche a trovare prima il premio grande
+    (in media all'episodio 4,8 contro 6,9), anche se quell'intervallo include lo zero per poco.</li>
+    <li><strong>Per l'agente addestrato aiuta, ma il risultato è fragile.</strong> 81 contro 95 passi nei primi
+    10 episodi; su tutti i 30, 70 contro 79. Prima che 3 mappe di allenamento venissero rigenerate (vedi la correzione) il divario su 30
+    episodi era dentro il rumore. Trova anche il premio grande più tardi del neonato (episodio 9,1 contro 4,8 con
+    curiosità; 9,3 contro 6,9 senza, dentro il rumore).</li>
+    <li><strong>Per la tabella non conviene.</strong> Nessun guadagno chiaro all'inizio (88 contro 89), e circa
+    3 passi più lenta in 30 episodi (55 contro 51).</li>
+  </ul>
+  <details>
+    <summary>Tutti i numeri (8 agenti)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Scarica: <a href="../data/0.3-generalization-summary.csv">riepilogo</a> ·
+    <a href="../data/0.3-paired-comparisons.csv">confronti appaiati</a> ·
+    <a href="../data/0.3-curves.json">curve</a> ·
+    <a href="../data/0.3-runs.csv">ogni corsa (1.600 righe)</a></p>
+  </details>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Qualcosa si trasferisce, ma non una mappa.</strong> L'agente addestrato
+    porta in un labirinto nuovo abitudini generali, che gli fanno imparare quel labirinto più in fretta, su 16 delle 20 mappe.
+    Il controllo “solo bias” mostra che le abitudini vengono da ciò che vede, non da un semplice spostamento del suo valore di base.</p></div>
+    <div class="tile"><p><strong>Le abitudini da sole non bastano.</strong> Usate alla cieca, senza
+    mosse casuali, quelle abitudini lo intrappolano in giri a vuoto. Ciò che porta con sé lo aiuta a <em>imparare</em>; non basta ancora
+    a <em>risolvere</em> da solo un labirinto nuovo.</p></div>
+    <div class="tile"><p><strong>Vedere poco ha un prezzo.</strong> L'agente che memorizza, che
+    non sa niente in anticipo, finisce molto avanti dopo 30 episodi. Una vista 3×3 non distingue posti che sembrano
+    uguali, e nessuna quantità di allenamento lo ha risolto. Vedere di più, o ricordare dove è già stato, è un problema per le prossime versioni.</p></div>
+    <div class="tile"><p><strong>La curiosità rende di più quando l'agente sa poco.</strong> Aiuta chiaramente
+    l'agente a indizi neonato. Aiuta anche l'agente addestrato, ma quel risultato è cambiato quando 3 mappe di allenamento sono state
+    rigenerate, quindi non è solido. Per la tabella, che esplora già bene da sola, costa qualche passo.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>L'agente non sa dov'è l'uscita.</strong> Vede solo 3×3 celle, quindi qui “generalizzare” significa
+    abitudini locali (evitare i muri, non tornare indietro, entrare nell'uscita quando è accanto), non orientarsi.</li>
+    <li><strong>Posti che si somigliano per lui sono lo stesso posto.</strong> È la ragione principale dei giri a vuoto al primo
+    sguardo e del distacco dalla tabella.</li>
+    <li><strong>Non sappiamo ancora quali abitudini abbia imparato.</strong> Il controllo “solo bias” dice che gli indizi contano, non quali;
+    servirebbe leggere i pesi uno per uno.</li>
+    <li><strong>Il risultato dipende dalle mappe di allenamento.</strong> Rigenerarne 3 su 50 ha spostato le medie dell'agente addestrato
+    di 3-6 passi, e il suo primo sguardo di 6 punti.</li>
+    <li><strong>Un solo tipo di mappa.</strong> Una dimensione (10 × 10), una densità di muri, una forza di curiosità, un tasso di
+    apprendimento per agente, 20 mappe di prova.</li>
+    <li><strong>I premi piccoli già presi non fanno parte di ciò che l'agente sa</strong>, per nessuno degli agenti, come nella 0.2.</li>
+  </ul>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.4 dà all'agente un modello del suo mondo: impara a prevedere cosa succede dopo ogni mossa, e
+  la curiosità diventa la misura della sua sorpresa. Una riproduzione dei percorsi reali degli agenti verrà aggiunta qui quando
+  gli esperimenti li registreranno.</p>
+  <p><a href="experiment-0.2.html">← Esperimento 0.2</a> · <a href="experiment-0.4.html">Esperimento 0.4 →</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderCurves, renderColdLook, renderPaired, renderTable03, renderLocalView } from "../assets/charts-0.3.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderLocalView(document.querySelector("[data-view]"));
+  renderMaps(document.querySelector(".maps"));
+  renderCurves(document.getElementById("chart-curves"));
+  renderColdLook(document.getElementById("chart-cold"));
+  renderPaired(document.getElementById("chart-paired"));
+  renderTable03(document.getElementById("table-all"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

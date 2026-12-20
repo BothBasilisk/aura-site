@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.5 · Pianificare fa imparare Aura con meno esperienza? · Aura</title>
+<meta name="description" content="Aura usa il suo modello del mondo per immaginare passi tra quelli reali. Su 60 labirinti casuali, 9.000 corse, con le regole fissate prima dei dati: impostazione, curve di sopravvivenza, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.5 di Aura: pianificare fa imparare un agente con meno esperienza?">
+<meta property="og:description" content="Sì. Con un po' di immaginazione dopo ogni passo reale, metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900. Il guadagno è più grande sui labirinti più grandi.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.5.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.5.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.5.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.5.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.5.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.5.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.5.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.5.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Pianificare fa imparare Aura con meno esperienza?</h1>
+      <p class="meta">Esperimento 0.5 · eseguito il 18 dicembre 2026 · 9.000 corse su 60 mappe casuali · regole fissate prima dei dati</p>
+      <p class="lede">Dalla 0.4 l'agente impara un modello di cosa fa ogni mossa. Nella 0.5 usa quel modello anche per
+      immaginare passi tra quelli reali, e impara anche da quelli.</p>
+      <p class="summary"><strong>In breve.</strong> Sì. Con un po' di immaginazione dopo ogni passo reale,
+      <strong>metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900</strong>. Il guadagno è più grande sui
+      labirinti più grandi. Con la curiosità come sorpresa passa un po' più di tempo sulla cella scivolosa, e su alcuni
+      labirinti grandi sembra fermarsi su una strada leggermente peggiore della migliore (visto solo a posteriori).</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa 20001, 20 per 20, con la sua cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # #
+# . . . # . . . . . # . . . . . # # . #
+# # # . . # # . . . # . . . . # . # . #
+# g . . . . . . . . . . # . . # . . . #
+# . . . . . # T G . . . . . . . . . . #
+# . # . . . . . # # . . . . # # . # . #
+# # . # . . . . # # . . . . . # . . . #
+# . . . . . . . # . # # . S . . # # . #
+# # # . . . # # . . . . . . . . # # . #
+# . # . # . . # # # . . . . . . . . # #
+# g # . # . . . # . . # . . . . . . # #
+# . . # . . . . . . . . # . . . . . # #
+# # . . . . . # . # # . # . . . # . . #
+# . . . . . . . # . . . # . . . # . . #
+# . . . . # . . . . . . . . . . . # # #
+# # . . # . . . . # . . # . . # . . # #
+# # . . . . # . # # . . . . . # . # . #
+# # # . # . . . . . . # . # . . . . . #
+# . . . . . . . . . # . . . # . . . F #
+# # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption>La mappa 20001, uno dei venti labirinti 20 × 20. Su questi, solo il 47% delle corse senza pianificazione è diventato
+      buono entro 20.000 passi reali; con la pianificazione, il 73%.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali finché metà delle corse è buona: con pianificazione (c = 1%) vs senza</div></div>
+      <div><div class="num">3.400</div><div class="lab">passi reali con la pianificazione più piccola, uno o due passi immaginati per ogni passo reale</div></div>
+      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">corse sui labirinti 20 × 20 diventate buone entro 20.000 passi reali</div></div>
+      <div><div class="num">6,2% <span class="vs">→ 8,8%</span></div><div class="lab">passi reali spesi sulla cella scivolosa, sui labirinti con T, con la sorpresa: senza pianificazione vs c = 1%</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#planning">Come pianifica l'agente</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#setup">Agenti e impostazione</a></li>
+        <li><a href="#main">Risultato 1 · Meno esperienza</a></li>
+        <li><a href="#amount">Risultato 2 · Ne basta poca</a></li>
+        <li><a href="#groups">Risultato 3 · Ogni gruppo</a></li>
+        <li><a href="#t">Risultato 4 · La cella scivolosa</a></li>
+        <li><a href="#exploratory">Visto a posteriori</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#planning">Come pianifica l'agente</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#setup">Agenti e impostazione</a></li>
+        <li><a href="#main">Risultato 1 · Meno esperienza</a></li>
+        <li><a href="#amount">Risultato 2 · Ne basta poca</a></li>
+        <li><a href="#groups">Risultato 3 · Ogni gruppo</a></li>
+        <li><a href="#t">Risultato 4 · La cella scivolosa</a></li>
+        <li><a href="#exploratory">Visto a posteriori</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Un passo reale costa qualcosa: tempo, energia, rischio. Uno immaginato costa solo pensiero. Nella 0.4 l'agente ha imparato un
+  modello del suo mondo ma lo usava solo per essere curioso. Nella 0.5 lo usa per <strong>pianificare</strong>: dopo ogni passo
+  reale impara anche da alcuni passi immaginati. Gli servono allora meno passi <strong>reali</strong> per diventare bravo?</p>
+  <p>Altre due domande, secondarie:</p>
+  <ol>
+    <li>Quanta immaginazione serve?</li>
+    <li>Nella 0.4 la sorpresa forte veniva catturata dalla cella scivolosa T. La pianificazione diffonde il valore alle celle intorno: rende
+    la cattura peggiore?</li>
+  </ol>
+  </section>
+
+  <section id="planning">
+  <h2>Come pianifica l'agente</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>Passi immaginati</h3>
+      <p>Per ogni posto <var>s</var> e mossa <var>a</var> che ha provato, il modello sa dove può arrivare e con
+      quale ricompensa. Da qui l'agente può calcolare quale dovrebbe essere il valore della mossa:</p>
+      <p class="formula">obiettivo(<var>s</var>, <var>a</var>) = Σ<sub><var>s′</var></sub> <var>P</var>(<var>s′</var> | <var>s</var>, <var>a</var>) · [ <var>R</var> + <var>I</var> + γ · max <var>Q</var>(<var>s′</var>, ·) ]</p>
+      <p class="muted"><var>R</var> è la ricompensa del mondo, <var>I</var> il bonus di curiosità com'è adesso. Un
+      passo immaginato sposta un po' il valore verso quell'obiettivo, Q ← Q + α · (obiettivo − Q), esattamente come farebbe un passo
+      reale. Non è un'esperienza: il modello e la curiosità non imparano da esso. Questa idea è nota come
+      Dyna.</p>
+    </div>
+    <div>
+      <h3>Quali passi immaginare</h3>
+      <p>Non a caso: prima le mosse il cui valore è <strong>più sbagliato</strong>, |obiettivo − Q|. Quando una viene
+      corretta, si ricontrollano le mosse che portano lì, così una scoperta, come trovare l'uscita, risale all'indietro
+      lungo la strada in pochi passi reali invece che in molti. Si chiama <em>prioritized sweeping</em>.</p>
+      <p class="muted">La quantità è <var>c</var>: dopo ogni passo reale l'agente immagina al massimo
+      ⌈<var>c</var> · coppie viste⌉ passi, dove le coppie sono i (posto, mossa) provati almeno una volta.
+      <var>c</var> = 0 significa nessuna pianificazione, l'agente della 0.4: è il riferimento.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="rules">
+  <h2>Regole fissate prima dei dati</h2>
+  <p>Le regole qui sotto sono state scritte e salvate nel progetto prima di eseguire l'esperimento, e non sono state cambiate dopo.
+  Così il risultato non poteva essere modellato scegliendo, a posteriori, la misura che sembra migliore.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Quando una corsa è buona?</strong> Ogni 100 passi reali l'agente gioca un episodio
+    senza esplorare e senza imparare, su una copia separata della mappa. Una corsa diventa buona quando questa verifica eguaglia
+    la ricompensa migliore mai vista su quella mappa, da qualunque agente, per 3 verifiche di fila. Conta dalla prima delle tre.</p></div>
+    <div class="tile"><p><strong>Le corse che non ci arrivano mai.</strong> Non ricevono un valore inventato. Il risultato è
+    una <strong>curva di sopravvivenza</strong>: la quota di corse già buone dopo <var>x</var> passi reali. Da qui si leggono
+    i passi reali a cui metà delle corse è buona, e la quota che è buona entro il limite.</p></div>
+    <div class="tile"><p><strong>Il confronto principale</strong> è la pianificazione con <var>c</var> = 1% contro nessuna pianificazione,
+    tutte le mappe e le curiosità insieme. La pianificazione “richiede meno esperienza” solo se l'intervallo al 95% della differenza
+    nei passi al 50% è interamente sotto lo zero. L'intervallo ricampiona le 60 mappe.</p></div>
+    <div class="tile"><p><strong>Un ripiego, deciso in anticipo.</strong> Se meno del 70% di tutte le corse avesse raggiunto
+    l'obiettivo esatto, ne sarebbe diventato principale uno più largo. L'ha raggiunto l'83,3%, quindi resta l'obiettivo esatto. Gli obiettivi
+    più larghi sono riportati comunque.</p></div>
+  </div>
+  </section>
+
+  <section id="worlds">
+  <h2>I mondi</h2>
+  <p>60 labirinti casuali mai usati prima: 20 da 10 × 10, 20 da 15 × 15 e 20 da 20 × 20 (seed da 20001 a 20020 per
+  ogni dimensione). La ricetta è quella della 0.4: un muro tutto intorno, un quarto dell'interno trasformato in muri, una partenza
+  <b>S</b>, un'uscita <b>F</b>, due premi piccoli <b>g</b> (+2) e un premio grande <b>G</b> (+10). Ogni labirinto ha due
+  versioni, senza e con una cella scivolosa <b>T</b>. Il primo labirinto di ogni dimensione, con T:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i style="background:var(--cell-T);color:#fff">T</i>cella scivolosa</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps sizes">
+    <figure class="map" data-map="Mappa 20001, 10 per 10, con la sua cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # #
+# . . . . # # G . #
+# . S . . g . # . #
+# . . # . . # # . #
+# . . . . . # . . #
+# . . . g . . T . #
+# # . . . . . . . #
+# # F # . # . . . #
+# # # # . . # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>10 × 10</b> · mappa 20001</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa 20001, 15 per 15, con la sua cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G . . . . # . . . . #
+# . . # # g . . . . . # . # #
+# # g . . # . . # . . . # . #
+# . . . # . . . . . # # . . #
+# . # . # . # . . . . . . . #
+# . . # # # . . . . . . # # #
+# . . . . . . . # . . . # # #
+# # # . . . F # . . . # . . #
+# . . . . . . . . . . . . . #
+# # . . . . # . # T # . # . #
+# . . . . . # . # . . . . . #
+# . . # . . # . . . . . . . #
+# . # # . # . . . . # S . # #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>15 × 15</b> · mappa 20001</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa 20001, 20 per 20, con la sua cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # #
+# . . . # . . . . . # . . . . . # # . #
+# # # . . # # . . . # . . . . # . # . #
+# g . . . . . . . . . . # . . # . . . #
+# . . . . . # T G . . . . . . . . . . #
+# . # . . . . . # # . . . . # # . # . #
+# # . # . . . . # # . . . . . # . . . #
+# . . . . . . . # . # # . S . . # # . #
+# # # . . . # # . . . . . . . . # # . #
+# . # . # . . # # # . . . . . . . . # #
+# g # . # . . . # . . # . . . . . . # #
+# . . # . . . . . . . . # . . . . . # #
+# # . . . . . # . # # . # . . . # . . #
+# . . . . . . . # . . . # . . . # . . #
+# . . . . # . . . . . . . . . . . # # #
+# # . . # . . . . # . . # . . # . . # #
+# # . . . . # . # # . . . . . # . # . #
+# # # . # . . . . . . # . # . . . . . #
+# . . . . . . . . . # . . . # . . . F #
+# # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>20 × 20</b> · mappa 20001</figcaption>
+    </figure>
+  </div>
+  <p class="small">Le mappe sono disegnate dall'output del generatore, non a mano. Le strade colorate sono calcolate dalla
+  mappa, non dalle corse dell'agente.</p>
+  </section>
+
+  <section id="setup">
+  <h2>Agenti e impostazione</h2>
+  <p>L'agente è quello che memorizza della 0.2 e della 0.4: impara un valore per mossa per ogni posto, e se ha preso G. Viene eseguito con tre
+  curiosità (nessuna, visite e sorpresa, entrambe con β = 1) e cinque quantità di pianificazione:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th class="num">c</th><th>Passi immaginati dopo ogni passo reale</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td>nessuno: l'agente della 0.4, il riferimento</td></tr>
+      <tr><td class="num">0,1%</td><td>al massimo ⌈c · coppie viste⌉: di solito uno o due</td></tr>
+      <tr><td class="num"><strong>1%</strong></td><td>al massimo ⌈c · coppie viste⌉; <strong>il confronto principale è 1% contro 0</strong></td></tr>
+      <tr><td class="num">5%</td><td>al massimo ⌈c · coppie viste⌉</td></tr>
+      <tr><td class="num">10%</td><td>al massimo ⌈c · coppie viste⌉</td></tr>
+    </tbody>
+  </table></div>
+  <p>In tutto sono <strong>3 curiosità × 5 quantità × 60 mappe × 2 versioni × 5 seed dell'agente = 9.000 corse indipendenti</strong>.
+  Ogni corsa dura esattamente <strong>20.000 passi reali</strong>, qualunque sia la dimensione della mappa. Gli agenti sono confrontati a parità
+  di passi reali, non di episodi: un agente che impara prima ha episodi più corti, e a parità di episodi
+  avrebbe meno esperienza.</p>
+  <p class="small">Tasso di apprendimento 0,5, sconto 0,9, una mossa casuale il 10% delle volte; −1 per mossa, −2 per aver sbattuto contro un
+  muro. Un episodio finisce a F o dopo 2 × righe × colonne mosse. Le verifiche non costano passi reali e non cambiano niente
+  nell'addestramento.</p>
+  </section>
+
+  <section id="main">
+  <h2>Risultato 1 · Pianificare richiede meno esperienza</h2>
+  <figure class="chart" id="chart-survival">
+    <div class="chart-title">Quante corse sono diventate buone, passo reale dopo passo reale</div>
+    <div class="chart-sub">Quota delle corse che hanno raggiunto l'obiettivo entro <var>x</var> passi reali; tutte le curiosità, con
+    e senza T. La linea tratteggiata segna metà delle corse. Passa sopra o tocca un grafico per i dettagli.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Tutte le mappe e curiosità</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Differenza (intervallo al 95%)</th></tr></thead>
+    <tbody>
+      <tr><td>Passi reali a cui metà delle corse è buona</td><td class="num">6.900</td><td class="num"><strong>1.300</strong></td><td class="num"><strong>−5.600</strong> (da −9.000 a −3.000)</td></tr>
+      <tr><td>Corse buone entro 20.000 passi reali</td><td class="num">74,6%</td><td class="num">85,4%</td><td class="num">+10,8 punti (da +4,3 a +18,3)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>L'intervallo è interamente sotto lo zero</strong>, quindi secondo la regola fissata prima dei dati la pianificazione richiede meno
+    esperienza: circa cinque volte meno passi reali finché metà delle corse è buona.</li>
+    <li><strong>Il guadagno cresce con la dimensione del labirinto.</strong> Sui labirinti 10 × 10, 1.800 passi reali diventano 700. Sui
+    15 × 15, 5.800 diventano 1.200. Sui labirinti 20 × 20, senza pianificazione metà delle corse non diventa mai buona entro il limite
+    (47%); con la pianificazione metà è buona dopo 2.800 passi e il 73% alla fine (+26 punti, intervallo al 95% da +9,7 a +44,3).</li>
+    <li><strong>Sui labirinti più piccoli la pianificazione rende l'agente più veloce, non più riuscito:</strong> lì 20.000 passi
+    bastano comunque alla maggior parte degli agenti, e l'intervallo della quota che arriva non è chiaramente sopra lo zero.</li>
+  </ul>
+  </section>
+
+  <section id="amount">
+  <h2>Risultato 2 · Basta un po' di immaginazione</h2>
+  <div class="split amount" style="gap:2rem">
+    <div class="table-scroll"><table>
+      <thead><tr><th class="num">c</th><th class="num">Passi reali al 50%</th><th class="num">Corse che diventano buone</th><th class="num">Ricompensa media delle verifiche</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td class="num">6.900</td><td class="num">74,6%</td><td class="num">−370</td></tr>
+        <tr><td class="num">0,1%</td><td class="num">3.400</td><td class="num">85,0%</td><td class="num">−176</td></tr>
+        <tr><td class="num">1%</td><td class="num">1.300</td><td class="num">85,4%</td><td class="num">−88</td></tr>
+        <tr><td class="num">5%</td><td class="num">1.100</td><td class="num">85,6%</td><td class="num">−77</td></tr>
+        <tr><td class="num">10%</td><td class="num">1.000</td><td class="num">86,0%</td><td class="num">−74</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <p>Allo 0,1% l'agente immagina solo uno o due passi dopo ogni passo reale, e questo già dimezza i passi reali
+      necessari. Dall'1% in su resta poco da guadagnare: dieci volte più immaginazione risparmia altri 300 passi reali.</p>
+      <p class="small">La ricompensa media delle verifiche fa la media di ogni verifica di ogni corsa, comprese le prime, quindi
+      dice quanto bene è andato l'agente lungo il percorso, non solo alla fine.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="groups">
+  <h2>Risultato 3 · Aiuta in ogni gruppo</h2>
+  <p>Passi reali finché metà delle corse è buona, e tra parentesi la quota buona entro 20.000 passi reali:</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Gruppo</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Differenza in passi (intervallo al 95%)</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 10</td><td class="num">1.800 (88,8%)</td><td class="num">700 (91,3%)</td><td class="num">−1.100 (da −2.000 a −600)</td></tr>
+      <tr><td>15 × 15</td><td class="num">5.800 (88,2%)</td><td class="num">1.200 (92,2%)</td><td class="num">−4.600 (da −7.200 a −3.600)</td></tr>
+      <tr><td>20 × 20</td><td class="num">mai (46,7%)</td><td class="num">2.800 (72,7%)</td><td class="num">senza pianificazione la metà non si raggiunge mai</td></tr>
+      <tr><td>Nessuna curiosità</td><td class="num">5.300 (77,2%)</td><td class="num">1.100 (86,5%)</td><td class="num">−4.200 (da −7.700 a −2.400)</td></tr>
+      <tr><td>Visite</td><td class="num">5.700 (77,0%)</td><td class="num">1.400 (87,2%)</td><td class="num">−4.300 (da −8.200 a −2.100)</td></tr>
+      <tr><td>Sorpresa</td><td class="num">9.200 (69,5%)</td><td class="num">1.400 (82,5%)</td><td class="num">−7.800 (da −13.400 a −4.000)</td></tr>
+      <tr><td>Senza T</td><td class="num">5.400 (78,2%)</td><td class="num">1.200 (89,3%)</td><td class="num">−4.200 (da −7.800 a −2.600)</td></tr>
+      <tr><td>Con T</td><td class="num">8.200 (70,9%)</td><td class="num">1.500 (81,4%)</td><td class="num">−6.700 (da −10.400 a −3.700)</td></tr>
+    </tbody>
+  </table></div>
+  <p>La risposta non dipende nemmeno dall'obiettivo. Con un obiettivo più largo, una verifica entro 2 punti dalla migliore, i
+  passi al 50% passano da 5.500 a 1.200 (−4.300, da −7.200 a −2.500). Con uno scarto del 10% della strada più breve, che su questi
+  labirinti è quasi uguale a quello esatto, da 6.900 a 1.300.</p>
+  </section>
+
+  <section id="t">
+  <h2>Risultato 4 · La pianificazione e la cella scivolosa</h2>
+  <p>Quota dei passi reali fatti da T, sui labirinti che ce l'hanno:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Curiosità</th><th class="num">c = 0</th><th class="num">0,1%</th><th class="num">1%</th><th class="num">5%</th><th class="num">10%</th></tr></thead>
+    <tbody>
+      <tr><td>nessuna</td><td class="num">0,9%</td><td class="num">0,9%</td><td class="num">0,9%</td><td class="num">0,8%</td><td class="num">0,8%</td></tr>
+      <tr><td>visite</td><td class="num">0,9%</td><td class="num">0,9%</td><td class="num">0,9%</td><td class="num">0,9%</td><td class="num">0,9%</td></tr>
+      <tr><td>sorpresa</td><td class="num">6,2%</td><td class="num">10,3%</td><td class="num">8,8%</td><td class="num">8,1%</td><td class="num">7,7%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Con la sorpresa, la pianificazione peggiora un po' la cattura:</strong> +2,6 punti con c = 1% (intervallo al 95%
+    da +0,3 a +5,3) e +4,0 con c = 0,1% (da +2,0 a +6,3). Al 5% e al 10% l'intervallo include lo zero.</li>
+    <li><strong>Senza curiosità e con le visite non cambia niente.</strong></li>
+    <li><strong>L'agente sorpreso guadagna comunque dalla pianificazione:</strong> con T è buono al 50% dopo 1.600 passi reali
+    invece di 12.300. Ma meno di queste corse diventano buone rispetto ai labirinti senza T (76% contro 89%).</li>
+  </ul>
+  <p class="small">Qui la sorpresa usa β = 1, che nella 0.4 era già stata catturata (lì il 12,4% delle mosse da T). Le
+  quote non sono direttamente confrontabili con la 0.4: mappe, durata dell'addestramento e misura sono diverse.</p>
+  </section>
+
+  <section id="exploratory">
+  <h2>Visto a posteriori</h2>
+  <p>Queste cose non facevano parte delle regole: sono state guardate dopo i risultati, per capirli, e da sole non dimostrano
+  niente.</p>
+  <ul>
+    <li><strong>La pianificazione può fermarsi su una strada buona ma non la migliore.</strong> Su cinque labirinti 20 × 20 (20005,
+    20008, 20011, 20013 e 20017) nessuna corsa con c = 1% raggiunge l'obiettivo esatto, con o senza T. Senza T quasi tutte
+    finiscono su una strada da 2 a 8 punti peggiore della migliore. Anche la maggior parte delle corse senza pianificazione lì non ci arriva,
+    ma sulla 20011 ci arrivano più spesso (7 corse su 15 in ciascuna versione).</li>
+    <li><strong>Buono una volta non è buono per sempre.</strong> Nelle ultime 10 verifiche, sui labirinti 10 × 10, l'82% delle corse senza
+    pianificazione è alla ricompensa migliore contro il 74% con c = 1%. Sui labirinti 20 × 20 è il contrario: 33% contro 64%.</li>
+    <li><strong>Alcune corse restano perse.</strong> Sui labirinti 20 × 20 il 13% delle corse con c = 1% ha ancora una media sotto −100
+    nelle ultime 10 verifiche, contro il 62% senza pianificazione.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Il modello si ripaga.</strong> Nella 0.4 il modello era solo una fonte di curiosità,
+    e nemmeno buona. Usato per immaginare, fa contare più volte ogni esperienza reale: una scoperta si diffonde
+    all'indietro lungo la strada senza doverla percorrere di nuovo.</p></div>
+    <div class="tile"><p><strong>Pochissima immaginazione fa quasi tutto il lavoro.</strong> Uno o due passi immaginati per ogni
+    passo reale dimezzano l'esperienza necessaria; dieci volte di più risparmia poco. Conta immaginare i passi giusti, quelli
+    il cui valore è più sbagliato.</p></div>
+    <div class="tile"><p><strong>La pianificazione si fida del modello, nel bene e nel male.</strong> Raggiunge prima una buona strada,
+    ma a volte si ferma lì, poco prima della migliore. E dove il modello continua a essere sorpreso, come sulla
+    cella scivolosa, la pianificazione diffonde quella sorpresa intorno.</p></div>
+    <div class="tile"><p><strong>I mondi più grandi ne hanno più bisogno.</strong> Sui labirinti 20 × 20, senza pianificazione più
+    di metà delle corse non è ancora buona dopo 20.000 passi reali. Con la pianificazione lo sono quasi tre su quattro.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Una sola forza di curiosità.</strong> β è sempre 1. Niente qui dice quale curiosità sia migliore, o cosa
+    succede con una più debole.</li>
+    <li><strong>Il numero principale mescola</strong> dimensioni, curiosità e versioni dei labirinti, e dipende da quella miscela; la
+    tabella per gruppo mostra quanto cambia.</li>
+    <li><strong>L'asticella è la ricompensa migliore vista, non la migliore possibile.</strong> Su alcuni labirinti è stata raggiunta solo in una
+    o due verifiche di tutte le corse, e con T una scivolata fortunata può alzarla. Questo è difficile per ogni agente e abbassa tutte le
+    quote.</li>
+    <li><strong>20.000 passi reali troncano i labirinti 20 × 20.</strong> Più di metà delle corse senza pianificazione “non ci è
+    ancora” arrivata; quanti passi servirebbero non si sa.</li>
+    <li><strong>Molte strade sono corte.</strong> S e F sono messe a caso, quindi anche sui labirinti grandi la strada più breve è
+    spesso di circa 10 celle.</li>
+    <li><strong>L'agente non vede quali premi piccoli g ha preso</strong>, quindi per una g il modello ricorda una media tra
+    “c'è” e “già presa”, e la pianificazione impara da quella media.</li>
+    <li><strong>Si contano solo i passi reali.</strong> La pianificazione costa tempo di calcolo, che non è stato misurato.</li>
+    <li><strong>Piccoli mondi tabellari</strong>, un agente e un modo di pianificare. Il risultato non copre l'agente che
+    vede solo i suoi dintorni (0.3).</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.5-planning-summary.csv">ogni confronto con il suo intervallo</a> (tre
+    obiettivi, ogni gruppo e quantità di pianificazione) · <a href="../data/0.5-survival.json">curve di sopravvivenza</a> ·
+    <a href="../data/0.5-planning-runs.csv">ogni corsa (9.000 righe)</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.6 passa a mondi con regole nascoste, come “la chiave apre la porta” o “le celle blu sono pericolose”. Ciò che
+  l'agente impara diventa regole esplicite che si possono leggere e verificare, e si chiude quando l'agente scopre una
+  regola e la applica su una mappa nuova.</p>
+  <p><a href="experiment-0.4.html">← Esperimento 0.4</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderSurvival } from "../assets/charts-0.5.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderSurvival(document.getElementById("chart-survival"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

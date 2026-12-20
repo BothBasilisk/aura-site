@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.6 · Aura sa scoprire una regola, scriverla e usarla? · Aura</title>
+<meta name="description" content="Una regola nascosta sulle celle scivolose: Aura osserva i propri passi, scrive la regola a parole, la verifica su 20 mappe mai viste e ci sogna sopra su 60 labirinti nuovi. Impostazione, risultati, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.6 di Aura: un agente sa scoprire una regola, scriverla e usarla?">
+<meta property="og:description" content="Ha trovato la regola nascosta della cella scivolosa e l'ha scritta a parole; su mappe mai viste prevede bene quanto la regola vera. Sognare con la regola non ha risparmiato esperienza a parità di budget.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.6.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.6.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.6.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.6.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.6.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.6.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.6.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.6.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura sa scoprire una regola, scriverla e usarla?</h1>
+      <p class="meta">Esperimento 0.6 · eseguito il 19 dicembre 2026 · regole verificate su 20 mappe mai viste · 7.200 corse su 60 mappe nuove, regole fissate prima dei dati</p>
+      <p class="lede">La cella scivolosa T ha una regola che nessuno dice all'agente: su T la mossa scelta non conta. Nella 0.6 uno
+      <em>scienziato</em> osserva i passi dell'agente e scrive le regole del suo mondo con parole che si possono leggere e verificare.</p>
+      <p class="summary"><strong>In breve.</strong> <strong>Ha trovato la regola</strong> e l'ha scritta: su 20 mappe mai
+      viste, le sue regole prevedono le celle scivolose bene quanto la regola vera. Un albero di decisione, lo strumento usuale, no.
+      Poi l'agente <strong>ha sognato con le regole</strong> per imparare labirinti nuovi, e qui la risposta è no: con lo stesso
+      budget di sogni non hanno risparmiato esperienza, nemmeno la regola vera. Visto a posteriori: quando i sogni crescono con
+      ciò che le regole possono immaginare, la risparmiano, e un controllo mostra che il guadagno viene dalle regole, non solo dal sognare di più.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa 40001, 15 per 15, con sei celle scivolose T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . # # . # . . . . T . #
+# # T . . . . . . # . . . . #
+# . . # . . # . T . . . . . #
+# . # . . . T . . . . . . . #
+# . # . . . . . . . g . . . #
+# # # . . . . # . # . . # . #
+# # . G . F . . # . . . T . #
+# # # . . # # . # # # # . # #
+# . . . . . # # . # . # . . #
+# . . . . # . . . T . # . # #
+# . . . . . S . . . # # # . #
+# . . # # . . . . . . # . . #
+# . # # # g . . . # . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>La mappa 40001, uno dei venti labirinti 15 × 15 della parte 2, con le sue sei celle scivolose T. Ogni labirinto della
+      0.6 ne ha sei, perché la loro regola conti.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le previsioni su T su mappe mai viste (log-loss, più basso è meglio): le regole trovate vs la regola vera</div></div>
+      <div><div class="num">1,74 <span class="vs">vs 1,61</span></div><div class="lab">lo stesso per un albero di decisione addestrato su una mappa vs chi non sa niente</div></div>
+      <div><div class="num">+1.000</div><div class="lab">passi reali finché metà delle corse è buona: sognare con le regole vs con i conteggi, intervallo da −400 a +2.200: nessuna differenza chiara</div></div>
+      <div><div class="num">−500</div><div class="lab">lo stesso quando i sogni crescono con ciò che le regole possono immaginare, contro i conteggi con un budget altrettanto grande; visto a posteriori</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#rule">La regola nascosta</a></li>
+        <li><a href="#scientists">Due scienziati</a></li>
+        <li><a href="#part1">Risultato 1 · La regola su mappe nuove</a></li>
+        <li><a href="#dreams">Sognare con le regole</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#part2">Risultato 2 · Nessuna esperienza risparmiata</a></li>
+        <li><a href="#t">Risultato 3 · Le celle scivolose</a></li>
+        <li><a href="#exploratory">Visto a posteriori</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#rule">La regola nascosta</a></li>
+        <li><a href="#scientists">Due scienziati</a></li>
+        <li><a href="#part1">Risultato 1 · La regola su mappe nuove</a></li>
+        <li><a href="#dreams">Sognare con le regole</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#part2">Risultato 2 · Nessuna esperienza risparmiata</a></li>
+        <li><a href="#t">Risultato 3 · Le celle scivolose</a></li>
+        <li><a href="#exploratory">Visto a posteriori</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Fino alla 0.5 tutto ciò che l'agente sapeva del suo mondo erano numeri: valori, conteggi, probabilità per ogni posto in cui
+  era stato. Utili, ma non si possono leggere, e non dicono niente di un posto mai visitato. Nella 0.6 l'agente prova a
+  <strong>scoprire una regola</strong>: qualcosa di breve, scritto a parole, che valga ovunque. Due domande:</p>
+  <ol>
+    <li><strong>Le regole sono giuste</strong>, anche su mappe che l'agente non ha mai visto?</li>
+    <li><strong>Sono utili?</strong> Se il pianificatore della 0.5 sogna con le regole, all'agente serve meno esperienza
+    reale di quando sogna con ciò che ha contato? E aiuta portare le regole da altre mappe?</li>
+  </ol>
+  </section>
+
+  <section id="rule">
+  <h2>La regola nascosta</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>La cella scivolosa T è nei mondi di Aura dalla 0.4. Dalla 0.6 l'agente la vede come una cella a sé, ma
+      nessuno gli dice cosa fa T:</p>
+      <p class="formula prose">su T la mossa scelta non conta: l'agente va su, giù, a sinistra o a destra, 1/4 ciascuna; un muro in
+      quella direzione lo tiene dov'è.</p>
+      <p>Ovunque altrove la mossa scelta è la mossa fatta, e un muro la ferma. Ciò che l'agente può vedere sono i suoi passi:
+      la cella su cui sta, le quattro celle accanto, la mossa che ha scelto e dove è finito.</p>
+    </div>
+    <div>
+      <p class="muted">La regola è semplice da dire ma non semplice da trovare dall'esterno. Da T, scegliere “su” può finire
+      con l'agente ancora su T, e il motivo non è “su era bloccato”: forse è scivolato a sinistra contro un muro. Lo scienziato
+      non vede mai la direzione che l'agente ha davvero tentato, solo dove è arrivato.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="scientists">
+  <h2>Due scienziati</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>Un albero di decisione</h3>
+      <p>Lo strumento usuale per scrivere regole a partire da esempi. Fa una domanda alla volta su ciò che l'agente vede (“la
+      cella a nord è un muro?”, “quale mossa è stata scelta?”) e alla fine di ogni ramo dice dove andrà l'agente.
+      Cresce come fa C4.5 ed è potato come fa CART, così tiene solo le domande che ne valgono la pena.</p>
+      <p class="muted">Le sue domande riguardano direzioni fisse: nord, sud, est, ovest.</p>
+    </div>
+    <div>
+      <h3>Uno scienziato simbolico</h3>
+      <p>Scrive regole con una causa nascosta: la direzione che l'agente ha <em>tentato</em>, <var>z</var>, che può non essere
+      la mossa scelta. Due liste di regole, una per ciò che viene tentato e una per ciò che segue un tentativo:</p>
+      <p class="formula"><var>P</var>(<var>e</var> | <var>s</var>, <var>a</var>) = Σ<sub><var>z</var></sub> <var>P</var>(<var>z</var> | <var>s</var>, <var>a</var>) · <var>P</var>(<var>e</var> | <var>z</var>, <var>s</var>)</p>
+      <p class="muted"><var>s</var> è ciò che vede, <var>a</var> la mossa scelta, <var>e</var> dove finisce. Le sue parole riguardano direzioni relative al tentativo: “verso <var>z</var> c'è un muro”.
+      Poiché <var>z</var> non si vede mai, viene stimata con un metodo standard, EM. Le regole vengono scelte una condizione
+      alla volta e tenute solo se rendono più corta la descrizione dei passi (lunghezza minima di descrizione).</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="part1">
+  <h2>Risultato 1 · La regola vale su mappe mai viste</h2>
+  <p>Un agente impara su labirinti 15 × 15 con sei celle scivolose mentre uno scienziato lo osserva. Di tanto in tanto le
+  regole dello scienziato prevedono dove finiranno 40.000 passi su 20 altre mappe (2.000 su ciascuna), mappe che nessuno ha visto. Dieci corse si addestrano su una mappa
+  ciascuna; altre dieci si addestrano su dieci mappe una dopo l'altra. La misura è la log-loss, −ln <var>P</var>(dove è davvero
+  finito): più bassa è meglio.</p>
+  <figure class="chart" id="chart-prediction">
+    <div class="chart-title">Quanto sbagliano le previsioni sulle celle scivolose, su mappe mai viste</div>
+    <div class="chart-sub">Log-loss su T, mediana di dieci corse, per passi di addestramento. Passa sopra o tocca un grafico per i dettagli.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Log-loss dopo 20.000 passi</th><th class="num">su T, 1 mappa</th><th class="num">su T, 10 mappe</th><th class="num">fuori da T</th></tr></thead>
+    <tbody>
+      <tr><td>Albero di decisione</td><td class="num">1,74</td><td class="num">1,53</td><td class="num">0,005</td></tr>
+      <tr><td><strong>Scienziato simbolico</strong></td><td class="num"><strong>1,235</strong></td><td class="num"><strong>1,232</strong></td><td class="num">0,000</td></tr>
+      <tr><td>Non sa niente (1/5 ciascuna)</td><td class="num">1,61</td><td class="num">1,61</td><td class="num">1,61</td></tr>
+      <tr><td>La regola vera</td><td class="num">1,226</td><td class="num">1,226</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Fuori da T entrambi gli scienziati conoscono il mondo</strong> dopo circa 1.000 passi.</li>
+    <li><strong>Su T lo scienziato simbolico trova la regola</strong>, già dopo una mappa, e la regola vale su mappe che non ha
+    mai visto. Questo è ciò che scrive alla fine di una corsa su dieci mappe (tradotto dall'inglese in cui lo scrive il programma):</li>
+  </ul>
+  <pre class="rules"><code>Cosa viene tentato:
+  SE qui: vuoto ALLORA la mossa scelta 100%
+  ALTRIMENTI la mossa scelta 26%, la sua opposta 25%, quella alla sua destra 25%, quella alla sua sinistra 24%
+Cosa segue un tentativo verso z:
+  SE verso z: muro ALLORA resta 100%
+  SE qui: T ALLORA si muove 98%, resta 2%
+  ALTRIMENTI si muove 100%</code></pre>
+  <ul>
+    <li><strong>L'albero di decisione no.</strong> Con domande su nord ed est deve spezzare la regola per mossa
+    e per muri, in tanti piccoli pezzi, e impara i muri della mappa su cui si è addestrato. Dopo una mappa prevede T
+    peggio di chi non sa niente; dieci mappe aiutano, ma non abbastanza.</li>
+  </ul>
+  <p class="small">Le regole della parte 1 non erano fissate prima dei dati: questa parte è stata eseguita durante lo sviluppo, e due
+  scelte sono state cambiate strada facendo. È stata abbandonata una versione con tetto della log-loss perché non è una regola di punteggio corretta (uno
+  scienziato che ignorasse T potrebbe “vincerla”), e lo scienziato simbolico ha ricevuto cinque giri alternati tra le sue due liste
+  di regole: senza, restava a 1,49 su T.</p>
+  </section>
+
+  <section id="dreams">
+  <h2>Sognare con le regole</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>Nella 0.5 l'agente imparava anche da passi immaginati, ma poteva immaginare solo mosse già fatte, da
+      posti in cui era stato. Con le regole può immaginare una mossa mai fatta, da una cella che ha solo <strong>visto</strong>.
+      La sua immagine del labirinto, la <em>mappa mentale</em>, contiene le celle su cui è stato e le quattro accanto a ciascuna.</p>
+      <p>Dove è stato, regole e conteggi si mescolano: le regole valgono come cinque tentativi immaginati, poi subentrano
+      quelli reali.</p>
+    </div>
+    <div>
+      <p>L'agente della 0.5, con le tre curiosità della 0.5 (nessuna, visite e sorpresa, β = 1), sogna in uno di questi modi:</p>
+      <div class="table-scroll"><table class="wrap-head">
+        <thead><tr><th>Sogni</th><th>Con cosa</th></tr></thead>
+        <tbody>
+          <tr><td>nessuno</td><td>niente sogni: il riferimento della 0.5</td></tr>
+          <tr><td>conteggi</td><td>ciò che ha contato, come nella 0.5</td></tr>
+          <tr><td><strong>regole trovate</strong></td><td>le regole che il suo scienziato trova su questa mappa</td></tr>
+          <tr><td><strong>regole portate</strong></td><td>le stesse, ma lo scienziato parte con i passi di dieci altre mappe</td></tr>
+          <tr><td>mappa intera</td><td>le regole sull'intero labirinto, note dall'inizio: un limite superiore, non un agente reale</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Anche con una mappa mentale 3 × 3, riportata nei dati. Tutti con lo stesso budget di sogni della 0.5:
+      dopo ogni passo reale circa l'1% delle mosse fatte davvero.</p>
+    </div>
+  </div>
+  <p>60 labirinti nuovi, 20 da 10 × 10, 15 × 15 e 20 × 20 (seed da 40001 a 40020 per ogni dimensione), ciascuno con sei celle scivolose;
+  5 seed dell'agente; <strong>7.200 corse indipendenti</strong> di esattamente 20.000 passi reali.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Regole fissate prima dei dati</h2>
+  <p>Le regole della parte 2 sono state scritte e salvate nel progetto prima di eseguirla, e non sono state cambiate dopo. Le misure
+  sono quelle della 0.5.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Quando una corsa è buona?</strong> Ogni 100 passi reali l'agente gioca un episodio senza
+    esplorare e senza imparare, su una copia separata della mappa. Una corsa diventa buona quando questa verifica raggiunge la ricompensa
+    migliore vista su quella mappa, per 3 verifiche di fila.</p></div>
+    <div class="tile"><p><strong>Le corse che non ci arrivano mai</strong> non ricevono un valore inventato: il risultato è una
+    curva di sopravvivenza, la quota di corse già buone dopo <var>x</var> passi reali, e da qui i passi reali a cui
+    metà delle corse è buona.</p></div>
+    <div class="tile"><p><strong>Due confronti principali</strong>, tutte le curiosità e dimensioni insieme: regole trovate contro
+    conteggi, e regole portate contro conteggi. “Meno esperienza” solo se l'intervallo al 95% della differenza è interamente
+    sotto lo zero. L'intervallo ricampiona le 60 mappe.</p></div>
+    <div class="tile"><p><strong>Un ripiego, deciso in anticipo.</strong> Se meno del 70% delle corse avesse raggiunto la ricompensa
+    migliore esatta, l'obiettivo avrebbe ammesso uno scarto di un decimo della strada più breve. L'ha raggiunta solo il 59,6%, quindi <strong>l'obiettivo
+    più largo è quello principale</strong>.</p></div>
+  </div>
+  </section>
+
+  <section id="part2">
+  <h2>Risultato 2 · Sognare con le regole non ha risparmiato esperienza</h2>
+  <figure class="chart" id="chart-dreams">
+    <div class="chart-title">Quante corse sono diventate buone, passo reale dopo passo reale</div>
+    <div class="chart-sub">Quota delle corse che hanno raggiunto l'obiettivo entro <var>x</var> passi reali; tutte le curiosità. La
+    linea tratteggiata segna metà delle corse.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Sogni</th><th class="num">Buone entro 20.000 passi</th><th class="num">Passi reali al 50%</th><th class="num">Contro i conteggi (intervallo al 95%)</th></tr></thead>
+    <tbody>
+      <tr><td>nessuno</td><td class="num">53,6%</td><td class="num">17.100</td><td class="num">+13.500 (da +8.500 a mai)</td></tr>
+      <tr><td>conteggi</td><td class="num">61,8%</td><td class="num">3.600</td><td class="num"></td></tr>
+      <tr><td><strong>regole trovate</strong></td><td class="num">61,0%</td><td class="num">4.600</td><td class="num"><strong>+1.000</strong> (da −400 a +2.200)</td></tr>
+      <tr><td><strong>regole portate</strong></td><td class="num">62,4%</td><td class="num">4.700</td><td class="num"><strong>+1.100</strong> (da −800 a +2.000)</td></tr>
+      <tr><td>mappa intera (limite superiore)</td><td class="num">61,2%</td><td class="num">5.300</td><td class="num">+1.700 (da +100 a +2.700)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Nessuno dei due confronti principali è chiaro.</strong> Entrambi gli intervalli includono lo zero, e la stima puntuale è circa
+    1.000 passi reali <em>più lenta</em> dei conteggi.</li>
+    <li><strong>Portare le regole da altre mappe non aiuta:</strong> trovate e portate sono quasi uguali.</li>
+    <li><strong>Il limite superiore, che conosce l'intero labirinto, è il più lento</strong>, e il suo intervallo è sopra lo zero.</li>
+    <li><strong>Ogni modo di sognare resta molto meglio del non sognare</strong>, come nella 0.5.</li>
+    <li>Per dimensione: sui 10 × 10 chiunque sogni è buono a circa 1.000 passi; sui 15 × 15 nessuno arriva a metà entro
+    20.000 passi; sui 20 × 20 i conteggi ci arrivano a 3.400 e le regole tra 4.900 e 5.500.</li>
+  </ul>
+  </section>
+
+  <section id="t">
+  <h2>Risultato 3 · Le celle scivolose</h2>
+  <p>Sognare con le regole ha fatto spendere all'agente un po' più dei suoi passi reali su T: 12,9% con i conteggi, 13,4% con
+  le regole trovate (+0,5 punti, intervallo al 95% da +0,2 a +0,7). Con la curiosità come sorpresa, che dalla 0.4 è attratta dalle
+  celle scivolose, 31,8% contro 33,5% (+1,7, da +1,0 a +2,5).</p>
+  </section>
+
+  <section id="exploratory">
+  <h2>Visto a posteriori</h2>
+  <p>Queste corse sono state scelte <strong>dopo</strong> aver visto i risultati, per mettere alla prova tre possibili spiegazioni. Da sole
+  non dimostrano niente. Solo senza curiosità, sugli stessi labirinti e seed (altre 3.000 corse, e 300 per il controllo
+  aggiunto per ultimo). Su 2 dei labirinti 20 × 20
+  hanno trovato una ricompensa migliore delle corse principali, cosa che avrebbe spostato l'obiettivo a posteriori, quindi quei 2 sono
+  esclusi: 58 labirinti, 290 corse per linea.</p>
+  <figure class="chart" id="chart-exploration">
+    <div class="chart-title">Il budget, non la regola</div>
+    <div class="chart-sub">Quota delle corse che hanno raggiunto l'obiettivo entro <var>x</var> passi reali; senza curiosità, 58 labirinti.
+    Tratteggiato: il budget usato nella 0.5. Continuo: un budget che cresce con ciò che le regole possono immaginare.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Sogni, senza curiosità</th><th class="num">Passi reali al 50%</th><th class="num">Contro i conteggi (intervallo al 95%)</th></tr></thead>
+    <tbody>
+      <tr><td>conteggi</td><td class="num">2.200</td><td class="num"></td></tr>
+      <tr><td>regole trovate, come nelle corse principali</td><td class="num">2.900</td><td class="num">+700 (da +200 a +1.200)</td></tr>
+      <tr><td>regole trovate o portate, con un peso a priori di 1 o 20 tentativi invece di 5</td><td class="num">da 2.800 a 2.900</td><td class="num">da +600 a +700</td></tr>
+      <tr><td>regole trovate o portate, solo dove una mossa non è mai stata provata</td><td class="num">da 2.800 a 2.900</td><td class="num">da +600 a +700</td></tr>
+      <tr><td>la regola vera, stesso budget</td><td class="num">2.800</td><td class="num">+600 (da +200 a +1.400)</td></tr>
+      <tr><td>conteggi, con il budget della riga successiva (il controllo)</td><td class="num">2.000</td><td class="num">−200 (da −400 a +100)</td></tr>
+      <tr><td><strong>regole trovate, budget su ciò che possono immaginare</strong></td><td class="num">1.500</td><td class="num"><strong>−700</strong> (da −900 a −300)</td></tr>
+      <tr><td><strong>regole portate, lo stesso</strong></td><td class="num">1.400</td><td class="num"><strong>−800</strong> (da −1.100 a −500)</td></tr>
+      <tr><td><strong>mappa intera, lo stesso</strong></td><td class="num">1.300</td><td class="num"><strong>−900</strong> (da −1.200 a −500)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Nemmeno la regola vera è più veloce</strong> a parità di budget. Quindi le regole trovate dall'agente non erano il
+    problema.</li>
+    <li><strong>Il problema era il budget.</strong> Contava le mosse fatte davvero, quindi le tante celle che le regole possono raggiungere si contendevano
+    gli stessi pochi sogni. Quando il budget conta le mosse che le regole possono immaginare, le regole diventano più veloci dei
+    conteggi, e il limite superiore, che immagina di più, diventa il più veloce. Sui 20 × 20 il guadagno è di circa 1.000 passi.</li>
+    <li><strong>Sono le regole, non solo i sogni in più.</strong> Con quel budget l'agente sogna di più, quindi a posteriori è stato fatto
+    un controllo: i conteggi con lo stesso budget delle regole trovate sulla mappa, senza le regole (altre 300
+    corse). Guadagnano solo circa 200 passi. Contro quel controllo le regole trovate sulla mappa sono più veloci di 500 passi
+    (intervallo al 95% da −800 a −100). Le regole portate da altre mappe e la mappa intera sono ancora più veloci, ma possono immaginare
+    di più fin dall'inizio, quindi il loro budget è più grande di quello del controllo.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>L'agente sa scoprire una regola.</strong> Dai suoi passi, senza che nessuno glielo dicesse, ha scritto
+    la regola della cella scivolosa con parole che una persona può leggere e verificare, e la regola vale su mappe che non ha mai
+    visto.</p></div>
+    <div class="tile"><p><strong>Come si dice la regola conta più di quanti dati ci sono.</strong> L'albero di decisione
+    aveva gli stessi passi, e dieci mappe, e non l'ha trovata. Lo scienziato che ragiona in termini di “la direzione che ho
+    tentato” l'ha trovata dopo una mappa.</p></div>
+    <div class="tile"><p><strong>Una regola vera non è automaticamente utile.</strong> Su questi labirinti ciò che l'agente
+    aveva contato dove era stato bastava già a trovare la strada; conoscere la regola di celle lontane non l'ha accorciata,
+    a parità di budget.</p></div>
+    <div class="tile"><p><strong>Servirebbe un uso diverso.</strong> Le regole rendono quando all'agente è
+    permesso immaginare fin dove arrivano; lo stesso budget fa poco per i conteggi. Se ne valga il pensiero in più
+    è una domanda aperta.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Le parole erano date.</strong> Lo scienziato sceglie tra 14 condizioni su ciò che vede, e l'idea di
+    una direzione tentata nascosta era già incorporata. Ha trovato la regola dentro quel linguaggio; non ha inventato il linguaggio.</li>
+    <li><strong>Una regola, un tipo di cella.</strong> La cella scivolosa è l'unica regola nascosta di questi mondi.</li>
+    <li><strong>La parte 1 è stata eseguita durante lo sviluppo</strong>, con due scelte cambiate strada facendo, come detto sopra.</li>
+    <li><strong>Il controllo dà ai conteggi la stessa regola di budget, non lo stesso numero di sogni fatti:</strong> l'agente
+    smette di sognare quando non resta niente da correggere, e i conteggi, che non possono immaginare una mossa mai fatta, possono smettere
+    prima. È proprio questo il punto: le regole danno ai sogni in più qualcosa da immaginare.</li>
+    <li><strong>L'obiettivo è quello più largo</strong> (uno scarto di un decimo della strada più breve), perché meno del 70% delle
+    corse ha raggiunto la ricompensa migliore esatta. Con l'obiettivo esatto il quadro è lo stesso; con uno scarto di 2 punti le
+    regole sono un po' più lente dei conteggi (+600 passi, da +100 a +1.100).</li>
+    <li><strong>Si contano solo i passi reali.</strong> Una corsa con le regole costa circa 25 volte il calcolo di una
+    con i conteggi; questo non è stato misurato come parte del risultato.</li>
+    <li><strong>La mappa mentale presuppone</strong> al massimo un premio grande G per labirinto, e le corse di prova hanno usato un labirinto
+    dell'esperimento.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.6-predictions-one-map.csv">previsioni, una mappa</a> ·
+    <a href="../data/0.6-predictions-ten-maps.csv">previsioni, dieci mappe</a> ·
+    <a href="../data/0.6-dreams-summary.csv">ogni confronto dei sogni con il suo intervallo</a> ·
+    <a href="../data/0.6-dreams-runs.csv">ogni corsa (7.200 righe)</a> ·
+    <a href="../data/0.6-exploration-summary.csv">confronti visti a posteriori</a> ·
+    <a href="../data/0.6-exploration-runs.csv">le loro corse (3.000 righe)</a> ·
+    <a href="../data/0.6-control-summary.csv">il controllo, con ogni confronto</a> ·
+    <a href="../data/0.6-control-runs.csv">le sue corse (300 righe)</a> ·
+    <a href="../data/0.6-survival.json">curve di sopravvivenza</a> · <a href="../data/0.6-prediction.json">curve delle previsioni</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.7 riguarda una memoria che dura: conoscenze e regole vengono salvate tra una sessione e l'altra, etichettate con la loro
+  provenienza, e le reti neurali entrano solo dove le descrizioni più semplici non bastano più. Si chiude quando una regola
+  imparata ieri velocizza il compito di oggi.</p>
+  <p><a href="experiment-0.5.html">← Esperimento 0.5</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 19 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderPrediction, renderDreamSurvival } from "../assets/charts-0.6.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderPrediction(document.getElementById("chart-prediction"));
+  renderDreamSurvival(document.getElementById("chart-dreams"));
+  renderDreamSurvival(document.getElementById("chart-exploration"), { part: "exploration" });
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

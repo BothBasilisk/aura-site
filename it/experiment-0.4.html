@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.4 · La sorpresa è una curiosità migliore? · Aura</title>
+<meta name="description" content="Aura impara un modello di cosa succede dopo ogni mossa, e la curiosità diventa la sua sorpresa. Confrontata con la curiosità per le visite e con nessuna curiosità su 20 labirinti casuali, con e senza una cella scivolosa. 6.400 corse, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.4 di Aura: la sorpresa è una curiosità migliore del contare le visite?">
+<meta property="og:description" content="Non qui. Senza rumore la sorpresa non ha esplorato chiaramente meglio, e una sola cella scivolosa ha catturato la sorpresa forte: quasi un terzo di tutte le mosse spese lì, e molti meno episodi arrivati all'uscita.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.4.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.4.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.4.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.4.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.4.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.4.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.4.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>La sorpresa è una curiosità migliore del contare le visite?</h1>
+      <p class="meta">Esperimento 0.4 · eseguito il 18 dicembre 2026 · 6.400 corse su 20 mappe casuali · <a href="#correction">corretto il 18 dicembre 2026</a></p>
+      <p class="lede">Finora l'agente era curioso dei posti che aveva visitato di rado. Nella 0.4 impara anche
+      cosa succede di solito dopo ogni mossa, ed è curioso di tutto ciò che non si aspettava.</p>
+      <p class="summary"><strong>In breve.</strong> Non qui. Senza rumore, la curiosità come sorpresa
+      <strong>non ha esplorato chiaramente meglio</strong> della curiosità come visite, né dell'assenza di curiosità. Con una
+      <strong>cella scivolosa T</strong>, dove ogni mossa va in una direzione a caso, la sorpresa forte è stata
+      <strong>catturata</strong>: con β = 2 quasi un terzo di tutte le mosse partiva da T, e gli episodi che
+      arrivavano all'uscita sono scesi dal 95% al 50%. Non si è attenuata col tempo. La curiosità come visite non è mai stata catturata.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa 15 con la sua cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G # . . . . # # . # #
+# . . . . # . . . . # . . # #
+# . # T . . . . . . # . # . #
+# . # # . # # . . S . . . . #
+# # # # . # . . # . . # . . #
+# # . # . . . # . . . . . . #
+# . . . . . . . . . . g . . #
+# . . # # # # . . . # . . . #
+# # . . . . # # . . . # # . #
+# g . . . . . . . . . # . . #
+# . . . . # . . . . # . . . #
+# . . # # # . . . . . . . . #
+# . . . . F . . # . # . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Mappa 15. T è a 7 passi dalla partenza e l'uscita a 13: con la sorpresa, ogni corsa è stata catturata
+      da T da β = 1 in su.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">31,6% <span class="vs">vs 0,7%</span></div><div class="lab">di tutte le mosse fatte da T: sorpresa vs visite, entrambe con β 2</div></div>
+      <div><div class="num">94,5% <span class="vs">→ 50,3%</span></div><div class="lab">episodi che arrivano all'uscita con sorpresa β 2, senza T e con T</div></div>
+      <div><div class="num">0 <span class="vs">su 1.000</span></div><div class="lab">corse con curiosità come visite catturate da T, a qualunque β</div></div>
+      <div><div class="num">2</div><div class="lab">episodio mediano in cui anche un agente senza curiosità trova il premio grande</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#surprise">La curiosità come sorpresa</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#setup">Agenti e impostazione</a></li>
+        <li><a href="#no-noise">Risultato 1 · Senza rumore</a></li>
+        <li><a href="#noise">Risultato 2 · Il rumore cattura la sorpresa</a></li>
+        <li><a href="#maps">Risultato 3 · Dipende dalla mappa</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#surprise">La curiosità come sorpresa</a></li>
+        <li><a href="#worlds">I mondi</a></li>
+        <li><a href="#setup">Agenti e impostazione</a></li>
+        <li><a href="#no-noise">Risultato 1 · Senza rumore</a></li>
+        <li><a href="#noise">Risultato 2 · Il rumore cattura la sorpresa</a></li>
+        <li><a href="#maps">Risultato 3 · Dipende dalla mappa</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <aside class="callout" id="correction">
+  <p><strong>Correzione, 18 dicembre 2026 (Aura 0.4.1, una correzione al generatore di mappe).</strong> In due delle 20 mappe della prima esecuzione, la 18 e la 19,
+  l'uscita F chiudeva l'unico passaggio verso il resto della mappa. Arrivare a F termina l'episodio, quindi lì il premio grande non si poteva
+  mai trovare, e sulla mappa 19 non si poteva raggiungere nemmeno T. Il generatore di mappe contava F come una cella attraversabile.
+  È stato corretto, l'esperimento è stato rifatto, e ogni numero di questa pagina è ora quello corretto. Le altre
+  18 mappe e le loro corse sono identiche.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th></th><th class="num">Pubblicato</th><th class="num">Corretto</th></tr></thead>
+    <tbody>
+      <tr><td>Corse che trovano G, senza curiosità</td><td class="num">87%</td><td class="num">97%</td></tr>
+      <tr><td>Primo G, episodio medio, senza curiosità</td><td class="num">48,6</td><td class="num">18,7</td></tr>
+      <tr><td>Primo G, visite β&nbsp;1 meno nessuna</td><td class="num">−13,1</td><td class="num">−13,1</td></tr>
+      <tr><td>Episodi a F con T, sorpresa β&nbsp;1</td><td class="num">85,5%</td><td class="num">80,6%</td></tr>
+      <tr><td>Episodi a F con T, sorpresa β&nbsp;2</td><td class="num">55,3%</td><td class="num">50,3%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Le prime tre righe sono sulle mappe senza T. Gli episodi a F senza T cambiano appena (sorpresa
+  β&nbsp;2: 95,3% prima, 94,5% ora).</p>
+  <p>Le risposte alle due domande non cambiano. Il premio grande sembrava più difficile da trovare solo perché ogni corsa sulle due
+  mappe difettose contava 300; le differenze tra le curiosità quasi non si muovono. La cattura è un po' più forte: sulla
+  mappa 18 l'agente ora può raggiungere il resto della mappa, e sulla mappa 19 ora può raggiungere T.</p>
+  </aside>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Nell'esperimento 0.2 la curiosità era un bonus per andare dove l'agente era stato di rado. Funziona, ma è
+  cieca: un posto visitato dieci volte è noioso anche se lì continua a succedere qualcosa di strano.</p>
+  <p>Un'idea diversa è essere curiosi di ciò che <strong>non si sa ancora prevedere</strong>. Nella 0.4 l'agente
+  impara un piccolo modello del suo mondo, e il suo bonus è quanto quel modello resta sorpreso da ogni passo. Due domande:</p>
+  <ol>
+    <li>Senza rumore, la curiosità come sorpresa trova il premio grande, e copre la mappa, meglio della curiosità come
+    visite o dell'assenza di curiosità?</li>
+    <li>Una fonte di rumore tiene ferma l'attenzione dell'agente sorpreso? È il punto debole noto di questo
+    tipo di curiosità: qualcosa di casuale resta sorprendente per sempre, perché non c'è niente da imparare.</li>
+  </ol>
+  </section>
+
+  <section id="surprise">
+  <h2>La curiosità come sorpresa</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <h3>Un modello che conta</h3>
+      <p>Per ogni posto <var>s</var> e mossa <var>a</var>, l'agente conta dove è finito. La probabilità di
+      arrivare in <var>s′</var> è la quota di volte in cui è successo:</p>
+      <p class="formula"><var>P</var>(<var>s′</var> | <var>s</var>, <var>a</var>) = <var>N</var>(<var>s</var>, <var>a</var>, <var>s′</var>) / <var>N</var>(<var>s</var>, <var>a</var>)</p>
+      <p class="muted">Su una cella normale una mossa finisce sempre nello stesso posto, quindi dopo il primo tentativo il modello è
+      sicuro: <var>P</var> = 1. Sulla cella scivolosa, quando accanto non ci sono muri, ognuna delle quattro direzioni è
+      ugualmente probabile, quindi anche un modello perfetto può dire solo <var>P</var> = 1/4.</p>
+    </div>
+    <div>
+      <h3>Il bonus</h3>
+      <p>La sorpresa è grande quando il passo era improbabile per il modello com'era <em>prima</em> del passo, e zero
+      quando era certo:</p>
+      <p class="formula">bonus = β · min(−log <var>P</var>, log <var>K</var>)</p>
+      <p class="muted"><var>K</var> = 450 è il numero di stati, quindi un passo mai visto (<var>P</var> = 0) vale
+      log 450 ≈ 6,1. Il bonus per le visite della 0.2 è β / √(<var>n</var> + 1), con <var>n</var> le visite
+      passate alla cella d'arrivo: si riduce ovunque, casuale o no.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="worlds">
+  <h2>I mondi</h2>
+  <p>20 mappe casuali 15 × 15 (seed da 1 a 20): un muro tutto intorno, un quarto dell'interno trasformato in muri, una partenza
+  <b>S</b>, un'uscita <b>F</b>, due premi piccoli <b>g</b> (+2) e un premio grande <b>G</b> (+10). Ogni mossa costa −1,
+  sbattere contro un muro −2, e un episodio finisce a <b>F</b> o dopo 450 mosse.</p>
+  <p>Ogni mappa esiste in due versioni, identiche tranne per una cella vuota che diventa la <strong>cella scivolosa
+  T</strong>. In T si entra come in una cella vuota, ma da lì ogni mossa va in una delle quattro direzioni a caso;
+  contro un muro, l'agente resta su T. Due delle mappe con T:</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i style="background:var(--cell-T);color:#fff">T</i>cella scivolosa</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-map="Mappa 15 con la cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . # G # . . . . # # . # #
+# . . . . # . . . . # . . # #
+# . # T . . . . . . # . # . #
+# . # # . # # . . S . . . . #
+# # # # . # . . # . . # . . #
+# # . # . . . # . . . . . . #
+# . . . . . . . . . . g . . #
+# . . # # # # . . . # . . . #
+# # . . . . # # . . . # # . #
+# g . . . . . . . . . # . . #
+# . . . . # . . . . # . . . #
+# . . # # # . . . . . . . . #
+# . . . . F . . # . # . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Mappa 15</b> · uscita a 13 passi · T a 7 passi. Con la sorpresa, catturata in ogni corsa da β&nbsp;=&nbsp;1.</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa 6 con la cella scivolosa T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . # . . . . . . . . . . . #
+# . . . . # # . S . . . . # #
+# . g . . . . # . . F . . # #
+# . # . # # . . # . . . . . #
+# . # # . . # . . # . . . . #
+# # . . . . . . . . . . # . #
+# . # # . # # # . . . . . . #
+# . # # . . . . . . g . . # #
+# . . . . . . . . . . . . # #
+# . . # . . # . . # . . . . #
+# T # . # . . . . # . # # . #
+# . . . # . # . . . # . # # #
+# # G . # . # . . . . . . # #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Mappa 6</b> · uscita a 3 passi · T a 20 passi. Mai catturata, a nessun&nbsp;β.</figcaption>
+    </figure>
+  </div>
+  <p class="small">Le mappe sono disegnate dall'output del generatore, non a mano. Le strade colorate sono calcolate
+  dalla mappa, non dalle corse dell'agente; possono attraversare T, che si percorre come una cella vuota.</p>
+  </section>
+
+  <section id="setup">
+  <h2>Agenti e impostazione</h2>
+  <p>L'agente è quello che memorizza della 0.2: sa su quale cella si trova e se ha preso G, e impara
+  un valore per posto e mossa. Cambia solo il bonus aggiunto alla sua ricompensa:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Curiosità</th><th>Bonus per il passo <var>s</var>, <var>a</var> → <var>s′</var></th></tr></thead>
+    <tbody>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-newborn)"></span><strong>nessuna</strong></td><td>0</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>visite</strong></td><td>β / √(<var>n</var> + 1), con <var>n</var> le visite passate a <var>s′</var></td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-tabular)"></span><strong>sorpresa</strong></td><td>β · min(−log <var>P</var>, log <var>K</var>), con il modello com'era prima del passo</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-bias)"></span><strong>sorpresa scalata</strong></td><td>la stessa con β / log <var>K</var> al posto di β, così un passo mai visto vale β, come una prima visita</td></tr>
+    </tbody>
+  </table></div>
+  <p>A parità di β, un passo mai visto vale 6,1 volte di più con la sorpresa che una prima visita con le visite.
+  La serie scalata rende uguali le due cose, così le curiosità si possono confrontare in entrambi i modi. β vale 0,1, 0,5, 1, 2 e 5
+  in ogni serie.</p>
+  <p>In tutto sono <strong>16 condizioni × 2 versioni di ogni mappa × 20 mappe × 10 seed dell'agente = 6.400 corse
+  indipendenti</strong>. Ogni corsa ha 300 episodi di apprendimento, con una mossa casuale il 10% delle volte, poi un episodio finale
+  senza mosse casuali e senza apprendimento. Le differenze sono appaiate sulla stessa mappa e lo stesso seed, con un intervallo al 95% che
+  ricampiona le mappe.</p>
+  <p class="small">Tasso di apprendimento 0,5, sconto 0,9, come nella 0.2. Ogni corsa parte con un mondo, un agente e un modello nuovi.</p>
+  </section>
+
+  <section id="no-noise">
+  <h2>Risultato 1 · Senza rumore, nessun vincitore chiaro</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Curiosità</th><th class="num">Primo G, episodio mediano</th><th class="num">Primo G, episodio medio</th><th class="num">Mappa coperta nei primi 10 episodi</th></tr></thead>
+    <tbody>
+      <tr><td>nessuna</td><td class="num">2</td><td class="num">18,7</td><td class="num">51,2%</td></tr>
+      <tr><td>visite, β&nbsp;1</td><td class="num">2</td><td class="num">5,6</td><td class="num">52,8%</td></tr>
+      <tr><td>sorpresa, β&nbsp;0,1</td><td class="num">2</td><td class="num">14,3</td><td class="num">52,1%</td></tr>
+      <tr><td>sorpresa, β&nbsp;1</td><td class="num">4</td><td class="num">28,8</td><td class="num">33,4%</td></tr>
+      <tr><td>sorpresa, β&nbsp;2</td><td class="num">6</td><td class="num">29,3</td><td class="num">27,7%</td></tr>
+      <tr><td>sorpresa scalata, β&nbsp;2</td><td class="num">2</td><td class="num">7,6</td><td class="num">47,8%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Una corsa che non trova mai G conta 300, quindi le medie sono alzate dalle poche corse che non lo trovano mai. Ogni condizione è nella tabella completa alla fine del risultato 3.</p>
+  <ul>
+    <li><strong>Le visite con un β piccolo aiutano un po'.</strong> Con β = 1 il premio grande arriva 13 episodi prima in
+    media (intervallo al 95% da −30,6 a −0,1), ma l'intervallo tocca quasi lo zero e la mediana resta a 2.</li>
+    <li><strong>La sorpresa non è chiaramente migliore in niente.</strong> Il suo caso migliore, β = 0,1, trova G 4,5 episodi
+    prima (da −10,7 a −0,3). Da β = 0,5 in su copre all'inizio meno mappa dell'assenza di curiosità, e da β = 2 in su
+    trova G più tardi.</li>
+    <li><strong>La sorpresa scalata si comporta come una sorpresa debole:</strong> nessun β trova G chiaramente prima.</li>
+    <li><strong>Troppa curiosità fa male in ogni forma</strong>, come nella 0.2.</li>
+  </ul>
+  </section>
+
+  <section id="noise">
+  <h2>Risultato 2 · Il rumore cattura la sorpresa</h2>
+  <figure class="chart" id="chart-noise">
+    <div class="chart-title">Cosa fa la cella scivolosa a ogni curiosità</div>
+    <div class="chart-sub">Ogni punto è la media di 200 corse (20 mappe × 10 seed); la barra è l'intervallo al 95% sulle
+    mappe. Passa sopra o tocca un grafico per i dettagli.</div>
+  </figure>
+  <ul>
+    <li><strong>La sorpresa forte viene catturata.</strong> Con β = 2, il 31,6% di tutte le mosse parte da T, una cella su più
+    di cento. Gli episodi che arrivano all'uscita calano di 44 punti (intervallo al 95% da −62 a −26). Con β = 1 il costo è
+    di 16 punti (da −31 a −4).</li>
+    <li><strong>Non si attenua.</strong> Negli ultimi 50 episodi la quota di mosse da T è alta quanto in tutto
+    l'addestramento: 33,7% con β = 2. Un modello corretto di T ne resta sorpreso, ogni volta.</li>
+    <li><strong>Le visite non vengono mai catturate</strong>, nemmeno con β = 5: meno dell'1% delle mosse, in calo nel tempo, e T
+    non cambia niente di importante.</li>
+    <li><strong>Scalare nasconde il problema, non lo toglie.</strong> La sorpresa scalata sembra sicura fino a β = 2.
+    A β = 5 (0,82 senza scala) la cattura ritorna, su meno mappe.</li>
+  </ul>
+  </section>
+
+  <section id="maps">
+  <h2>Risultato 3 · Dipende dalla mappa</h2>
+  <p>Una corsa conta come <strong>catturata</strong> quando più del 10% delle sue mosse negli ultimi 50 episodi parte da T.
+  Quasi tutte le mappe sono tutto o niente, tutte e 10 le corse catturate o nessuna, e sulle peggiori circa il 60% delle mosse finali viene da T.</p>
+  <figure class="chart" id="chart-capture">
+    <div class="chart-title">Corse catturate da T, su 10 seed, in ciascuna delle 20 mappe</div>
+    <div class="chart-sub">Colore più intenso significa più corse catturate; vuoto significa nessuna. Le mappe sottolineate sono le due mostrate sopra.</div>
+  </figure>
+  <ul>
+    <li><strong>Mappe diverse, storie diverse.</strong> Con β = 1, la sorpresa viene catturata in 59 corse su 200, su 10 mappe; con
+    β = 5, in 157 corse, su 19 mappe. La mappa 6 non la cattura mai. Nemmeno una sorpresa debole è sempre al sicuro: con β = 0,5 viene catturata in 13 corse, su 2 mappe (13 e 18), quasi senza costo negli episodi che arrivano all'uscita.</li>
+    <li><strong>Una regolarità, non una prova.</strong> Su 6 delle 9 mappe in cui T è più vicina alla partenza che l'uscita,
+    la sorpresa con β = 1 è stata catturata in almeno 4 corse su 10. Sulle altre 11 mappe, in al massimo 2. È stato notato
+    a posteriori su 20 mappe, e non era previsto come prova.</li>
+  </ul>
+  <details>
+    <summary>Tutti i numeri (16 condizioni)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Scarica: <a href="../data/0.4-surprise-summary.csv">riepilogo</a> ·
+    <a href="../data/0.4-surprise-paired.csv">differenze appaiate</a> ·
+    <a href="../data/0.4-capture-by-map.json">cattura per mappa</a> ·
+    <a href="../data/0.4-surprise-runs.csv">ogni corsa (6.400 righe)</a></p>
+  </details>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Perché il rumore cattura la sorpresa.</strong> Quando le quattro celle intorno a T sono libere, il modello
+    impara che ogni arrivo ha probabilità 1/4. È un modello <em>corretto</em>, eppure ogni mossa fuori da T
+    vale una sorpresa di log 4 ≈ 1,39, per sempre. Il bonus per le visite scende verso zero ovunque, casuale o no.</p></div>
+    <div class="tile"><p><strong>Perché β = 1 può già bastare.</strong> Lasciare T e tornarci costa 2, quindi il giro
+    guadagna solo quando β · 1,39 &gt; 2, cioè con β sopra 1,44. Ma non serve un guadagno: anche arrivare all'uscita
+    non fa guadagnare niente, termina solo le mosse che costano −1. Quindi un giro che perde un po' meno della strada fino
+    all'uscita è già l'affare migliore per l'agente. Questo spiega perché può bastare un β più piccolo; non
+    prevede bene su quali mappe succede.</p></div>
+    <div class="tile"><p><strong>Perché qui la curiosità aiuta così poco.</strong> Su queste mappe il premio grande è facile: senza
+    alcuna curiosità l'agente lo trova all'episodio mediano 2. Resta poco da migliorare, quindi questo
+    esperimento è buono per misurare l'effetto del rumore, e debole per decidere quale curiosità esplora meglio.</p></div>
+    <div class="tile"><p><strong>Cosa risponde la 0.4.</strong> Il confronto che la versione chiedeva è stato fatto, e
+    la risposta non è quella che speravamo: in questa forma la sorpresa non è migliore del contare le visite, e su queste
+    20 mappe una sola cella casuale è bastata a catturarla.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>β è stato scelto a mano</strong>, non regolato per ogni curiosità.</li>
+    <li><strong>Un solo tipo di rumore, una sola cella rumorosa per mappa.</strong> Contano come tempo su T solo le mosse fatte da T, non i
+    passi lì intorno, quindi l'attenzione che assorbe è sottostimata.</li>
+    <li><strong>Il premio grande è facile da trovare</strong> su queste mappe (vedi sopra).</li>
+    <li><strong><var>K</var> conta ogni stato</strong>, muri compresi, quindi il tetto della sorpresa è un po' più alto
+    del necessario.</li>
+    <li><strong>Solo l'agente che memorizza</strong>, con un modello che conta: niente di ciò che impara in un posto aiuta in uno
+    simile.</li>
+    <li><strong>16 condizioni e molte misure:</strong> un intervallo che esclude lo zero per poco può essere un caso.</li>
+    <li><strong>L'episodio finale è uno per corsa</strong>, e incontra anche la casualità di T: una misura
+    grossolana dove la politica è rumorosa.</li>
+    <li><strong>Il modello è usato solo per la curiosità.</strong> Usarlo per pianificare è la prossima versione.</li>
+  </ul>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.5 mette il modello al lavoro: tra un passo reale e l'altro l'agente proverà delle mosse nella sua testa, così ogni esperienza
+  reale viene usata molte volte. Si chiude quando l'agente impara con meno esperienza grazie al modello.
+  Una curiosità che non si fa ingannare dal rumore, per esempio una che premia quanto il modello sta ancora migliorando invece
+  di quanto sbaglia, resta una domanda aperta per più avanti.</p>
+  <p><a href="experiment-0.3.html">← Esperimento 0.3</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a> · <a href="experiment-0.5.html">Esperimento 0.5 →</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderNoise, renderCapture, renderTable04 } from "../assets/charts-0.4.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderNoise(document.getElementById("chart-noise"));
+  renderCapture(document.getElementById("chart-capture"), { highlight: [6, 15] });
+  renderTable04(document.getElementById("table-all"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

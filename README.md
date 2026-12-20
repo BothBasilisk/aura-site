@@ -15,5 +15,21 @@ It contains texts and experiment data only; the agent's code lives in a separate
 - `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?
 - `roadmap.html`: milestones 0.1 to 1.0 on a track; selecting a version shows its details (`assets/roadmap.js`)
 - `data/`: experiment data exported by the experiment runs
+- `it/`: the same pages in Italian, one file per English page, with the same name
+
+## Languages
+
+The site is in English, with an Italian version of every page under `it/`.
+Each page links to its other-language copy in the header (EN / IT) and declares it to search engines with
+`hreflang` links; English is the default (`x-default`). Nobody is redirected automatically: the reader chooses.
+
+- Text in the pages is translated by hand. Maps, ids, charts and data are shared: the Italian pages load the
+  same `assets/` and `data/` files.
+- Text drawn by the charts is written in both languages next to each other with `tr(english, italian)` from
+  `assets/i18n.js`, which also writes numbers the local way (1,234.5 in English, 1.234,5 in Italian).
+- Share images for Italian pages are in `assets/share/it/`.
+- When a page changes, change its Italian copy in the same commit, then run
+  `python3 scripts/check_translations.py`: it checks that every page has its copy, the right language links,
+  the same structure and exactly the same maps.
 
 Preview locally with any static server, for example `python3 -m http.server`.

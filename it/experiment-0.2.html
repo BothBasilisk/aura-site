@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.2 · La curiosità aiuta? · Aura</title>
+<meta name="description" content="Un bonus per la novità può far trovare e imparare un premio nascosto a un agente che impara? Impostazione, risultati su 30 seed, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.2 di Aura: la curiosità aiuta un agente a trovare un premio nascosto?">
+<meta property="og:description" content="Con la giusta dose di curiosità l'agente ha trovato un premio lontano circa sette volte prima. Troppa curiosità lo ha rallentato.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.2.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.2.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.2.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.2.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.2.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.2.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.2.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>La curiosità aiuta un agente a trovare un premio nascosto?</h1>
+      <p class="meta">Esperimento 0.2 · eseguito il 14 dicembre 2026 · 1.470 corse di addestramento</p>
+      <p class="lede">Un piccolo labirinto, un premio modesto sulla strada ovvia, un premio grande nascosto in fondo a una diramazione.
+      Un agente curioso trova prima quello grande, e impara che vale il viaggio?</p>
+      <p class="summary"><strong>In breve.</strong> La curiosità ha aiutato l'agente a <strong>trovare</strong> il premio nascosto molto prima,
+      ma solo nella giusta dose. Troppa curiosità ha reso la scoperta <em>più lenta</em>.
+      <strong>Imparare</strong> a tornare a prendere il premio è stato molto più difficile: ci è riuscito solo l'agente più curioso,
+      sul labirinto piccolo, in 8 corse su 30.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa trap-large">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Il labirinto grande di questo esperimento, con la strada più breve per F e la via più breve per G.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodio mediano del primo G sul labirinto grande: β 1 vs ε-greedy</div></div>
+      <div><div class="num">270</div><div class="lab">la stessa mediana con troppa curiosità (β 5)</div></div>
+      <div><div class="num">8 <span class="vs">su 30</span></div><div class="lab">corse che hanno imparato la deviazione, tutte con β 5 sul labirinto piccolo</div></div>
+      <div><div class="num">0</div><div class="lab">agenti che hanno imparato la deviazione di 84 passi sul labirinto grande</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo</a></li>
+        <li><a href="#agents">Agenti e condizioni</a></li>
+        <li><a href="#finding">Risultato 1 · Trovare G</a></li>
+        <li><a href="#coverage">Risultato 2 · Esplorazione</a></li>
+        <li><a href="#learning">Risultato 3 · Imparare</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo</a></li>
+        <li><a href="#agents">Agenti e condizioni</a></li>
+        <li><a href="#finding">Risultato 1 · Trovare G</a></li>
+        <li><a href="#coverage">Risultato 2 · Esplorazione</a></li>
+        <li><a href="#learning">Risultato 3 · Imparare</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Una ricompensa interna per la novità, che chiamiamo curiosità, può far sì che un agente:</p>
+  <ol>
+    <li><strong>trovi</strong> un premio lontano dalla strada ovvia, prima di quanto faccia l'esplorazione casuale;</li>
+    <li><strong>impari</strong> a fare la deviazione verso quel premio, quando la deviazione conviene?</li>
+  </ol>
+
+    </section>
+  <section id="world">
+  <h2>Il mondo</h2>
+  <p>Un labirinto su una griglia. L'agente parte da <b>S</b> e si muove su, giù, a sinistra o a destra; l'episodio finisce quando
+  arriva a <b>F</b>. Ogni mossa costa −1 (−2 quando sbatte contro un muro), quindi le strade più corte sono migliori.
+  <b>g</b> è un premio piccolo (+2) vicino alla strada; <b>G</b> è il premio grande. Ogni premio si può
+  raccogliere una volta per episodio.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps" id="maps">
+    <figure class="map" data-map="Mappa control">
+      <script type="text/plain">
+# # # # # # # # # #
+# S . G . g . F # #
+# . # # # # # # # #
+# . # . . . . # # #
+# . # . # # . # # #
+# . # . # . . # # #
+# . # . # # # # # #
+# . . . . . . . . #
+# # # # # # # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>control.</b> G sta sulla strada. Ogni agente dovrebbe prenderlo: è una prova di buon senso.</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa trap-small">
+      <script type="text/plain">
+# # # # # # # # # #
+# S . . . g . F # #
+# . # # # # # # # #
+# . # . . . . # # #
+# . # . # # . # # #
+# . # . # G . # # #
+# . # . # # # # # #
+# . . . . . . . . #
+# # # # # # # . # #
+# # # # # # # # # #
+      </script>
+      <figcaption><b>trap-small.</b> La strada S → g → F è di 6 passi. G è a 18 passi, in fondo a un vicolo cieco.</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa trap-large">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>trap-large</b> (15 × 15). La strada è di 9 passi. G è a 84 passi, lungo una diramazione tortuosa.</figcaption>
+    </figure>
+  </div>
+
+    </section>
+  <section id="agents">
+  <h2>Gli agenti</h2>
+  <p>Tutti gli agenti sono lo stesso semplice algoritmo di apprendimento (Q-learning tabellare, tasso di apprendimento 0,5, con una mossa casuale
+  il 10% delle volte, che è ciò che significa “ε-greedy”). Cambia solo la ricompensa che ricevono:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Agente</th><th>Ricompensa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ε-greedy</strong></td><td>solo la ricompensa del compito; esplora soltanto con le mosse casuali</td></tr>
+      <tr><td><strong>curioso β</strong></td><td>ricompensa del compito + un bonus di novità <code>β / √n</code>, dove <code>n</code> conta le visite alla cella. β stabilisce quanto è curioso l'agente: 0,1, 0,5, 1, 2 o 5</td></tr>
+      <tr><td><strong>ablazione β = 0</strong></td><td>lo stesso meccanismo curioso con il bonus spento</td></tr>
+    </tbody>
+  </table></div>
+  <p>L'ablazione è un controllo contro i bug: deve dare <em>esattamente</em> gli stessi numeri di ε-greedy, corsa per corsa,
+  e li dà. Per questo non compare a parte nei grafici.</p>
+  <p>L'agente sa su quale cella si trova e quanti premi grandi ha già raccolto. Senza la seconda parte
+  non potrebbe distinguere “sto andando verso G” da “sto tornando da G” sulla stessa cella, e non potrebbe mai
+  imparare un'andata e ritorno in un vicolo cieco.</p>
+
+  <h3 style="margin-top:1.6rem">Le condizioni</h3>
+  <p>Se la deviazione verso G <em>conviene</em> dipende da quanto vale G e da quanto l'agente
+  apprezza le ricompense lontane nel futuro (lo sconto γ). Abbiamo provato entrambi i casi:</p>
+  <div class="table-scroll"><table class="wide">
+    <thead><tr><th>Condizione</th><th class="num">Valore di G</th><th class="num">γ</th><th>Mappe</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>G non conviene</td><td class="num">+10</td><td class="num">0,9</td><td>tutte e tre</td><td>la deviazione costa più di quanto G renda: ignorare G è la scelta giusta</td></tr>
+      <tr><td>G conviene</td><td class="num">+50</td><td class="num">0,9</td><td>control, trap-small</td><td>su trap-small la strada che passa da G diventa la migliore (G deve valere più di circa 39,7)</td></tr>
+      <tr><td>G lontano, riferimento</td><td class="num">+10</td><td class="num">0,99</td><td>trap-large</td><td>come la riga successiva ma con G che non conviene, per isolare l'effetto di γ</td></tr>
+      <tr><td>G lontano che conviene</td><td class="num">+200</td><td class="num">0,99</td><td>trap-large</td><td>con γ 0,9, G dovrebbe valere circa 31.740; con γ 0,99 circa 175</td></tr>
+    </tbody>
+  </table></div>
+  <p>L'addestramento dura 300 episodi su control, 3000 su trap-small e 1000 o 3000 su trap-large; un episodio
+  ha al massimo 200 mosse (450 su trap-large). Ogni configurazione gira con <strong>30 seed</strong>,
+  ciascuno con un agente nuovo e un contatore di curiosità nuovo.</p>
+
+  <h3 style="margin-top:1.6rem">Cosa misuriamo</h3>
+  <ul>
+    <li><strong>Episodio del primo G</strong>: in quale episodio di addestramento l'agente raccoglie G per la prima
+    volta. Le corse che non lo trovano mai contano come l'ultimo episodio, così peggiorano la mediana invece di
+    sparire.</li>
+    <li><strong>La politica finale raccoglie G</strong>: dopo l'addestramento, un episodio senza mosse casuali e senza apprendimento.
+    L'agente va a prendere G?</li>
+    <li><strong>Copertura</strong>: quante celle diverse visita l'agente in un episodio.</li>
+  </ul>
+
+    </section>
+  <section id="finding">
+  <h2>Risultato 1 · Trovare G</h2>
+  <figure class="chart" id="chart-first-g">
+    <div class="chart-title">Quanti episodi servono per trovare G la prima volta</div>
+    <div class="chart-sub">Mediana su 30 seed, scala logaritmica, più basso è più veloce. Passa sopra o tocca una barra per i dettagli.</div>
+  </figure>
+  <p class="small">* β 5 con γ 0,99 ha trovato G solo in 3 seed su 30; la mediana sta al limite dell'addestramento (3000).
+  Il pannello γ 0,99 è lo stesso per G = +10 e G = +200, perché gli agenti non hanno ancora incontrato G.</p>
+  <ul>
+    <li>Su <strong>trap-large</strong>, una curiosità moderata trova G molto prima: episodio mediano <strong>2</strong> con
+    β = 1, contro <strong>15</strong> per ε-greedy; trova G nel 100% dei seed contro il 93%.</li>
+    <li>Su <strong>trap-small</strong>, G è abbastanza vicino che ogni agente con β ≤ 1 lo trova entro il secondo episodio.</li>
+    <li><strong>Troppa curiosità rallenta la scoperta.</strong> Con β = 5 la mediana sale a 30 (trap-small)
+    e a 270 (trap-large).</li>
+  </ul>
+
+    </section>
+  <section id="coverage">
+  <h2>Risultato 2 · Quanta parte della mappa viene esplorata</h2>
+  <figure class="chart" id="chart-coverage">
+    <div class="chart-title">Celle diverse visitate per episodio, primi 100 episodi</div>
+    <div class="chart-sub">Media su 30 seed, media mobile su 5 episodi, G = +10.</div>
+  </figure>
+  <p>Questo grafico spiega la sorpresa di β = 5. Nei primi episodi β = 1 esplora <em>più</em> di ε-greedy
+  (su trap-large fino a circa 57 celle per episodio, contro 35). β = 5 all'inizio esplora <em>meno</em>, circa
+  12 celle. Un bonus di 5 è più grande del costo di una mossa, quindi anche una cella vista qualche volta conviene ancora
+  calpestarla: l'agente gira intorno a celle che già conosce invece di spingersi verso quelle nuove. Con β = 1 il
+  bonus scende presto sotto il costo di una mossa, e restano attraenti solo le celle davvero nuove.</p>
+
+    </section>
+  <section id="learning">
+  <h2>Risultato 3 · Imparare a tornare a prendere G</h2>
+  <figure class="chart" id="chart-final">
+    <div class="chart-title">Quota di agenti addestrati la cui politica finale raccoglie G</div>
+    <div class="chart-sub">Un episodio greedy dopo l'addestramento, per seed; 30 seed per barra.</div>
+  </figure>
+  <ul>
+    <li><strong>control</strong>: ogni agente prende G, come previsto; è sulla strada.</li>
+    <li><strong>trap-small, G = +50</strong>: solo <strong>β = 5</strong> impara a fare la deviazione, in
+    <strong>8 seed su 30 (27%)</strong>. Ogni altro agente, ε-greedy compreso, ignora G anche dopo 3000 episodi.</li>
+    <li><strong>trap-large, G = +200, γ 0,99</strong>: nessuno lo impara. Gli agenti incontrano G una o due volte all'inizio,
+    ma il valore di G non risale mai le 84 celle fino alla partenza.</li>
+    <li><strong>G che non conviene (+10)</strong>: nessuno fa la deviazione sulle mappe trappola, che è la scelta
+    giusta, e ogni politica finale arriva a F.</li>
+  </ul>
+
+  <details>
+    <summary>Tutti i numeri (49 configurazioni)</summary>
+    <div class="table-scroll" id="table-all"></div>
+    <p class="small">Scarica: <a href="../data/0.2-curiosity-summary.csv">0.2-curiosity-summary.csv</a> ·
+    <a href="../data/coverage-first-100.json">coverage-first-100.json</a></p>
+  </details>
+
+    </section>
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La curiosità aiuta a trovare, con un punto ottimale.</strong> Un β intorno a 1 fa trovare all'agente un premio lontano
+    circa sette volte prima. Oltre, la curiosità diventa una distrazione: il bonus vale più del costo
+    di una mossa, e l'agente indugia invece di esplorare. Più curiosità non è una curiosità migliore.</p></div>
+    <div class="tile"><p><strong>Trovare non è imparare.</strong> Raccogliere G una o due volte all'inizio non basta all'agente
+    per imparare che G vale il viaggio. Questo tipo di algoritmo riporta indietro il valore di un premio di una cella per visita,
+    e un agente che ha imparato la strada raramente torna a camminare per 18 o 84 celle dentro un vicolo cieco. Solo una curiosità
+    forte lo ha spinto ad andarci abbastanza spesso, e solo sulla mappa piccola.</p></div>
+    <div class="tile"><p><strong>Il riferimento è più forte di quanto sembri.</strong> ε-greedy trova G presto perché l'agente parte
+    con ogni azione stimata 0 mentre ogni mossa costa −1, quindi le mosse mai provate sembrano migliori di quelle già provate.
+    Questo ottimismo incorporato è già una forma di esplorazione, ed è proprio ciò che un bonus di curiosità troppo grande
+    annulla.</p></div>
+    <div class="tile"><p><strong>Conta ciò che l'agente riesce a percepire.</strong> Prima che potesse sapere se G fosse già stato
+    raccolto, nessun agente avrebbe mai potuto imparare l'andata e ritorno in un vicolo cieco, qualunque fosse il valore di G. Il cambiamento era
+    necessario, non sufficiente.</p></div>
+  </div>
+
+    </section>
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Un solo piccolo mondo.</strong> Tre mappe fatte a mano, un algoritmo di apprendimento, un tasso di esplorazione.
+    I risultati non dicono ancora nulla su altri ambienti.</li>
+    <li><strong>Durate di addestramento fisse.</strong> 300, 1000 o 3000 episodi per mappa. Un addestramento più lungo potrebbe far
+    imparare la deviazione a più agenti; non abbiamo cercato il minimo.</li>
+    <li><strong>L'unico risultato positivo sull'apprendimento</strong> (β = 5, trap-small, G = +50) vale in 8 seed su 30.
+    È un segnale, non un effetto robusto.</li>
+    <li><strong>Il premio piccolo g non fa parte di ciò che l'agente percepisce</strong>, quindi il problema è ancora un po'
+    non markoviano.</li>
+    <li><strong>La copertura conta le celle diverse</strong>, una misura grossolana dell'esplorazione.</li>
+    <li><strong>Le mediane nascondono la dispersione.</strong> I numeri di ogni configurazione sono nella tabella qui sopra.</li>
+  </ul>
+
+    </section>
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.3 ha sostituito la memoria cella per cella con una descrizione di ciò che l'agente vede (muri, oggetti
+  vicini) e l'ha provata su mappe mai viste: <a href="experiment-0.3.html">leggi l'esperimento 0.3</a>. Una riproduzione dei percorsi reali degli agenti nel labirinto
+  verrà aggiunta qui quando l'esperimento li registrerà.</p>
+  <p><a href="experiment-0.3.html">Esperimento 0.3 →</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderFirstG, renderCoverage, renderFinalPolicy, renderTable, renderMaps, initToc } from "../assets/charts.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.getElementById("maps"));
+  renderFirstG(document.getElementById("chart-first-g"));
+  renderCoverage(document.getElementById("chart-coverage"));
+  renderFinalPolicy(document.getElementById("chart-final"));
+  renderTable(document.getElementById("table-all"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

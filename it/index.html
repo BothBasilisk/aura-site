@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura · un agente che esplora per curiosità</title>
+<meta name="description" content="Aura è un progetto di ricerca personale di Riccardo Farese: un piccolo agente che impara, non un modello linguistico, che esplora il suo mondo per curiosità. Risultati, dati e roadmap.">
+<meta property="og:title" content="Aura · un agente che esplora per curiosità">
+<meta property="og:description" content="Un progetto di ricerca personale sull'apprendimento guidato dalla curiosità. Ultimo risultato: l'agente ha trovato una regola nascosta del suo mondo e l'ha scritta a parole; su mappe mai viste prevede bene quanto la regola vera.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./" aria-current="page">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../" lang="en" hreflang="en" title="English">EN</a>
+    <a href="./" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Un agente che esplora per curiosità</h1>
+        <p class="lede">Aura è un progetto di ricerca personale: un piccolo programma che impara, vive in mondi semplici,
+        prova le cose, ed è spinto non solo dalle ricompense ma dal desiderio di vedere qualcosa di nuovo.</p>
+        <div class="btns">
+          <a class="btn primary" href="experiment-0.6.html">Leggi l'ultimo esperimento</a>
+          <a class="btn ghost" href="roadmap.html">Guarda la roadmap</a>
+        </div>
+      </div>
+      <figure class="hero-figure" data-map="Il labirinto trap-large usato nell'esperimento 0.2">
+        <script type="text/plain">
+# # # # # # # # # # # # # # #
+# S . . . . . g . . F # # # #
+# . # # # # # # # # # # # # #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # . # . #
+# . # G . . . . . . # . # . #
+# . # # # # # # # . # . # . #
+# . . . . . . . . . # . # . #
+# # # # # # # # # # # . # . #
+# . . . . . . . . . . . # . #
+# . # # # # # # # # # # # . #
+# . . . . . . . . . . . . . #
+# # # # # # # # # # # # # # #
+        </script>
+        <figcaption>Uno dei mondi di Aura. Le celle blu sono la strada dalla partenza S all'uscita F, 9 passi.
+        Le celle verdi sono l'unica via verso il premio grande G: 84 passi lungo una diramazione tortuosa. Tu andresti a vedere?</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le sue previsioni sulla cella scivolosa su mappe mai viste: la regola che ha trovato vs la regola vera (0.6)</div></div>
+      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali finché metà delle corse è buona: pianificando con il modello vs senza pianificare (0.5)</div></div>
+      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">passi fino all'uscita di un labirinto mai visto: agente addestrato su altri labirinti vs uno nuovo (0.3)</div></div>
+      <div><div class="num">0.6</div><div class="lab">ultima versione rilasciata, delle nove tappe verso Aura 1.0</div></div>
+    </div>
+  </div></div>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Cos'è Aura, in parole semplici</h2>
+        <p>Gran parte dell'IA di cui si parla oggi impara da enormi quantità di testo. Aura è un esperimento di
+        tipo diverso. Impara <strong>facendo</strong>: viene messa in un mondo, si muove, vede cosa
+        succede, e piano piano capisce cosa vale la pena fare.</p>
+        <p>Per ora il mondo è molto piccolo: labirinti disegnati su una griglia, con una partenza, un'uscita e qualche premio, ora
+        generati a caso così l'agente può essere messo alla prova su labirinti che non ha mai visto. È voluto. In un mondo
+        piccolo ogni risultato si può misurare, ripetere e verificare.</p>
+      </div>
+      <div>
+        <h2>Perché la curiosità</h2>
+        <p>Un agente che impara e basta esplora solo per caso: ogni tanto fa un passo a caso. Aura riceve anche una
+        piccola ricompensa interna per andare dove è stata di rado. Nella 0.4 ha provato anche a essere curiosa di ciò che non
+        sapeva ancora prevedere; nella 0.5 ha imparato a pianificare con il suo modello del mondo, e nella 0.6 a scrivere una regola
+        che ha scoperto.</p>
+        <p>La domanda dietro l'intero progetto è semplice da fare e difficile da risolvere: <strong>la curiosità
+        fa scoprire di più a un agente, e lo fa imparare meglio?</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">
+          <h2>Imparare come fanno i bambini</h2>
+        </div>
+        <p class="muted" style="margin:0">I bambini non imparano il mondo da una lista di istruzioni. Toccano le cose, notano
+        regolarità, si fanno piccole teorie e le mettono alla prova. Aura studia quel ciclo dai principi di base, un passo
+        alla volta.</p>
+      </div>
+      <ol class="path">
+        <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa.</p></li>
+        <li class="done"><p class="verb">Scoprire</p><p class="when"><a href="roadmap.html#v0-6">Dalla 0.6 · fatto</a></p><p class="muted">Trasformare l'esperienza in regole esplicite che si possono leggere e verificare, come “la chiave apre la porta”.</p></li>
+        <li><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-7">0.7 · in corso</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo per risolvere prima il compito successivo.</p></li>
+      </ol>
+      <p class="note">Aura <strong>non</strong> è un modello linguistico, non è un chatbot e non è un prodotto. Il linguaggio è previsto
+      molto più avanti, e solo come qualcosa legato a ciò che l'agente ha davvero vissuto.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <h2 class="feature-title">Ultimo risultato: Aura ha trovato una regola nascosta e l'ha scritta</h2>
+          <p class="meta">Esperimento 0.6 · dicembre 2026</p>
+          <p class="muted">Nessuno le aveva detto che sulla cella scivolosa la mossa scelta non conta. Osservando i propri
+          passi, uno scienziato dentro Aura ha scritto quella regola a parole, e su 20 mappe mai viste prevede bene quanto la
+          regola vera; un albero di decisione, lo strumento usuale, no. Sognare con la regola per imparare labirinti nuovi non ha
+          risparmiato esperienza a parità di budget, nemmeno con la regola vera.</p>
+          <a class="more" href="experiment-0.6.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div id="home-chart" class="chart-inline" aria-label="Quanto sbagliano le previsioni sulla cella scivolosa su mappe mai viste, per passi di addestramento"></div>
+      </div>
+      <div class="earlier">
+        <p><strong>Prima, nell'esperimento 0.5:</strong> immaginando qualche passo con il suo modello dopo ogni passo reale,
+        l'agente ha avuto bisogno di molta meno esperienza: metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900.
+        <a class="more" href="experiment-0.5.html">Leggi l'esperimento 0.5<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.4:</strong> la curiosità come sorpresa non ha esplorato meglio della curiosità
+        per i posti visitati di rado, e una sola cella scivolosa l'ha catturata.
+        <a class="more" href="experiment-0.4.html">Leggi l'esperimento 0.4<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.3:</strong> allenarsi su altri labirinti ha fatto imparare più in fretta un labirinto nuovo,
+        79 passi fino all'uscita contro 103, anche se al primissimo sguardo l'agente restava bloccato più spesso.
+        <a class="more" href="experiment-0.3.html">Leggi l'esperimento 0.3<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.2:</strong> la giusta dose di curiosità ha trovato un premio nascosto circa sette
+        volte prima sul labirinto più grande, e troppa curiosità l'ha reso più lento.
+        <a class="more" href="experiment-0.2.html">Leggi l'esperimento 0.2<span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap split wide-left">
+      <div>
+        <h2>Come vengono riportati i risultati</h2>
+        <p>Risultati piccoli, detti con precisione. Ogni esperimento di questo sito segue le stesse regole.</p>
+        <dl class="rules">
+          <div><dt>Tante corse, non una</dt><dd>Ogni risultato è misurato su molte corse casuali indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6), mai da una sola corsa fortunata.</dd></div>
+          <div><dt>Un riferimento</dt><dd>Ogni agente viene confrontato con uno più semplice: un agente che esplora a caso, o uno che parte da zero.</dd></div>
+          <div><dt>Un controllo</dt><dd>Spegnere la parte nuova, o tenerne solo un pezzo, deve togliere l'effetto. Se non lo toglie, l'effetto non era quello che sembrava.</dd></div>
+          <div><dt>Limiti messi per iscritto</dt><dd>Ogni pagina di esperimento dice cosa il risultato <em>non</em> mostra.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>L'orizzonte lontano</h2>
+        <p>Molto più avanti, mi piace immaginare un sistema che capisce il mondo in cui vive, impara da solo ed è
+        davvero utile alle persone intorno a lui. È una direzione, non una promessa e non un piano.</p>
+        <p>Il piano vero è una sequenza di piccoli passi misurabili, ognuno chiuso da un risultato che chiunque può verificare.</p>
+        <a class="more" href="roadmap.html">Seguilo sulla roadmap<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 19 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps } from "../assets/charts.js";
+  import { renderHome06 } from "../assets/charts-0.6.js";
+  renderMaps(document.querySelector(".hero"));
+  renderHome06(document.getElementById("home-chart"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
