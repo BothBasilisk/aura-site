@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="versions.html">Versioni</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../experiment-0.5.html" lang="en" hreflang="en" title="English">EN</a>
@@ -49,10 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Esperimento 0.5 · eseguito il 18 dicembre 2026 · 9.000 corse su 60 mappe casuali · regole fissate prima dei dati</p>
       <p class="lede">Dalla 0.4 l'agente impara un modello di cosa fa ogni mossa. Nella 0.5 usa quel modello anche per
       immaginare passi tra quelli reali, e impara anche da quelli.</p>
-      <p class="summary"><strong>In breve.</strong> Sì. Con un po' di immaginazione dopo ogni passo reale,
-      <strong>metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900</strong>. Il guadagno è più grande sui
-      labirinti più grandi. Con la curiosità come sorpresa passa un po' più di tempo sulla cella scivolosa, e su alcuni
-      labirinti grandi sembra fermarsi su una strada leggermente peggiore della migliore (visto solo a posteriori).</p>
     </div>
     <figure class="hero-map" data-map="Mappa 20001, 20 per 20, con la sua cella scivolosa T">
       <script type="text/plain">
@@ -82,12 +79,29 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Un agente normale impara solo da quello che fa davvero. Qui, dopo ogni passo vero, Aura ripassa anche qualche mossa a mente, usando quello che sa su come funziona il labirinto, e impara anche da quelle, come chi ripassa un percorso a occhi chiusi. Ha funzionato: metà dei suoi tentativi ha imparato la strada migliore con circa un quinto dei passi veri, e il vantaggio è stato più grande nei labirinti più grandi.</p>
+        <p class="words">Parole di questa pagina: <a href="glossary.html#real-steps">passi reali</a> · <a href="glossary.html#planning">pianificare</a> · <a href="glossary.html#world-model">modello del mondo</a> · <a href="glossary.html#good-run">corsa buona</a> · <a href="glossary.html#half-good">metà delle corse buona</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a> · <a href="glossary.html#interval">intervallo al 95%</a> · <a href="glossary.html#post-hoc">visto a posteriori</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>Sì. Con un po' di immaginazione dopo ogni passo reale,
+      <strong>metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900</strong>. Il guadagno è più grande sui
+      labirinti più grandi. Con la curiosità come sorpresa passa un po' più di tempo sulla cella scivolosa, e su alcuni
+      labirinti grandi sembra fermarsi su una strada leggermente peggiore della migliore (visto solo a posteriori).</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali prima che metà delle corse sia buona: con pianificazione (c = 1%) vs senza</div></div>
-      <div><div class="num">3.400</div><div class="lab">passi reali con la pianificazione più piccola, uno o due passi immaginati per ogni passo reale</div></div>
-      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">corse sui labirinti 20 × 20 diventate buone entro 20.000 passi reali</div></div>
-      <div><div class="num">6,2% <span class="vs">→ 8,8%</span></div><div class="lab">passi reali spesi sulla cella scivolosa, sui labirinti con T, con la sorpresa: senza pianificazione vs c = 1%</div></div>
+      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali prima che metà delle corse sia buona: con pianificazione (c = 1%) vs senza</div><div class="say">Cioè: ripassando a mente, ha imparato la strada migliore con circa un quinto dei passi veri.</div></div>
+      <div><div class="num">3.400</div><div class="lab">passi reali con la pianificazione più piccola, uno o due passi immaginati per ogni passo reale</div><div class="say">Cioè: anche ripassare pochissimo aiuta già: 3.400 passi invece di 6.900.</div></div>
+      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">corse sui labirinti 20 × 20 diventate buone entro 20.000 passi reali</div><div class="say">Cioè: nei labirinti più grandi, ripassare a mente ha fatto riuscire molte più corse.</div></div>
+      <div><div class="num">6,2% <span class="vs">→ 8,8%</span></div><div class="lab">passi reali spesi sulla cella scivolosa, sui labirinti con T, con la sorpresa: senza pianificazione vs c = 1%</div><div class="say">Cioè: con la curiosità per la sorpresa, ripassare a mente l'ha fatta stare un po' di più sulla cella scivolosa.</div></div>
     </div>
   </div></div>
 
@@ -458,10 +472,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 
 <script type="module">

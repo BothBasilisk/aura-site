@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="versions.html">Versioni</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../experiment-0.6.html" lang="en" hreflang="en" title="English">EN</a>
@@ -49,11 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Esperimento 0.6 · eseguito il 19 dicembre 2026 · regole verificate su 20 mappe mai viste · 7.200 corse su 60 mappe nuove, regole fissate prima dei dati</p>
       <p class="lede">La cella scivolosa T ha una regola che nessuno dice all'agente: su T la mossa scelta non conta. Nella 0.6 uno
       <em>scienziato</em> osserva i passi dell'agente e scrive le regole del suo mondo con parole che si possono leggere e verificare.</p>
-      <p class="summary"><strong>In breve.</strong> <strong>Ha trovato la regola</strong> e l'ha scritta: su 20 mappe mai
-      viste, le sue regole prevedono le celle scivolose bene quanto la regola vera. Un albero di decisione, lo strumento usuale, no.
-      Poi l'agente <strong>ha sognato con le regole</strong> per imparare labirinti nuovi, e qui la risposta è no: con lo stesso
-      budget di sogni non hanno risparmiato esperienza, nemmeno la regola vera. Visto a posteriori: quando i sogni crescono con
-      ciò che le regole possono immaginare, la risparmiano, e un controllo mostra che il guadagno viene dalle regole, non solo dal sognare di più.</p>
     </div>
     <figure class="hero-map" data-map="Mappa 40001, 15 per 15, con sei celle scivolose T">
       <script type="text/plain">
@@ -78,12 +74,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>In alcune caselle del labirinto il pavimento ti fa scivolare in una direzione a caso, qualunque mossa tu scelga. Nessuno lo ha detto ad Aura. Guardando solo i propri passi, Aura ha scritto da sola questa regola, in una forma che una persona può leggere, e la regola funziona anche in labirinti che non aveva mai visto. Il metodo più usato per questo lavoro, l'albero di decisione, non ci è riuscito. Poi abbiamo provato a farle usare la regola per imparare più in fretta: nel modo in cui era impostata la prova, non è servito. Scoprire una regola e saperla usare sono due cose diverse.</p>
+        <p class="words">Parole di questa pagina: <a href="glossary.html#rule">regola</a> · <a href="glossary.html#scientist">scienziato</a> · <a href="glossary.html#decision-tree">albero di decisione</a> · <a href="glossary.html#log-loss">log-loss</a> · <a href="glossary.html#planning">pianificare</a> · <a href="glossary.html#dream-budget">budget dei sogni</a> · <a href="glossary.html#good-run">corsa buona</a> · <a href="glossary.html#interval">intervallo al 95%</a> · <a href="glossary.html#post-hoc">visto a posteriori</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p><strong>Ha trovato la regola</strong> e l'ha scritta: su 20 mappe mai
+      viste, le sue regole prevedono le celle scivolose bene quanto la regola vera. Un albero di decisione, lo strumento usuale, no.
+      Poi l'agente <strong>ha sognato con le regole</strong> per imparare labirinti nuovi, e qui la risposta è no: con lo stesso
+      budget di sogni non hanno risparmiato esperienza, nemmeno la regola vera. Visto a posteriori: quando i sogni crescono con
+      ciò che le regole possono immaginare, la risparmiano, e un controllo mostra che il guadagno viene dalle regole, non solo dal sognare di più.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le previsioni su T su mappe mai viste (log-loss, più basso è meglio): le regole trovate vs la regola vera</div></div>
-      <div><div class="num">1,74 <span class="vs">vs 1,61</span></div><div class="lab">lo stesso per un albero di decisione addestrato su una mappa vs chi non sa niente</div></div>
-      <div><div class="num">+1.000</div><div class="lab">passi reali prima che metà delle corse sia buona: sognare con le regole vs con i conteggi, intervallo da −400 a +2.200: nessuna differenza chiara</div></div>
-      <div><div class="num">−500</div><div class="lab">lo stesso quando i sogni crescono con ciò che le regole possono immaginare, contro i conteggi con un budget altrettanto grande; visto a posteriori</div></div>
+      <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le previsioni su T su mappe mai viste (log-loss, più basso è meglio): le regole trovate vs la regola vera</div><div class="say">Cioè: la regola che ha trovato prevede quasi esattamente come quella vera.</div></div>
+      <div><div class="num">1,74 <span class="vs">vs 1,61</span></div><div class="lab">lo stesso per un albero di decisione addestrato su una mappa vs chi non sa niente</div><div class="say">Cioè: l'albero di decisione ha fatto peggio di chi tira a indovinare.</div></div>
+      <div><div class="num">+1.000</div><div class="lab">passi reali prima che metà delle corse sia buona: sognare con le regole vs con i conteggi, intervallo da −400 a +2.200: nessuna differenza chiara</div><div class="say">Cioè: sognare con le regole non ha fatto imparare più in fretta che sognare con ciò che aveva contato; la differenza sta dentro il margine di incertezza.</div></div>
+      <div><div class="num">−500</div><div class="lab">lo stesso quando i sogni crescono con ciò che le regole possono immaginare, contro i conteggi con un budget altrettanto grande; visto a posteriori</div><div class="say">Cioè: quando ha potuto sognare di più dove arrivano le regole, le regole hanno aiutato. Ma questa prova è stata decisa dopo aver visto i risultati.</div></div>
     </div>
   </div></div>
 
@@ -408,10 +422,10 @@ Cosa segue un tentativo verso z:
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 19 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 
 <script type="module">

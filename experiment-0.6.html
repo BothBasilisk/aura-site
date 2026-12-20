@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="experiment-0.6.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -49,11 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Experiment 0.6 · run on 19 December 2026 · rules checked on 20 maps never seen · 7,200 runs on 60 new maps, rules fixed before the data</p>
       <p class="lede">The slippery cell T has a rule nobody tells the agent: on T the move chosen does not count. In 0.6 a
       <em>scientist</em> watches the agent's steps and writes the rules of its world in words that can be read and checked.</p>
-      <p class="summary"><strong>In short.</strong> <strong>It found the rule</strong> and wrote it down: on 20 maps never
-      seen, its rules predict the slippery cells as well as the true rule. A decision tree, the usual tool, did not.
-      Then the agent <strong>dreamed with the rules</strong> to learn new mazes, and here the answer is no: with the same
-      budget of dreams they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
-      what the rules can imagine, they do, and a control shows the gain comes from the rules, not only from dreaming more.</p>
     </div>
     <figure class="hero-map" data-map="Map 40001, 15 by 15, with six slippery cells T">
       <script type="text/plain">
@@ -78,12 +74,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>On some squares of the maze the floor makes you slide in a random direction, whatever move you choose. Nobody told Aura. Looking only at its own steps, Aura wrote this rule by itself, in a form a person can read, and the rule works in mazes it had never seen too. The most common method for this job, the decision tree, did not manage it. Then we tried letting Aura use the rule to learn faster: the way the test was set up, it did not help. Discovering a rule and knowing how to use it are two different things.</p>
+        <p class="words">Words on this page: <a href="glossary.html#rule">rule</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#decision-tree">decision tree</a> · <a href="glossary.html#log-loss">log-loss</a> · <a href="glossary.html#planning">planning</a> · <a href="glossary.html#dream-budget">budget of dreams</a> · <a href="glossary.html#good-run">good run</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#post-hoc">looked at afterwards</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p><strong>It found the rule</strong> and wrote it down: on 20 maps never
+      seen, its rules predict the slippery cells as well as the true rule. A decision tree, the usual tool, did not.
+      Then the agent <strong>dreamed with the rules</strong> to learn new mazes, and here the answer is no: with the same
+      budget of dreams they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
+      what the rules can imagine, they do, and a control shows the gain comes from the rules, not only from dreaming more.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div></div>
-      <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div></div>
-      <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div></div>
-      <div><div class="num">−500</div><div class="lab">the same when the dreams grow with what the rules can imagine, against counts with as large a budget; looked at afterwards</div></div>
+      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div><div class="say">That is: the rule it found predicts almost exactly like the true one.</div></div>
+      <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div><div class="say">That is: the decision tree did worse than someone guessing blindly.</div></div>
+      <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div><div class="say">That is: dreaming with the rules did not make learning faster than dreaming with what it had counted; the difference is within the margin of uncertainty.</div></div>
+      <div><div class="num">−500</div><div class="lab">the same when the dreams grow with what the rules can imagine, against counts with as large a budget; looked at afterwards</div><div class="say">That is: when it was allowed to dream more where the rules reach, the rules helped. But this test was decided after seeing the results.</div></div>
     </div>
   </div></div>
 
@@ -409,10 +423,10 @@ What follows an attempt toward z:
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

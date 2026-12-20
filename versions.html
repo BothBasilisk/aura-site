@@ -33,6 +33,7 @@
     <a href="./">Home</a>
     <a href="versions.html" aria-current="page">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="versions.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -47,7 +48,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Versions</h1>
     </div>
-    <p class="lede" style="margin:0">Every version of Aura so far and what it showed, newest first. Each experiment links
+    <p class="lede" style="margin:0">Every version of Aura so far and what it showed, newest first, with one plain sentence on what each one is about. Each experiment links
     to its full results: the setup, the data and the limits.</p>
   </div></div>
 
@@ -57,28 +58,28 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <ol class="vlist" reversed>
         <li class="soon">
           <span class="v">0.7</span>
-          <div class="name"><h3>Memory that lasts</h3><p class="d">In progress</p></div>
+          <div class="name"><h3>Memory that lasts</h3><p class="ps">Remembering tomorrow what it understood today.</p><p class="d">In progress</p></div>
           <p class="sum">Results will appear here when the version is released.</p>
           <a class="go" href="roadmap.html#v0-7">On the roadmap<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.6</span>
-          <div class="name"><h3>Discovering rules</h3><p class="d">Released 19 December 2026</p></div>
+          <div class="name"><h3>Discovering rules</h3><p class="ps">Working out a rule of the world on its own and writing it in words.</p><p class="d">Released 19 December 2026</p></div>
           <p class="sum">Watching its own steps, the agent wrote the hidden rule of the slippery cell in words, and on maps
-          never seen the rule predicts as well as the true one. Dreaming with it did not save experience at the same
-          budget, not even with the true rule.</p>
+          never seen the rule predicts as well as the true one. Using the rule to learn faster did not help, at least
+          the way the test was set up, not even with the true rule.</p>
           <a class="go" href="experiment-0.6.html">Results of 0.6<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.5</span>
-          <div class="name"><h3>Planning with the model</h3><p class="d">Released 18 December 2026</p></div>
-          <p class="sum">Imagining a few steps with its model after each real one, the agent needed far less experience:
-          half of the runs became good within 1,300 real steps instead of 6,900. The gain was largest on the biggest mazes.</p>
+          <div class="name"><h3>Planning with the model</h3><p class="ps">Learning by imagining too, not only by trying.</p><p class="d">Released 18 December 2026</p></div>
+          <p class="sum">Practising a few moves in its head after each real step, the agent needed about five times less experience:
+          half of the runs learned the best road within 1,300 real steps instead of 6,900. The gain was largest on the biggest mazes.</p>
           <a class="go" href="experiment-0.5.html">Results of 0.5<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.4</span>
-          <div class="name"><h3>A model of the world, and curiosity as surprise</h3><p class="d">Released 18 December 2026</p></div>
+          <div class="name"><h3>A model of the world, and curiosity as surprise</h3><p class="ps">Learning to predict what happens, and being curious about what surprises.</p><p class="d">Released 18 December 2026</p></div>
           <p class="sum">Curiosity as surprise explored no better than counting visits, and one slippery cell captured it:
           with strong surprise almost a third of all moves were spent there. Visits were never captured.
           Patch 0.4.1 (18 December) fixed the map generator and corrected the results of 0.3 and 0.4.</p>
@@ -86,22 +87,22 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </li>
         <li>
           <span class="v">0.3</span>
-          <div class="name"><h3>Seeing, not memorising</h3><p class="d">Released 15 December 2026</p></div>
+          <div class="name"><h3>Seeing, not memorising</h3><p class="ps">Instead of learning one maze by heart, learning to look around.</p><p class="d">Released 15 December 2026</p></div>
           <p class="sum">Practice on other mazes made the agent learn a new one faster: 79 steps to the exit against 103
           for a fresh agent. On its very first look it did worse than a random agent.</p>
           <a class="go" href="experiment-0.3.html">Results of 0.3<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.2</span>
-          <div class="name"><h3>First curiosity</h3><p class="d">Released 14 December 2026</p></div>
+          <div class="name"><h3>First curiosity</h3><p class="ps">Giving the agent the urge to go where it has never been.</p><p class="d">Released 14 December 2026</p></div>
           <p class="sum">The right amount of curiosity found a hidden prize about seven times sooner on the largest maze,
           and too much curiosity made it slower.</p>
           <a class="go" href="experiment-0.2.html">Results of 0.2<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.1</span>
-          <div class="name"><h3>Minimal runtime</h3><p class="d">Released 8 December 2026</p></div>
-          <p class="sum">The groundwork: a runtime that runs a training as a task, with tests and continuous integration.
+          <div class="name"><h3>Minimal runtime</h3><p class="ps">Building the lab: the program that starts the experiments and checks that everything works.</p><p class="d">Released 8 December 2026</p></div>
+          <p class="sum">The groundwork: the program that runs a training as a task, with automatic tests on every change.
           No experiment, so no results page.</p>
           <a class="go" href="roadmap.html#v0-1">On the roadmap<span aria-hidden="true"> →</span></a>
         </li>
@@ -114,10 +115,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

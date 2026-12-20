@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="experiment-0.3.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -49,11 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Experiment 0.3 · run on 15 December 2026 · 1,600 runs on unseen maps · <a href="#correction">corrected 18 December 2026</a></p>
       <p class="lede">Until now the agent memorised every cell of one maze by its number. In 0.3 it only sees the
       square around it, practises on 50 random mazes and is then dropped into 20 new ones.</p>
-      <p class="summary"><strong>In short.</strong> Yes, a little, and in a precise way.
-      The trained agent <strong>learned new mazes faster</strong> than a fresh one: 79 steps to the exit
-      against 103, faster on <strong>16 of the 20</strong> new maps. But on its <strong>very first look</strong>, before
-      learning anything there, it got stuck more often than a fresh agent wandering at random. And an agent that
-      simply memorises each cell, starting from zero, still did better over 30 episodes.</p>
     </div>
     <figure class="hero-map" data-map="Test map 10001">
       <script type="text/plain">
@@ -72,12 +68,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>Until now the agent learned one maze by heart, square by square, so in a new maze it started from zero. Here we let it look around instead, at the 8 squares next to it, and had it practise on 50 different mazes. Then we put it in 20 new ones. What it had learned helped it find the exit faster than an agent with no practice. But on its very first try, without being allowed to learn, it got lost more often: seen only from up close, many places in a maze look the same, and it ended up walking in circles. And an agent that learns each maze by heart, starting from zero, still did better.</p>
+        <p class="words">Words on this page: <a href="glossary.html#newborn">newborn</a> · <a href="glossary.html#view">3×3 view</a> · <a href="glossary.html#table">table</a> · <a href="glossary.html#first-look">first look</a> · <a href="glossary.html#unseen-map">map never seen</a> · <a href="glossary.html#episode">episode</a> · <a href="glossary.html#run">run</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Yes, a little, and in a precise way.
+      The trained agent <strong>learned new mazes faster</strong> than a fresh one: 79 steps to the exit
+      against 103, faster on <strong>16 of the 20</strong> new maps. But on its <strong>very first look</strong>, before
+      learning anything there, it got stuck more often than a fresh agent wandering at random. And an agent that
+      simply memorises each cell, starting from zero, still did better over 30 episodes.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit on a new map over 30 episodes: trained vs newborn</div></div>
-      <div><div class="num">16 <span class="vs">of 20</span></div><div class="lab">new maps where the trained agent learned faster</div></div>
-      <div><div class="num">18.5% <span class="vs">vs 45%</span></div><div class="lab">first looks that reach the exit: trained vs newborn</div></div>
-      <div><div class="num">51</div><div class="lab">steps for the memorising agent, which starts from zero on every map</div></div>
+      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">mean steps to the exit on a new map over 30 episodes: trained vs newborn</div><div class="say">That is: having practised elsewhere helped it find the exit faster in a new maze.</div></div>
+      <div><div class="num">16 <span class="vs">of 20</span></div><div class="lab">new maps where the trained agent learned faster</div><div class="say">That is: the advantage shows up in most new mazes, not in all of them.</div></div>
+      <div><div class="num">18.5% <span class="vs">vs 45%</span></div><div class="lab">first looks that reach the exit: trained vs newborn</div><div class="say">That is: on its very first try, without learning, it got lost more often than an agent wandering at random.</div></div>
+      <div><div class="num">51</div><div class="lab">steps for the memorising agent, which starts from zero on every map</div><div class="say">That is: learning each maze by heart still worked better here.</div></div>
     </div>
   </div></div>
 
@@ -427,10 +441,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

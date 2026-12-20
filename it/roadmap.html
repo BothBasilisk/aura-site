@@ -33,6 +33,7 @@
     <a href="./">Home</a>
     <a href="versions.html">Versioni</a>
     <a href="roadmap.html" aria-current="page">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../roadmap.html" lang="en" hreflang="en" title="English">EN</a>
@@ -47,8 +48,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Un passo misurabile alla volta</h1>
     </div>
-    <p class="lede" style="margin:0">Ogni versione si chiude su un risultato osservabile, misurato su molte corse contro un riferimento
-    più semplice, con il componente nuovo spento come controllo. Non ci sono scadenze: una versione è finita
+    <p class="lede" style="margin:0">Ogni versione si chiude con un risultato che si può vedere e misurare: provato su molte <a href="glossary.html#run">corse</a>,
+    confrontato con un agente più semplice e con la parte nuova spenta, per essere sicuri che l'effetto venga da lì. Non ci sono scadenze: una versione è finita
     quando il suo risultato c'è.</p>
   </div></div>
 
@@ -74,8 +75,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata l'8 dicembre 2026</p>
           <h3><span class="ver">0.1</span> Runtime minimo</h3>
-          <p>Le fondamenta: un piccolo runtime che esegue compiti, una suite di test con integrazione continua, e un
-          primo compito che addestra un agente in un labirinto a griglia.</p>
+          <p class="ps">Costruire il laboratorio: il programma che fa partire gli esperimenti e controlla che tutto funzioni.</p>
+          <p>Le fondamenta: un piccolo runtime (il programma che esegue i compiti), test automatici che partono a ogni
+          modifica, e un primo compito che addestra un agente in un labirinto a griglia.</p>
         </div>
         <div>
           <p class="closes">Chiusa quando il runtime ha eseguito un addestramento come compito, con tutti i test verdi.</p>
@@ -86,6 +88,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 14 dicembre 2026</p>
           <h3><span class="ver">0.2</span> Prima curiosità</h3>
+          <p class="ps">Dare all'agente la voglia di andare dove non è mai stato.</p>
           <p>L'agente riceve una ricompensa interna per visitare ciò che ha visto di rado. Provato su labirinti con un premio
           nascosto, contro un agente semplice, su 30 seed, con il bonus spento come controllo.</p>
         </div>
@@ -99,6 +102,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 15 dicembre 2026</p>
           <h3><span class="ver">0.3</span> Vedere, non memorizzare</h3>
+          <p class="ps">Invece di imparare a memoria un labirinto, imparare a guardarsi intorno.</p>
           <p>Invece di memorizzare ogni cella con un numero, l'agente descrive ciò che vede nel quadrato 3×3 intorno a sé,
           si addestra su mappe generate a caso e viene provato su 20 mappe che non ha mai visto.</p>
         </div>
@@ -114,6 +118,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 18 dicembre 2026</p>
           <h3><span class="ver">0.4</span> Un modello del mondo, e la curiosità come sorpresa</h3>
+          <p class="ps">Imparare a prevedere cosa succede, ed essere curiosi di ciò che sorprende.</p>
           <p>L'agente impara a prevedere cosa succede dopo ogni mossa. La curiosità diventa la misura della sua
           sorpresa: è attratto da ciò che non sa ancora prevedere. Una cella scivolosa, dove una mossa può finire in un punto
           a caso, verifica che non resti ipnotizzato da cose che non si potranno mai imparare.</p>
@@ -131,6 +136,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 18 dicembre 2026</p>
           <h3><span class="ver">0.5</span> Pianificare con il modello</h3>
+          <p class="ps">Imparare anche immaginando, non solo provando.</p>
           <p>L'agente usa il suo modello del mondo per provare mosse nella sua testa tra un passo reale e l'altro, così ogni esperienza
           reale viene usata molte volte. È l'idea dietro un metodo noto come Dyna.</p>
         </div>
@@ -146,14 +152,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 19 dicembre 2026</p>
           <h3><span class="ver">0.6</span> Scoprire regole</h3>
+          <p class="ps">Capire da sola una regola del mondo e scriverla a parole.</p>
           <p>Un mondo con una regola nascosta: sulla cella scivolosa la mossa scelta non conta. Uno scienziato osserva i passi
           dell'agente e scrive le regole del suo mondo con parole che si possono leggere e verificare.</p>
         </div>
         <div>
           <p class="closes">Chiusa quando ha scoperto una regola e l'ha applicata su una mappa nuova. <strong>Obiettivo raggiunto per la regola, non
           per il suo uso.</strong> Ha scritto la regola della cella scivolosa, e su 20 mappe mai viste la regola prevede bene
-          quanto quella vera. Sognare con la regola non ha reso l'apprendimento più veloce a parità di budget, nemmeno con la regola
-          vera; l'ha reso più veloce quando i sogni sono cresciuti con ciò che le regole possono immaginare, visto a posteriori.</p>
+          quanto quella vera. Sognare con la regola non ha reso l'apprendimento più veloce con lo stesso numero di sogni, nemmeno con la regola
+          vera; l'ha reso più veloce quando l'agente ha potuto sognare di più dove arrivano le regole, <a href="glossary.html#post-hoc">visto a posteriori</a>.</p>
           <a class="go" href="experiment-0.6.html">Leggi i risultati della 0.6<span aria-hidden="true"> →</span></a>
         </div>
       </article>
@@ -161,6 +168,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">● In corso</p>
           <h3><span class="ver">0.7</span> Una memoria che dura</h3>
+          <p class="ps">Ricordare domani quello che ha capito oggi.</p>
           <p>Conoscenze e regole vengono salvate tra una sessione e l'altra, etichettate con la loro provenienza. Le reti neurali
           entrano solo dove le descrizioni più semplici non bastano più.</p>
         </div>
@@ -172,6 +180,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">Prevista</p>
           <h3><span class="ver">0.8</span> Linguaggio ancorato</h3>
+          <p class="ps">Capire semplici istruzioni a parole, legate a ciò che ha vissuto.</p>
           <p>Comandi semplici legati al mondo dell'agente, come “prendi il premio, poi vai all'uscita”. Il linguaggio è una
           capacità in più ancorata all'esperienza, mai il nucleo di Aura.</p>
         </div>
@@ -183,6 +192,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">Prevista</p>
           <h3><span class="ver">0.9</span> Autonomia controllata</h3>
+          <p class="ps">Scegliere da sola cosa esplorare, con le persone che controllano.</p>
           <p>Un ciclo continuo e del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo
           umano.</p>
         </div>
@@ -194,6 +204,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">L'obiettivo</p>
           <h3><span class="ver">1.0</span> Aura 1.0</h3>
+          <p class="ps">Un agente che, in un mondo nuovo, da solo esplora, scopre, ricorda e riusa.</p>
           <p>Messo in un <strong>mondo nuovo mai visto, senza alcun compito assegnato</strong>, l'agente:</p>
           <ol>
             <li>sceglie da solo cosa esplorare, spinto dalla curiosità;</li>
@@ -215,10 +226,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 19 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 <script src="../assets/roadmap.js" defer></script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -33,6 +33,7 @@
     <a href="./">Home</a>
     <a href="versions.html" aria-current="page">Versioni</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../versions.html" lang="en" hreflang="en" title="English">EN</a>
@@ -47,7 +48,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Versioni</h1>
     </div>
-    <p class="lede" style="margin:0">Ogni versione di Aura finora e ciò che ha mostrato, dalla più recente. Ogni esperimento rimanda
+    <p class="lede" style="margin:0">Ogni versione di Aura finora e ciò che ha mostrato, dalla più recente, con una frase semplice su cosa riguarda. Ogni esperimento rimanda
     ai suoi risultati completi: l'impostazione, i dati e i limiti.</p>
   </div></div>
 
@@ -57,28 +58,28 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <ol class="vlist" reversed>
         <li class="soon">
           <span class="v">0.7</span>
-          <div class="name"><h3>Una memoria che dura</h3><p class="d">In corso</p></div>
+          <div class="name"><h3>Una memoria che dura</h3><p class="ps">Ricordare domani quello che ha capito oggi.</p><p class="d">In corso</p></div>
           <p class="sum">I risultati compariranno qui quando la versione sarà rilasciata.</p>
           <a class="go" href="roadmap.html#v0-7">Sulla roadmap<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.6</span>
-          <div class="name"><h3>Scoprire regole</h3><p class="d">Rilasciata il 19 dicembre 2026</p></div>
+          <div class="name"><h3>Scoprire regole</h3><p class="ps">Capire da sola una regola del mondo e scriverla a parole.</p><p class="d">Rilasciata il 19 dicembre 2026</p></div>
           <p class="sum">Osservando i propri passi, l'agente ha scritto a parole la regola nascosta della cella scivolosa, e su mappe
-          mai viste la regola prevede bene quanto quella vera. Sognare con la regola non ha risparmiato esperienza a parità di
-          budget, nemmeno con la regola vera.</p>
+          mai viste la regola prevede bene quanto quella vera. Usare la regola per imparare più in fretta non è servito,
+          almeno nel modo in cui era impostata la prova, nemmeno con la regola vera.</p>
           <a class="go" href="experiment-0.6.html">Risultati della 0.6<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.5</span>
-          <div class="name"><h3>Pianificare con il modello</h3><p class="d">Rilasciata il 18 dicembre 2026</p></div>
-          <p class="sum">Immaginando qualche passo con il suo modello dopo ogni passo reale, l'agente ha avuto bisogno di molta meno esperienza:
-          metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900. Il guadagno è stato più grande sui labirinti più grandi.</p>
+          <div class="name"><h3>Pianificare con il modello</h3><p class="ps">Imparare anche immaginando, non solo provando.</p><p class="d">Rilasciata il 18 dicembre 2026</p></div>
+          <p class="sum">Ripassando a mente qualche mossa dopo ogni passo vero, l'agente ha avuto bisogno di circa cinque volte meno esperienza:
+          metà delle corse ha imparato la strada migliore entro 1.300 passi reali invece di 6.900. Il guadagno è stato più grande sui labirinti più grandi.</p>
           <a class="go" href="experiment-0.5.html">Risultati della 0.5<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.4</span>
-          <div class="name"><h3>Un modello del mondo, e la curiosità come sorpresa</h3><p class="d">Rilasciata il 18 dicembre 2026</p></div>
+          <div class="name"><h3>Un modello del mondo, e la curiosità come sorpresa</h3><p class="ps">Imparare a prevedere cosa succede, ed essere curiosi di ciò che sorprende.</p><p class="d">Rilasciata il 18 dicembre 2026</p></div>
           <p class="sum">La curiosità come sorpresa non ha esplorato meglio del contare le visite, e una sola cella scivolosa l'ha catturata:
           con una sorpresa forte quasi un terzo di tutte le mosse è stato speso lì. Le visite non sono mai state catturate.
           La patch 0.4.1 (18 dicembre) ha corretto il generatore di mappe e i risultati della 0.3 e della 0.4.</p>
@@ -86,22 +87,22 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </li>
         <li>
           <span class="v">0.3</span>
-          <div class="name"><h3>Vedere, non memorizzare</h3><p class="d">Rilasciata il 15 dicembre 2026</p></div>
+          <div class="name"><h3>Vedere, non memorizzare</h3><p class="ps">Invece di imparare a memoria un labirinto, imparare a guardarsi intorno.</p><p class="d">Rilasciata il 15 dicembre 2026</p></div>
           <p class="sum">Addestrarsi su altri labirinti ha fatto imparare più in fretta un labirinto nuovo: 79 passi fino all'uscita contro 103
           per un agente neonato. Al primissimo sguardo ha fatto peggio di un agente casuale.</p>
           <a class="go" href="experiment-0.3.html">Risultati della 0.3<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.2</span>
-          <div class="name"><h3>Prima curiosità</h3><p class="d">Rilasciata il 14 dicembre 2026</p></div>
+          <div class="name"><h3>Prima curiosità</h3><p class="ps">Dare all'agente la voglia di andare dove non è mai stato.</p><p class="d">Rilasciata il 14 dicembre 2026</p></div>
           <p class="sum">La giusta dose di curiosità ha trovato un premio nascosto circa sette volte prima sul labirinto più grande,
           e troppa curiosità l'ha reso più lento.</p>
           <a class="go" href="experiment-0.2.html">Risultati della 0.2<span aria-hidden="true"> →</span></a>
         </li>
         <li>
           <span class="v">0.1</span>
-          <div class="name"><h3>Runtime minimo</h3><p class="d">Rilasciata l'8 dicembre 2026</p></div>
-          <p class="sum">Le fondamenta: un runtime che esegue un addestramento come compito, con test e integrazione continua.
+          <div class="name"><h3>Runtime minimo</h3><p class="ps">Costruire il laboratorio: il programma che fa partire gli esperimenti e controlla che tutto funzioni.</p><p class="d">Rilasciata l'8 dicembre 2026</p></div>
+          <p class="sum">Le fondamenta: il programma che esegue un addestramento come compito, con test automatici a ogni modifica.
           Nessun esperimento, quindi nessuna pagina di risultati.</p>
           <a class="go" href="roadmap.html#v0-1">Sulla roadmap<span aria-hidden="true"> →</span></a>
         </li>
@@ -114,10 +115,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 19 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -33,6 +33,7 @@
     <a href="./" aria-current="page">Home</a>
     <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -80,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6)</div></div>
-      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div></div>
-      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div></div>
-      <div><div class="num">0.6</div><div class="lab">latest release, of nine steps towards Aura 1.0</div></div>
+      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6)</div><div class="say">That is: the rule it found by itself predicts almost exactly like the true one. Someone guessing blindly scores 1.61.</div></div>
+      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div><div class="say">That is: practising in its head too, it learned the best road with about a fifth of the real experience.</div></div>
+      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div><div class="say">That is: what it had learned in other mazes helped it find the exit sooner in a new one.</div></div>
+      <div><div class="num">0.6</div><div class="lab">latest release, of nine steps towards Aura 1.0</div><div class="say">That is: six steps done out of nine; the next one is a memory that lasts.</div></div>
     </div>
   </div></div>
 
@@ -99,13 +100,14 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         world every result can be measured, repeated and checked.</p>
       </div>
       <div>
-        <h2>Why curiosity</h2>
-        <p>A plain learning agent explores only by chance: now and then it takes a random step. Aura also gets a
-        small inner reward for going where it has rarely been. In 0.4 it also tried being curious about what it could
-        not yet predict; in 0.5 it learned to plan with its own model of the world, and in 0.6 to write down a rule it
-        discovered.</p>
-        <p>The question behind the whole project is simple to ask and hard to answer: <strong>does curiosity
-        make an agent discover more, and learn better?</strong></p>
+        <h2>How Aura learns</h2>
+        <ol class="steps">
+          <li><b>It tries</b> <span>a move: up, down, left or right.</span></li>
+          <li><b>It sees what happens</b> <span>a wall, a prize, the exit. Every step costs a point, every prize gives a few.</span></li>
+          <li><b>It remembers</b> <span>the moves that led to more points, and picks them more often next time. Trip after trip, it finds the road.</span></li>
+          <li><b>It gets curious</b> <span>it also gives itself a small prize for going where it has rarely been, even if nothing is there yet.</span></li>
+        </ol>
+        <p class="small" style="margin-top:1.1rem">Every experiment repeats all this hundreds of times, each time with a new agent and a different roll of the dice: one try alone could go well by luck. The words used on the site are explained in the <a href="glossary.html">glossary</a>.</p>
       </div>
     </div>
   </section>
@@ -114,11 +116,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="section-head">
         <div class="label">
-          <h2>Learning the way children do</h2>
+          <h2>Why curiosity</h2>
         </div>
-        <p class="muted" style="margin:0">Children don't learn the world from a list of instructions. They poke at things, notice
-        patterns, form little theories and test them. Aura studies that loop from first principles, one step
-        at a time.</p>
+        <div class="lead">
+          <p class="muted">An agent that only learns explores by chance: now and then it takes a random step. Children
+          don't learn that way. They poke at things, notice patterns, form little theories and test them. Aura studies that
+          loop one step at a time, starting from a small prize for what is new.</p>
+          <p>The question behind the whole project is simple to ask and hard to answer: <strong>does curiosity
+          make an agent discover more, and learn better?</strong></p>
+        </div>
       </div>
       <ol class="path">
         <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
@@ -136,20 +142,20 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <h2 class="feature-title">Latest result: Aura found a hidden rule and wrote it down</h2>
           <p class="meta">Experiment 0.6 · December 2026</p>
-          <p class="muted">Nobody told it that on the slippery cell the move chosen does not count. Watching its own
-          steps, a scientist inside Aura wrote that rule in words, and on 20 maps never seen it predicts as well as the
-          true rule; a decision tree, the usual tool, did not. Dreaming with the rule to learn new mazes did not save
-          experience at the same budget, not even with the true rule.</p>
+          <p class="muted">Nobody told it that on the slippery cell you slide at random, whatever move you choose. Watching
+          its own steps, Aura wrote that rule by itself, and the rule works on 20 mazes it had never seen, almost as well as
+          the true one. The most common method for this job, the decision tree, did not manage it. Using the rule to learn
+          faster, on the other hand, did not help, at least the way the test was set up.</p>
           <a class="more" href="experiment-0.6.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div id="home-chart" class="chart-inline" aria-label="How wrong the predictions on the slippery cell are on maps never seen, by steps of training"></div>
       </div>
       <div class="earlier">
-        <p><strong>Earlier, in experiment 0.5:</strong> imagining a few steps with its model after each real one, the
-        agent needed far less experience: half of the runs became good within 1,300 real steps instead of 6,900.
+        <p><strong>Earlier, in experiment 0.5:</strong> practising a few moves in its head after each real step, the
+        agent needed about five times less experience: half of the runs learned the best road within 1,300 real steps instead of 6,900.
         <a class="more" href="experiment-0.5.html">Read experiment 0.5<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.4:</strong> curiosity as surprise explored no better than curiosity
-        about rarely visited places, and one slippery cell captured it.
+        <p><strong>In experiment 0.4:</strong> curiosity for what surprises explored no better than curiosity
+        for rarely visited places, and one slippery cell captured it: the agent kept going back there.
         <a class="more" href="experiment-0.4.html">Read experiment 0.4<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In experiment 0.3:</strong> practice on other mazes made the agent learn a new one faster,
         79 steps to the exit against 103, though on its very first look it got stuck more often.
@@ -167,7 +173,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>Each result is measured over many independent random runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -187,10 +193,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

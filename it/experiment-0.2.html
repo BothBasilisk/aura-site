@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="versions.html">Versioni</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../experiment-0.2.html" lang="en" hreflang="en" title="English">EN</a>
@@ -49,10 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Esperimento 0.2 · eseguito il 14 dicembre 2026 · 1.470 corse di addestramento</p>
       <p class="lede">Un piccolo labirinto, un premio modesto sulla strada ovvia, un premio grande nascosto in fondo a una diramazione.
       Un agente curioso trova prima quello grande, e impara che vale il viaggio?</p>
-      <p class="summary"><strong>In breve.</strong> La curiosità ha aiutato l'agente a <strong>trovare</strong> il premio nascosto molto prima,
-      ma solo nella giusta dose. Troppa curiosità ha reso la scoperta <em>più lenta</em>.
-      <strong>Imparare</strong> a tornare a prendere il premio è stato molto più difficile: ci è riuscito solo l'agente più curioso,
-      sul labirinto piccolo, in 8 corse su 30.</p>
     </div>
     <figure class="hero-map" data-map="Mappa trap-large">
       <script type="text/plain">
@@ -76,12 +73,29 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Abbiamo messo l'agente in un labirinto con un premio piccolo vicino alla strada e un premio grande nascosto in fondo a un vicolo lungo. Un agente senza curiosità segue la strada ovvia e trova il premio grande solo per caso. Con un po' di curiosità, cioè un piccolo premio che si dà da solo per andare dove non è mai stato, lo trova molto prima. Troppa curiosità però lo distrae: va a curiosare ovunque e ci mette di più. Trovare il premio è una cosa; imparare che vale la pena tornarci ogni volta è un'altra, molto più difficile.</p>
+        <p class="words">Parole di questa pagina: <a href="glossary.html#episode">episodio</a> · <a href="glossary.html#run">corsa</a> · <a href="glossary.html#seed">seed</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#random-moves">ε-greedy</a> · <a href="glossary.html#median">mediana</a> · <a href="glossary.html#control">controllo</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>La curiosità ha aiutato l'agente a <strong>trovare</strong> il premio nascosto molto prima,
+      ma solo nella giusta dose. Troppa curiosità ha reso la scoperta <em>più lenta</em>.
+      <strong>Imparare</strong> a tornare a prendere il premio è stato molto più difficile: ci è riuscito solo l'agente più curioso,
+      sul labirinto piccolo, in 8 corse su 30.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodio mediano del primo G sul labirinto grande: β 1 vs ε-greedy</div></div>
-      <div><div class="num">270</div><div class="lab">la stessa mediana con troppa curiosità (β 5)</div></div>
-      <div><div class="num">8 <span class="vs">su 30</span></div><div class="lab">corse che hanno imparato la deviazione, tutte con β 5 sul labirinto piccolo</div></div>
-      <div><div class="num">0</div><div class="lab">agenti che hanno imparato la deviazione di 84 passi sul labirinto grande</div></div>
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodio mediano del primo G sul labirinto grande: β 1 vs ε-greedy</div><div class="say">Cioè: con la giusta curiosità (β 1) di solito trovava il premio grande già al 2° giro; senza curiosità, al 15°.</div></div>
+      <div><div class="num">270</div><div class="lab">la stessa mediana con troppa curiosità (β 5)</div><div class="say">Cioè: troppa curiosità lo distrae, e di solito ci arrivava solo al 270° giro.</div></div>
+      <div><div class="num">8 <span class="vs">su 30</span></div><div class="lab">corse che hanno imparato la deviazione, tutte con β 5 sul labirinto piccolo</div><div class="say">Cioè: imparare a tornare ogni volta a prendere il premio è riuscito di rado, e solo all'agente più curioso.</div></div>
+      <div><div class="num">0</div><div class="lab">agenti che hanno imparato la deviazione di 84 passi sul labirinto grande</div><div class="say">Cioè: nel labirinto grande il vicolo era troppo lungo, e nessun agente ha imparato a fare il giro ogni volta.</div></div>
     </div>
   </div></div>
 
@@ -342,10 +356,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 
 <script type="module">

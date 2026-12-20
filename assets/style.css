@@ -529,3 +529,28 @@ table.wrap-head { min-width: 0; }
 pre.rules { margin: 1rem 0; padding: .9rem 1.1rem; background: var(--surface); border-radius: 8px; overflow-x: auto; line-height: 1.5; }
 pre.rules code { background: none; padding: 0; font-size: .85rem; }
 @media (max-width: 40rem) { pre.rules { white-space: pre-wrap; } }
+
+/* Plain-language layer: glossary, "in plain words" band, figure captions in everyday words */
+.glossary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.2rem; margin: 1.4rem 0 0; }
+.glossary > div { border-top: 1px solid var(--rule); padding-top: .9rem; scroll-margin-top: 5rem; }
+.glossary > div:target { border-top: 3px solid var(--accent); padding-top: calc(.9rem - 2px); }
+.glossary dt { font-weight: 600; margin-bottom: .3rem; }
+.glossary dd { margin: 0; color: var(--text-2); }
+section.band.plain-band { padding: 2.8rem 0; border-bottom: 1px solid var(--rule); }
+.plain-band h2 { font-size: 1.2rem; margin-bottom: .7rem; }
+.plain-band .plain p { font-size: 1.08rem; }
+.plain-band .short p { color: var(--text-2); }
+.plain-band p:last-child { margin-bottom: 0; }
+.words { font-size: .92rem; color: var(--text-2); }
+.words a { white-space: nowrap; }
+.figures .say { font-size: .92rem; color: var(--text); margin-top: .55rem; }
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 .8rem; margin: 0; }
+.steps li::before { content: counter(step); grid-row: span 2; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 600; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.steps b { display: block; }
+.steps span { color: var(--text-2); }
+.ps { font-style: italic; margin: -.2rem 0 .7rem; }
+.vlist .ps { margin: .1rem 0 .2rem; font-size: .95rem; }
+.section-head .lead p:last-child { margin-bottom: 0; }
+@media (max-width: 60rem) { .glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .glossary { grid-template-columns: minmax(0, 1fr); } }

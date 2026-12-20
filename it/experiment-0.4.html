@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versioni</a>
+    <a href="versions.html">Versioni</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
   </nav>
   <nav class="lang" aria-label="Lingua">
     <a href="../experiment-0.4.html" lang="en" hreflang="en" title="English">EN</a>
@@ -49,11 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Esperimento 0.4 · eseguito il 18 dicembre 2026 · 6.400 corse su 20 mappe casuali · <a href="#correction">corretto il 18 dicembre 2026</a></p>
       <p class="lede">Finora l'agente era curioso dei posti che aveva visitato di rado. Nella 0.4 impara anche
       cosa succede di solito dopo ogni mossa, ed è curioso di tutto ciò che non si aspettava.</p>
-      <p class="summary"><strong>In breve.</strong> Non qui. Senza rumore, la curiosità come sorpresa
-      <strong>non ha esplorato chiaramente meglio</strong> della curiosità come visite, né dell'assenza di curiosità. Con una
-      <strong>cella scivolosa T</strong>, dove ogni mossa va in una direzione a caso, la sorpresa forte è stata
-      <strong>catturata</strong>: con β = 2 quasi un terzo di tutte le mosse partiva da T, e gli episodi che
-      arrivavano all'uscita sono scesi dal 95% al 50%. Non si è attenuata col tempo. La curiosità come visite non è mai stata catturata.</p>
     </div>
     <figure class="hero-map" data-map="Mappa 15 con la sua cella scivolosa T">
       <script type="text/plain">
@@ -78,12 +74,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Finora la curiosità di Aura era semplice: andare dove era stata di rado. Qui impara anche a prevedere cosa succede dopo ogni mossa, e diventa curiosa di ciò che la sorprende. Il rischio noto di questa idea è che una cosa davvero casuale non smette mai di sorprendere. Così abbiamo messo nel labirinto una cella scivolosa, dove l'agente scivola in una direzione a caso. Risultato: la curiosità per la sorpresa non ha esplorato meglio di quella per i posti nuovi, e quando era forte è rimasta incantata dalla cella scivolosa, tornandoci di continuo invece di andare all'uscita. La curiosità per i posti nuovi non ci è mai cascata.</p>
+        <p class="words">Parole di questa pagina: <a href="glossary.html#world-model">modello del mondo</a> · <a href="glossary.html#surprise">sorpresa</a> · <a href="glossary.html#captured">catturata</a> · <a href="glossary.html#slippery-cell">cella scivolosa</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#episode">episodio</a> · <a href="glossary.html#run">corsa</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>Non qui. Senza rumore, la curiosità come sorpresa
+      <strong>non ha esplorato chiaramente meglio</strong> della curiosità come visite, né dell'assenza di curiosità. Con una
+      <strong>cella scivolosa T</strong>, dove ogni mossa va in una direzione a caso, la sorpresa forte è stata
+      <strong>catturata</strong>: con β = 2 quasi un terzo di tutte le mosse partiva da T, e gli episodi che
+      arrivavano all'uscita sono scesi dal 95% al 50%. Non si è attenuata col tempo. La curiosità come visite non è mai stata catturata.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">31,6% <span class="vs">vs 0,7%</span></div><div class="lab">di tutte le mosse partite da T: sorpresa vs visite, entrambe con β 2</div></div>
-      <div><div class="num">94,5% <span class="vs">→ 50,3%</span></div><div class="lab">episodi che arrivano all'uscita con sorpresa β 2, senza T e con T</div></div>
-      <div><div class="num">0 <span class="vs">su 1.000</span></div><div class="lab">corse con curiosità come visite catturate da T, a qualunque β</div></div>
-      <div><div class="num">2</div><div class="lab">episodio mediano in cui anche un agente senza curiosità trova il premio grande</div></div>
+      <div><div class="num">31,6% <span class="vs">vs 0,7%</span></div><div class="lab">di tutte le mosse partite da T: sorpresa vs visite, entrambe con β 2</div><div class="say">Cioè: la curiosità per la sorpresa passava quasi un terzo del tempo sulla cella scivolosa.</div></div>
+      <div><div class="num">94,5% <span class="vs">→ 50,3%</span></div><div class="lab">episodi che arrivano all'uscita con sorpresa β 2, senza T e con T</div><div class="say">Cioè: con la cella scivolosa arrivava all'uscita in un giro su due invece che quasi sempre.</div></div>
+      <div><div class="num">0 <span class="vs">su 1.000</span></div><div class="lab">corse con curiosità come visite catturate da T, a qualunque β</div><div class="say">Cioè: la curiosità per i posti nuovi non è mai rimasta incantata.</div></div>
+      <div><div class="num">2</div><div class="lab">episodio mediano in cui anche un agente senza curiosità trova il premio grande</div><div class="say">Cioè: in questi labirinti il premio grande era facile da trovare anche senza curiosità.</div></div>
     </div>
   </div></div>
 
@@ -391,10 +405,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 18 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 
 <script type="module">

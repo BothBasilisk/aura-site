@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="experiment-0.2.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -49,10 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Experiment 0.2 · run on 14 December 2026 · 1,470 training runs</p>
       <p class="lede">A small maze, a modest prize on the obvious road, a big prize hidden down a side branch.
       Can a curious agent find the big one sooner, and learn that it is worth the trip?</p>
-      <p class="summary"><strong>In short.</strong> Curiosity helped the agent <strong>find</strong> the hidden prize much sooner,
-      but only in the right amount. Too much curiosity made discovery <em>slower</em>.
-      <strong>Learning</strong> to go back for the prize was much harder: only the most curious agent
-      managed it, on the small maze, in 8 runs out of 30.</p>
     </div>
     <figure class="hero-map" data-map="trap-large map">
       <script type="text/plain">
@@ -76,12 +73,29 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>We put the agent in a maze with a small prize near the road and a big prize hidden at the end of a long dead end. An agent with no curiosity follows the obvious road and finds the big prize only by chance. With a little curiosity, a small prize it gives itself for going where it has never been, it finds it much sooner. Too much curiosity distracts it: it wanders everywhere and takes longer. Finding the prize is one thing; learning that it is worth going back for it every time is another, and much harder.</p>
+        <p class="words">Words on this page: <a href="glossary.html#episode">episode</a> · <a href="glossary.html#run">run</a> · <a href="glossary.html#seed">seed</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#random-moves">ε-greedy</a> · <a href="glossary.html#median">median</a> · <a href="glossary.html#control">control</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Curiosity helped the agent <strong>find</strong> the hidden prize much sooner,
+      but only in the right amount. Too much curiosity made discovery <em>slower</em>.
+      <strong>Learning</strong> to go back for the prize was much harder: only the most curious agent
+      managed it, on the small maze, in 8 runs out of 30.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">median episode of the first G on the large maze: β 1 vs ε-greedy</div></div>
-      <div><div class="num">270</div><div class="lab">the same median with too much curiosity (β 5)</div></div>
-      <div><div class="num">8 <span class="vs">of 30</span></div><div class="lab">runs that learned the detour, all with β 5 on the small maze</div></div>
-      <div><div class="num">0</div><div class="lab">agents that learned the 84-step detour on the large maze</div></div>
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">median episode of the first G on the large maze: β 1 vs ε-greedy</div><div class="say">That is: with the right curiosity (β 1) it usually found the big prize already on its 2nd trip; with no curiosity, on its 15th.</div></div>
+      <div><div class="num">270</div><div class="lab">the same median with too much curiosity (β 5)</div><div class="say">That is: too much curiosity distracts it, and it usually got there only on its 270th trip.</div></div>
+      <div><div class="num">8 <span class="vs">of 30</span></div><div class="lab">runs that learned the detour, all with β 5 on the small maze</div><div class="say">That is: learning to go back for the prize every time was rare, and only the most curious agent managed it.</div></div>
+      <div><div class="num">0</div><div class="lab">agents that learned the 84-step detour on the large maze</div><div class="say">That is: on the large maze the dead end was too long, and no agent learned to make the trip every time.</div></div>
     </div>
   </div></div>
 
@@ -342,10 +356,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

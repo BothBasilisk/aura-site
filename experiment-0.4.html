@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="experiment-0.4.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -49,11 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Experiment 0.4 · run on 18 December 2026 · 6,400 runs on 20 random maps · <a href="#correction">corrected 18 December 2026</a></p>
       <p class="lede">Until now the agent was curious about places it had rarely visited. In 0.4 it also learns
       what usually happens after each move, and it is curious about whatever it did not expect.</p>
-      <p class="summary"><strong>In short.</strong> Not here. Without noise, curiosity as surprise
-      <strong>explored no clearly better</strong> than curiosity as visits, or than no curiosity at all. With one
-      <strong>slippery cell T</strong>, where every move goes in a random direction, strong surprise got
-      <strong>captured</strong>: with β = 2 almost a third of all moves started from T, and the episodes that
-      reached the exit fell from 95% to 50%. It did not fade with time. Curiosity as visits was never captured.</p>
     </div>
     <figure class="hero-map" data-map="Map 15 with its slippery cell T">
       <script type="text/plain">
@@ -78,12 +74,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>Until now Aura's curiosity was simple: go where it had rarely been. Here it also learns to predict what happens after each move, and becomes curious about whatever surprises it. The known risk of this idea is that something truly random never stops being surprising. So we put a slippery cell in the maze, where the agent slides in a random direction. The result: curiosity for surprise did not explore better than curiosity for new places, and when it was strong it got hooked on the slippery cell, going back to it again and again instead of heading for the exit. Curiosity for new places never fell for it.</p>
+        <p class="words">Words on this page: <a href="glossary.html#world-model">world model</a> · <a href="glossary.html#surprise">surprise</a> · <a href="glossary.html#captured">captured</a> · <a href="glossary.html#slippery-cell">slippery cell</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#episode">episode</a> · <a href="glossary.html#run">run</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Not here. Without noise, curiosity as surprise
+      <strong>explored no clearly better</strong> than curiosity as visits, or than no curiosity at all. With one
+      <strong>slippery cell T</strong>, where every move goes in a random direction, strong surprise got
+      <strong>captured</strong>: with β = 2 almost a third of all moves started from T, and the episodes that
+      reached the exit fell from 95% to 50%. It did not fade with time. Curiosity as visits was never captured.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">31.6% <span class="vs">vs 0.7%</span></div><div class="lab">of all moves made from T: surprise vs visits, both β 2</div></div>
-      <div><div class="num">94.5% <span class="vs">→ 50.3%</span></div><div class="lab">episodes reaching the exit with surprise β 2, without T and with it</div></div>
-      <div><div class="num">0 <span class="vs">of 1,000</span></div><div class="lab">runs with curiosity as visits captured by T, at any β</div></div>
-      <div><div class="num">2</div><div class="lab">median episode at which even an agent with no curiosity finds the big prize</div></div>
+      <div><div class="num">31.6% <span class="vs">vs 0.7%</span></div><div class="lab">of all moves made from T: surprise vs visits, both β 2</div><div class="say">That is: curiosity for surprise spent almost a third of its time on the slippery cell.</div></div>
+      <div><div class="num">94.5% <span class="vs">→ 50.3%</span></div><div class="lab">episodes reaching the exit with surprise β 2, without T and with it</div><div class="say">That is: with the slippery cell it reached the exit on one trip in two instead of almost always.</div></div>
+      <div><div class="num">0 <span class="vs">of 1,000</span></div><div class="lab">runs with curiosity as visits captured by T, at any β</div><div class="say">That is: curiosity for new places never got hooked.</div></div>
+      <div><div class="num">2</div><div class="lab">median episode at which even an agent with no curiosity finds the big prize</div><div class="say">That is: in these mazes the big prize was easy to find even with no curiosity.</div></div>
     </div>
   </div></div>
 
@@ -391,10 +405,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

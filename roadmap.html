@@ -33,6 +33,7 @@
     <a href="./">Home</a>
     <a href="versions.html">Versions</a>
     <a href="roadmap.html" aria-current="page">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="roadmap.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -47,8 +48,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>One measurable step at a time</h1>
     </div>
-    <p class="lede" style="margin:0">Each version closes on an observable result, measured over many runs against a simpler
-    baseline, with the new component switched off as a check. There are no deadlines: a version is finished
+    <p class="lede" style="margin:0">Each version closes on a result that can be seen and measured: tried over many <a href="glossary.html#run">runs</a>,
+    compared with a simpler agent and with the new part switched off, to be sure the effect comes from it. There are no deadlines: a version is finished
     when its result is there.</p>
   </div></div>
 
@@ -74,8 +75,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 8 December 2026</p>
           <h3><span class="ver">0.1</span> Minimal runtime</h3>
-          <p>The groundwork: a small runtime that executes tasks, a test suite with continuous integration, and a
-          first task that trains a learning agent on a grid maze.</p>
+          <p class="ps">Building the lab: the program that starts the experiments and checks that everything works.</p>
+          <p>The groundwork: a small runtime (the program that runs tasks), automatic tests that run on every change,
+          and a first task that trains a learning agent on a grid maze.</p>
         </div>
         <div>
           <p class="closes">Closed when the runtime ran a training as a task, with all tests green.</p>
@@ -86,6 +88,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 14 December 2026</p>
           <h3><span class="ver">0.2</span> First curiosity</h3>
+          <p class="ps">Giving the agent the urge to go where it has never been.</p>
           <p>The agent receives an inner reward for visiting what it has rarely seen. Tested on mazes with a hidden
           prize, against a plain agent, over 30 seeds, with the bonus switched off as a check.</p>
         </div>
@@ -99,6 +102,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 15 December 2026</p>
           <h3><span class="ver">0.3</span> Seeing, not memorising</h3>
+          <p class="ps">Instead of learning one maze by heart, learning to look around.</p>
           <p>Instead of memorising each cell by number, the agent describes what it sees in the 3×3 square around it,
           trains on randomly generated maps and is tested on 20 maps it has never seen.</p>
         </div>
@@ -114,6 +118,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 18 December 2026</p>
           <h3><span class="ver">0.4</span> A model of the world, and curiosity as surprise</h3>
+          <p class="ps">Learning to predict what happens, and being curious about what surprises.</p>
           <p>The agent learns to predict what happens after each action. Curiosity becomes the size of its
           surprise: it is drawn to what it cannot yet predict. A slippery cell, where a move can end up somewhere
           random, checks that it does not get hypnotised by things that can never be learned.</p>
@@ -131,6 +136,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 18 December 2026</p>
           <h3><span class="ver">0.5</span> Planning with the model</h3>
+          <p class="ps">Learning by imagining too, not only by trying.</p>
           <p>The agent uses its model of the world to try out moves in its head between real steps, so every real
           experience is used many times over. This is the idea behind a method known as Dyna.</p>
         </div>
@@ -146,14 +152,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Released 19 December 2026</p>
           <h3><span class="ver">0.6</span> Discovering rules</h3>
+          <p class="ps">Working out a rule of the world on its own and writing it in words.</p>
           <p>A world with a hidden rule: on the slippery cell the move chosen does not count. A scientist watches the
           agent's steps and writes the rules of its world in words that can be read and checked.</p>
         </div>
         <div>
           <p class="closes">Closed when it discovered a rule and applied it on a new map. <strong>Met for the rule, not
           for its use.</strong> It wrote the rule of the slippery cell, and on 20 maps never seen the rule predicts as
-          well as the true one. Dreaming with it did not make learning faster at the same budget, not even with the true
-          rule; it did when the dreams grew with what the rules can imagine, looked at afterwards.</p>
+          well as the true one. Dreaming with it did not make learning faster with the same number of dreams, not even with the true
+          rule; it did when the agent could dream more where the rules reach, <a href="glossary.html#post-hoc">looked at afterwards</a>.</p>
           <a class="go" href="experiment-0.6.html">Read the results of 0.6<span aria-hidden="true"> →</span></a>
         </div>
       </article>
@@ -161,6 +168,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">● In progress</p>
           <h3><span class="ver">0.7</span> Memory that lasts</h3>
+          <p class="ps">Remembering tomorrow what it understood today.</p>
           <p>Knowledge and rules are saved between sessions, labelled with where they came from. Neural networks
           come in only where simpler descriptions are no longer enough.</p>
         </div>
@@ -172,6 +180,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">Planned</p>
           <h3><span class="ver">0.8</span> Grounded language</h3>
+          <p class="ps">Understanding simple instructions in words, tied to what it has lived.</p>
           <p>Simple commands tied to the agent's world, like “take the prize, then go to the exit”. Language is an
           added ability grounded in experience, never the core of Aura.</p>
         </div>
@@ -183,6 +192,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">Planned</p>
           <h3><span class="ver">0.9</span> Controlled autonomy</h3>
+          <p class="ps">Choosing on its own what to explore, with people keeping watch.</p>
           <p>A continuous loop and “free time” in which Aura chooses what to explore, with safety and human
           control in place.</p>
         </div>
@@ -194,6 +204,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">The goal</p>
           <h3><span class="ver">1.0</span> Aura 1.0</h3>
+          <p class="ps">An agent that, in a new world, explores, discovers, remembers and reuses on its own.</p>
           <p>Placed in a <strong>new world it has never seen, with no task assigned</strong>, the agent:</p>
           <ol>
             <li>chooses by itself what to explore, driven by curiosity;</li>
@@ -215,10 +226,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 19 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 <script src="assets/roadmap.js" defer></script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

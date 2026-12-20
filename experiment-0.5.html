@@ -31,8 +31,9 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="true">Versions</a>
+    <a href="versions.html">Versions</a>
     <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="experiment-0.5.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
@@ -49,10 +50,6 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="meta">Experiment 0.5 · run on 18 December 2026 · 9,000 runs on 60 random maps · rules fixed before the data</p>
       <p class="lede">Since 0.4 the agent learns a model of what each move does. In 0.5 it also uses that model to
       imagine steps between the real ones, and learns from them too.</p>
-      <p class="summary"><strong>In short.</strong> Yes. With a little imagination after each real step,
-      <strong>half of the runs became good within 1,300 real steps instead of 6,900</strong>. The gain is largest on
-      the biggest mazes. With curiosity as surprise it spends a little more time on the slippery cell, and on a few
-      large mazes it seems to settle on a road slightly worse than the best (seen only afterwards).</p>
     </div>
     <figure class="hero-map" data-map="Map 20001, 20 by 20, with its slippery cell T">
       <script type="text/plain">
@@ -82,12 +79,29 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </figure>
   </div></div>
 
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>An ordinary agent learns only from what it actually does. Here, after each real step, Aura also goes over a few moves in its head, using what it knows about how the maze works, and learns from those too, like someone going over a route with their eyes closed. It worked: half of its attempts learned the best road with about a fifth of the real steps, and the advantage was largest in the largest mazes.</p>
+        <p class="words">Words on this page: <a href="glossary.html#real-steps">real steps</a> · <a href="glossary.html#planning">planning</a> · <a href="glossary.html#world-model">world model</a> · <a href="glossary.html#good-run">good run</a> · <a href="glossary.html#half-good">half of the runs good</a> · <a href="glossary.html#preregistered">rules fixed before the data</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#post-hoc">looked at afterwards</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Yes. With a little imagination after each real step,
+      <strong>half of the runs became good within 1,300 real steps instead of 6,900</strong>. The gain is largest on
+      the biggest mazes. With curiosity as surprise it spends a little more time on the slippery cell, and on a few
+      large mazes it seems to settle on a road slightly worse than the best (seen only afterwards).</p>
+      </div>
+    </div>
+  </section>
+
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: with planning (c = 1%) vs without</div></div>
-      <div><div class="num">3,400</div><div class="lab">real steps with the smallest amount of planning, one or two imagined steps per real one</div></div>
-      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">runs on the 20 × 20 mazes that became good within 20,000 real steps</div></div>
-      <div><div class="num">6.2% <span class="vs">→ 8.8%</span></div><div class="lab">real steps spent on the slippery cell, on the mazes with T, with surprise: no planning vs c = 1%</div></div>
+      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: with planning (c = 1%) vs without</div><div class="say">That is: going over moves in its head, it learned the best road with about a fifth of the real steps.</div></div>
+      <div><div class="num">3,400</div><div class="lab">real steps with the smallest amount of planning, one or two imagined steps per real one</div><div class="say">That is: even very little practice in its head already helps: 3,400 steps instead of 6,900.</div></div>
+      <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">runs on the 20 × 20 mazes that became good within 20,000 real steps</div><div class="say">That is: on the largest mazes, practice in its head let many more runs succeed.</div></div>
+      <div><div class="num">6.2% <span class="vs">→ 8.8%</span></div><div class="lab">real steps spent on the slippery cell, on the mazes with T, with surprise: no planning vs c = 1%</div><div class="say">That is: with curiosity for surprise, practice in its head made it stay a little longer on the slippery cell.</div></div>
     </div>
   </div></div>
 
@@ -458,10 +472,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 18 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 
 <script type="module">

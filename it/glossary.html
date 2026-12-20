@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossario · Aura</title>
+<meta name="description" content="Le parole usate sul sito di Aura, spiegate in parole semplici: agente, episodio, corsa, seed, curiosità, modello del mondo, sognare, regole e come si misurano i risultati.">
+<meta property="og:title" content="Le parole di Aura">
+<meta property="og:description" content="Tutte le parole del sito di Aura, in parole semplici.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/glossary.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/glossary.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/glossary.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/glossary.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/glossary.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/glossary.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html" aria-current="page">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../glossary.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="glossary.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Le parole di Aura</h1>
+    </div>
+    <p class="lede" style="margin:0">Tutte le parole che il sito usa per i suoi esperimenti, in parole semplici. Niente formule: chi vuole le definizioni esatte le trova in ogni pagina di esperimento.</p>
+  </div></div>
+
+  <section class="band" id="world">
+    <div class="wrap">
+      <h2>Il mondo</h2>
+      <dl class="glossary">
+        <div id="agent"><dt>Agente</dt><dd>Il programma che impara. Vive dentro un labirinto e si muove una casella alla volta. In queste pagine “Aura” e “l'agente” sono la stessa cosa.</dd></div>
+        <div id="maze"><dt>Labirinto, mappa</dt><dd>Una griglia di caselle con dei muri. Dalla 0.3 i labirinti li genera il computer a caso, così se ne possono avere quanti ne servono. Ognuno ha un numero, come la mappa 40001.</dd></div>
+        <div id="cells"><dt>S, F, g, G</dt><dd>S è la partenza e F l'uscita: l'episodio finisce lì. g è un premio piccolo (+2 punti), G il premio grande (+10, di più in alcune prove). Ogni premio si prende una volta per episodio.</dd></div>
+        <div id="slippery-cell"><dt>Cella scivolosa (T)</dt><dd>Una casella dove la mossa scelta non conta: l'agente scivola su, giù, a sinistra o a destra, a caso. Serve a vedere come se la cava con qualcosa che non si può prevedere.</dd></div>
+        <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band alt" id="learning">
+    <div class="wrap">
+      <h2>Come impara</h2>
+      <dl class="glossary">
+        <div id="step"><dt>Passo, mossa</dt><dd>Una mossa: su, giù, a sinistra o a destra. Ogni passo costa 1 punto (2 se l'agente sbatte contro un muro), così le strade corte convengono.</dd></div>
+        <div id="reward"><dt>Ricompensa</dt><dd>I punti che il mondo dà all'agente: meno per ogni passo, più per i premi. L'agente impara scegliendo sempre più spesso le mosse che alla lunga portano più punti. Il nome tecnico è apprendimento per rinforzo.</dd></div>
+        <div id="episode"><dt>Episodio</dt><dd>Un giro dalla partenza S finché l'agente arriva all'uscita F o finisce le mosse a disposizione (di solito 200). Poi riparte da S, tenendo quello che ha imparato.</dd></div>
+        <div id="training"><dt>Addestramento</dt><dd>Il periodo in cui l'agente gioca tanti episodi e impara da ciascuno.</dd></div>
+        <div id="random-moves"><dt>Mosse a caso (ε-greedy)</dt><dd>Anche senza curiosità, l'agente ogni tanto (il 10% delle volte) fa una mossa a caso invece della migliore che conosce, così non ripete sempre la stessa strada. “ε-greedy” è il nome tecnico di questo agente, il più semplice, usato come riferimento.</dd></div>
+        <div id="table"><dt>Tabella (memorizzare)</dt><dd>Il modo più semplice di imparare: un valore per ogni casella e ogni mossa. Funziona, ma tutto quello che impara vale solo per quel labirinto.</dd></div>
+        <div id="view"><dt>Vista 3×3 (vedere)</dt><dd>Dalla 0.3 l'agente guarda le 8 caselle intorno a sé invece di ricordare caselle numerate. Quello che impara, come “muro sopra” o “uscita a destra”, vale in ogni labirinto.</dd></div>
+        <div id="newborn"><dt>Agente neonato</dt><dd>Un agente che non ha ancora imparato niente e parte da zero. È il termine di paragone per un agente che si è già esercitato altrove.</dd></div>
+        <div id="first-look"><dt>Primo sguardo</dt><dd>L'agente viene messo in un labirinto nuovo e gioca un episodio senza mosse a caso e senza imparare. Mostra cosa si è portato dietro.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="curiosity">
+    <div class="wrap">
+      <h2>Curiosità</h2>
+      <dl class="glossary">
+        <div id="novelty-bonus"><dt>Curiosità (bonus di novità)</dt><dd>Un piccolo premio che l'agente si dà da solo per andare dove è stato di rado. Si riduce a ogni visita: un posto nuovo vale molto, uno visto cento volte quasi niente.</dd></div>
+        <div id="beta"><dt>β (beta)</dt><dd>Il numero che dice quanto è grande la curiosità. β = 0 vuol dire nessuna curiosità, β = 5 molta. Nella 0.2 la dose giusta era intorno a 1.</dd></div>
+        <div id="surprise"><dt>Curiosità come sorpresa</dt><dd>Un altro tipo di curiosità, dalla 0.4: un premio quando succede qualcosa che l'agente non si aspettava. Quando impara a prevedere una cosa, la sorpresa sparisce.</dd></div>
+        <div id="captured"><dt>Catturata</dt><dd>Quando la curiosità tiene l'agente incollato a qualcosa di imprevedibile, come la cella scivolosa: lì la sorpresa non finisce mai, e l'agente continua a tornarci invece di andare all'uscita.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band alt" id="model">
+    <div class="wrap">
+      <h2>Modello del mondo e sogni</h2>
+      <dl class="glossary">
+        <div id="world-model"><dt>Modello del mondo</dt><dd>Quello che l'agente ha imparato su “se faccio questa mossa qui, dove finisco?”. Dalla 0.4 lo costruisce contando cosa è successo le volte precedenti.</dd></div>
+        <div id="planning"><dt>Pianificare, sognare</dt><dd>Allenarsi a mente: dopo ogni passo vero, l'agente ripassa qualche mossa immaginata usando il suo modello del mondo, e impara anche da quelle. Il metodo si chiama Dyna; dalla 0.6 il sito lo chiama sognare.</dd></div>
+        <div id="real-steps"><dt>Passi reali</dt><dd>Le mosse fatte davvero nel labirinto, al contrario di quelle immaginate. “Imparare con meno esperienza” vuol dire aver bisogno di meno passi reali.</dd></div>
+        <div id="dream-budget"><dt>Budget dei sogni</dt><dd>Quante mosse immaginate l'agente può fare dopo ogni passo reale. Per confrontare in modo giusto due modi di sognare, si dà a entrambi lo stesso budget. Nella 0.5 si indica con c.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="rules">
+    <div class="wrap">
+      <h2>Regole</h2>
+      <dl class="glossary">
+        <div id="rule"><dt>Regola</dt><dd>Una frase breve che vale ovunque, come “sulla cella scivolosa la mossa scelta non conta”. A differenza dei numeri che l'agente memorizza, una regola si può leggere e controllare.</dd></div>
+        <div id="scientist"><dt>Scienziato</dt><dd>Una parte di Aura che osserva i passi dell'agente e prova a scrivere le regole del suo mondo. Nella 0.6 quello “simbolico” ragiona su “la direzione che ho tentato”.</dd></div>
+        <div id="decision-tree"><dt>Albero di decisione</dt><dd>Il metodo più usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
+        <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band alt" id="measuring">
+    <div class="wrap">
+      <h2>Come si misura</h2>
+      <dl class="glossary">
+        <div id="run"><dt>Corsa</dt><dd>Un agente che impara da zero, dall'inizio alla fine, con tutti i suoi episodi. Ogni prova è fatta di centinaia di corse, perché una sola potrebbe andare bene o male per fortuna.</dd></div>
+        <div id="seed"><dt>Seed</dt><dd>Il “tiro di dadi” che decide tutte le scelte casuali di una corsa. Con un seed diverso la corsa cambia; con lo stesso seed si ripete identica, così chiunque può verificarla.</dd></div>
+        <div id="median"><dt>Mediana</dt><dd>Il valore di mezzo: metà delle corse fa meglio, metà peggio. A differenza della media, poche corse molto strane non la trascinano.</dd></div>
+        <div id="good-run"><dt>Corsa buona</dt><dd>Dalla 0.5: ogni 100 passi reali l'agente fa una prova senza mosse a caso e senza imparare. La corsa è buona quando la prova ottiene il punteggio migliore mai visto su quella mappa, 3 volte di fila.</dd></div>
+        <div id="half-good"><dt>Metà delle corse buona (curva di sopravvivenza)</dt><dd>Per dire quanto è veloce un agente si guarda dopo quanti passi reali metà delle sue corse è diventata buona. Le corse che non ci arrivano mai restano contate, senza inventare un valore.</dd></div>
+        <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
+        <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
+        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro.</dd></div>
+        <div id="preregistered"><dt>Regole fissate prima dei dati</dt><dd>Come si misura, e cosa conta come successo, viene scritto prima di lanciare l'esperimento e non si cambia dopo. Così nessuno può scegliere a posteriori la misura che fa più comodo.</dd></div>
+        <div id="post-hoc"><dt>Visto a posteriori</dt><dd>Una prova decisa dopo aver visto i risultati, per capire il perché. Utile, ma vale meno di una decisa prima: potrebbe trovare per caso quello che cercava.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
