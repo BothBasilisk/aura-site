@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura è un progetto di ricerca personale: un piccolo programma che impara, vive in mondi semplici,
         prova le cose, ed è spinto non solo dalle ricompense ma dal desiderio di vedere qualcosa di nuovo.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.6.html">Leggi l'ultimo esperimento</a>
+          <a class="btn primary" href="experiment-0.7.html">Leggi l'ultimo esperimento</a>
           <a class="btn ghost" href="roadmap.html">Guarda la roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">678 <span class="vs">vs 1.612</span></div><div class="lab">passi su 3.000 passati in una stanza di puro rumore: curiosa di ciò che sta imparando vs curiosa delle sorprese (0.7)</div><div class="say">Cioè: la nuova curiosità si annoia molto prima di ciò che non si può imparare, e le sue regole finiscono per essere migliori che con la sorpresa.</div></div>
       <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le sue previsioni sulla cella scivolosa su mappe mai viste: la regola che ha trovato vs la regola vera (0.6, più basso è meglio)</div><div class="say">Cioè: la regola che ha trovato da sola prevede quasi esattamente come quella vera. Chi tira a indovinare fa 1,61.</div></div>
       <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali prima che metà delle corse sia buona: pianificando con il modello vs senza pianificare (0.5)</div><div class="say">Cioè: allenandosi anche a mente, ha imparato la strada migliore con circa un quinto dell'esperienza vera.</div></div>
-      <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">passi fino all'uscita di un labirinto mai visto: agente addestrato su altri labirinti vs un agente neonato, che parte da zero (0.3)</div><div class="say">Cioè: quello che aveva imparato in altri labirinti l'ha aiutato a trovare prima l'uscita in uno nuovo.</div></div>
-      <div><div class="num">0.6</div><div class="lab">ultima versione rilasciata, delle nove tappe verso Aura 1.0</div><div class="say">Cioè: sei tappe fatte su nove; la prossima è una memoria che dura.</div></div>
+      <div><div class="num">0.7</div><div class="lab">ultima versione rilasciata, delle dieci tappe verso Aura 1.0</div><div class="say">Cioè: sette tappe fatte su dieci; la prossima è una memoria che dura.</div></div>
     </div>
   </div></div>
 
@@ -127,9 +127,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </div>
       </div>
       <ol class="path">
-        <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla versione 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa.</p></li>
+        <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla versione 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa; dalla 0.7, perché c'è qualcosa da imparare.</p></li>
         <li class="done"><p class="verb">Scoprire</p><p class="when"><a href="roadmap.html#v0-6">Dalla versione 0.6 · fatto</a></p><p class="muted">Trasformare l'esperienza in regole esplicite che si possono leggere e verificare, come “la chiave apre la porta”.</p></li>
-        <li><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-7">Versione 0.7 · in corso</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo per risolvere prima il compito successivo.</p></li>
+        <li><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-8">Versione 0.8 · in corso</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo per risolvere prima il compito successivo.</p></li>
       </ol>
       <p class="note">Aura <strong>non</strong> è un modello linguistico, non è un chatbot e non è un prodotto. Il linguaggio è previsto
       molto più avanti, e solo come qualcosa legato a ciò che l'agente ha davvero vissuto.</p>
@@ -140,18 +140,22 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Ultimo risultato: Aura ha trovato una regola nascosta e l'ha scritta</h2>
-          <p class="meta">Esperimento 0.6 · dicembre 2026</p>
-          <p class="muted">Nessuno le aveva detto che sulla cella scivolosa si scivola a caso, qualunque mossa si scelga.
-          Guardando i propri passi, Aura ha scritto da sola questa regola, e la regola funziona su 20 labirinti mai visti quasi
-          quanto quella vera. Un metodo molto usato per questo lavoro, l'albero di decisione, non ci è riuscito. Usare la regola per
-          imparare più in fretta, invece, non è servito, almeno nel modo in cui era impostata la prova.</p>
-          <a class="more" href="experiment-0.6.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Ultimo risultato: curiosa di ciò che impara, Aura ha ignorato il rumore molto meglio</h2>
+          <p class="meta">Esperimento 0.7 · dicembre 2026</p>
+          <p class="muted">La curiosità per le sorprese torna sempre a ciò che non si potrà mai prevedere, come una TV che mostra
+          solo rumore. Nella 0.7 Aura era invece curiosa di dove le sue regole stavano migliorando. In labirinti con una stanza
+          di puro rumore ci ha passato 700 dei suoi 3.000 passi invece di 1.600, e conosceva le regole di labirinti mai visti
+          meglio che con la curiosità per le sorprese. Non meglio, però, che senza nessuna curiosità, e le regole trovate non
+          hanno aiutato chiaramente in un compito successivo.</p>
+          <a class="more" href="experiment-0.7.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Quanto sbagliano le previsioni sulla cella scivolosa su mappe mai viste, per passi di addestramento"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Quanto sbagliano le regole su labirinti mai visti durante l'esplorazione, per curiosità"></div>
       </div>
       <div class="earlier">
-        <p><strong>Prima, nell'esperimento 0.5:</strong> ripassando a mente qualche mossa dopo ogni passo vero,
+        <p><strong>Prima, nell'esperimento 0.6:</strong> guardando i propri passi, Aura ha scritto da sola la regola nascosta
+        della cella scivolosa, e la regola funziona su labirinti mai visti quasi quanto quella vera.
+        <a class="more" href="experiment-0.6.html">Leggi l'esperimento 0.6<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.5:</strong> ripassando a mente qualche mossa dopo ogni passo vero,
         l'agente ha avuto bisogno di circa cinque volte meno esperienza: metà delle corse ha imparato la strada migliore entro 1.300 passi reali invece di 6.900.
         <a class="more" href="experiment-0.5.html">Leggi l'esperimento 0.5<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>Nell'esperimento 0.4:</strong> la curiosità per ciò che sorprende non ha esplorato meglio della curiosità
@@ -173,7 +177,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>Come vengono riportati i risultati</h2>
         <p>Risultati piccoli, detti con precisione. Ogni esperimento di questo sito segue le stesse regole.</p>
         <dl class="rules">
-          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6), mai da una sola corsa fortunata.</dd></div>
+          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6, 60 per agente, curiosità e cosa porta nella 0.7), mai da una sola corsa fortunata.</dd></div>
           <div><dt>Un riferimento</dt><dd>Ogni agente viene confrontato con uno più semplice: un agente che esplora a caso, o uno che parte da zero.</dd></div>
           <div><dt>Un controllo</dt><dd>Spegnere la parte nuova, o tenerne solo un pezzo, deve togliere l'effetto. Se non lo toglie, l'effetto non era quello che sembrava.</dd></div>
           <div><dt>Limiti messi per iscritto</dt><dd>Ogni pagina di esperimento dice cosa il risultato <em>non</em> mostra.</dd></div>
@@ -201,9 +205,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "../assets/charts.js";
-  import { renderHome06 } from "../assets/charts-0.6.js";
+  import { renderHome07 } from "../assets/charts-0.7.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome06(document.getElementById("home-chart"));
+  renderHome07(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

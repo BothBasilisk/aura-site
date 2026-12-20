@@ -188,7 +188,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 10; --fill: 55%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 11; --fill: 59%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -561,3 +561,16 @@ section.band.plain-band { padding: 2.8rem 0; border-bottom: 1px solid var(--rule
   nav.main { order: 3; width: 100%; margin-left: 0; justify-content: space-between; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 1.1rem; border-top: 1px solid var(--rule); }
 }
 .figures .num .vs { white-space: nowrap; }
+
+/* experiment 0.7: where the steps of exploring went */
+.bars-07 .sw { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .45rem; }
+.bars-07 { font-size: .88rem; }
+.bars-07 .b-row { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: .3rem 1.4rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--rule); }
+.bars-07 .b-head { font-weight: 600; font-size: .82rem; color: var(--text-2); }
+.bars-07 .b-cell { display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; gap: .5rem; align-items: center; }
+.bars-07 .b-cell b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.bars-07 .bar-track { display: block; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--text-2) 14%, transparent); overflow: hidden; }
+.bars-07 .bar-fill { display: block; height: 100%; border-radius: 5px; }
+@media (max-width: 40rem) { .bars-07 .b-row { grid-template-columns: 1fr 1fr; } .bars-07 .b-row > :first-child { grid-column: 1 / -1; } }
+.map-svg .c-C { fill: color-mix(in srgb, var(--ink) 22%, var(--floor)); }
+.map-svg .t-C { fill: var(--ink); }

@@ -274,8 +274,11 @@ function pathTo(cells, d, to) {
   return path;
 }
 
+// Conveyors (0.7): drawn as a grey cell with the arrow of the direction it pushes.
+const CONVEYOR = { "^": "↑", "v": "↓", "<": "←", ">": "→" };
+
 // Draws each map with the shortest road from S to the exit F and the shortest way from S to the big prize G
-// coloured cell by cell. A slippery cell T is walked like an empty one, so roads may cross it. Both are computed from the map itself, not from agent runs.
+// coloured cell by cell. A slippery cell T and a conveyor are walked like empty ones, so roads may cross them. Both are computed from the map itself, not from agent runs.
 export function renderMaps(el) {
   for (const fig of el.querySelectorAll("[data-map]")) {
     const cells = fig.querySelector("script").textContent.trim().split("\n").map(l => l.trim().split(/\s+/));
@@ -291,12 +294,13 @@ export function renderMaps(el) {
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
       const title = d[r][c] >= 0 ? `<title>${tr(`${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S`, `${d[r][c]} pass${d[r][c] === 1 ? "o" : "i"} da S`)}</title>` : "";
       if (ch === "#") { svg += `<rect class="w" ${at} ${hatch.fill}/>`; continue; }
-      const cls = "gGFT".includes(ch) ? `c-${ch}` : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
+      const cls = "gGFT".includes(ch) ? `c-${ch}` : CONVEYOR[ch] ? "c-C" : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
       svg += `<rect class="${cls}" ${at}>${title}</rect>`;
     }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
       if ("SgGFT".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
+      else if (CONVEYOR[cells[r][c]]) svg += `<text class="t-C" x="${c + .5}" y="${r + .53}">${CONVEYOR[cells[r][c]]}</text>`;
     fig.insertAdjacentHTML("afterbegin", svg + "</svg>");
   }
 }

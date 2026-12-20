@@ -59,6 +59,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="maze"><dt>Labirinto, mappa</dt><dd>Una griglia di caselle con dei muri. Dalla 0.3 i labirinti li genera il computer a caso, così se ne possono avere quanti ne servono. Ognuno ha un numero, come la mappa 40001.</dd></div>
         <div id="cells"><dt>S, F, g, G</dt><dd>S è la partenza e F l'uscita: l'episodio finisce lì. g è un premio piccolo (+2 punti), G il premio grande (+10, di più in alcune prove). Ogni premio si prende una volta per episodio.</dd></div>
         <div id="slippery-cell"><dt>Cella scivolosa (T)</dt><dd>Una casella dove la mossa scelta non conta: l'agente scivola su, giù, a sinistra o a destra, a caso. Serve a vedere come se la cava con qualcosa che non si può prevedere.</dd></div>
+        <div id="conveyor"><dt>Nastro (^ v &lt; &gt;)</dt><dd>Dalla 0.7: una casella che spinge l'agente di una casella nella direzione della freccia, qualunque mossa scelga. A differenza della cella scivolosa fa sempre la stessa cosa, quindi la sua regola si può imparare.</dd></div>
         <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
       </dl>
     </div>
@@ -89,6 +90,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="beta"><dt>β (beta)</dt><dd>Il numero che dice quanto è grande la curiosità. β = 0 vuol dire nessuna curiosità, β = 5 molta. Nella 0.2 la dose giusta era intorno a 1.</dd></div>
         <div id="surprise"><dt>Curiosità come sorpresa</dt><dd>Un altro tipo di curiosità, dalla 0.4: un premio quando succede qualcosa che l'agente non si aspettava. Quando impara a prevedere una cosa, la sorpresa sparisce, se quella cosa si può prevedere.</dd></div>
         <div id="captured"><dt>Catturata</dt><dd>Quando la curiosità tiene l'agente incollato a qualcosa di imprevedibile, come la cella scivolosa: lì la sorpresa non finisce mai, e l'agente continua a tornarci invece di andare all'uscita.</dd></div>
+        <div id="noise-room"><dt>Stanza del rumore (TV rumorosa)</dt><dd>Un gruppo di celle scivolose vicino alla partenza, messe apposta nella 0.7. Come una TV che mostra solo rumore, sorprende sempre e non insegna mai niente: una buona curiosità dovrebbe annoiarsene.</dd></div>
+        <div id="learning-progress"><dt>Curiosità come progresso di apprendimento</dt><dd>La curiosità della 0.7: un premio dove le previsioni dell'agente <em>stanno migliorando</em>, non dove sono sbagliate. Dove non c'è niente da imparare, come la stanza del rumore, gli errori restano uguali, quindi in teoria non c'è premio.</dd></div>
+        <div id="zone"><dt>Zona</dt><dd>Un tipo di situazione, come “accanto a un muro, muovendosi verso il muro”. Il progresso di apprendimento si misura zona per zona. Nella 0.7 le zone non sono date: si dividono da sole dove il progresso è diverso.</dd></div>
       </dl>
     </div>
   </section>
@@ -113,6 +117,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="scientist"><dt>Scienziato</dt><dd>Una parte di Aura che osserva i passi dell'agente e prova a scrivere le regole del suo mondo. Nella 0.6 quello “simbolico” ragiona su “la direzione che ho tentato”.</dd></div>
         <div id="decision-tree"><dt>Albero di decisione</dt><dd>Un metodo molto usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
         <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
+        <div id="explore-then-task"><dt>Prima esplorare, poi un compito</dt><dd>Nella 0.7 l'agente prima esplora un labirinto senza nessun premio, solo la curiosità. Poi riceve un compito in un labirinto nuovo e può portarsi dietro quello che ha imparato (le sue regole), oppure niente.</dd></div>
       </dl>
     </div>
   </section>
@@ -126,6 +131,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="median"><dt>Mediana</dt><dd>Il valore di mezzo: metà delle corse fa meglio, metà peggio. A differenza della media, poche corse molto strane non la trascinano.</dd></div>
         <div id="good-run"><dt>Corsa buona</dt><dd>Dalla 0.5: ogni 100 passi reali l'agente fa una prova senza mosse a caso e senza imparare. La corsa è buona quando la prova ottiene il punteggio migliore mai visto su quella mappa, 3 volte di fila.</dd></div>
         <div id="half-good"><dt>Metà delle corse buona (curva di sopravvivenza)</dt><dd>Per dire quanto è veloce un agente si guarda dopo quanti passi reali metà delle sue corse è diventata buona. Le corse che non ci arrivano mai restano contate, senza inventare un valore.</dd></div>
+        <div id="area"><dt>Punteggio su tutto il compito (area)</dt><dd>Dalla 0.7: ogni 100 passi reali del compito l'agente fa una prova, e il punteggio è la media di tutte queste prove. Un agente che impara prima fa prove migliori più a lungo, quindi la sua media è più alta.</dd></div>
         <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
         <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
         <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro.</dd></div>

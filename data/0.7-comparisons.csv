@@ -1,0 +1,22 @@
+phase,measure,kind,first,second,difference,low_95,high_95,first_better_runs,runs,verdict
+phase 1,loss without conveyors,main,linear-progress,linear-surprise-scientist,+0.0098,+0.0028,+0.0180,37,60,first better
+phase 1,loss without conveyors,secondary,linear-progress,linear-none,-0.0010,-0.0065,+0.0041,29,60,no clear difference
+phase 1,loss without conveyors,secondary,linear-progress,linear-visits,+0.0051,-0.0023,+0.0123,37,60,no clear difference
+phase 1,loss without conveyors,secondary,linear-progress,linear-surprise-counts,-0.0002,-0.0058,+0.0051,34,60,no clear difference
+phase 1,loss without conveyors,secondary,table-progress,table-none,-0.0013,-0.0114,+0.0079,33,60,no clear difference
+phase 1,loss without conveyors,secondary,table-progress,table-visits,+0.0049,-0.0048,+0.0137,33,60,no clear difference
+phase 1,loss without conveyors,secondary,table-progress,table-surprise-counts,+0.0076,-0.0029,+0.0187,33,60,no clear difference
+phase 1,loss without conveyors,secondary,table-progress,table-surprise-scientist,+0.0139,+0.0020,+0.0260,42,60,first better
+phase 2,area,main,table-progress-rules,table-progress-nothing,-3.5986,-9.9008,+2.7853,25,60,no clear difference
+phase 2,area,main,table-progress-rules,table-surprise-scientist-rules,-4.3564,-10.6886,+1.1467,29,60,no clear difference
+phase 2,area,secondary,table-none-rules,table-none-nothing,-2.2422,-9.5747,+5.1508,26,60,no clear difference
+phase 2,area,secondary,table-visits-rules,table-visits-nothing,+0.1636,-8.8511,+9.4464,28,60,no clear difference
+phase 2,area,secondary,table-surprise-counts-rules,table-surprise-counts-nothing,+0.1853,-8.1228,+10.2433,24,60,no clear difference
+phase 2,area,secondary,table-surprise-scientist-rules,table-surprise-scientist-nothing,+0.7578,-6.4197,+8.4028,32,60,no clear difference
+phase 2,area,secondary,table-none-true-rules,table-none-nothing,+2.1375,-4.8331,+8.8878,32,60,no clear difference
+phase 2,jumpstart,secondary,table-progress-rules,table-progress-nothing,-39.5833,-123.1000,+39.2333,27,60,no clear difference
+phase 2,jumpstart,secondary,table-progress-rules,table-surprise-scientist-rules,+4.6500,-33.4000,+45.5333,22,60,no clear difference
+phase 2,time to ceiling,secondary,table-progress-rules,table-progress-nothing,-103.3333,-330.0000,+113.3333,23,60,no clear difference
+phase 2,time to ceiling,secondary,table-progress-rules,table-surprise-scientist-rules,-55.0000,-255.0000,+135.0000,27,60,no clear difference
+phase 2,first F,secondary,table-progress-rules,table-progress-nothing,-80.0000,-316.6667,+153.3333,20,60,no clear difference
+phase 2,first F,secondary,table-progress-rules,table-surprise-scientist-rules,-40.0000,-323.3333,+210.0000,24,60,no clear difference

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.7 · Aura esplora meglio se è curiosa di ciò che sta imparando? · Aura</title>
+<meta name="description" content="Curiosità come progresso di apprendimento: Aura esplora labirinti con regole nascoste e una stanza del rumore, senza compito, poi riceve un compito in un labirinto nuovo. 1.920 corse con regole fissate prima dei dati. Impostazione, risultati, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.7 di Aura: un agente esplora meglio se è curioso di ciò che sta imparando?">
+<meta property="og:description" content="Curiosa di dove le sue regole migliorano, Aura si è fatta catturare molto meno da una stanza di puro rumore e ha previsto meglio che con la curiosità come sorpresa. Non meglio che senza curiosità, e le regole trovate non hanno aiutato chiaramente in un compito successivo.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.7.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.7.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.7.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.7.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.7.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.7.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura esplora meglio se è curiosa di ciò che sta imparando?</h1>
+      <p class="meta">Esperimento 0.7 · eseguito il 20 dicembre 2026 · 1.920 corse su 30 coppie di mappe nuove · regole fissate prima dei dati</p>
+      <p class="lede">La curiosità come sorpresa resta incastrata su ciò che non si potrà mai prevedere. Nella 0.7 Aura è
+      curiosa di altro: dei posti dove le sue <em>regole stanno migliorando</em>, il suo progresso di apprendimento.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa 90001, 15 per 15, con venti nastri e una stanza del rumore di sei celle scivolose T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# v # . # . . # # # v # # . #
+# g # . # . # # . # . . . . #
+# . . . . . # . . . . . # . #
+# . . . . # . . . . # . . g #
+# . ^ < . . . # # # . . < # #
+# T # . # # . # > . . . . < #
+# . . . . . . # v . . ^ # . #
+# . # . . # . . . # v # F . #
+# S T # ^ . g . # . . > . . #
+# T T v # . # # . . . # . . #
+# T . . . # . . . # . > . < #
+# T # # . # v > . v . G . . #
+# . < . # g . . . . . < . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Mappa 90001, il primo labirinto da esplorare dell'esperimento. Le celle grigie con una freccia sono
+      nastri: spingono l'agente in quella direzione, qualunque cosa scelga. Le sei T viola accanto alla partenza S sono la
+      stanza del rumore.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Un bambino si annoia davanti a una TV che mostra solo rumore, perché non c'è niente da imparare. Finora Aura
+        no: la sua curiosità per le sorprese la teneva sulle caselle che la spostano a caso. Nella 0.7 Aura è curiosa di
+        dove sta imparando, non di dove viene sorpresa. L'abbiamo lasciata esplorare labirinti senza compito e poi abbiamo
+        controllato quanto conosceva le regole di labirinti mai visti. Ha perso molto meno tempo nel rumore e conosceva le
+        regole meglio che con la curiosità per le sorprese. Ma non meglio di un agente senza nessuna curiosità, e le regole
+        trovate non l'hanno aiutata chiaramente in un compito successivo.</p>
+        <p class="words">Parole di questa pagina: <a href="glossary.html#learning-progress">progresso di apprendimento</a> · <a href="glossary.html#surprise">sorpresa</a> · <a href="glossary.html#conveyor">nastro</a> · <a href="glossary.html#noise-room">stanza del rumore</a> · <a href="glossary.html#zone">zona</a> · <a href="glossary.html#scientist">scienziato</a> · <a href="glossary.html#explore-then-task">prima esplorare, poi un compito</a> · <a href="glossary.html#log-loss">errore di previsione</a> · <a href="glossary.html#area">area</a> · <a href="glossary.html#interval">intervallo al 95%</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>Con la <strong>curiosità come progresso di apprendimento</strong> l'agente ha passato circa 700 dei suoi 3.000
+        passi di esplorazione nella stanza del rumore, contro 1.600 con la curiosità come sorpresa, e il suo scienziato
+        <strong>ha previsto labirinti mai visti meglio che con la sorpresa</strong>: il confronto principale, deciso prima.
+        Contro nessuna curiosità e contro le visite non c'è una differenza chiara. Nel compito successivo le regole portate
+        <strong>non hanno aiutato chiaramente</strong>; ma lì non aiutavano nemmeno le regole vere, quindi questa prova non
+        poteva dirlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">0,139 <span class="vs">vs 0,152</span></div><div class="lab">errore delle regole su mappe mai viste dopo l'esplorazione (più basso è meglio): progresso di apprendimento contro sorpresa; differenza +0,0098, intervallo da +0,0028 a +0,0180</div><div class="say">Cioè: curiosa del suo progresso, Aura ha finito per conoscere le regole meglio che quando era curiosa delle sorprese.</div></div>
+      <div><div class="num">678 <span class="vs">vs 1.612</span></div><div class="lab">passi su 3.000 passati nella stanza del rumore: progresso di apprendimento contro sorpresa (mediane)</div><div class="say">Cioè: la stanza dove non c'è niente da imparare l'ha trattenuta molto meno. Non zero: senza curiosità erano 459.</div></div>
+      <div><div class="num">−0,0010</div><div class="lab">lo stesso errore, progresso di apprendimento contro nessuna curiosità; intervallo da −0,0065 a +0,0041: nessuna differenza chiara</div><div class="say">Cioè: esplorando senza nessuna curiosità, solo con le mosse a caso, ha imparato le regole altrettanto bene.</div></div>
+      <div><div class="num">−3,6</div><div class="lab">punteggio su tutto il compito: portare le regole del progresso contro non portare niente; intervallo da −9,9 a +2,8: nessuna differenza chiara</div><div class="say">Cioè: le regole non hanno aiutato chiaramente nel compito; nemmeno le regole vere hanno aiutato chiaramente (+2,1, da −4,8 a +8,9).</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#worlds">Mondi con regole nascoste</a></li>
+        <li><a href="#curiosities">Cinque curiosità</a></li>
+        <li><a href="#phases">Prima esplorare, poi un compito</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#part1">Risultato 1 · Meglio della sorpresa</a></li>
+        <li><a href="#where">Dove sono andati i passi</a></li>
+        <li><a href="#part2">Risultato 2 · Nessun aiuto chiaro nel compito</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#zones">Le zone che ha fatto crescere</a></li>
+        <li><a href="#way">Cambiato strada facendo</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#worlds">Mondi con regole nascoste</a></li>
+        <li><a href="#curiosities">Cinque curiosità</a></li>
+        <li><a href="#phases">Prima esplorare, poi un compito</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#part1">Risultato 1 · Meglio della sorpresa</a></li>
+        <li><a href="#where">Dove sono andati i passi</a></li>
+        <li><a href="#part2">Risultato 2 · Nessun aiuto chiaro nel compito</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#zones">Le zone che ha fatto crescere</a></li>
+        <li><a href="#way">Cambiato strada facendo</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Dalla 0.4 abbiamo provato due tipi di curiosità. Le <strong>visite</strong> contano i posti: sanno dove l'agente è
+  stato, non cosa ha capito. La <strong>sorpresa</strong> premia ciò che l'agente non si aspettava, e così viene catturata da
+  ciò che non ci si potrà mai aspettare, come la cella scivolosa. Nella 0.7 l'agente è curioso di dove le regole del suo
+  <a href="glossary.html#scientist">scienziato</a> (quello della 0.6) stanno ancora migliorando: il suo <strong>progresso di
+  apprendimento</strong>, un'idea di Oudeyer e colleghi (2007). Dove non c'è niente da imparare gli errori restano alti ma
+  smettono di cambiare, quindi il progresso dovrebbe scendere a zero. Due domande:</p>
+  <ol>
+    <li><strong>Esplora meglio?</strong> Dopo aver esplorato un labirinto senza compito, le regole del suo scienziato
+    prevedono labirinti mai visti meglio che senza curiosità, con le visite o con la sorpresa?</li>
+    <li><strong>Le regole aiutano dopo?</strong> Con un compito in un labirinto nuovo, l'agente va meglio se porta con sé
+    le regole che ha trovato?</li>
+  </ol>
+  </section>
+
+  <section id="worlds">
+  <h2>Mondi con regole nascoste</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>I labirinti sono stati progettati per la domanda: 15 × 15, generati a caso, ognuno con due cose di cui l'agente non
+      sa niente.</p>
+      <ul>
+        <li><strong>20 <a href="glossary.html#conveyor">nastri</a></strong> (↑ ↓ ← →), presenti in ogni direzione, prima di
+        tutto sulla strada da S all'uscita F. Da un nastro l'agente va dove punta la freccia, qualunque cosa scelga. Una
+        regola che si può imparare.</li>
+        <li><strong>Una <a href="glossary.html#noise-room">stanza del rumore</a></strong>: sei celle scivolose T accanto
+        alla partenza. Da T l'agente scivola a caso. Lì non c'è niente da imparare oltre a “è casuale”: la prova nota come
+        TV rumorosa.</li>
+      </ul>
+    </div>
+    <div>
+      <p>Lo scienziato è quello della 0.6, che scrive regole su “la direzione che l'agente ha tentato”. Per descrivere un
+      nastro con una frase sola gli serviva un modo di parlare in più: “su un nastro verso il basso, il tentativo è
+      <em>in basso</em>”, una direzione fissa, non relativa alla mossa. È stato aggiunto nella 0.7.</p>
+      <p class="muted">Cosa vede l'agente: il quadrato 3 × 3 intorno a sé, nastri con la loro freccia (96 indizi sì o no).</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="curiosities">
+  <h2>Cinque curiosità</h2>
+  <p>Ogni curiosità dà all'agente un piccolo premio interno (β = 1) dopo ogni passo, anche quando si esercita a mente
+  (i sogni della 0.5):</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Curiosità</th><th>Il premio interno</th></tr></thead>
+    <tbody>
+      <tr><td>nessuna</td><td>niente: solo le mosse a caso (il 10% delle volte)</td></tr>
+      <tr><td>visite</td><td>più grande dove l'agente è stato poche volte, come dalla 0.2</td></tr>
+      <tr><td>sorpresa, conteggi</td><td>quanto era inatteso il passo, contato posto per posto, come nella 0.4–0.6</td></tr>
+      <tr><td>sorpresa, scienziato</td><td>quanto sbagliavano le regole dello scienziato su quel passo</td></tr>
+      <tr><td><strong>progresso di apprendimento</strong></td><td>quanto quell'errore <em>sta cambiando</em> in questo tipo di situazione</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le ultime due usano esattamente lo stesso errore, come sorpresa o come progresso, quindi il loro confronto isola l'idea.</p>
+  <p class="formula">LP = | media dei <var>w</var> errori più vecchi − media degli ultimi <var>w</var> errori |, con <var>w</var> = 20</p>
+  <p class="small">L'errore di un passo è −ln <var>P</var>(dove è finito davvero), con un tetto a ln 5. Il progresso si misura
+  separatamente in ogni <a href="glossary.html#zone">zona</a>, un tipo di situazione. Le zone non sono date: partono da una
+  sola e si dividono da sole dove il progresso è diverso (il metodo R-IAC, Baranes e Oudeyer 2009).</p>
+  </section>
+
+  <section id="phases">
+  <h2>Prima esplorare, poi un compito</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Fase 1, esplorare.</strong> 3.000 passi in un labirinto dove il mondo non dà nessun punto:
+    paga solo la curiosità. Ogni 250 passi le regole dello scienziato prevedono ogni cella e ogni mossa di 10 labirinti mai
+    visti. Il voto è l'<a href="glossary.html#log-loss">errore di previsione</a>, più basso è meglio.</p></div>
+    <div class="tile"><p><strong>Fase 2, il compito.</strong> 6.000 passi in un labirinto nuovo dello stesso tipo, curiosità
+    spenta: ogni passo costa, i premi pagano, l'uscita chiude il giro. Dalla fase 1 l'agente porta niente, oppure le regole
+    che ha trovato (l'agente che vede può portare anche i suoi pesi). Ogni 100 passi una prova fa un giro senza mosse a caso.</p></div>
+  </div>
+  <p style="margin-top:1.2rem">Due agenti: <strong>l'agente che vede</strong> (lineare, sulla vista 3 × 3), il riferimento, e
+  <strong>la tabella</strong>, il controllo. 30 coppie di labirinti nuovi (uno da esplorare, uno per il compito), 2 seed
+  dell'agente, 32 condizioni: <strong>1.920 corse</strong>, eseguite su un PC di casa in circa 3 ore.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Regole fissate prima dei dati</h2>
+  <p>Le misure e i confronti sono stati scritti e salvati prima di eseguire l'esperimento, e non sono stati cambiati dopo.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La misura principale della fase 1:</strong> l'errore di previsione sui labirinti mai visti,
+    <strong>senza i nastri</strong> (la stanza del rumore e tutto il resto). I nastri sono riportati a parte.</p></div>
+    <div class="tile"><p><strong>Il confronto principale della fase 1:</strong> l'agente che vede, progresso di
+    apprendimento contro sorpresa dello scienziato, lo stesso errore usato in due modi. Gli altri sono secondari.</p></div>
+    <div class="tile"><p><strong>La misura principale della fase 2:</strong> l'<a href="glossary.html#area">area</a>, il
+    punteggio medio di tutte le 60 prove del compito, per la tabella (nelle prove pilota l'agente che vede non imparava il
+    compito, nemmeno con le regole vere).</p></div>
+    <div class="tile"><p><strong>Due confronti principali della fase 2:</strong> il progresso che porta le sue regole contro
+    il progresso che non porta niente, e contro la sorpresa che porta le sue regole. Una differenza conta solo se il suo
+    <a href="glossary.html#interval">intervallo al 95%</a>, che ricampiona le 30 coppie di labirinti, non contiene lo zero.</p></div>
+  </div>
+  </section>
+
+  <section id="part1">
+  <h2>Risultato 1 · Il progresso di apprendimento prevede meglio della sorpresa</h2>
+  <figure class="chart" id="chart-phase1">
+    <div class="chart-title">Quanto sbagliano le regole su labirinti mai visti, durante l'esplorazione</div>
+    <div class="chart-sub">Errore di previsione senza i nastri, mediana di 60 corse. A 0 passi ogni scienziato prende 1,61,
+    molto sopra il grafico. Passa sopra o tocca un grafico per i dettagli.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Errore dopo 3.000 passi (più basso è meglio)</th><th class="num">agente che vede</th><th class="num">tabella</th></tr></thead>
+    <tbody>
+      <tr><td>nessuna curiosità</td><td class="num">0,145</td><td class="num">0,145</td></tr>
+      <tr><td>visite</td><td class="num">0,158</td><td class="num">0,157</td></tr>
+      <tr><td>sorpresa, conteggi</td><td class="num">0,141</td><td class="num">0,146</td></tr>
+      <tr><td>sorpresa, scienziato</td><td class="num">0,152</td><td class="num">0,140</td></tr>
+      <tr><td><strong>progresso di apprendimento</strong></td><td class="num"><strong>0,139</strong></td><td class="num">0,141</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Il confronto principale è chiaro:</strong> progresso di apprendimento contro sorpresa dello scienziato,
+    <strong>+0,0098</strong> (intervallo al 95% da +0,0028 a +0,0180), progresso migliore in 37 corse su 60.</li>
+    <li><strong>Contro gli altri niente è chiaro</strong> per l'agente che vede: nessuna curiosità −0,0010 (da −0,0065 a
+    +0,0041), visite +0,0051 (da −0,0023 a +0,0123), sorpresa contata −0,0002 (da −0,0058 a +0,0051).</li>
+    <li><strong>La tabella dice lo stesso:</strong> meglio della sorpresa dello scienziato, +0,0139 (da +0,0020 a +0,0260),
+    nessuna differenza chiara contro gli altri.</li>
+    <li><strong>Sui nastri</strong>, riportati a parte, vanno meglio le visite (0,13) e nessuna curiosità (0,18); il
+    progresso di apprendimento 0,41, le sorprese da 0,54 a 0,69 (agente che vede).</li>
+  </ul>
+  <p class="small">Le differenze sono piccole in assoluto: la maggior parte di ogni labirinto è pavimento normale, che ogni
+  scienziato impara in poche centinaia di passi. Ciò che separa le curiosità è soprattutto quanto conoscono il resto.</p>
+  </section>
+
+  <section id="where">
+  <h2>Dove sono andati i passi</h2>
+  <figure class="chart" id="chart-where">
+    <div class="chart-title">Dove sono andati i 3.000 passi di esplorazione</div>
+    <div class="chart-sub">L'agente che vede, mediane di 60 corse.</div>
+  </figure>
+  <ul>
+    <li><strong>Entrambe le sorprese sono state catturate dalla stanza del rumore:</strong> più di metà di tutti i passi,
+    come faceva la cella scivolosa nella 0.4.</li>
+    <li><strong>Il progresso di apprendimento molto meno</strong>, circa 700 passi, ma <strong>non zero</strong>: più che
+    senza curiosità (459) e con le visite (252). Il progresso di una zona rumorosa è la differenza tra due medie rumorose,
+    e non è mai esattamente zero, quindi un po' della TV rientra attraverso il rumore della misura.</li>
+    <li><strong>Ha visitato meno celle</strong> (68 contro 93 senza curiosità). La tabella, che non ha una vista, resta
+    ancora più vicina a casa con ogni curiosità.</li>
+  </ul>
+  </section>
+
+  <section id="part2">
+  <h2>Risultato 2 · Nessun aiuto chiaro nel compito, nemmeno dalle regole vere</h2>
+  <figure class="chart" id="chart-phase2">
+    <div class="chart-title">Punteggio delle prove durante il compito, la tabella</div>
+    <div class="chart-sub">Ogni punto è il punteggio medio di una prova senza mosse a caso; più alto è meglio. L'area è la
+    media di tutta la linea.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>La tabella, compito in un labirinto nuovo</th><th class="num">Area (mediana)</th><th class="num">Contro (intervallo al 95%)</th></tr></thead>
+    <tbody>
+      <tr><td>non porta niente</td><td class="num">−164,5</td><td class="num"></td></tr>
+      <tr><td><strong>porta le regole del progresso</strong></td><td class="num">−166,5</td><td class="num"><strong>−3,6</strong> contro niente (da −9,9 a +2,8)</td></tr>
+      <tr><td>porta le regole della sorpresa, scienziato</td><td class="num">−169,7</td><td class="num">il progresso contro questa: <strong>−4,4</strong> (da −10,7 a +1,1)</td></tr>
+      <tr><td>riceve le regole vere</td><td class="num">−156,3</td><td class="num">+2,1 contro niente (da −4,8 a +8,9)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Nessuno dei due confronti principali è chiaro.</strong> Portare le regole dall'esplorazione non ha fatto una
+    differenza chiara, per nessuna curiosità.</li>
+    <li><strong>Nemmeno le regole vere aiutano chiaramente.</strong> Quindi il compito non poteva mostrare il valore di
+    nessuna regola. Un motivo probabile, non verificato: da quando lo scienziato sa descrivere un nastro con una frase sola,
+    un agente che non porta niente impara i nastri da solo all'inizio del compito. La prova pilota che aveva trovato un
+    vantaggio chiaro per le regole vere era stata fatta prima di quel cambiamento.</li>
+    <li>Anche la prima prova, il tempo per arrivare al punteggio delle regole vere e la prima prova che arriva all'uscita non
+    danno differenze chiare. L'agente che vede non impara il compito (area circa da −420 a −457), come avevano mostrato le
+    prove pilota.</li>
+  </ul>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La curiosità come progresso di apprendimento esplora meglio un mondo con regole
+    nascoste?</strong> Meglio della sorpresa, il confronto principale: la stanza del rumore la cattura molto meno, e il suo
+    scienziato prevede meglio su labirinti mai visti. Non meglio di nessuna curiosità o delle visite: lì la differenza non è
+    chiara.</p></div>
+    <div class="tile"><p><strong>Le regole trovate aiutano in un compito successivo?</strong> Questo esperimento non può
+    dirlo. In questo compito nemmeno le regole vere danno un vantaggio chiaro rispetto a non portare niente, quindi nessuna
+    regola avrebbe potuto mostrarlo.</p></div>
+  </div>
+  </section>
+
+  <section id="zones">
+  <h2>Le zone che ha fatto crescere</h2>
+  <p>Alla fine dell'esplorazione il progresso di apprendimento aveva diviso le sue situazioni in una mediana di
+  <strong>13 zone</strong> con l'agente che vede (da 6 a 20) e 12 con la tabella (da 5 a 19). La prima divisione è quasi
+  sempre sul muro: “mi muovo verso un muro” oppure no. Poi viene la mossa scelta. La zona con più progresso alla fine cambia
+  da corsa a corsa; con la tabella è stata due volte “sono su T”, la stanza del rumore.</p>
+  <p class="small">Le zone non erano nei dati dell'esperimento, quindi le 120 corse del progresso di apprendimento sono state
+  rifatte con gli stessi seed; gli errori sono usciti identici a quelli dell'esperimento, tutti i 1.560 valori.</p>
+  </section>
+
+  <section id="way">
+  <h2>Cambiato strada facendo</h2>
+  <p>Prima di fissare le regole, tre prove pilota su altri labirinti hanno dato forma all'esperimento, e due hanno mostrato
+  che il progresso di apprendimento, com'era costruito all'inizio, non poteva funzionare. Sono seguiti due cambiamenti,
+  dichiarati come gli ultimi:</p>
+  <ul>
+    <li><strong>Una direzione fissa nelle regole.</strong> Con solo direzioni relative alla mossa, un nastro richiedeva una
+    regola per ogni mossa, e lo scienziato, che aggiunge una condizione alla volta, non le trovava mai. Il progresso di
+    apprendimento passava allora circa 650 passi sui nastri, dove le regole continuavano a cambiare.</li>
+    <li><strong>Zone che crescono dai dati.</strong> All'inizio le zone erano fissate in anticipo, e una zona mai vista
+    teneva per sempre il progresso più grande: l'agente era attirato da situazioni che non poteva nemmeno raggiungere.</li>
+  </ul>
+  <p>Dopo questi due cambiamenti si è guardato solo il meccanismo (dove andavano i passi), mai le misure principali, e poi
+  sono state scritte le regole dell'esperimento. Nient'altro è stato cambiato, anche quando la prova pilota ha mostrato che
+  la stanza del rumore tratteneva il progresso di apprendimento più che senza curiosità.</p>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>L'idea funziona dove doveva.</strong> La curiosità per il progresso è catturata dal rumore
+    molto meno della curiosità per la sorpresa, misurata sullo stesso errore, e si vede in quello che lo scienziato sa.</p></div>
+    <div class="tile"><p><strong>Non è ancora un'esploratrice migliore del caso.</strong> In questi labirinti le sole mosse a
+    caso vedono circa tre quarti delle celle libere in 3.000 passi (93 su 127), e le regole sono le stesse ovunque, quindi a
+    una curiosità resta poco da aggiungere.</p></div>
+    <div class="tile"><p><strong>Il rumore non è ignorato del tutto.</strong> Misurare il progresso su pochi errori rumorosi
+    lascia un fondo sopra lo zero, e l'agente passa ancora un po' di tempo davanti alla TV.</p></div>
+    <div class="tile"><p><strong>Il compito faceva la domanda sbagliata.</strong> Quando nemmeno le regole vere aiutano, una
+    prova non può mostrare se certe regole aiutano. Un compito in cui le regole servono davvero è ancora da costruire.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>La versione ha richiesto due correzioni</strong> prima dell'esperimento, trovate dalle prove pilota; sono
+    descritte sopra.</li>
+    <li><strong>La misura principale lascia fuori i nastri.</strong> Sono stati lasciati fuori perché, quando la misura è
+    stata scelta, lo scienziato non sapeva descriverli bene. Sui nastri il progresso di apprendimento va peggio delle visite
+    e di nessuna curiosità.</li>
+    <li><strong>Differenze piccole.</strong> La differenza principale è circa il 6% dell'errore, su labirinti dove la maggior
+    parte delle celle è facile.</li>
+    <li><strong>Un solo tipo di labirinto</strong>: 15 × 15, 20 nastri, una stanza del rumore, 4 premi piccoli.</li>
+    <li><strong>La fase 2 misura solo la tabella</strong>: l'agente che vede non impara il compito, un limite dell'agente,
+    non della curiosità.</li>
+    <li><strong>Le parole erano date</strong>, come nella 0.6: lo scienziato sceglie tra condizioni che gli sono state date,
+    comprese le nuove direzioni fisse.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.7-comparisons.csv">ogni confronto con il suo intervallo</a> ·
+    <a href="../data/0.7-phase1-runs.csv">fase 1, ogni corsa (600 righe)</a> ·
+    <a href="../data/0.7-phase2-runs.csv">fase 2, ogni corsa (1.920 righe)</a> ·
+    <a href="../data/0.7-zones.csv">le zone cresciute dal progresso di apprendimento</a> ·
+    <a href="../data/0.7-phase1.json">curve della fase 1</a> · <a href="../data/0.7-phase2.json">curve della fase 2</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.8 riguarda una memoria che dura: conoscenze e regole salvate tra una sessione e l'altra, con
+  l'indicazione di dove vengono, e le reti neurali entrano solo dove le descrizioni più semplici non bastano più. Si chiude
+  quando una regola imparata ieri rende più veloce il compito di oggi. Cambierà anche il modo di sviluppare le versioni,
+  per renderlo più solido fin dall'inizio.</p>
+  <p><a href="experiment-0.6.html">← Esperimento 0.6</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderPhase1, renderWhere, renderPhase2 } from "../assets/charts-0.7.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderPhase1(document.getElementById("chart-phase1"));
+  renderWhere(document.getElementById("chart-where"));
+  renderPhase2(document.getElementById("chart-phase2"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

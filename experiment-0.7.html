@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.7 · Is Aura a better explorer when it is curious about what it is learning? · Aura</title>
+<meta name="description" content="Curiosity as learning progress: Aura explores mazes with hidden rules and a noise room, with no task, then gets a task on a new maze. 1,920 runs with rules fixed before the data. Setup, results, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.7: is an agent a better explorer when it is curious about what it is learning?">
+<meta property="og:description" content="Curious about where its rules improve, Aura was caught far less by a room of pure noise and predicted better than with curiosity as surprise. Not better than no curiosity, and the rules it found gave no clear help in a later task.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.7.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.7.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.7.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.7.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.7.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Is Aura a better explorer when it is curious about what it is learning?</h1>
+      <p class="meta">Experiment 0.7 · run on 20 December 2026 · 1,920 runs on 30 pairs of new maps · rules fixed before the data</p>
+      <p class="lede">Curiosity as surprise gets stuck on things that can never be predicted. In 0.7 Aura is curious about
+      something else: the places where its <em>rules are getting better</em>, its learning progress.</p>
+    </div>
+    <figure class="hero-map" data-map="Map 90001, 15 by 15, with twenty conveyors and a noise room of six slippery cells T">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# v # . # . . # # # v # # . #
+# g # . # . # # . # . . . . #
+# . . . . . # . . . . . # . #
+# . . . . # . . . . # . . g #
+# . ^ < . . . # # # . . < # #
+# T # . # # . # > . . . . < #
+# . . . . . . # v . . ^ # . #
+# . # . . # . . . # v # F . #
+# S T # ^ . g . # . . > . . #
+# T T v # . # # . . . # . . #
+# T . . . # . . . # . > . < #
+# T # # . # v > . v . G . . #
+# . < . # g . . . . . < . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 90001, the first exploration maze of the experiment. The grey cells with an arrow are conveyors:
+      they push the agent that way, whatever it chooses. The six purple T next to the start S are the noise room.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>A child gets bored of a TV showing static, because there is nothing to learn from it. Until now Aura did not:
+        its curiosity for surprises kept it on squares that move it at random. In 0.7 Aura is curious about where it is
+        learning, not where it is surprised. We let it explore mazes with no task and then checked how well it knew the
+        rules of mazes it had never seen. It wasted far less time on the noise and knew the rules better than with
+        curiosity for surprises. But it did not know them better than an agent with no curiosity at all, and the rules it
+        found did not clearly help it with a later task.</p>
+        <p class="words">Words on this page: <a href="glossary.html#learning-progress">learning progress</a> · <a href="glossary.html#surprise">surprise</a> · <a href="glossary.html#conveyor">conveyor</a> · <a href="glossary.html#noise-room">noise room</a> · <a href="glossary.html#zone">zone</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#explore-then-task">explore first, then a task</a> · <a href="glossary.html#log-loss">prediction error</a> · <a href="glossary.html#area">area</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>With <strong>curiosity as learning progress</strong> the agent spent about 700 of its 3,000 steps of exploring
+        in the noise room, against 1,600 with curiosity as surprise, and its scientist <strong>predicted mazes never seen
+        better than with surprise</strong>: the main comparison, decided in advance. Against no curiosity and against
+        visits there is no clear difference. In the task that came after, the rules it brought gave <strong>no clear
+        help</strong>; but there even the true rules gave none, so this test could not tell.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">0.139 <span class="vs">vs 0.152</span></div><div class="lab">error of the rules on maps never seen after exploring (lower is better): learning progress vs surprise; difference +0.0098, interval +0.0028 to +0.0180</div><div class="say">That is: curious about its progress, Aura ended up knowing the rules better than when curious about surprises.</div></div>
+      <div><div class="num">678 <span class="vs">vs 1,612</span></div><div class="lab">steps of 3,000 spent in the noise room: learning progress vs surprise (medians)</div><div class="say">That is: the room where nothing can be learned held it far less. Not zero: with no curiosity it was 459.</div></div>
+      <div><div class="num">−0.0010</div><div class="lab">the same error, learning progress vs no curiosity; interval −0.0065 to +0.0041: no clear difference</div><div class="say">That is: exploring with no curiosity at all, with only random moves, it learned the rules just as well.</div></div>
+      <div><div class="num">−3.6</div><div class="lab">score over the whole task: bringing the rules of progress vs bringing nothing; interval −9.9 to +2.8: no clear difference</div><div class="say">That is: the rules did not clearly help in the task; even the true rules gave no clear help (+2.1, −4.8 to +8.9).</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#worlds">Worlds with hidden rules</a></li>
+        <li><a href="#curiosities">Five curiosities</a></li>
+        <li><a href="#phases">Explore first, then a task</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#part1">Result 1 · Better than surprise</a></li>
+        <li><a href="#where">Where the steps went</a></li>
+        <li><a href="#part2">Result 2 · No clear help in the task</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#zones">The zones it grew</a></li>
+        <li><a href="#way">Changed on the way</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#worlds">Worlds with hidden rules</a></li>
+        <li><a href="#curiosities">Five curiosities</a></li>
+        <li><a href="#phases">Explore first, then a task</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#part1">Result 1 · Better than surprise</a></li>
+        <li><a href="#where">Where the steps went</a></li>
+        <li><a href="#part2">Result 2 · No clear help in the task</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#zones">The zones it grew</a></li>
+        <li><a href="#way">Changed on the way</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>Since 0.4 two kinds of curiosity have been tried. <strong>Visits</strong> counts places: it knows where the agent
+  has been, not what it has understood. <strong>Surprise</strong> rewards what the agent did not expect, and so it is
+  captured by what can never be expected, like the slippery cell. In 0.7 the agent is curious where the rules of its
+  <a href="glossary.html#scientist">scientist</a> (from 0.6) are still improving: its <strong>learning progress</strong>, an idea of
+  Oudeyer and colleagues (2007). Where nothing can be learned the errors stay high but stop changing, so the progress
+  should fall to zero. Two questions:</p>
+  <ol>
+    <li><strong>Does it explore better?</strong> After exploring a maze with no task, do the rules of its scientist
+    predict mazes never seen better than with no curiosity, visits or surprise?</li>
+    <li><strong>Do the rules help later?</strong> Given a task on a new maze, does the agent do better if it brings the
+    rules it found?</li>
+  </ol>
+  </section>
+
+  <section id="worlds">
+  <h2>Worlds with hidden rules</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>The mazes were designed for the question: 15 × 15, generated at random, each with two things the agent is not told
+      about.</p>
+      <ul>
+        <li><strong>20 <a href="glossary.html#conveyor">conveyors</a></strong> (↑ ↓ ← →), each direction present, first on the
+        way from S to the exit F. From a conveyor the agent goes where it points, whatever it chooses. A rule that
+        can be learned.</li>
+        <li><strong>A <a href="glossary.html#noise-room">noise room</a></strong>: six slippery cells T next to the start.
+        From T the agent slides at random. Nothing there can be learned beyond “it is random”: the test known as the
+        noisy TV.</li>
+      </ul>
+    </div>
+    <div>
+      <p>The scientist is the one of 0.6, which writes rules about “the direction the agent tried”. To describe a
+      conveyor in one sentence it needed one more way of speaking: “on a conveyor down, the attempt is <em>down</em>”,
+      a fixed direction, not one relative to the move. It was added in 0.7.</p>
+      <p class="muted">What the agent sees: the 3 × 3 square around it, conveyors with their arrows (96 yes-or-no clues).</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="curiosities">
+  <h2>Five curiosities</h2>
+  <p>Each curiosity pays the agent a small inner prize (β = 1) after each step, also when it practises in its head
+  (the dreams of 0.5):</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Curiosity</th><th>The inner prize</th></tr></thead>
+    <tbody>
+      <tr><td>none</td><td>nothing: only random moves (10% of the time)</td></tr>
+      <tr><td>visits</td><td>larger where the agent has rarely been, as since 0.2</td></tr>
+      <tr><td>surprise, counts</td><td>how unexpected the step was, counted place by place, as in 0.4–0.6</td></tr>
+      <tr><td>surprise, scientist</td><td>how wrong the scientist's rules were about the step</td></tr>
+      <tr><td><strong>learning progress</strong></td><td>how much that error is <em>changing</em> in this kind of situation</td></tr>
+    </tbody>
+  </table></div>
+  <p>The last two use exactly the same error, as surprise or as progress, so comparing them isolates the idea.</p>
+  <p class="formula">LP = | mean of the older <var>w</var> errors − mean of the last <var>w</var> errors |, with <var>w</var> = 20</p>
+  <p class="small">The error of a step is −ln <var>P</var>(where it really ended), capped at ln 5. The progress is measured
+  separately in each <a href="glossary.html#zone">zone</a>, a kind of situation. The zones are not given: they start as one
+  and split, by themselves, where the progress differs (the method R-IAC, Baranes and Oudeyer 2009).</p>
+  </section>
+
+  <section id="phases">
+  <h2>Explore first, then a task</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Phase 1, exploring.</strong> 3,000 steps in a maze where the world gives no points at all:
+    only curiosity pays. Every 250 steps the scientist's rules predict every cell and every move of 10 mazes never seen.
+    The score is the <a href="glossary.html#log-loss">prediction error</a>, lower is better.</p></div>
+    <div class="tile"><p><strong>Phase 2, the task.</strong> 6,000 steps on a new maze of the same kind, curiosity off:
+    every step costs, prizes pay, the exit ends the trip. The agent brings from phase 1 nothing, or the rules it found
+    (the agent that sees can also bring its weights). Every 100 steps a check plays one trip without random moves.</p></div>
+  </div>
+  <p style="margin-top:1.2rem">Two agents: <strong>the agent that sees</strong> (linear, on the 3 × 3 view), the reference, and <strong>the
+  table</strong>, the control. 30 pairs of new mazes (one to explore, one for the task), 2 agent seeds, 32 conditions:
+  <strong>1,920 runs</strong>, run on a home PC in about 3 hours.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Rules fixed before the data</h2>
+  <p>The measures and comparisons were written and saved before the experiment ran, and not changed after.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The main measure of phase 1:</strong> the prediction error on the mazes never seen,
+    <strong>without the conveyors</strong> (the noise room and everything else). The conveyors are reported apart.</p></div>
+    <div class="tile"><p><strong>The main comparison of phase 1:</strong> the agent that sees, learning progress against
+    surprise of the scientist, the same error used in two ways. The others are secondary.</p></div>
+    <div class="tile"><p><strong>The main measure of phase 2:</strong> the <a href="glossary.html#area">area</a>, the average
+    score of all 60 checks of the task, for the table (in the pilots the agent that sees did not learn the task, even
+    with the true rules).</p></div>
+    <div class="tile"><p><strong>Two main comparisons of phase 2:</strong> progress bringing its rules against progress
+    bringing nothing, and against surprise bringing its rules. A difference counts only if its
+    <a href="glossary.html#interval">95% interval</a>, which resamples the 30 pairs of mazes, does not hold zero.</p></div>
+  </div>
+  </section>
+
+  <section id="part1">
+  <h2>Result 1 · Learning progress predicts better than surprise</h2>
+  <figure class="chart" id="chart-phase1">
+    <div class="chart-title">How wrong the rules are on mazes never seen, while exploring</div>
+    <div class="chart-sub">Prediction error without the conveyors, median of 60 runs. At 0 steps every scientist scores 1.61,
+    far above the chart. Hover or tap a chart for details.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Error after 3,000 steps (lower is better)</th><th class="num">agent that sees</th><th class="num">table</th></tr></thead>
+    <tbody>
+      <tr><td>no curiosity</td><td class="num">0.145</td><td class="num">0.145</td></tr>
+      <tr><td>visits</td><td class="num">0.158</td><td class="num">0.157</td></tr>
+      <tr><td>surprise, counts</td><td class="num">0.141</td><td class="num">0.146</td></tr>
+      <tr><td>surprise, scientist</td><td class="num">0.152</td><td class="num">0.140</td></tr>
+      <tr><td><strong>learning progress</strong></td><td class="num"><strong>0.139</strong></td><td class="num">0.141</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>The main comparison is clear:</strong> learning progress against surprise of the scientist,
+    <strong>+0.0098</strong> (95% interval +0.0028 to +0.0180), progress better in 37 of 60 runs.</li>
+    <li><strong>Against the others nothing is clear</strong> for the agent that sees: no curiosity −0.0010 (−0.0065 to
+    +0.0041), visits +0.0051 (−0.0023 to +0.0123), surprise counted −0.0002 (−0.0058 to +0.0051).</li>
+    <li><strong>The table says the same:</strong> better than surprise of the scientist, +0.0139 (+0.0020 to +0.0260),
+    no clear difference against the others.</li>
+    <li><strong>On the conveyors</strong>, reported apart, visits (0.13) and no curiosity (0.18) do best; learning progress
+    0.41, the surprises 0.54 to 0.69 (agent that sees).</li>
+  </ul>
+  <p class="small">The differences are small in absolute terms: most of each maze is ordinary floor, which every
+  scientist learns in a few hundred steps. What separates the curiosities is mostly how well they know the rest.</p>
+  </section>
+
+  <section id="where">
+  <h2>Where the steps went</h2>
+  <figure class="chart" id="chart-where">
+    <div class="chart-title">Where the 3,000 steps of exploring went</div>
+    <div class="chart-sub">The agent that sees, medians of 60 runs.</div>
+  </figure>
+  <ul>
+    <li><strong>Both surprises were captured by the noise room:</strong> more than half of all steps, as the slippery
+    cell did in 0.4.</li>
+    <li><strong>Learning progress much less</strong>, about 700 steps, but <strong>not zero</strong>: more than no
+    curiosity (459) and visits (252). The progress of a noisy zone is the difference between two noisy averages, and
+    that is never exactly zero, so a little of the TV comes back through the noise of the measure.</li>
+    <li><strong>It visited fewer cells</strong> (68 against 93 with no curiosity). The table, which sees no view, stays even
+    closer to home with every curiosity.</li>
+  </ul>
+  </section>
+
+  <section id="part2">
+  <h2>Result 2 · No clear help in the task, not even from the true rules</h2>
+  <figure class="chart" id="chart-phase2">
+    <div class="chart-title">Score of the checks during the task, the table</div>
+    <div class="chart-sub">Each point is the mean score of a check without random moves; higher is better. The area is the
+    average of the whole line.</div>
+  </figure>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>The table, task on a new maze</th><th class="num">Area (median)</th><th class="num">Against (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>brings nothing</td><td class="num">−164.5</td><td class="num"></td></tr>
+      <tr><td><strong>brings the rules of progress</strong></td><td class="num">−166.5</td><td class="num"><strong>−3.6</strong> against nothing (−9.9 to +2.8)</td></tr>
+      <tr><td>brings the rules of surprise, scientist</td><td class="num">−169.7</td><td class="num">progress against it: <strong>−4.4</strong> (−10.7 to +1.1)</td></tr>
+      <tr><td>is given the true rules</td><td class="num">−156.3</td><td class="num">+2.1 against nothing (−4.8 to +8.9)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Neither main comparison is clear.</strong> Bringing rules from exploring made no clear difference, for
+    any curiosity.</li>
+    <li><strong>Not even the true rules help clearly.</strong> So the task could not show the value of any rules.
+    A likely reason, not tested: since the scientist learned to describe a conveyor in one sentence, an agent that
+    brings nothing learns the conveyors by itself early in the task. The pilot that had found a clear advantage for the
+    true rules was run before that change.</li>
+    <li>The first check, the time to reach the score of the true rules and the first check that reaches the exit give no
+    clear difference either. The agent that sees does not learn the task (area about −420 to −457), as the pilots had
+    shown.</li>
+  </ul>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Does curiosity as learning progress explore a world with hidden rules better?</strong>
+    Better than surprise, the main comparison: the noise room catches it far less, and its scientist predicts better on
+    mazes never seen. Not better than no curiosity or visits: there the difference is not clear.</p></div>
+    <div class="tile"><p><strong>Do the rules it found help a later task?</strong> This experiment cannot say. In this task
+    even the true rules give no clear advantage over bringing nothing, so no rules could have shown one.</p></div>
+  </div>
+  </section>
+
+  <section id="zones">
+  <h2>The zones it grew</h2>
+  <p>At the end of exploring, learning progress had split its situations into a median of <strong>13 zones</strong> with
+  the agent that sees (6 to 20) and 12 with the table (5 to 19). The first split is most often on the wall: “moving
+  towards a wall” or not. Then comes the move chosen. The zone with the most progress at the end changes from run to
+  run; with the table it was twice “standing on T”, the noise room.</p>
+  <p class="small">The zones were not in the data of the experiment, so the 120 runs of learning progress were run again
+  with the same seeds; the errors came out identical to the experiment, all 1,560 values.</p>
+  </section>
+
+  <section id="way">
+  <h2>Changed on the way</h2>
+  <p>Before the rules were fixed, three pilots on other mazes shaped the experiment, and two of them showed that
+  learning progress could not work as first built. Two changes followed, and they were declared the last ones:</p>
+  <ul>
+    <li><strong>A fixed direction in the rules.</strong> With only directions relative to the move, a conveyor needed a
+    rule for each move, and the scientist, which adds one condition at a time, never found them. Learning progress then
+    spent about 650 steps on the conveyors, where the rules kept changing.</li>
+    <li><strong>Zones that grow from the data.</strong> At first the zones were fixed in advance, and a zone never seen
+    kept the largest progress for ever: the agent was drawn to situations it could not even reach.</li>
+  </ul>
+  <p>After these two changes only the mechanism was looked at (where the steps went), never the main measures, and
+  then the rules of the experiment were written. Nothing else was changed, even when the pilot showed that the noise
+  room still held learning progress more than no curiosity.</p>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The idea works where it was meant to.</strong> Curiosity for progress is far less captured
+    by noise than curiosity for surprise, measured on the same error, and that shows in what the scientist knows.</p></div>
+    <div class="tile"><p><strong>It is not yet a better explorer than chance.</strong> In these mazes random moves alone
+    see about three quarters of the open cells in 3,000 steps (93 of 127), and the rules are the same everywhere, so
+    there is little left for a curiosity to add.</p></div>
+    <div class="tile"><p><strong>The noise is not fully ignored.</strong> Measuring progress on few, noisy errors leaves a
+    floor above zero, and the agent still spends some time on the TV.</p></div>
+    <div class="tile"><p><strong>The task asked the wrong question.</strong> When even the true rules do not help, a test
+    cannot show whether some rules help. A task where the rules are needed is still to be built.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The version took two fixes</strong> before the experiment, found by the pilots; they are described above.</li>
+    <li><strong>The main measure leaves out the conveyors.</strong> They were left out because, at the time the measure was
+    chosen, the scientist could not describe them well. On the conveyors learning progress does worse than visits and no
+    curiosity.</li>
+    <li><strong>Small differences.</strong> The main difference is about 6% of the error, on mazes where most cells are
+    easy.</li>
+    <li><strong>One kind of maze</strong>: 15 × 15, 20 conveyors, one noise room, 4 small prizes.</li>
+    <li><strong>Phase 2 measures the table only</strong>: the agent that sees does not learn the task, a limit of the agent,
+    not of the curiosity.</li>
+    <li><strong>The words were given</strong>, as in 0.6: the scientist chooses among conditions it was given, including the
+    new fixed directions.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.7-comparisons.csv">every comparison with its interval</a> ·
+    <a href="data/0.7-phase1-runs.csv">phase 1, every run (600 rows)</a> ·
+    <a href="data/0.7-phase2-runs.csv">phase 2, every run (1,920 rows)</a> ·
+    <a href="data/0.7-zones.csv">the zones grown by learning progress</a> ·
+    <a href="data/0.7-phase1.json">curves of phase 1</a> · <a href="data/0.7-phase2.json">curves of phase 2</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.8 is about memory that lasts: knowledge and rules are saved between sessions, labelled with where they
+  came from, and neural networks come in only where simpler descriptions are no longer enough. It closes when a rule
+  learned yesterday speeds up today's task. The way versions are developed will also change, to be more solid from the start.</p>
+  <p><a href="experiment-0.6.html">← Experiment 0.6</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderPhase1, renderWhere, renderPhase2 } from "./assets/charts-0.7.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderPhase1(document.getElementById("chart-phase1"));
+  renderWhere(document.getElementById("chart-where"));
+  renderPhase2(document.getElementById("chart-phase2"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

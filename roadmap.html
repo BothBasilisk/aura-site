@@ -63,9 +63,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-4"><span class="dot" aria-hidden="true"></span><span class="v">0.4</span><span class="t">A model of the world</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Memory that lasts</span><span class="sr-only">, in progress</span></a></li>
-        <li><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
-        <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
+        <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosity about learning</span><span class="sr-only">, released</span></a></li>
+        <li class="now"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memory that lasts</span><span class="sr-only">, in progress</span></a></li>
+        <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
+        <li><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, the goal</span></a></li>
       </ol>
       <p class="small track-key"><span><i class="k done"></i>Released</span><span><i class="k now"></i>In progress</span><span><i class="k"></i>Planned</span><span class="hint">Select a version to read about it.</span></p>
@@ -164,10 +165,28 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.6.html">Read the results of 0.6<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-7">
+      <article class="stop done" id="v0-7">
+        <div>
+          <p class="st">✓ Released 20 December 2026</p>
+          <h3><span class="ver">0.7</span> Curiosity about learning</h3>
+          <p class="ps">Being curious where it is learning, not where it is surprised.</p>
+          <p>Curiosity back at the centre: the agent is drawn to where the rules of its scientist are improving, its
+          learning progress. Mazes with conveyors to discover and a room of pure noise; first exploring with no task, then a
+          task on a new maze.</p>
+        </div>
+        <div>
+          <p class="closes">Closed when curiosity as learning progress had been measured against visits and surprise, in worlds
+          with hidden rules and a noise room, first with no task and then on a task. <strong>Better than surprise, not better
+          than no curiosity.</strong> The noise room held it far less than surprise, and its rules predicted mazes never seen
+          better than those of surprise; against no curiosity and visits there was no clear difference. In the task even the
+          true rules gave no clear help, so the use of the rules could not be judged.</p>
+          <a class="go" href="experiment-0.7.html">Read the results of 0.7<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="stop now" id="v0-8">
         <div>
           <p class="st">● In progress</p>
-          <h3><span class="ver">0.7</span> Memory that lasts</h3>
+          <h3><span class="ver">0.8</span> Memory that lasts</h3>
           <p class="ps">Remembering tomorrow what it understood today.</p>
           <p>Knowledge and rules are saved between sessions, labelled with where they came from. Neural networks
           come in only where simpler descriptions are no longer enough.</p>
@@ -176,10 +195,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="closes">Closes when a rule learned yesterday speeds up today's task.</p>
         </div>
       </article>
-      <article class="stop" id="v0-8">
+      <article class="stop" id="v0-9">
         <div>
           <p class="st">Planned</p>
-          <h3><span class="ver">0.8</span> Grounded language</h3>
+          <h3><span class="ver">0.9</span> Grounded language</h3>
           <p class="ps">Understanding simple instructions in words, tied to what it has experienced.</p>
           <p>Simple commands tied to the agent's world, like “take the prize, then go to the exit”. Language is an
           added ability grounded in experience, never the core of Aura.</p>
@@ -188,10 +207,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="closes">Closes when it carries out new instructions made of words it already knows.</p>
         </div>
       </article>
-      <article class="stop" id="v0-9">
+      <article class="stop" id="v0-10">
         <div>
           <p class="st">Planned</p>
-          <h3><span class="ver">0.9</span> Controlled autonomy</h3>
+          <h3><span class="ver">0.10</span> Controlled autonomy</h3>
           <p class="ps">Choosing on its own what to explore, with people keeping watch.</p>
           <p>A continuous loop and “free time” in which Aura chooses what to explore, with safety and human
           control in place.</p>
