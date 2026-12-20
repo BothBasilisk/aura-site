@@ -220,7 +220,7 @@ export async function renderTable(el) {
   const condLabel = c => c.replace("gamma=0.99", tr("γ 0.99", "γ 0,99")).replace("G=", "G = +");
   const agentLabel = id => agentById[id]?.label ?? (id === "ablation beta=0" ? tr("ablation β 0", "ablazione β 0") : id);
   el.innerHTML = `<table class="wide"><thead><tr><th>${tr("Condition", "Condizione")}</th><th>${tr("Map", "Mappa")}</th><th>${tr("Agent", "Agente")}</th>
-    <th class="num">${tr("Found G", "Trova G")}</th><th class="num">${tr("Median first G", "Primo G, mediana")}</th><th class="num">${tr("Final policy takes G", "La politica finale prende G")}</th><th class="num">${tr("Mean coverage", "Copertura media")}</th></tr></thead><tbody>${
+    <th class="num">${tr("Found G", "Trova G")}</th><th class="num">${tr("Median first G", "Primo G, mediana")}</th><th class="num">${tr("Final policy takes G", "La politica finale raccoglie G")}</th><th class="num">${tr("Mean coverage", "Copertura media")}</th></tr></thead><tbody>${
     rows.map(r => `<tr><td>${condLabel(r.condition)}</td><td>${r.map}</td><td>${agentLabel(r.agent)}</td>
       <td class="num">${Math.round(r.g_found_percent)}%</td><td class="num">${fmtEp(r.median_first_g_episode)}</td>
       <td class="num">${Math.round(r.final_policy_g_percent)}%</td><td class="num">${fx(r.mean_coverage, 2)}</td></tr>`).join("")

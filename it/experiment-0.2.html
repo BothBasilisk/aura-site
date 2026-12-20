@@ -272,10 +272,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Risultato 3 · Imparare a tornare a prendere G</h2>
   <figure class="chart" id="chart-final">
     <div class="chart-title">Quota di agenti addestrati la cui politica finale raccoglie G</div>
-    <div class="chart-sub">Un episodio greedy dopo l'addestramento, per seed; 30 seed per barra.</div>
+    <div class="chart-sub">Un episodio senza mosse casuali dopo l'addestramento, per seed; 30 seed per barra.</div>
   </figure>
   <ul>
-    <li><strong>control</strong>: ogni agente prende G, come previsto; è sulla strada.</li>
+    <li><strong>control</strong>: ogni agente raccoglie G, come previsto; è sulla strada.</li>
     <li><strong>trap-small, G = +50</strong>: solo <strong>β = 5</strong> impara a fare la deviazione, in
     <strong>8 seed su 30 (27%)</strong>. Ogni altro agente, ε-greedy compreso, ignora G anche dopo 3000 episodi.</li>
     <li><strong>trap-large, G = +200, γ 0,99</strong>: nessuno lo impara. Gli agenti incontrano G una o due volte all'inizio,

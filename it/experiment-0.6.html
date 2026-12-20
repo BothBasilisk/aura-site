@@ -82,7 +82,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="figures">
       <div><div class="num">1,23 <span class="vs">vs 1,226</span></div><div class="lab">quanto sbagliano le previsioni su T su mappe mai viste (log-loss, più basso è meglio): le regole trovate vs la regola vera</div></div>
       <div><div class="num">1,74 <span class="vs">vs 1,61</span></div><div class="lab">lo stesso per un albero di decisione addestrato su una mappa vs chi non sa niente</div></div>
-      <div><div class="num">+1.000</div><div class="lab">passi reali finché metà delle corse è buona: sognare con le regole vs con i conteggi, intervallo da −400 a +2.200: nessuna differenza chiara</div></div>
+      <div><div class="num">+1.000</div><div class="lab">passi reali prima che metà delle corse sia buona: sognare con le regole vs con i conteggi, intervallo da −400 a +2.200: nessuna differenza chiara</div></div>
       <div><div class="num">−500</div><div class="lab">lo stesso quando i sogni crescono con ciò che le regole possono immaginare, contro i conteggi con un budget altrettanto grande; visto a posteriori</div></div>
     </div>
   </div></div>
@@ -170,7 +170,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p>Scrive regole con una causa nascosta: la direzione che l'agente ha <em>tentato</em>, <var>z</var>, che può non essere
       la mossa scelta. Due liste di regole, una per ciò che viene tentato e una per ciò che segue un tentativo:</p>
       <p class="formula"><var>P</var>(<var>e</var> | <var>s</var>, <var>a</var>) = Σ<sub><var>z</var></sub> <var>P</var>(<var>z</var> | <var>s</var>, <var>a</var>) · <var>P</var>(<var>e</var> | <var>z</var>, <var>s</var>)</p>
-      <p class="muted"><var>s</var> è ciò che vede, <var>a</var> la mossa scelta, <var>e</var> dove finisce. Le sue parole riguardano direzioni relative al tentativo: “verso <var>z</var> c'è un muro”.
+      <p class="muted"><var>s</var> indica ciò che vede, <var>a</var> la mossa scelta ed <var>e</var> il punto in cui finisce. Le sue parole riguardano direzioni relative al tentativo: “verso <var>z</var> c'è un muro”.
       Poiché <var>z</var> non si vede mai, viene stimata con un metodo standard, EM. Le regole vengono scelte una condizione
       alla volta e tenute solo se rendono più corta la descrizione dei passi (lunghezza minima di descrizione).</p>
     </div>
@@ -274,7 +274,7 @@ Cosa segue un tentativo verso z:
   <figure class="chart" id="chart-dreams">
     <div class="chart-title">Quante corse sono diventate buone, passo reale dopo passo reale</div>
     <div class="chart-sub">Quota delle corse che hanno raggiunto l'obiettivo entro <var>x</var> passi reali; tutte le curiosità. La
-    linea tratteggiata segna metà delle corse.</div>
+    linea punteggiata segna metà delle corse.</div>
   </figure>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Sogni</th><th class="num">Buone entro 20.000 passi</th><th class="num">Passi reali al 50%</th><th class="num">Contro i conteggi (intervallo al 95%)</th></tr></thead>
@@ -357,7 +357,7 @@ Cosa segue un tentativo verso z:
     aveva contato dove era stato bastava già a trovare la strada; conoscere la regola di celle lontane non l'ha accorciata,
     a parità di budget.</p></div>
     <div class="tile"><p><strong>Servirebbe un uso diverso.</strong> Le regole rendono quando all'agente è
-    permesso immaginare fin dove arrivano; lo stesso budget fa poco per i conteggi. Se ne valga il pensiero in più
+    permesso immaginare fin dove arrivano; lo stesso budget fa poco per i conteggi. Se valga il calcolo in più
     è una domanda aperta.</p></div>
   </div>
   </section>

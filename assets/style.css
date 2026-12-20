@@ -455,10 +455,8 @@ table.wrap-head { min-width: 0; }
   header.site .wrap { flex-wrap: nowrap; gap: .8rem; min-height: 3.2rem; padding-right: 0; }
   nav.main { overflow-x: auto; scrollbar-width: none; padding-right: 1.1rem; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   nav.main::-webkit-scrollbar { display: none; }
-  /* On a phone only the other language is shown, to leave the room to the main links */
-  nav.lang { padding-left: .4rem; padding-right: .6rem; gap: 0; }
-  nav.lang a { min-width: 2.25rem; }
-  nav.lang a[aria-current] { display: none; }
+  nav.lang { padding-left: .3rem; padding-right: .5rem; gap: 0; }
+  nav.lang a { min-width: 2rem; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

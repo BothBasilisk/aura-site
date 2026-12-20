@@ -80,7 +80,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">31,6% <span class="vs">vs 0,7%</span></div><div class="lab">di tutte le mosse fatte da T: sorpresa vs visite, entrambe con β 2</div></div>
+      <div><div class="num">31,6% <span class="vs">vs 0,7%</span></div><div class="lab">di tutte le mosse partite da T: sorpresa vs visite, entrambe con β 2</div></div>
       <div><div class="num">94,5% <span class="vs">→ 50,3%</span></div><div class="lab">episodi che arrivano all'uscita con sorpresa β 2, senza T e con T</div></div>
       <div><div class="num">0 <span class="vs">su 1.000</span></div><div class="lab">corse con curiosità come visite catturate da T, a qualunque β</div></div>
       <div><div class="num">2</div><div class="lab">episodio mediano in cui anche un agente senza curiosità trova il premio grande</div></div>
@@ -316,7 +316,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="maps">
   <h2>Risultato 3 · Dipende dalla mappa</h2>
   <p>Una corsa conta come <strong>catturata</strong> quando più del 10% delle sue mosse negli ultimi 50 episodi parte da T.
-  Quasi tutte le mappe sono tutto o niente, tutte e 10 le corse catturate o nessuna, e sulle peggiori circa il 60% delle mosse finali viene da T.</p>
+  La maggior parte delle mappe è tutto o niente, tutte e 10 le corse catturate o nessuna, e sulle peggiori circa il 60% delle mosse finali viene da T.</p>
   <figure class="chart" id="chart-capture">
     <div class="chart-title">Corse catturate da T, su 10 seed, in ciascuna delle 20 mappe</div>
     <div class="chart-sub">Colore più intenso significa più corse catturate; vuoto significa nessuna. Le mappe sottolineate sono le due mostrate sopra.</div>
@@ -324,7 +324,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <ul>
     <li><strong>Mappe diverse, storie diverse.</strong> Con β = 1, la sorpresa viene catturata in 59 corse su 200, su 10 mappe; con
     β = 5, in 157 corse, su 19 mappe. La mappa 6 non la cattura mai. Nemmeno una sorpresa debole è sempre al sicuro: con β = 0,5 viene catturata in 13 corse, su 2 mappe (13 e 18), quasi senza costo negli episodi che arrivano all'uscita.</li>
-    <li><strong>Una regolarità, non una prova.</strong> Su 6 delle 9 mappe in cui T è più vicina alla partenza che l'uscita,
+    <li><strong>Una regolarità, non una prova.</strong> Su 6 delle 9 mappe in cui T è più vicina alla partenza di quanto lo sia l'uscita,
     la sorpresa con β = 1 è stata catturata in almeno 4 corse su 10. Sulle altre 11 mappe, in al massimo 2. È stato notato
     a posteriori su 20 mappe, e non era previsto come prova.</li>
   </ul>
@@ -362,7 +362,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Limiti noti</h2>
   <ul>
     <li><strong>β è stato scelto a mano</strong>, non regolato per ogni curiosità.</li>
-    <li><strong>Un solo tipo di rumore, una sola cella rumorosa per mappa.</strong> Contano come tempo su T solo le mosse fatte da T, non i
+    <li><strong>Un solo tipo di rumore, una sola cella rumorosa per mappa.</strong> Contano come tempo su T solo le mosse partite da T, non i
     passi lì intorno, quindi l'attenzione che assorbe è sottostimata.</li>
     <li><strong>Il premio grande è facile da trovare</strong> su queste mappe (vedi sopra).</li>
     <li><strong><var>K</var> conta ogni stato</strong>, muri compresi, quindi il tetto della sorpresa è un po' più alto

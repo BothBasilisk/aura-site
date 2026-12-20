@@ -152,7 +152,7 @@ export async function renderDreamSurvival(el, { part = "main", panels = PANELS, 
       const y = v => pad.t + ih - (v / 100) * ih;
       let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: ${tr("share of runs that became good by real step", "quota di corse diventate buone per passo reale")}. ${lines.map(l => { const h = half(l.share, every); return tr(
         `${l.s.label}: half good ${h === null ? "never" : "at " + num(h) + " steps"}, ${fx(l.share.at(-1), 0)}% by 20,000`,
-        `${l.s.label}: metà buone ${h === null ? "mai" : "a " + num(h) + " passi"}, ${fx(l.share.at(-1), 0)}% entro 20.000`); }).join("; ")}">`;
+        `${l.s.label}: ${h === null ? "metà mai buone entro il limite" : "metà buone a " + num(h) + " passi"}, ${fx(l.share.at(-1), 0)}% entro 20.000`); }).join("; ")}">`;
       for (const t of [0, 25, 50, 75, 100]) {
         s += `<line class="${t === 50 ? "ref" : "gridline"}" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/>` +
           `<text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;

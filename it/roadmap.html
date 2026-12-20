@@ -90,7 +90,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           nascosto, contro un agente semplice, su 30 seed, con il bonus spento come controllo.</p>
         </div>
         <div>
-          <p class="closes">Chiusa quando, su più di 10 seed, l'agente curioso ha trovato un premio nascosto prima di quello semplice,
+          <p class="closes">Chiusa quando, su almeno 10 seed, l'agente curioso ha trovato un premio nascosto prima di quello semplice,
           e togliere il bonus ha tolto il vantaggio.</p>
           <a class="go" href="experiment-0.2.html">Leggi i risultati della 0.2<span aria-hidden="true"> →</span></a>
         </div>
@@ -100,11 +100,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="st">✓ Rilasciata il 15 dicembre 2026</p>
           <h3><span class="ver">0.3</span> Vedere, non memorizzare</h3>
           <p>Invece di memorizzare ogni cella con un numero, l'agente descrive ciò che vede nel quadrato 3×3 intorno a sé,
-          si allena su mappe generate a caso e viene provato su 20 mappe che non ha mai visto.</p>
+          si addestra su mappe generate a caso e viene provato su 20 mappe che non ha mai visto.</p>
         </div>
         <div>
           <p class="closes">Obiettivo: risolvere mappe mai viste meglio di un agente casuale. <strong>Raggiunto in parte.</strong> Finché continua a
-          imparare su una mappa nuova, l'agente addestrato altrove batte uno nuovo (79 passi fino all'uscita contro 103, su 16 mappe
+          imparare su una mappa nuova, l'agente addestrato altrove batte uno neonato (79 passi fino all'uscita contro 103, su 16 mappe
           su 20). Al primissimo sguardo fa peggio del caso (il 18,5% delle corse arriva all'uscita contro il 45%), perché molti
           posti sembrano uguali attraverso una vista 3×3.</p>
           <a class="go" href="experiment-0.3.html">Leggi i risultati della 0.3<span aria-hidden="true"> →</span></a>
@@ -114,7 +114,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="st">✓ Rilasciata il 18 dicembre 2026</p>
           <h3><span class="ver">0.4</span> Un modello del mondo, e la curiosità come sorpresa</h3>
-          <p>L'agente impara a prevedere cosa succede dopo ogni azione. La curiosità diventa la misura della sua
+          <p>L'agente impara a prevedere cosa succede dopo ogni mossa. La curiosità diventa la misura della sua
           sorpresa: è attratto da ciò che non sa ancora prevedere. Una cella scivolosa, dove una mossa può finire in un punto
           a caso, verifica che non resti ipnotizzato da cose che non si potranno mai imparare.</p>
         </div>
@@ -136,7 +136,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </div>
         <div>
           <p class="closes">Chiusa quando ha imparato con meno esperienza grazie al modello, misurato su labirinti nuovi su molte
-          corse con regole fissate prima dei dati. <strong>Raggiunto.</strong> Con un po' di immaginazione dopo ogni passo reale,
+          corse con regole fissate prima dei dati. <strong>Obiettivo raggiunto.</strong> Con un po' di immaginazione dopo ogni passo reale,
           metà delle corse è diventata buona entro 1.300 passi reali invece di 6.900; sui labirinti più grandi è diventato buono il 73% delle corse
           contro il 47%.</p>
           <a class="go" href="experiment-0.5.html">Leggi i risultati della 0.5<span aria-hidden="true"> →</span></a>
@@ -150,7 +150,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           dell'agente e scrive le regole del suo mondo con parole che si possono leggere e verificare.</p>
         </div>
         <div>
-          <p class="closes">Chiusa quando ha scoperto una regola e l'ha applicata su una mappa nuova. <strong>Raggiunto per la regola, non
+          <p class="closes">Chiusa quando ha scoperto una regola e l'ha applicata su una mappa nuova. <strong>Obiettivo raggiunto per la regola, non
           per il suo uso.</strong> Ha scritto la regola della cella scivolosa, e su 20 mappe mai viste la regola prevede bene
           quanto quella vera. Sognare con la regola non ha reso l'apprendimento più veloce a parità di budget, nemmeno con la regola
           vera; l'ha reso più veloce quando i sogni sono cresciuti con ciò che le regole possono immaginare, visto a posteriori.</p>

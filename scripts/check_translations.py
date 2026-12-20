@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class Skeleton(HTMLParser):
-    """The tags of a page with the attributes that carry structure, not words."""
+    """The tags of a page with the attributes that carry structure, not words.
+    Only the ../ in front of the shared assets/ and data/ folders is ignored, so a page link that
+    leaves it/ by mistake is still caught."""
     KEEP = ("id", "class", "href", "src", "style")
 
     def __init__(self):
@@ -22,7 +24,7 @@ class Skeleton(HTMLParser):
         self.tags = []
 
     def handle_starttag(self, tag, attrs):
-        kept = tuple(sorted((k, (v or "").replace("../", "")) for k, v in attrs if k in self.KEEP))
+        kept = tuple(sorted((k, re.sub(r"^\.\./(?=assets/|data/)", "", v or "")) for k, v in attrs if k in self.KEEP))
         self.tags.append(("<", tag, kept))
 
     def handle_endtag(self, tag):

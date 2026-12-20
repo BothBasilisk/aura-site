@@ -42,7 +42,7 @@ export async function renderNoise(el) {
   const rows = await pairs();
   const get = (c, metric) => rows.find(r => r.question === "noise" && r.condition === c && r.metric === metric);
   const panels = [
-    { metric: "t_percent", title: tr("Moves made from T", "Mosse fatte da T"), sub: tr("share of all learning moves", "quota di tutte le mosse di apprendimento"),
+    { metric: "t_percent", title: tr("Moves made from T", "Mosse partite da T"), sub: tr("share of all learning moves", "quota di tutte le mosse di apprendimento"),
       lo: 0, hi: 45, ticks: [0, 10, 20, 30, 40], unit: "%", value: r => r.mean_a,
       tip: r => tr(`Moves from T: <b>${fmt(r.mean_a)}%</b> (95%: ${fmt(r.ci_low)} to ${fmt(r.ci_high)})`, `Mosse da T: <b>${fmt(r.mean_a)}%</b> (95%: da ${fmt(r.ci_low)} a ${fmt(r.ci_high)})`) },
     { metric: "reach_f_percent", title: tr("What T costs", "Quanto costa T"), sub: tr("episodes reaching F, with T minus without", "episodi che arrivano a F, con T meno senza"),
@@ -143,11 +143,11 @@ export async function renderCapture(el, { highlight = [] } = {}) {
       cell.className = "cg-cell" + (d.captured === 0 ? " zero" : "") + (d.captured >= 6 ? " dark" : "");
       cell.style.setProperty("--f", d.captured / d.runs);
       cell.textContent = d.captured || "";
-      cell.setAttribute("aria-label", tr(`Map ${m}, ${row.label}: ${d.captured} of ${d.runs} runs captured`, `Mappa ${m}, ${row.label}: ${d.captured} corse catturate su ${d.runs}`));
+      cell.setAttribute("aria-label", tr(`Map ${m}, ${row.label}: ${d.captured} of ${d.runs} runs captured`, `Mappa ${m}, ${row.label}: ${d.captured} ${d.captured === 1 ? "corsa catturata" : "corse catturate"} su ${d.runs}`));
       bindTip(cell, () => tr(`<b>Map ${m}</b> · ${row.label}<br>Runs captured: <b>${d.captured} of ${d.runs}</b><br>` +
         `Mean share of actions from T, last 50 episodes: <b>${fmt(d.t_last)}%</b>`,
         `<b>Mappa ${m}</b> · ${row.label}<br>Corse catturate: <b>${d.captured} su ${d.runs}</b><br>` +
-        `Quota media di azioni da T, ultimi 50 episodi: <b>${fmt(d.t_last)}%</b>`));
+        `Quota media di mosse partite da T, ultimi 50 episodi: <b>${fmt(d.t_last)}%</b>`));
       grid.appendChild(cell);
     }
   }
@@ -190,7 +190,7 @@ export async function renderHome04(el) {
   sub.className = "small";
   sub.style.margin = ".6rem 0 0";
   sub.textContent = tr("Share of learning moves made from the slippery cell T, mean of 200 runs on maps with T, by curiosity strength β.",
-    "Quota delle mosse di apprendimento fatte dalla cella scivolosa T, media di 200 corse su mappe con T, per forza della curiosità β.");
+    "Quota delle mosse di apprendimento partite dalla cella scivolosa T, media di 200 corse su mappe con T, per forza della curiosità β.");
   el.appendChild(sub);
   const draw = () => {
     const W = Math.max(260, box.clientWidth), H = 210;
@@ -198,7 +198,7 @@ export async function renderHome04(el) {
     const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
     const x = i => pad.l + 10 + (i / (BETAS.length - 1)) * (iw - 20);
     const y = v => pad.t + ih - (v / 40) * ih;
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tr("Share of moves made from T by curiosity strength", "Quota di mosse fatte da T per forza della curiosità")}">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tr("Share of moves made from T by curiosity strength", "Quota di mosse partite da T per forza della curiosità")}">`;
     for (const t of [0, 10, 20, 30, 40]) s += `<line class="gridline" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
     BETAS.forEach((b, i) => { s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">β ${betaLabel(b)}</text>`; });
     const none = get("none", "t_percent").mean_a;

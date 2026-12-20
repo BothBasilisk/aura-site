@@ -58,7 +58,7 @@ export async function renderCurves(el, { kinds = ["trained", "newborn", "bias", 
     for (const { beta, box } of holders) {
       const series = kinds.map(k => ({ k, ...COND[k], y: data[id(k, beta)].steps, reach: data[id(k, beta)].reach }));
       const W = Math.max(260, box.clientWidth), H = compact ? 210 : 240;
-      const pad = { l: 34, r: 74, t: 8, b: 26 };
+      const pad = { l: 34, r: tr(74, 90), t: 8, b: 26 }; // Italian end labels are longer
       const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
       const x = i => pad.l + (i / (N - 1)) * iw;
       const y = v => pad.t + ih - (v / YMAX) * ih;
@@ -128,9 +128,9 @@ export async function renderColdLook(el) {
 
 /* ---------- paired differences with 95% intervals ---------- */
 const PAIRS = [
-  { a: id("trained", "0.0"), b: id("newborn", "0.0"), text: tr("trained vs newborn", "addestrato vs neonato"), group: tr("Does training on other maps help?", "Allenarsi su altre mappe aiuta?") },
-  { a: id("trained", "0.0"), b: id("bias", "0.0"), text: tr("trained vs bias only", "addestrato vs solo bias"), group: tr("Does training on other maps help?", "Allenarsi su altre mappe aiuta?") },
-  { a: id("bias", "0.0"), b: id("newborn", "0.0"), text: tr("bias only vs newborn", "solo bias vs neonato"), group: tr("Does training on other maps help?", "Allenarsi su altre mappe aiuta?") },
+  { a: id("trained", "0.0"), b: id("newborn", "0.0"), text: tr("trained vs newborn", "addestrato vs neonato"), group: tr("Does training on other maps help?", "Addestrarsi su altre mappe aiuta?") },
+  { a: id("trained", "0.0"), b: id("bias", "0.0"), text: tr("trained vs bias only", "addestrato vs solo bias"), group: tr("Does training on other maps help?", "Addestrarsi su altre mappe aiuta?") },
+  { a: id("bias", "0.0"), b: id("newborn", "0.0"), text: tr("bias only vs newborn", "solo bias vs neonato"), group: tr("Does training on other maps help?", "Addestrarsi su altre mappe aiuta?") },
   { a: id("trained", "0.0"), b: id("tabular", "0.0"), text: tr("trained vs table", "addestrato vs tabella"), group: tr("Against the memorising agent", "Contro l'agente che memorizza") },
   { a: id("newborn", "1.0"), b: id("newborn", "0.0"), text: tr("newborn: β 1 vs β 0", "neonato: β 1 vs β 0"), group: tr("Does curiosity help?", "La curiosità aiuta?") },
   { a: id("trained", "1.0"), b: id("trained", "0.0"), text: tr("trained: β 1 vs β 0", "addestrato: β 1 vs β 0"), group: tr("Does curiosity help?", "La curiosità aiuta?") },

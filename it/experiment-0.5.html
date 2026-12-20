@@ -84,7 +84,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali finché metà delle corse è buona: con pianificazione (c = 1%) vs senza</div></div>
+      <div><div class="num">1.300 <span class="vs">vs 6.900</span></div><div class="lab">passi reali prima che metà delle corse sia buona: con pianificazione (c = 1%) vs senza</div></div>
       <div><div class="num">3.400</div><div class="lab">passi reali con la pianificazione più piccola, uno o due passi immaginati per ogni passo reale</div></div>
       <div><div class="num">73% <span class="vs">vs 47%</span></div><div class="lab">corse sui labirinti 20 × 20 diventate buone entro 20.000 passi reali</div></div>
       <div><div class="num">6,2% <span class="vs">→ 8,8%</span></div><div class="lab">passi reali spesi sulla cella scivolosa, sui labirinti con T, con la sorpresa: senza pianificazione vs c = 1%</div></div>
@@ -272,7 +272,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="setup">
   <h2>Agenti e impostazione</h2>
-  <p>L'agente è quello che memorizza della 0.2 e della 0.4: impara un valore per mossa per ogni posto, e se ha preso G. Viene eseguito con tre
+  <p>L'agente è quello che memorizza della 0.2 e della 0.4: impara un valore per mossa per ogni posto e per il fatto di aver preso o no G. Viene eseguito con tre
   curiosità (nessuna, visite e sorpresa, entrambe con β = 1) e cinque quantità di pianificazione:</p>
   <div class="table-scroll"><table>
     <thead><tr><th class="num">c</th><th>Passi immaginati dopo ogni passo reale</th></tr></thead>
@@ -298,7 +298,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <figure class="chart" id="chart-survival">
     <div class="chart-title">Quante corse sono diventate buone, passo reale dopo passo reale</div>
     <div class="chart-sub">Quota delle corse che hanno raggiunto l'obiettivo entro <var>x</var> passi reali; tutte le curiosità, con
-    e senza T. La linea tratteggiata segna metà delle corse. Passa sopra o tocca un grafico per i dettagli.</div>
+    e senza T. La linea punteggiata segna metà delle corse. Passa sopra o tocca un grafico per i dettagli.</div>
   </figure>
   <div class="table-scroll"><table>
     <thead><tr><th>Tutte le mappe e curiosità</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Differenza (intervallo al 95%)</th></tr></thead>
@@ -309,11 +309,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   </table></div>
   <ul>
     <li><strong>L'intervallo è interamente sotto lo zero</strong>, quindi secondo la regola fissata prima dei dati la pianificazione richiede meno
-    esperienza: circa cinque volte meno passi reali finché metà delle corse è buona.</li>
+    esperienza: circa cinque volte meno passi reali prima che metà delle corse sia buona.</li>
     <li><strong>Il guadagno cresce con la dimensione del labirinto.</strong> Sui labirinti 10 × 10, 1.800 passi reali diventano 700. Sui
     15 × 15, 5.800 diventano 1.200. Sui labirinti 20 × 20, senza pianificazione metà delle corse non diventa mai buona entro il limite
     (47%); con la pianificazione metà è buona dopo 2.800 passi e il 73% alla fine (+26 punti, intervallo al 95% da +9,7 a +44,3).</li>
-    <li><strong>Sui labirinti più piccoli la pianificazione rende l'agente più veloce, non più riuscito:</strong> lì 20.000 passi
+    <li><strong>Sui labirinti più piccoli la pianificazione rende l'agente più veloce, ma non fa riuscire più corse:</strong> lì 20.000 passi
     bastano comunque alla maggior parte degli agenti, e l'intervallo della quota che arriva non è chiaramente sopra lo zero.</li>
   </ul>
   </section>
@@ -342,7 +342,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="groups">
   <h2>Risultato 3 · Aiuta in ogni gruppo</h2>
-  <p>Passi reali finché metà delle corse è buona, e tra parentesi la quota buona entro 20.000 passi reali:</p>
+  <p>Passi reali prima che metà delle corse sia buona, e tra parentesi la quota buona entro 20.000 passi reali:</p>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Gruppo</th><th class="num">c = 0</th><th class="num">c = 1%</th><th class="num">Differenza in passi (intervallo al 95%)</th></tr></thead>
     <tbody>
@@ -363,7 +363,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="t">
   <h2>Risultato 4 · La pianificazione e la cella scivolosa</h2>
-  <p>Quota dei passi reali fatti da T, sui labirinti che ce l'hanno:</p>
+  <p>Quota dei passi reali partiti da T, sui labirinti che ce l'hanno:</p>
   <div class="table-scroll"><table>
     <thead><tr><th>Curiosità</th><th class="num">c = 0</th><th class="num">0,1%</th><th class="num">1%</th><th class="num">5%</th><th class="num">10%</th></tr></thead>
     <tbody>
@@ -389,8 +389,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   niente.</p>
   <ul>
     <li><strong>La pianificazione può fermarsi su una strada buona ma non la migliore.</strong> Su cinque labirinti 20 × 20 (20005,
-    20008, 20011, 20013 e 20017) nessuna corsa con c = 1% raggiunge l'obiettivo esatto, con o senza T. Senza T quasi tutte
-    finiscono su una strada da 2 a 8 punti peggiore della migliore. Anche la maggior parte delle corse senza pianificazione lì non ci arriva,
+    20008, 20011, 20013 e 20017) nessuna corsa con c = 1% raggiunge l'obiettivo esatto, con o senza T. Senza T la maggior parte
+    finisce su una strada da 2 a 8 punti peggiore della migliore. Anche la maggior parte delle corse senza pianificazione lì non ci arriva,
     ma sulla 20011 ci arrivano più spesso (7 corse su 15 in ciascuna versione).</li>
     <li><strong>Buono una volta non è buono per sempre.</strong> Nelle ultime 10 verifiche, sui labirinti 10 × 10, l'82% delle corse senza
     pianificazione è alla ricompensa migliore contro il 74% con c = 1%. Sui labirinti 20 × 20 è il contrario: 33% contro 64%.</li>
@@ -426,8 +426,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <li><strong>L'asticella è la ricompensa migliore vista, non la migliore possibile.</strong> Su alcuni labirinti è stata raggiunta solo in una
     o due verifiche di tutte le corse, e con T una scivolata fortunata può alzarla. Questo è difficile per ogni agente e abbassa tutte le
     quote.</li>
-    <li><strong>20.000 passi reali troncano i labirinti 20 × 20.</strong> Più di metà delle corse senza pianificazione “non ci è
-    ancora” arrivata; quanti passi servirebbero non si sa.</li>
+    <li><strong>20.000 passi reali troncano i labirinti 20 × 20.</strong> Più di metà delle corse senza pianificazione non è
+    ancora arrivata all'obiettivo; quanti passi servirebbero non si sa.</li>
     <li><strong>Molte strade sono corte.</strong> S e F sono messe a caso, quindi anche sui labirinti grandi la strada più breve è
     spesso di circa 10 celle.</li>
     <li><strong>L'agente non vede quali premi piccoli g ha preso</strong>, quindi per una g il modello ricorda una media tra
@@ -449,7 +449,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <p>La versione 0.6 passa a mondi con regole nascoste, come “la chiave apre la porta” o “le celle blu sono pericolose”. Ciò che
   l'agente impara diventa regole esplicite che si possono leggere e verificare, e si chiude quando l'agente scopre una
   regola e la applica su una mappa nuova.</p>
-  <p><a href="experiment-0.4.html">← Esperimento 0.4</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  <p><a href="experiment-0.4.html">← Esperimento 0.4</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a> · <a href="experiment-0.6.html">Esperimento 0.6 →</a></p>
   </section>
     </div>
   </div>

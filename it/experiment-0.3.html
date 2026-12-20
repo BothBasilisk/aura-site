@@ -48,11 +48,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <h1>Aura porta qualcosa con sé in un labirinto mai visto?</h1>
       <p class="meta">Esperimento 0.3 · eseguito il 15 dicembre 2026 · 1.600 corse su mappe mai viste · <a href="#correction">corretto il 18 dicembre 2026</a></p>
       <p class="lede">Finora l'agente memorizzava ogni cella di un labirinto con il suo numero. Nella 0.3 vede solo il
-      quadrato intorno a sé, si allena su 50 labirinti casuali e poi viene messo in 20 labirinti nuovi.</p>
+      quadrato intorno a sé, si addestra su 50 labirinti casuali e poi viene messo in 20 labirinti nuovi.</p>
       <p class="summary"><strong>In breve.</strong> Sì, un po', e in un modo preciso.
-      L'agente addestrato <strong>ha imparato i labirinti nuovi più in fretta</strong> di uno nuovo: 79 passi fino all'uscita
+      L'agente addestrato <strong>ha imparato i labirinti nuovi più in fretta</strong> di uno neonato: 79 passi fino all'uscita
       contro 103, più veloce su <strong>16 delle 20</strong> mappe nuove. Ma al suo <strong>primissimo sguardo</strong>, prima
-      di imparare qualcosa lì, è rimasto bloccato più spesso di un agente nuovo che vaga a caso. E un agente che
+      di imparare qualcosa lì, è rimasto bloccato più spesso di un agente neonato che vaga a caso. E un agente che
       memorizza semplicemente ogni cella, partendo da zero, ha fatto comunque meglio in 30 episodi.</p>
     </div>
     <figure class="hero-map" data-map="Mappa di prova 10001">
@@ -68,7 +68,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 # . . # # . . G . #
 # # # # # # # # # #
       </script>
-      <figcaption>La mappa di prova 10001, mai vista in addestramento, con colorate una strada più breve per F e una via più breve per G.</figcaption>
+      <figcaption>La mappa di prova 10001, mai vista in addestramento, con evidenziate una strada più breve per F e una via più breve per G.</figcaption>
     </figure>
   </div></div>
 
@@ -116,11 +116,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       </ol>
   </details>
   <aside class="callout" id="correction">
-  <p><strong>Seconda correzione, 18 dicembre 2026 (Aura 0.4.1, una correzione al generatore di mappe).</strong> In 3 delle 50 mappe di allenamento (numeri 3,
+  <p><strong>Seconda correzione, 18 dicembre 2026 (Aura 0.4.1, una correzione al generatore di mappe).</strong> In 3 delle 50 mappe di addestramento (numeri 3,
   36 e 50) l'uscita F chiudeva l'unica via verso un premio. Arrivare a F termina l'episodio, quindi lì quel premio non si poteva mai
   prendere. Il generatore di mappe contava F come una cella attraversabile; è stato corretto e l'esperimento è stato rifatto.
   Le 20 mappe di prova erano già giuste, quindi l'agente neonato e l'agente che memorizza (la tabella) non cambiano; cambiano l'agente addestrato e
-  quello “solo bias”, che si allenano su quelle mappe. Ogni numero di questa pagina è ora quello nuovo.</p>
+  quello “solo bias”, che si addestrano su quelle mappe. Ogni numero di questa pagina è ora quello nuovo.</p>
   <div class="table-scroll"><table>
     <thead><tr><th>Passi medi fino all'uscita in 30 episodi</th><th class="num">Prima</th><th class="num">Ora</th></tr></thead>
     <tbody>
@@ -133,7 +133,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <p>La direzione delle risposte non cambia, ma ora l'agente addestrato è più veloce del neonato su 16 delle
   20 mappe, non su tutte e 20, e il suo primo sguardo arriva all'uscita nel 18,5% delle corse invece che nel 12,5%. Un risultato
   si è spostato molto: la curiosità per l'agente addestrato in 30 episodi è passata da dentro il rumore a un guadagno di 9 passi il cui intervallo esclude lo zero per poco.
-  Un risultato che si sposta così tanto quando cambiano 3 mappe di allenamento va letto con cautela.</p>
+  Un risultato che si sposta così tanto quando cambiano 3 mappe di addestramento va letto con cautela.</p>
   <p><strong>Prima correzione, 18 dicembre 2026.</strong> Le corse con curiosità (β = 1) contenevano un errore e
   sono state rifatte. Il bonus di novità contava le visite in
   ogni episodio, compresi il primo sguardo e l'episodio finale, dove l'agente non impara. Così il primo
@@ -141,7 +141,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   mentre l'agente impara. Le corse senza curiosità non erano cambiate. Cosa ha cambiato quella correzione, in passi medi
   fino all'uscita in 30 episodi con curiosità:</p>
   <div class="table-scroll"><table>
-    <thead><tr><th>Agente</th><th class="num">Pubblicato</th><th class="num">Prima correzione</th></tr></thead>
+    <thead><tr><th>Agente</th><th class="num">Pubblicato</th><th class="num">Dopo la prima correzione</th></tr></thead>
     <tbody>
       <tr><td>addestrato</td><td class="num">69,4</td><td class="num">72,3</td></tr>
       <tr><td>neonato</td><td class="num">86,3</td><td class="num">85,5</td></tr>
@@ -157,7 +157,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <p>Nell'esperimento 0.2 l'agente sapeva esattamente su quale cella si trovava, per numero, e imparava un valore per ciascuna.
   Funziona su un labirinto, ma niente di tutto questo si può portare altrove: in un altro labirinto la cella 23 è un posto diverso.</p>
   <p>Così la 0.3 fa una domanda diversa. Se l'agente descrive <strong>ciò che vede</strong> invece di
-  <strong>dove si trova</strong>, allenarsi su alcuni labirinti lo aiuta su labirinti che non ha mai visto?</p>
+  <strong>dove si trova</strong>, addestrarsi su alcuni labirinti lo aiuta su labirinti che non ha mai visto?</p>
   <ol>
     <li>Un agente addestrato su altre mappe arriva all'uscita di una mappa nuova in meno passi di uno neonato?</li>
     <li>Il vantaggio c'è al primo sguardo, o solo quando inizia a imparare sulla mappa nuova?</li>
@@ -207,7 +207,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   in muri, una partenza <b>S</b>, un'uscita <b>F</b>, due premi piccoli <b>g</b> (+2) e un premio grande <b>G</b> (+10).
   Il generatore aggiunge un muro solo se ogni cella libera resta raggiungibile senza passare dall'uscita F. L'episodio finisce a <b>F</b> o dopo
   200 mosse; ogni mossa costa −1, sbattere contro un muro −2.</p>
-  <p>L'agente si allena sulle mappe da 1 a 50 e viene provato sulle mappe da 10.001 a 10.020, che non vede mai
+  <p>L'agente si addestra sulle mappe da 1 a 50 e viene provato sulle mappe da 10001 a 10020, che non vede mai
   in addestramento. Tre delle mappe di prova:</p>
   <div class="legend-cells" aria-hidden="true">
     <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
@@ -273,7 +273,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="table-scroll"><table>
     <thead><tr><th>Agente</th><th>Con cosa inizia una mappa nuova</th></tr></thead>
     <tbody>
-      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>addestrato</strong></td><td>i pesi imparati su 50 mappe di allenamento, 10 episodi ciascuna (500 episodi)</td></tr>
+      <tr><td class="agent"><span class="sw-inline" style="background:var(--c-trained)"></span><strong>addestrato</strong></td><td>i pesi imparati su 50 mappe di addestramento, 10 episodi ciascuna (500 episodi)</td></tr>
       <tr><td class="agent"><span class="sw-inline" style="background:var(--c-newborn)"></span><strong>neonato</strong></td><td>tutti i pesi a zero: non ha mai visto un labirinto</td></tr>
       <tr><td class="agent"><span class="sw-inline" style="background:var(--c-bias)"></span><strong>solo bias</strong></td><td>un controllo: il neonato più i soli pesi sempre accesi copiati dall'agente addestrato, ogni altro peso a zero (spiegato nel risultato 3)</td></tr>
       <tr><td class="agent"><span class="sw-inline" style="background:var(--c-tabular)"></span><strong>tabella</strong></td><td>l'agente che memorizza della 0.2: un valore per cella, partendo da zero su ogni mappa, perché niente di ciò che sa si può portare altrove</td></tr>
@@ -310,8 +310,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     (89 contro 95, dentro il rumore) ed è molto avanti alla fine (51 in 30 episodi, circa 20 passi per episodio alla fine). Può ricordare
     ogni cella; l'agente a indizi non sa distinguere due posti che sembrano uguali.</li>
   </ul>
-  <p class="small">Allenarsi di più non ha aiutato: allenarsi su 50 mappe per 30 episodi ciascuna, o su 200 mappe per 10 episodi,
-  ha dato 90 e 82 passi in 30 episodi invece di 79. Il limite è ciò che l'agente può vedere, non quanto si è allenato.</p>
+  <p class="small">Addestrarsi di più non ha aiutato: addestrarsi su 50 mappe per 30 episodi ciascuna, o su 200 mappe per 10 episodi,
+  ha dato 90 e 82 passi in 30 episodi invece di 79. Il limite è ciò che l'agente può vedere, non quanto si è addestrato.</p>
   </section>
 
   <section id="first-look">
@@ -327,7 +327,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p>La ragione è la vista 3×3. Senza mosse casuali l'agente fa sempre la stessa cosa quando vede
       la stessa cosa, e in un labirinto molti posti diversi sembrano identici. Se due di questi posti portano l'uno nell'altro,
       cammina in tondo finché le 200 mosse finiscono. Il neonato ha tutti i pesi a zero, quindi ogni mossa è alla pari
-      e finisce per vagare a caso, cosa che a volte trova l'uscita.</p>
+      e finisce per vagare a caso, e così a volte trova l'uscita.</p>
       <p class="small">Il neonato e la tabella hanno esattamente lo stesso primo sguardo: con tutti i valori a zero fanno
       le stesse scelte casuali. È previsto, non è un bug.</p>
     </div>
@@ -336,7 +336,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="control">
   <h2>Risultato 3 · Il controllo “solo bias”</h2>
-  <p>C'è un modo economico in cui l'allenamento può aiutare senza insegnare niente sui labirinti. Ogni mossa costa −1,
+  <p>C'è un modo economico in cui l'addestramento può aiutare senza insegnare niente sui labirinti. Ogni mossa costa −1,
   e l'indizio sempre acceso è acceso a ogni passo, quindi i suoi pesi possono assorbire un semplice “muoversi costa qualcosa”.
   Portato su una mappa nuova, questo da solo cambierebbe il modo in cui l'agente esplora, senza che abbia imparato
   niente su muri, premi o uscite.</p>
@@ -362,7 +362,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     episodi contro 116 senza, e 85 contro 103 su tutti i 30. Tende anche a trovare prima il premio grande
     (in media all'episodio 4,8 contro 6,9), anche se quell'intervallo include lo zero per poco.</li>
     <li><strong>Per l'agente addestrato aiuta, ma il risultato è fragile.</strong> 81 contro 95 passi nei primi
-    10 episodi; su tutti i 30, 70 contro 79. Prima che 3 mappe di allenamento venissero rigenerate (vedi la correzione) il divario su 30
+    10 episodi; su tutti i 30, 70 contro 79. Prima che 3 mappe di addestramento venissero rigenerate (vedi la correzione) il divario su 30
     episodi era dentro il rumore. Trova anche il premio grande più tardi del neonato (episodio 9,1 contro 4,8 con
     curiosità; 9,3 contro 6,9 senza, dentro il rumore).</li>
     <li><strong>Per la tabella non conviene.</strong> Nessun guadagno chiaro all'inizio (88 contro 89), e circa
@@ -389,9 +389,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     a <em>risolvere</em> da solo un labirinto nuovo.</p></div>
     <div class="tile"><p><strong>Vedere poco ha un prezzo.</strong> L'agente che memorizza, che
     non sa niente in anticipo, finisce molto avanti dopo 30 episodi. Una vista 3×3 non distingue posti che sembrano
-    uguali, e nessuna quantità di allenamento lo ha risolto. Vedere di più, o ricordare dove è già stato, è un problema per le prossime versioni.</p></div>
+    uguali, e nessuna quantità di addestramento lo ha risolto. Vedere di più, o ricordare dove è già stato, è un problema per le prossime versioni.</p></div>
     <div class="tile"><p><strong>La curiosità rende di più quando l'agente sa poco.</strong> Aiuta chiaramente
-    l'agente a indizi neonato. Aiuta anche l'agente addestrato, ma quel risultato è cambiato quando 3 mappe di allenamento sono state
+    l'agente a indizi neonato. Aiuta anche l'agente addestrato, ma quel risultato è cambiato quando 3 mappe di addestramento sono state
     rigenerate, quindi non è solido. Per la tabella, che esplora già bene da sola, costa qualche passo.</p></div>
   </div>
   </section>
@@ -405,7 +405,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     sguardo e del distacco dalla tabella.</li>
     <li><strong>Non sappiamo ancora quali abitudini abbia imparato.</strong> Il controllo “solo bias” dice che gli indizi contano, non quali;
     servirebbe leggere i pesi uno per uno.</li>
-    <li><strong>Il risultato dipende dalle mappe di allenamento.</strong> Rigenerarne 3 su 50 ha spostato le medie dell'agente addestrato
+    <li><strong>Il risultato dipende dalle mappe di addestramento.</strong> Rigenerarne 3 su 50 ha spostato le medie dell'agente addestrato
     di 3-6 passi, e il suo primo sguardo di 6 punti.</li>
     <li><strong>Un solo tipo di mappa.</strong> Una dimensione (10 × 10), una densità di muri, una forza di curiosità, un tasso di
     apprendimento per agente, 20 mappe di prova.</li>
