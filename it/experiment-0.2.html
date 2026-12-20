@@ -77,7 +77,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In parole semplici</h2>
-        <p>Abbiamo messo l'agente in un labirinto con un premio piccolo vicino alla strada e un premio grande nascosto in fondo a un vicolo lungo. Un agente senza curiosità segue la strada ovvia e trova il premio grande solo per caso. Con un po' di curiosità, cioè un piccolo premio che si dà da solo per andare dove non è mai stato, lo trova molto prima. Troppa curiosità però lo distrae: va a curiosare ovunque e ci mette di più. Trovare il premio è una cosa; imparare che vale la pena tornarci ogni volta è un'altra, molto più difficile.</p>
+        <p>Abbiamo messo l'agente in un labirinto con un premio piccolo vicino alla strada e un premio grande nascosto in fondo a un vicolo lungo. Un agente senza curiosità segue la strada ovvia e trova il premio grande solo per caso. Con un po' di curiosità, cioè un piccolo premio che si dà da solo per andare dove è stato di rado, lo trova molto prima. Troppa curiosità però lo distrae: continua a girare intorno a posti che già conosce invece di spingersi oltre, e ci mette di più. Trovare il premio è una cosa; imparare che vale la pena tornarci ogni volta è un'altra, molto più difficile.</p>
         <p class="words">Parole di questa pagina: <a href="glossary.html#episode">episodio</a> · <a href="glossary.html#run">corsa</a> · <a href="glossary.html#seed">seed</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#random-moves">ε-greedy</a> · <a href="glossary.html#median">mediana</a> · <a href="glossary.html#control">controllo</a>. <a href="glossary.html">Tutte le parole</a></p>
       </div>
       <div class="short">
@@ -92,8 +92,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodio mediano del primo G sul labirinto grande: β 1 vs ε-greedy</div><div class="say">Cioè: con la giusta curiosità (β 1) di solito trovava il premio grande già al 2° giro; senza curiosità, al 15°.</div></div>
-      <div><div class="num">270</div><div class="lab">la stessa mediana con troppa curiosità (β 5)</div><div class="say">Cioè: troppa curiosità lo distrae, e di solito ci arrivava solo al 270° giro.</div></div>
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">episodio mediano del primo G sul labirinto grande: β 1 vs ε-greedy</div><div class="say">Cioè: con la giusta curiosità (β 1), metà delle corse aveva trovato il premio grande entro il 2° giro; senza curiosità, entro il 15°.</div></div>
+      <div><div class="num">270</div><div class="lab">la stessa mediana con troppa curiosità (β 5)</div><div class="say">Cioè: con troppa curiosità, metà delle corse ci arrivava solo entro il 270° giro.</div></div>
       <div><div class="num">8 <span class="vs">su 30</span></div><div class="lab">corse che hanno imparato la deviazione, tutte con β 5 sul labirinto piccolo</div><div class="say">Cioè: imparare a tornare ogni volta a prendere il premio è riuscito di rado, e solo all'agente più curioso.</div></div>
       <div><div class="num">0</div><div class="lab">agenti che hanno imparato la deviazione di 84 passi sul labirinto grande</div><div class="say">Cioè: nel labirinto grande il vicolo era troppo lungo, e nessun agente ha imparato a fare il giro ogni volta.</div></div>
     </div>

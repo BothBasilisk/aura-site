@@ -554,3 +554,10 @@ section.band.plain-band { padding: 2.8rem 0; border-bottom: 1px solid var(--rule
 .section-head .lead p:last-child { margin-bottom: 0; }
 @media (max-width: 60rem) { .glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .glossary { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: four menu items get their own row under the brand and the language switch */
+@media (max-width: 40rem) {
+  header.site .wrap { flex-wrap: wrap; row-gap: 0; padding-right: 0; }
+  nav.lang { order: 2; margin-left: auto; }
+  nav.main { order: 3; width: 100%; margin-left: 0; justify-content: space-between; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 1.1rem; border-top: 1px solid var(--rule); }
+}
+.figures .num .vs { white-space: nowrap; }

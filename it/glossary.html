@@ -70,7 +70,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="step"><dt>Passo, mossa</dt><dd>Una mossa: su, giù, a sinistra o a destra. Ogni passo costa 1 punto (2 se l'agente sbatte contro un muro), così le strade corte convengono.</dd></div>
         <div id="reward"><dt>Ricompensa</dt><dd>I punti che il mondo dà all'agente: meno per ogni passo, più per i premi. L'agente impara scegliendo sempre più spesso le mosse che alla lunga portano più punti. Il nome tecnico è apprendimento per rinforzo.</dd></div>
-        <div id="episode"><dt>Episodio</dt><dd>Un giro dalla partenza S finché l'agente arriva all'uscita F o finisce le mosse a disposizione (di solito 200). Poi riparte da S, tenendo quello che ha imparato.</dd></div>
+        <div id="episode"><dt>Episodio</dt><dd>Un giro dalla partenza S finché l'agente arriva all'uscita F o finisce le mosse a disposizione (200 nei labirinti piccoli, di più in quelli grandi). Poi riparte da S, tenendo quello che ha imparato.</dd></div>
         <div id="training"><dt>Addestramento</dt><dd>Il periodo in cui l'agente gioca tanti episodi e impara da ciascuno.</dd></div>
         <div id="random-moves"><dt>Mosse a caso (ε-greedy)</dt><dd>Anche senza curiosità, l'agente ogni tanto (il 10% delle volte) fa una mossa a caso invece della migliore che conosce, così non ripete sempre la stessa strada. “ε-greedy” è il nome tecnico di questo agente, il più semplice, usato come riferimento.</dd></div>
         <div id="table"><dt>Tabella (memorizzare)</dt><dd>Il modo più semplice di imparare: un valore per ogni casella e ogni mossa. Funziona, ma tutto quello che impara vale solo per quel labirinto.</dd></div>
@@ -87,7 +87,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="novelty-bonus"><dt>Curiosità (bonus di novità)</dt><dd>Un piccolo premio che l'agente si dà da solo per andare dove è stato di rado. Si riduce a ogni visita: un posto nuovo vale molto, uno visto cento volte quasi niente.</dd></div>
         <div id="beta"><dt>β (beta)</dt><dd>Il numero che dice quanto è grande la curiosità. β = 0 vuol dire nessuna curiosità, β = 5 molta. Nella 0.2 la dose giusta era intorno a 1.</dd></div>
-        <div id="surprise"><dt>Curiosità come sorpresa</dt><dd>Un altro tipo di curiosità, dalla 0.4: un premio quando succede qualcosa che l'agente non si aspettava. Quando impara a prevedere una cosa, la sorpresa sparisce.</dd></div>
+        <div id="surprise"><dt>Curiosità come sorpresa</dt><dd>Un altro tipo di curiosità, dalla 0.4: un premio quando succede qualcosa che l'agente non si aspettava. Quando impara a prevedere una cosa, la sorpresa sparisce, se quella cosa si può prevedere.</dd></div>
         <div id="captured"><dt>Catturata</dt><dd>Quando la curiosità tiene l'agente incollato a qualcosa di imprevedibile, come la cella scivolosa: lì la sorpresa non finisce mai, e l'agente continua a tornarci invece di andare all'uscita.</dd></div>
       </dl>
     </div>
@@ -100,7 +100,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="world-model"><dt>Modello del mondo</dt><dd>Quello che l'agente ha imparato su “se faccio questa mossa qui, dove finisco?”. Dalla 0.4 lo costruisce contando cosa è successo le volte precedenti.</dd></div>
         <div id="planning"><dt>Pianificare, sognare</dt><dd>Allenarsi a mente: dopo ogni passo vero, l'agente ripassa qualche mossa immaginata usando il suo modello del mondo, e impara anche da quelle. Il metodo si chiama Dyna; dalla 0.6 il sito lo chiama sognare.</dd></div>
         <div id="real-steps"><dt>Passi reali</dt><dd>Le mosse fatte davvero nel labirinto, al contrario di quelle immaginate. “Imparare con meno esperienza” vuol dire aver bisogno di meno passi reali.</dd></div>
-        <div id="dream-budget"><dt>Budget dei sogni</dt><dd>Quante mosse immaginate l'agente può fare dopo ogni passo reale. Per confrontare in modo giusto due modi di sognare, si dà a entrambi lo stesso budget. Nella 0.5 si indica con c.</dd></div>
+        <div id="dream-budget"><dt>Budget dei sogni</dt><dd>Quante mosse immaginate l'agente può fare dopo ogni passo reale. Per confrontare in modo giusto due modi di sognare, si dà a entrambi lo stesso budget. Nella 0.5 si indica con c, una quota di ciò che l'agente ha provato finora.</dd></div>
       </dl>
     </div>
   </section>
@@ -111,7 +111,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="rule"><dt>Regola</dt><dd>Una frase breve che vale ovunque, come “sulla cella scivolosa la mossa scelta non conta”. A differenza dei numeri che l'agente memorizza, una regola si può leggere e controllare.</dd></div>
         <div id="scientist"><dt>Scienziato</dt><dd>Una parte di Aura che osserva i passi dell'agente e prova a scrivere le regole del suo mondo. Nella 0.6 quello “simbolico” ragiona su “la direzione che ho tentato”.</dd></div>
-        <div id="decision-tree"><dt>Albero di decisione</dt><dd>Il metodo più usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
+        <div id="decision-tree"><dt>Albero di decisione</dt><dd>Un metodo molto usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
         <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
       </dl>
     </div>
@@ -121,8 +121,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <h2>Come si misura</h2>
       <dl class="glossary">
-        <div id="run"><dt>Corsa</dt><dd>Un agente che impara da zero, dall'inizio alla fine, con tutti i suoi episodi. Ogni prova è fatta di centinaia di corse, perché una sola potrebbe andare bene o male per fortuna.</dd></div>
-        <div id="seed"><dt>Seed</dt><dd>Il “tiro di dadi” che decide tutte le scelte casuali di una corsa. Con un seed diverso la corsa cambia; con lo stesso seed si ripete identica, così chiunque può verificarla.</dd></div>
+        <div id="run"><dt>Corsa</dt><dd>Un agente che impara da zero, dall'inizio alla fine, con tutti i suoi episodi. Ogni prova è fatta di decine o centinaia di corse, perché una sola potrebbe andare bene o male per fortuna.</dd></div>
+        <div id="seed"><dt>Seed</dt><dd>Il “tiro di dadi” che decide tutte le scelte casuali di una corsa. Con un seed diverso la corsa cambia; con lo stesso seed si ripete identica, così una corsa si può ripetere identica e verificare.</dd></div>
         <div id="median"><dt>Mediana</dt><dd>Il valore di mezzo: metà delle corse fa meglio, metà peggio. A differenza della media, poche corse molto strane non la trascinano.</dd></div>
         <div id="good-run"><dt>Corsa buona</dt><dd>Dalla 0.5: ogni 100 passi reali l'agente fa una prova senza mosse a caso e senza imparare. La corsa è buona quando la prova ottiene il punteggio migliore mai visto su quella mappa, 3 volte di fila.</dd></div>
         <div id="half-good"><dt>Metà delle corse buona (curva di sopravvivenza)</dt><dd>Per dire quanto è veloce un agente si guarda dopo quanti passi reali metà delle sue corse è diventata buona. Le corse che non ci arrivano mai restano contate, senza inventare un valore.</dd></div>

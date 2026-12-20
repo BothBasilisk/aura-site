@@ -81,7 +81,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6)</div><div class="say">That is: the rule it found by itself predicts almost exactly like the true one. Someone guessing blindly scores 1.61.</div></div>
+      <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6, lower is better)</div><div class="say">That is: the rule it found by itself predicts almost exactly like the true one. Someone guessing blindly scores 1.61.</div></div>
       <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div><div class="say">That is: practising in its head too, it learned the best road with about a fifth of the real experience.</div></div>
       <div><div class="num">79 <span class="vs">vs 103</span></div><div class="lab">steps to the exit of a never-seen maze: agent trained on other mazes vs a fresh one (0.3)</div><div class="say">That is: what it had learned in other mazes helped it find the exit sooner in a new one.</div></div>
       <div><div class="num">0.6</div><div class="lab">latest release, of nine steps towards Aura 1.0</div><div class="say">That is: six steps done out of nine; the next one is a memory that lasts.</div></div>
@@ -127,9 +127,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </div>
       </div>
       <ol class="path">
-        <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
-        <li class="done"><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">Since 0.6 · done</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
-        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-7">0.7 · in progress</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
+        <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since version 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so.</p></li>
+        <li class="done"><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">Since version 0.6 · done</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
+        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-7">Version 0.7 · in progress</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
       </ol>
       <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
       much later, and only as something tied to what the agent has actually experienced.</p>
@@ -144,7 +144,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="meta">Experiment 0.6 · December 2026</p>
           <p class="muted">Nobody told it that on the slippery cell you slide at random, whatever move you choose. Watching
           its own steps, Aura wrote that rule by itself, and the rule works on 20 mazes it had never seen, almost as well as
-          the true one. The most common method for this job, the decision tree, did not manage it. Using the rule to learn
+          the true one. A widely used method for this job, the decision tree, did not manage it. Using the rule to learn
           faster, on the other hand, did not help, at least the way the test was set up.</p>
           <a class="more" href="experiment-0.6.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>

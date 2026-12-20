@@ -70,7 +70,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="step"><dt>Step, move</dt><dd>One move: up, down, left or right. Every step costs 1 point (2 if the agent bumps into a wall), so short roads pay.</dd></div>
         <div id="reward"><dt>Reward</dt><dd>The points the world gives the agent: minus for every step, plus for prizes. The agent learns by choosing more and more often the moves that, in the long run, bring more points. The technical name is reinforcement learning.</dd></div>
-        <div id="episode"><dt>Episode</dt><dd>One trip from the start S until the agent reaches the exit F or runs out of moves (usually 200). Then it starts again from S, keeping what it has learned.</dd></div>
+        <div id="episode"><dt>Episode</dt><dd>One trip from the start S until the agent reaches the exit F or runs out of moves (200 on the small mazes, more on the larger ones). Then it starts again from S, keeping what it has learned.</dd></div>
         <div id="training"><dt>Training</dt><dd>The period in which the agent plays many episodes and learns from each one.</dd></div>
         <div id="random-moves"><dt>Random moves (ε-greedy)</dt><dd>Even with no curiosity, the agent sometimes (10% of the time) makes a random move instead of the best one it knows, so it does not always repeat the same road. “ε-greedy” is the technical name of this simplest agent, used as a baseline.</dd></div>
         <div id="table"><dt>Table (memorising)</dt><dd>The simplest way to learn: one value for every square and every move. It works, but everything it learns is about that one maze.</dd></div>
@@ -87,7 +87,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="novelty-bonus"><dt>Curiosity (novelty bonus)</dt><dd>A small prize the agent gives itself for going where it has rarely been. It shrinks with every visit: a new place is worth a lot, a place seen a hundred times almost nothing.</dd></div>
         <div id="beta"><dt>β (beta)</dt><dd>The number that sets how big the curiosity is. β = 0 means no curiosity, β = 5 a lot. In 0.2 the right amount was around 1.</dd></div>
-        <div id="surprise"><dt>Curiosity as surprise</dt><dd>Another kind of curiosity, from 0.4: a prize when something happens that the agent did not expect. Once it learns to predict a thing, the surprise goes away.</dd></div>
+        <div id="surprise"><dt>Curiosity as surprise</dt><dd>Another kind of curiosity, from 0.4: a prize when something happens that the agent did not expect. Once it learns to predict a thing, the surprise goes away, if the thing can be predicted at all.</dd></div>
         <div id="captured"><dt>Captured</dt><dd>When curiosity keeps the agent stuck near something unpredictable, like the slippery cell: the surprise there never ends, so the agent keeps going back instead of heading for the exit.</dd></div>
       </dl>
     </div>
@@ -100,7 +100,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="world-model"><dt>World model</dt><dd>What the agent has learned about “if I make this move here, where do I end up?”. Since 0.4 it builds it by counting what happened the previous times.</dd></div>
         <div id="planning"><dt>Planning, dreaming</dt><dd>Practising in its head: after each real step, the agent goes over a few imagined moves using its world model, and learns from those too. The method is called Dyna; from 0.6 the site calls it dreaming.</dd></div>
         <div id="real-steps"><dt>Real steps</dt><dd>The moves actually made in the maze, as opposed to imagined ones. “Learning with less experience” means needing fewer real steps.</dd></div>
-        <div id="dream-budget"><dt>Budget of dreams</dt><dd>How many imagined moves the agent may make after each real step. To compare two ways of dreaming fairly, both get the same budget. In 0.5 it is written c.</dd></div>
+        <div id="dream-budget"><dt>Dream budget</dt><dd>How many imagined moves the agent may make after each real step. To compare two ways of dreaming fairly, both get the same budget. In 0.5 it is written c, a share of what the agent has tried so far.</dd></div>
       </dl>
     </div>
   </section>
@@ -111,7 +111,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="rule"><dt>Rule</dt><dd>A short sentence that holds everywhere, like “on the slippery cell the move chosen does not count”. Unlike the numbers the agent stores, a rule can be read and checked by a person.</dd></div>
         <div id="scientist"><dt>Scientist</dt><dd>A part of Aura that watches the agent's steps and tries to write the rules of its world. In 0.6 the “symbolic” one reasons about “the direction I tried”.</dd></div>
-        <div id="decision-tree"><dt>Decision tree</dt><dd>The most common method for getting rules out of examples: a chain of yes-or-no questions, like “is there a wall to the north?”. In 0.6 it is what the scientist is compared with.</dd></div>
+        <div id="decision-tree"><dt>Decision tree</dt><dd>A widely used method for getting rules out of examples: a chain of yes-or-no questions, like “is there a wall to the north?”. In 0.6 it is what the scientist is compared with.</dd></div>
         <div id="log-loss"><dt>Prediction error (log-loss)</dt><dd>A score for how wrong predictions are: lower is better. On the slippery cell, someone guessing blindly scores 1.61; someone who knows the true rule 1.226, and nobody can do better because the cell is random.</dd></div>
       </dl>
     </div>
@@ -121,8 +121,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <h2>How results are measured</h2>
       <dl class="glossary">
-        <div id="run"><dt>Run</dt><dd>One agent learning from zero, from start to finish, with all its episodes. Every test is made of hundreds of runs, because a single one could go well or badly by luck.</dd></div>
-        <div id="seed"><dt>Seed</dt><dd>The “roll of the dice” that decides every random choice of a run. A different seed gives a different run; the same seed repeats it exactly, so anyone can check it.</dd></div>
+        <div id="run"><dt>Run</dt><dd>One agent learning from zero, from start to finish, with all its episodes. Every test is made of dozens or hundreds of runs, because a single one could go well or badly by luck.</dd></div>
+        <div id="seed"><dt>Seed</dt><dd>The “roll of the dice” that decides every random choice of a run. A different seed gives a different run; the same seed repeats it exactly, so a run can be repeated exactly and checked.</dd></div>
         <div id="median"><dt>Median</dt><dd>The middle value: half of the runs do better, half worse. Unlike the average, a few very odd runs cannot drag it.</dd></div>
         <div id="good-run"><dt>Good run</dt><dd>From 0.5: every 100 real steps the agent takes a test with no random moves and no learning. The run is good when the test gets the best score ever seen on that map, 3 times in a row.</dd></div>
         <div id="half-good"><dt>Half of the runs good (survival curve)</dt><dd>To tell how fast an agent is, we look at after how many real steps half of its runs have become good. Runs that never get there still count, without inventing a value for them.</dd></div>

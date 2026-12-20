@@ -78,15 +78,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In plain words</h2>
-        <p>On some squares of the maze the floor makes you slide in a random direction, whatever move you choose. Nobody told Aura. Looking only at its own steps, Aura wrote this rule by itself, in a form a person can read, and the rule works in mazes it had never seen too. The most common method for this job, the decision tree, did not manage it. Then we tried letting Aura use the rule to learn faster: the way the test was set up, it did not help. Discovering a rule and knowing how to use it are two different things.</p>
-        <p class="words">Words on this page: <a href="glossary.html#rule">rule</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#decision-tree">decision tree</a> · <a href="glossary.html#log-loss">log-loss</a> · <a href="glossary.html#planning">planning</a> · <a href="glossary.html#dream-budget">budget of dreams</a> · <a href="glossary.html#good-run">good run</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#post-hoc">looked at afterwards</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+        <p>On some squares of the maze the floor makes you slide in a random direction, whatever move you choose. Nobody told Aura. Looking only at its own steps, Aura wrote this rule by itself, in a form a person can read, and the rule works in mazes it had never seen too. A widely used method for this job, the decision tree, did not manage it. Then we tried letting Aura use the rule to learn faster: the way the test was set up, it did not help. Discovering a rule and knowing how to use it are two different things.</p>
+        <p class="words">Words on this page: <a href="glossary.html#rule">rule</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#decision-tree">decision tree</a> · <a href="glossary.html#log-loss">log-loss</a> · <a href="glossary.html#planning">planning</a> · <a href="glossary.html#dream-budget">dream budget</a> · <a href="glossary.html#good-run">good run</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#post-hoc">looked at afterwards</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
       </div>
       <div class="short">
         <h2>In short, with the numbers</h2>
         <p><strong>It found the rule</strong> and wrote it down: on 20 maps never
       seen, its rules predict the slippery cells as well as the true rule. A decision tree, the usual tool, did not.
       Then the agent <strong>dreamed with the rules</strong> to learn new mazes, and here the answer is no: with the same
-      budget of dreams they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
+      dream budget they did not save experience, not even the true rule. Looked at afterwards: when the dreams grow with
       what the rules can imagine, they do, and a control shows the gain comes from the rules, not only from dreaming more.</p>
       </div>
     </div>
@@ -95,7 +95,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong the predictions on T are on maps never seen (log-loss, lower is better): the rules found vs the true rule</div><div class="say">That is: the rule it found predicts almost exactly like the true one.</div></div>
-      <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div><div class="say">That is: the decision tree did worse than someone guessing blindly.</div></div>
+      <div><div class="num">1.74 <span class="vs">vs 1.61</span></div><div class="lab">the same for a decision tree trained on one map vs someone who knows nothing</div><div class="say">That is: trained on one map, the decision tree did worse than someone guessing blindly (with ten maps a little better, still far from the rule).</div></div>
       <div><div class="num">+1,000</div><div class="lab">real steps until half of the runs are good: dreaming with the rules vs with the counts, interval −400 to +2,200: no clear difference</div><div class="say">That is: dreaming with the rules did not make learning faster than dreaming with what it had counted; the difference is within the margin of uncertainty.</div></div>
       <div><div class="num">−500</div><div class="lab">the same when the dreams grow with what the rules can imagine, against counts with as large a budget; looked at afterwards</div><div class="say">That is: when it was allowed to dream more where the rules reach, the rules helped. But this test was decided after seeing the results.</div></div>
     </div>
@@ -256,7 +256,7 @@ What follows an attempt toward z:
           <tr><td>whole map</td><td>the rules on the whole maze, known from the start: an upper bound, not a real agent</td></tr>
         </tbody>
       </table></div>
-      <p class="small">Also with a 3 × 3 mental map, reported in the data. All with the same budget of dreams as 0.5:
+      <p class="small">Also with a 3 × 3 mental map, reported in the data. All with the same dream budget as 0.5:
       after each real step about 1% of the moves really made.</p>
     </div>
   </div>

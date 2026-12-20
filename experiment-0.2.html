@@ -77,7 +77,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In plain words</h2>
-        <p>We put the agent in a maze with a small prize near the road and a big prize hidden at the end of a long dead end. An agent with no curiosity follows the obvious road and finds the big prize only by chance. With a little curiosity, a small prize it gives itself for going where it has never been, it finds it much sooner. Too much curiosity distracts it: it wanders everywhere and takes longer. Finding the prize is one thing; learning that it is worth going back for it every time is another, and much harder.</p>
+        <p>We put the agent in a maze with a small prize near the road and a big prize hidden at the end of a long dead end. An agent with no curiosity follows the obvious road and finds the big prize only by chance. With a little curiosity, a small prize it gives itself for going where it has rarely been, it finds it much sooner. Too much curiosity distracts it: it keeps circling places it already knows instead of pushing on, and takes longer. Finding the prize is one thing; learning that it is worth going back for it every time is another, and much harder.</p>
         <p class="words">Words on this page: <a href="glossary.html#episode">episode</a> · <a href="glossary.html#run">run</a> · <a href="glossary.html#seed">seed</a> · <a href="glossary.html#beta">β</a> · <a href="glossary.html#random-moves">ε-greedy</a> · <a href="glossary.html#median">median</a> · <a href="glossary.html#control">control</a>. <a href="glossary.html">All the words</a></p>
       </div>
       <div class="short">
@@ -92,8 +92,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">median episode of the first G on the large maze: β 1 vs ε-greedy</div><div class="say">That is: with the right curiosity (β 1) it usually found the big prize already on its 2nd trip; with no curiosity, on its 15th.</div></div>
-      <div><div class="num">270</div><div class="lab">the same median with too much curiosity (β 5)</div><div class="say">That is: too much curiosity distracts it, and it usually got there only on its 270th trip.</div></div>
+      <div><div class="num">2 <span class="vs">vs 15</span></div><div class="lab">median episode of the first G on the large maze: β 1 vs ε-greedy</div><div class="say">That is: with the right curiosity (β 1), half of the runs had found the big prize by their 2nd trip; with no curiosity, by their 15th.</div></div>
+      <div><div class="num">270</div><div class="lab">the same median with too much curiosity (β 5)</div><div class="say">That is: with too much curiosity, half of the runs got there only by their 270th trip.</div></div>
       <div><div class="num">8 <span class="vs">of 30</span></div><div class="lab">runs that learned the detour, all with β 5 on the small maze</div><div class="say">That is: learning to go back for the prize every time was rare, and only the most curious agent managed it.</div></div>
       <div><div class="num">0</div><div class="lab">agents that learned the 84-step detour on the large maze</div><div class="say">That is: on the large maze the dead end was too long, and no agent learned to make the trip every time.</div></div>
     </div>
