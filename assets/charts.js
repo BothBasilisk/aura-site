@@ -1,10 +1,11 @@
 // Charts for the experiment pages. Plain JavaScript, no dependencies.
 // Data comes from the CSV/JSON files in /data, exported by the experiment.
+import { tr, fx, num, dataUrl } from "./i18n.js";
 
 const AGENTS = [
   { id: "epsilon-greedy", label: "ε-greedy", color: "var(--base)" },
-  { id: "curious beta=0.1", label: "β 0.1", color: "var(--b01)" },
-  { id: "curious beta=0.5", label: "β 0.5", color: "var(--b05)" },
+  { id: "curious beta=0.1", label: tr("β 0.1", "β 0,1"), color: "var(--b01)" },
+  { id: "curious beta=0.5", label: tr("β 0.5", "β 0,5"), color: "var(--b05)" },
   { id: "curious beta=1.0", label: "β 1", color: "var(--b1)" },
   { id: "curious beta=2.0", label: "β 2", color: "var(--b2)" },
   { id: "curious beta=5.0", label: "β 5", color: "var(--b5)" },
@@ -46,7 +47,7 @@ export const sw = c => `<span class="sw" style="background:${c}"></span>`;
 
 /* ---------- data ---------- */
 async function loadSummary() {
-  const text = await (await fetch("data/0.2-curiosity-summary.csv")).text();
+  const text = await (await fetch(dataUrl("0.2-curiosity-summary.csv"))).text();
   const [head, ...lines] = text.trim().split(/\r?\n/);
   const keys = head.split(",");
   return lines.map(l => {
@@ -86,7 +87,7 @@ function barPanel({ title, sub, rows, value, scale, ticks, fmt, tipFn }) {
   }
   const axis = document.createElement("div");
   axis.className = "axis";
-  axis.innerHTML = ticks.map(t => `<span style="left:${scale(t)}%">${t >= 1000 ? t.toLocaleString("en") : t}${scale === pctScale ? "%" : ""}</span>`).join("");
+  axis.innerHTML = ticks.map(t => `<span style="left:${scale(t)}%">${t >= 1000 ? num(t) : t}${scale === pctScale ? "%" : ""}</span>`).join("");
   const spacerL = document.createElement("div"), spacerR = document.createElement("div");
   bars.append(spacerL, axis, spacerR);
   panel.appendChild(bars);
@@ -95,14 +96,14 @@ function barPanel({ title, sub, rows, value, scale, ticks, fmt, tipFn }) {
 const LOG_MAX = 3000;
 const logScale = v => Math.max(0, Math.log10(v) / Math.log10(LOG_MAX) * 100);
 const pctScale = v => v;
-const fmtEp = v => v >= 100 ? String(Math.round(v)) : String(v);
+const fmtEp = v => v >= 100 ? String(Math.round(v)) : num(v);
 
 export async function renderFirstG(el) {
   const rows = await loadSummary();
   const panels = [
-    { cond: "G=10", map: "trap-small", title: "trap-small", sub: "G 18 steps away" },
-    { cond: "G=10", map: "trap-large", title: "trap-large", sub: "G 84 steps away, γ 0.9" },
-    { cond: "G=200 gamma=0.99", map: "trap-large", title: "trap-large", sub: "γ 0.99" },
+    { cond: "G=10", map: "trap-small", title: "trap-small", sub: tr("G 18 steps away", "G a 18 passi") },
+    { cond: "G=10", map: "trap-large", title: "trap-large", sub: tr("G 84 steps away, γ 0.9", "G a 84 passi, γ 0,9") },
+    { cond: "G=200 gamma=0.99", map: "trap-large", title: "trap-large", sub: tr("γ 0.99", "γ 0,99") },
   ];
   el.insertAdjacentHTML("beforeend", legendHTML(AGENTS));
   const wrap = document.createElement("div");
@@ -115,8 +116,8 @@ export async function renderFirstG(el) {
       scale: logScale, ticks: [1, 10, 100, 1000],
       fmt: (v, r) => (r.g_found_percent < 50 ? `${Math.round(r.g_found_percent * r.seeds / 100)}/${r.seeds}*` : fmtEp(v)),
       tipFn: (r, a) => `${sw(a.color)}<b>${a.label}</b> · ${p.title} ${p.sub ? "(" + p.sub + ")" : ""}<br>` +
-        `Median episode of first G: <b>${fmtEp(r.median_first_g_episode)}</b>${r.median_first_g_episode >= 3000 ? " (training cap)" : ""}<br>` +
-        `Seeds that found G: <b>${Math.round(r.g_found_percent)}%</b> of ${r.seeds}`,
+        `${tr("Median episode of first G", "Episodio mediano del primo G")}: <b>${fmtEp(r.median_first_g_episode)}</b>${r.median_first_g_episode >= 3000 ? tr(" (training cap)", " (limite dell'addestramento)") : ""}<br>` +
+        tr(`Seeds that found G: <b>${Math.round(r.g_found_percent)}%</b> of ${r.seeds}`, `Seed che hanno trovato G: <b>${Math.round(r.g_found_percent)}%</b> su ${r.seeds}`),
     }));
   }
   el.appendChild(wrap);
@@ -125,9 +126,9 @@ export async function renderFirstG(el) {
 export async function renderFinalPolicy(el) {
   const rows = await loadSummary();
   const panels = [
-    { cond: "G=10", map: "control", title: "control", sub: "G on the road, +10" },
-    { cond: "G=50", map: "trap-small", title: "trap-small", sub: "G worth +50" },
-    { cond: "G=200 gamma=0.99", map: "trap-large", title: "trap-large", sub: "G worth +200, γ 0.99" },
+    { cond: "G=10", map: "control", title: "control", sub: tr("G on the road, +10", "G sulla strada, +10") },
+    { cond: "G=50", map: "trap-small", title: "trap-small", sub: tr("G worth +50", "G vale +50") },
+    { cond: "G=200 gamma=0.99", map: "trap-large", title: "trap-large", sub: tr("G worth +200, γ 0.99", "G vale +200, γ 0,99") },
   ];
   el.insertAdjacentHTML("beforeend", legendHTML(AGENTS));
   const wrap = document.createElement("div");
@@ -140,8 +141,8 @@ export async function renderFinalPolicy(el) {
       scale: pctScale, ticks: [0, 50, 100],
       fmt: v => Math.round(v) + "%",
       tipFn: (r, a) => `${sw(a.color)}<b>${a.label}</b> · ${p.title} (${p.sub})<br>` +
-        `Final policies that collect G: <b>${Math.round(r.final_policy_g_percent * r.seeds / 100)} of ${r.seeds}</b> seeds<br>` +
-        `Final policies that reach F: ${Math.round(r.final_policy_f_percent)}%`,
+        tr(`Final policies that collect G: <b>${Math.round(r.final_policy_g_percent * r.seeds / 100)} of ${r.seeds}</b> seeds<br>`, `Politiche finali che raccolgono G: <b>${Math.round(r.final_policy_g_percent * r.seeds / 100)} seed su ${r.seeds}</b><br>`) +
+        `${tr("Final policies that reach F", "Politiche finali che arrivano a F")}: ${Math.round(r.final_policy_f_percent)}%`,
     }));
   }
   el.appendChild(wrap);
@@ -149,7 +150,7 @@ export async function renderFinalPolicy(el) {
 
 /* ---------- coverage line charts ---------- */
 export async function renderCoverage(el) {
-  const data = await (await fetch("data/coverage-first-100.json")).json();
+  const data = await (await fetch(dataUrl("coverage-first-100.json"))).json();
   const series = ["epsilon-greedy", "curious beta=1.0", "curious beta=5.0"].map(id => agentById[id]);
   const maps = [
     { id: "control", title: "control" },
@@ -178,7 +179,7 @@ export async function renderCoverage(el) {
       const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
       const x = i => pad.l + (i / (N - 1)) * iw;
       const y = v => pad.t + ih - (v / YMAX) * ih;
-      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Mean distinct cells visited per episode on ${m.title}, first 100 episodes">`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tr(`Mean distinct cells visited per episode on ${m.title}, first 100 episodes`, `Celle diverse visitate in media per episodio su ${m.title}, primi 100 episodi`)}">`;
       for (const t of [0, 20, 40, 60]) s += `<line class="gridline" x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
       for (const t of [1, 25, 50, 75, 100]) s += `<text x="${x(t - 1)}" y="${H - 4}" text-anchor="middle">${t}</text>`;
       for (const a of series) {
@@ -200,8 +201,8 @@ export async function renderCoverage(el) {
           c.setAttribute("cx", x(i));
           c.setAttribute("cy", y(data[m.id][series[k].id].mean[i]));
         });
-        showTip(`<b>${m.title}</b> · episode ${i + 1}<br>` + series.map(a =>
-          `${sw(a.color)}${a.label}: <b>${data[m.id][a.id].mean[i].toFixed(1)}</b> cells`).join("<br>"), e.clientX, e.clientY);
+        showTip(`<b>${m.title}</b> · ${tr("episode", "episodio")} ${i + 1}<br>` + series.map(a =>
+          `${sw(a.color)}${a.label}: <b>${fx(data[m.id][a.id].mean[i], 1)}</b> ${tr("cells", "celle")}`).join("<br>"), e.clientX, e.clientY);
       };
       hit.addEventListener("pointermove", move);
       hit.addEventListener("pointerdown", move);
@@ -216,13 +217,13 @@ export async function renderCoverage(el) {
 /* ---------- full table ---------- */
 export async function renderTable(el) {
   const rows = await loadSummary();
-  const condLabel = c => c.replace("gamma=", "γ ").replace("G=", "G = +");
-  const agentLabel = id => agentById[id]?.label ?? (id === "ablation beta=0" ? "ablation β 0" : id);
-  el.innerHTML = `<table class="wide"><thead><tr><th>Condition</th><th>Map</th><th>Agent</th>
-    <th class="num">Found G</th><th class="num">Median first G</th><th class="num">Final policy takes G</th><th class="num">Mean coverage</th></tr></thead><tbody>${
+  const condLabel = c => c.replace("gamma=0.99", tr("γ 0.99", "γ 0,99")).replace("G=", "G = +");
+  const agentLabel = id => agentById[id]?.label ?? (id === "ablation beta=0" ? tr("ablation β 0", "ablazione β 0") : id);
+  el.innerHTML = `<table class="wide"><thead><tr><th>${tr("Condition", "Condizione")}</th><th>${tr("Map", "Mappa")}</th><th>${tr("Agent", "Agente")}</th>
+    <th class="num">${tr("Found G", "Trova G")}</th><th class="num">${tr("Median first G", "Primo G, mediana")}</th><th class="num">${tr("Final policy takes G", "La politica finale prende G")}</th><th class="num">${tr("Mean coverage", "Copertura media")}</th></tr></thead><tbody>${
     rows.map(r => `<tr><td>${condLabel(r.condition)}</td><td>${r.map}</td><td>${agentLabel(r.agent)}</td>
       <td class="num">${Math.round(r.g_found_percent)}%</td><td class="num">${fmtEp(r.median_first_g_episode)}</td>
-      <td class="num">${Math.round(r.final_policy_g_percent)}%</td><td class="num">${r.mean_coverage.toFixed(2)}</td></tr>`).join("")
+      <td class="num">${Math.round(r.final_policy_g_percent)}%</td><td class="num">${fx(r.mean_coverage, 2)}</td></tr>`).join("")
   }</tbody></table>`;
 }
 
@@ -288,7 +289,7 @@ export function renderMaps(el) {
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
       const ch = cells[r][c], k = `${r},${c}`;
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
-      const title = d[r][c] >= 0 ? `<title>${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S</title>` : "";
+      const title = d[r][c] >= 0 ? `<title>${tr(`${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S`, `${d[r][c]} pass${d[r][c] === 1 ? "o" : "i"} da S`)}</title>` : "";
       if (ch === "#") { svg += `<rect class="w" ${at} ${hatch.fill}/>`; continue; }
       const cls = "gGFT".includes(ch) ? `c-${ch}` : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
       svg += `<rect class="${cls}" ${at}>${title}</rect>`;
@@ -318,11 +319,11 @@ export async function renderHomeChart(el) {
   const rows = await loadSummary();
   const data = AGENTS.map(a => find(rows, "G=10", "trap-large", a.id));
   el.appendChild(barPanel({
-    title: "Episodes until the big prize is first found", sub: "large maze, median of 30 runs, log scale",
+    title: tr("Episodes until the big prize is first found", "Episodi prima di trovare il premio grande"), sub: tr("large maze, median of 30 runs, log scale", "labirinto grande, mediana di 30 corse, scala logaritmica"),
     rows: data, value: r => r.median_first_g_episode,
     scale: logScale, ticks: [1, 10, 100],
     fmt: v => fmtEp(v),
-    tipFn: (r, a) => `${sw(a.color)}<b>${a.label}</b><br>Median episode of first G: <b>${fmtEp(r.median_first_g_episode)}</b><br>Seeds that found G: <b>${Math.round(r.g_found_percent)}%</b>`,
+    tipFn: (r, a) => `${sw(a.color)}<b>${a.label}</b><br>${tr("Median episode of first G", "Episodio mediano del primo G")}: <b>${fmtEp(r.median_first_g_episode)}</b><br>${tr("Seeds that found G", "Seed che hanno trovato G")}: <b>${Math.round(r.g_found_percent)}%</b>`,
   }));
-  el.insertAdjacentHTML("beforeend", `<p class="small" style="margin:.8rem 0 0">ε-greedy explores only at random; β is how curious the agent is. Lower is faster.</p>`);
+  el.insertAdjacentHTML("beforeend", `<p class="small" style="margin:.8rem 0 0">${tr("ε-greedy explores only at random; β is how curious the agent is. Lower is faster.", "ε-greedy esplora solo a caso; β è quanto è curioso l'agente. Più basso è più veloce.")}</p>`);
 }

@@ -1,23 +1,23 @@
 // Charts for experiment 0.5 (planning with the world model). Plain JavaScript, no dependencies.
 // Data comes from data/0.5-survival.json, derived from the runs of the experiment (one line per run).
 import { showTip, hideTip, sw } from "./charts.js";
+import { tr, fx, num, dataUrl } from "./i18n.js";
 
 const SERIES = [
-  { c: 0, label: "no planning", color: "var(--c-tabular)" },
-  { c: 0.001, label: "c = 0.1%", color: "var(--c-bias)", dash: true },
+  { c: 0, label: tr("no planning", "senza pianificazione"), color: "var(--c-tabular)" },
+  { c: 0.001, label: tr("c = 0.1%", "c = 0,1%"), color: "var(--c-bias)", dash: true },
   { c: 0.01, label: "c = 1%", color: "var(--c-trained)" },
 ];
 const PANELS = [
-  { group: "all", title: "All maps" },
+  { group: "all", title: tr("All maps", "Tutte le mappe") },
   { group: "size 10", title: "10 × 10" },
   { group: "size 15", title: "15 × 15" },
   { group: "size 20", title: "20 × 20" },
 ];
 const LIMIT = 20000;
-const num = v => v.toLocaleString("en-US");
 
 let dataP;
-const data = () => (dataP ??= fetch("data/0.5-survival.json").then(r => r.json()));
+const data = () => (dataP ??= fetch(dataUrl("0.5-survival.json")).then(r => r.json()));
 const pick = (group, c) => Object.entries(group).find(([k]) => Number(k) === c)[1];
 
 /** First step at which the share reaches 50%, or null if it never does within the limit. */
@@ -40,7 +40,7 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
   const holders = panels.map(p => {
     const div = document.createElement("div");
     div.className = "line-chart";
-    div.innerHTML = `<div class="panel-title">${p.title} <small>${num(pick(d.groups[p.group], 0).runs)} runs per line</small></div>`;
+    div.innerHTML = `<div class="panel-title">${p.title} <small>${tr(`${num(pick(d.groups[p.group], 0).runs)} runs per line`, `${num(pick(d.groups[p.group], 0).runs)} corse per linea`)}</small></div>`;
     const box = document.createElement("div");
     div.appendChild(box);
     wrap.appendChild(div);
@@ -54,7 +54,9 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
       const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
       const x = v => pad.l + (v / LIMIT) * iw;
       const y = v => pad.t + ih - (v / 100) * ih;
-      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: share of runs that became good by real step. ${lines.map(l => { const h = half(l.share, every); return `${l.s.label}: half good ${h === null ? "never" : "at " + num(h) + " steps"}, ${l.share.at(-1).toFixed(0)}% by 20,000`; }).join("; ")}">`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: ${tr("share of runs that became good by real step", "quota di corse diventate buone per passo reale")}. ${lines.map(l => { const h = half(l.share, every); return tr(
+        `${l.s.label}: half good ${h === null ? "never" : "at " + num(h) + " steps"}, ${fx(l.share.at(-1), 0)}% by 20,000`,
+        `${l.s.label}: metà buone ${h === null ? "mai" : "a " + num(h) + " passi"}, ${fx(l.share.at(-1), 0)}% entro 20.000`); }).join("; ")}">`;
       for (const t of [0, 25, 50, 75, 100]) {
         s += `<line class="${t === 50 ? "ref" : "gridline"}" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/>` +
           `<text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
@@ -62,7 +64,7 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
       for (const t of [0, 5000, 10000, 15000, 20000]) {
         s += `<text x="${x(t)}" y="${H - 16}" text-anchor="${t === 0 ? "start" : t === LIMIT ? "end" : "middle"}">${t === 0 ? 0 : t / 1000 + "k"}</text>`;
       }
-      s += `<text x="${pad.l + iw / 2}" y="${H - 1}" text-anchor="middle">real steps</text>`;
+      s += `<text x="${pad.l + iw / 2}" y="${H - 1}" text-anchor="middle">${tr("real steps", "passi reali")}</text>`;
       for (const l of lines) {
         // a survival curve is a staircase: draw it as steps, not slopes
         let path = "";
@@ -85,11 +87,11 @@ export async function renderSurvival(el, { panels = PANELS, height = 230 } = {})
         g.style.display = "";
         cross.setAttribute("x1", x(i * every)); cross.setAttribute("x2", x(i * every));
         lines.forEach((l, k) => { dots[k].setAttribute("cx", x(i * every)); dots[k].setAttribute("cy", y(l.share[i])); });
-        showTip(`<b>${p.title}</b> · within ${num(i * every)} real steps<br>` +
+        showTip(`<b>${p.title}</b> · ${tr(`within ${num(i * every)} real steps`, `entro ${num(i * every)} passi reali`)}<br>` +
           lines.slice().reverse().map(l => {
             const h = half(l.share, every);
-            return `${sw(l.s.color)}${l.s.label}: <b>${l.share[i].toFixed(1)}%</b> good` +
-              ` <span class="muted nw">(${h === null ? "never reaches half" : "half at " + num(h)})</span>`;
+            return `${sw(l.s.color)}${l.s.label}: <b>${fx(l.share[i], 1)}%</b> ${tr("good", "buone")}` +
+              ` <span class="muted nw">(${h === null ? tr("never reaches half", "non arriva mai a metà") : tr("half at ", "metà a ") + num(h)})</span>`;
           }).join("<br>"), e.clientX, e.clientY);
       };
       hit.addEventListener("pointermove", move);
