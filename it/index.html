@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura è un progetto di ricerca personale: un piccolo programma che impara, vive in mondi semplici,
         prova le cose, ed è spinto non solo dalle ricompense ma dal desiderio di vedere qualcosa di nuovo.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.9.html">Leggi l'ultimo esperimento</a>
+          <a class="btn primary" href="experiment-0.10.html">Leggi l'ultimo esperimento</a>
           <a class="btn ghost" href="roadmap.html">Guarda la roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">2,26 <span class="vs">vs 1,19</span></div><div class="lab">leggi nascoste scoperte su 4, in 300 passi: scegliere gli esperimenti per curiosità vs provare tutto in ordine (0.10)</div><div class="say">Cioè: fare la domanda giusta ha trovato quasi il doppio delle leggi, e il compito del giorno dopo è stato più corto.</div></div>
       <div><div class="num">199 <span class="vs">vs 109</span></div><div class="lab">caselle diverse esplorate in 1.000 passi senza compito: curiosa di imparare vs camminando a caso (0.9)</div><div class="say">Cioè: la curiosità ha esplorato quasi il doppio, ma ciò che ha trovato non ha aiutato chiaramente nel compito del giorno dopo.</div></div>
       <div><div class="num">2,1 <span class="vs">vs 4,6</span></div><div class="lab">passi nella lava scelti per corsa su una mappa nuova: ricordando le regole di ieri vs partendo da zero (0.8)</div><div class="say">Cioè: con ciò che aveva imparato il giorno prima, è andata incontro al pericolo apposta meno della metà delle volte.</div></div>
-      <div><div class="num">678 <span class="vs">vs 1.612</span></div><div class="lab">passi su 3.000 passati in una stanza di puro rumore: curiosa di ciò che sta imparando vs curiosa delle sorprese (0.7)</div><div class="say">Cioè: la nuova curiosità si annoia molto prima di ciò che non si può imparare, e le sue regole finiscono per essere migliori che con la sorpresa.</div></div>
-      <div><div class="num">0.9</div><div class="lab">ultima versione con un esperimento, verso Aura 1.0</div><div class="say">Cioè: nove versioni fatte. Quante ne mancano non è deciso: ogni risultato sceglie il passo successivo.</div></div>
+      <div><div class="num">0.10</div><div class="lab">ultima versione con un esperimento, verso Aura 1.0</div><div class="say">Cioè: dieci versioni fatte. Quante ne mancano non è deciso: ogni risultato sceglie il passo successivo.</div></div>
     </div>
   </div></div>
 
@@ -96,7 +96,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         tipo diverso. Impara <strong>facendo</strong>: viene messa in un mondo, si muove, vede cosa
         succede, e piano piano capisce cosa vale la pena fare.</p>
         <p>Per ora il mondo è molto piccolo: labirinti disegnati su una griglia, con una partenza, un'uscita e qualche premio, ora
-        generati a caso così l'agente può essere messo alla prova su labirinti che non ha mai visto. È voluto. In un mondo
+        generati a caso così l'agente può essere messo alla prova su labirinti che non ha mai visto e, dalla 0.10, piccole stanze con oggetti e macchine da capire. È voluto. In un mondo
         piccolo ogni risultato si può misurare, ripetere e verificare.</p>
       </div>
       <div>
@@ -127,7 +127,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         </div>
       </div>
       <ol class="path">
-        <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla versione 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa; dalla 0.7, perché c'è qualcosa da imparare.</p></li>
+        <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla versione 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa; dalla 0.7, perché c'è qualcosa da imparare; dalla 0.10, scegliendo l'esperimento che insegna di più.</p></li>
         <li class="done"><p class="verb">Scoprire</p><p class="when"><a href="roadmap.html#v0-6">Dalla versione 0.6 · fatto</a></p><p class="muted">Trasformare l'esperienza in regole esplicite che si possono leggere e verificare, come “la chiave apre la porta”.</p></li>
         <li class="done"><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-8">Dalla versione 0.8 · fatto</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo il giorno dopo, su una mappa mai vista.</p></li>
       </ol>
@@ -140,18 +140,21 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Ultimo risultato: ciò che la curiosità ha trovato ieri non ha aiutato chiaramente oggi</h2>
-          <p class="meta">Esperimento 0.9 · dicembre 2026</p>
-          <p class="muted">Nella 0.9 l'intera catena è stata provata insieme per la prima volta. Aura ha esplorato una mappa senza compito, solo
-          per curiosità, e ha scritto le regole che ha trovato; il giorno dopo un agente nuovo le ha usate per un compito su una mappa nuova. La
-          curiosità ha esplorato quasi il doppio di un cammino a caso e ha trovato la lava circa il doppio delle volte. Ma i suoi appunti non hanno
-          alzato chiaramente il punteggio del compito, e gli appunti di un'esplorazione così breve hanno fatto peggio di nessun appunto.</p>
-          <a class="more" href="experiment-0.9.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Ultimo risultato: un esperimento scelto per curiosità vale più di uno diligente</h2>
+          <p class="meta">Esperimento 0.10 · dicembre 2026</p>
+          <p class="muted">Nella 0.10 la curiosità non è più un premio per muoversi ma una domanda: quale esperimento mi insegnerebbe di più, per i passi che
+          costa? Davanti a macchine con una legge nascosta, l'Aura curiosa ha scoperto più leggi che provando a caso e che provando tutto
+          in ordine, e il giorno dopo ha finito il suo compito in meno passi. Una diligenza più furba, che salta ciò che sa già, ci è andata vicino,
+          e la legge vera era sempre tra quelle a cui Aura poteva pensare.</p>
+          <a class="more" href="experiment-0.10.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Caselle esplorate ieri dalla curiosità e da un cammino a caso, e la differenza di punteggio nel compito di oggi"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Leggi scoperte ieri e passi del compito di oggi, per ogni modo di scegliere gli esperimenti"></div>
       </div>
       <div class="earlier">
-        <p><strong>Prima, nell'esperimento 0.8:</strong> caricando le regole imparate il giorno prima, Aura è caduta nella lava
+        <p><strong>Prima, nell'esperimento 0.9:</strong> esplorando una mappa senza compito, l'Aura curiosa ha visto quasi il doppio di una che camminava a caso
+        e ha trovato la lava circa il doppio delle volte, ma i suoi appunti non hanno alzato chiaramente il punteggio del compito del giorno dopo.
+        <a class="more" href="experiment-0.9.html">Leggi l'esperimento 0.9<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.8:</strong> caricando le regole imparate il giorno prima, Aura è caduta nella lava
         circa il 7% in meno ogni volta che ci si è avvicinata rispetto a partire da zero, su mappe mai viste.
         <a class="more" href="experiment-0.8.html">Leggi l'esperimento 0.8<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>Nell'esperimento 0.7:</strong> curiosa di dove le sue regole stavano migliorando, Aura ha passato
@@ -183,7 +186,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>Come vengono riportati i risultati</h2>
         <p>Risultati piccoli, detti con precisione. Ogni esperimento di questo sito segue le stesse regole.</p>
         <dl class="rules">
-          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6, 60 per agente, curiosità e ciò che porta nel compito nella 0.7, 200 per modo di partire nella 0.8, 330 per modo di passare ieri nella 0.9), mai da una sola corsa fortunata.</dd></div>
+          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6, 60 per agente, curiosità e ciò che porta nel compito nella 0.7, 200 per modo di partire nella 0.8, 330 per modo di passare ieri nella 0.9, 500 per modo di scegliere gli esperimenti nella 0.10), mai da una sola corsa fortunata.</dd></div>
           <div><dt>Un riferimento</dt><dd>Ogni agente viene confrontato con uno più semplice: un agente che esplora a caso, o uno che parte da zero.</dd></div>
           <div><dt>Un controllo</dt><dd>Spegnere la parte nuova, o tenerne solo un pezzo, deve togliere l'effetto. Se non lo toglie, l'effetto non era quello che sembrava.</dd></div>
           <div><dt>Limiti messi per iscritto</dt><dd>Ogni pagina di esperimento dice cosa il risultato <em>non</em> mostra.</dd></div>
@@ -203,7 +206,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 22 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
@@ -211,9 +214,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "../assets/charts.js";
-  import { renderHome09 } from "../assets/charts-0.9.js";
+  import { renderHome010 } from "../assets/charts-0.10.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome09(document.getElementById("home-chart"));
+  renderHome010(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

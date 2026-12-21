@@ -61,6 +61,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="slippery-cell"><dt>Cella scivolosa (T)</dt><dd>Una casella dove la mossa scelta non conta: l'agente scivola su, giù, a sinistra o a destra, a caso. Serve a vedere come se la cava con qualcosa che non si può prevedere.</dd></div>
         <div id="conveyor"><dt>Nastro (^ v &lt; &gt;)</dt><dd>Dalla 0.7: una casella che spinge l'agente di una casella nella direzione della freccia, qualunque mossa scelga. A differenza della cella scivolosa fa sempre la stessa cosa, quindi la sua regola si può imparare.</dd></div>
         <div id="lava"><dt>Lava (L)</dt><dd>Dalla 0.8: una casella che chiude l'episodio con una penalità di 100 punti, come cadere da una scogliera. L'episodio successivo riparte da S. Serve a vedere se conoscere le regole risparmia all'agente errori che costano cari.</dd></div>
+        <div id="machine"><dt>Oggetto, macchina</dt><dd>Dalla 0.10: un oggetto ha un colore, una forma e una grandezza. Una macchina si apre, o resta chiusa, a seconda dell'oggetto che ci si prova. Una macchina su cinque risponde a caso.</dd></div>
         <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
       </dl>
     </div>
@@ -97,6 +98,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="seen-not-pursued"><dt>Visti, non inseguiti</dt><dd>Nella 0.9, mentre esplora senza compito, l'agente vede quanto paga il mondo (premi, lava, il costo di un passo) e il suo scienziato lo annota, ma non lo usa per scegliere dove andare. Nella ricerca si chiama esplorazione senza ricompensa (reward-free).</dd></div>
         <div id="optimistic-start"><dt>Partenza ottimista</dt><dd>All'inizio tutto ciò che l'agente non ha ancora provato vale quanto il meglio che potrebbe mai ottenere. Ogni prova abbassa quel valore a ciò che c'è davvero, così l'agente è attirato da ciò che non ha provato.</dd></div>
         <div id="zone"><dt>Zona</dt><dd>Un tipo di situazione, come “accanto a un muro, muovendosi verso il muro”. Il progresso di apprendimento si misura zona per zona. Nella 0.7 le zone non sono date: si dividono da sole dove il progresso è diverso.</dd></div>
+        <div id="chosen-experiment"><dt>Curiosità come domanda</dt><dd>La curiosità della 0.10: nessun premio. Prima di muoversi, l'agente calcola quanto dubbio ci si aspetta che tolga ogni esperimento possibile, lo divide per i passi che costa, e fa il migliore. Il nome tecnico è guadagno di informazione.</dd></div>
+        <div id="systematic"><dt>Prove sistematiche</dt><dd>Il rivale diligente della 0.10: provare sempre la coppia di oggetto e macchina provata meno finora, la più vicina per prima. Una versione più forte salta anche le prove della cui risposta è già sicura all'80%.</dd></div>
       </dl>
     </div>
   </section>
@@ -118,6 +121,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <h2>Regole</h2>
       <dl class="glossary">
         <div id="rule"><dt>Regola</dt><dd>Una frase breve che vale ovunque, come “sulla cella scivolosa la mossa scelta non conta”. A differenza dei numeri che l'agente memorizza, una regola si può leggere e controllare.</dd></div>
+        <div id="law"><dt>Legge nascosta</dt><dd>Dalla 0.10: la regola che decide quali oggetti aprono una macchina, come “verde e non medio”. Unisce una o due condizioni con “e”, “o” e “non”. Due leggi che aprono la macchina esattamente con gli stessi oggetti contano come la stessa, comunque siano scritte.</dd></div>
+        <div id="belief"><dt>Convinzione</dt><dd>Quanto l'agente ritiene probabile ogni legge possibile, da 0% a 100%. Ogni prova la cambia: le leggi che avevano previsto la risposta sbagliata perdono peso. Una legge conta come scoperta quando è da sola la più probabile, ed è quella giusta.</dd></div>
         <div id="scientist"><dt>Scienziato</dt><dd>Una parte di Aura che osserva i passi dell'agente e prova a scrivere le regole del suo mondo. Nella 0.6 quello “simbolico” ragiona su “la direzione che ho tentato”.</dd></div>
         <div id="decision-tree"><dt>Albero di decisione</dt><dd>Un metodo molto usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
         <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
@@ -143,7 +148,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="chosen-fall"><dt>Caduta scelta, caduta a caso</dt><dd>Una caduta è scelta quando il passo nella lava era in quel momento una delle mosse migliori dell'agente: ciò che sapeva non l'aveva ancora tenuto lontano. È a caso quando veniva dal 10% di mosse a caso, che nessuna conoscenza può evitare.</dd></div>
         <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
         <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
-        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%.</dd></div>
+        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%; con quattro, come nella 0.10, al 98,75%.</dd></div>
         <div id="preregistered"><dt>Regole fissate prima dei dati</dt><dd>Come si misura, e cosa conta come successo, viene scritto prima di lanciare l'esperimento e non si cambia dopo. Così nessuno può scegliere a posteriori la misura che fa più comodo.</dd></div>
         <div id="post-hoc"><dt>Visto a posteriori</dt><dd>Una prova decisa dopo aver visto i risultati, per capire il perché. Utile, ma vale meno di una decisa prima: potrebbe trovare per caso quello che cercava.</dd></div>
       </dl>
@@ -154,7 +159,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 22 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>

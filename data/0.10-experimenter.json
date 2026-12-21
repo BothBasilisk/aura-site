@@ -1,0 +1,372 @@
+{
+ "level": 98.75,
+ "summary": {
+  "200": {
+   "nothing": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 132.52025,
+    "failed_today": 7.5855
+   },
+   "random": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 8.408,
+    "random_trials": 1.684,
+    "steps_today": 117.1215,
+    "failed_today": 5.6805
+   },
+   "systematic": {
+    "n": 500,
+    "discovered": 0.492,
+    "trials": 30.036,
+    "random_trials": 6.144,
+    "steps_today": 88.3995,
+    "failed_today": 2.57375
+   },
+   "systematic-skipping": {
+    "n": 500,
+    "discovered": 0.65,
+    "trials": 28.672,
+    "random_trials": 5.972,
+    "steps_today": 84.645,
+    "failed_today": 2.267
+   },
+   "curious": {
+    "n": 500,
+    "discovered": 0.83,
+    "trials": 46.256,
+    "random_trials": 6.188,
+    "steps_today": 85.185,
+    "failed_today": 2.07325
+   },
+   "curious-outcomes-only": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 46.256,
+    "random_trials": 6.188,
+    "steps_today": 114.166,
+    "failed_today": 5.06075
+   },
+   "true-laws": {
+    "n": 500,
+    "discovered": 4.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 57.34625,
+    "failed_today": 0.0
+   }
+  },
+  "300": {
+   "nothing": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 132.52025,
+    "failed_today": 7.5855
+   },
+   "random": {
+    "n": 500,
+    "discovered": 0.004,
+    "trials": 12.828,
+    "random_trials": 2.55,
+    "steps_today": 110.3845,
+    "failed_today": 4.86525
+   },
+   "systematic": {
+    "n": 500,
+    "discovered": 1.19,
+    "trials": 42.09,
+    "random_trials": 8.498,
+    "steps_today": 77.75,
+    "failed_today": 1.552
+   },
+   "systematic-skipping": {
+    "n": 500,
+    "discovered": 1.75,
+    "trials": 38.168,
+    "random_trials": 8.378,
+    "steps_today": 71.36575,
+    "failed_today": 1.084
+   },
+   "curious": {
+    "n": 500,
+    "discovered": 2.262,
+    "trials": 60.694,
+    "random_trials": 7.26,
+    "steps_today": 68.38525,
+    "failed_today": 0.73675
+   },
+   "curious-outcomes-only": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 60.694,
+    "random_trials": 7.26,
+    "steps_today": 102.73325,
+    "failed_today": 3.96875
+   },
+   "true-laws": {
+    "n": 500,
+    "discovered": 4.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 57.34625,
+    "failed_today": 0.0
+   }
+  },
+  "600": {
+   "nothing": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 132.52025,
+    "failed_today": 7.5855
+   },
+   "random": {
+    "n": 500,
+    "discovered": 0.148,
+    "trials": 26.176,
+    "random_trials": 5.134,
+    "steps_today": 93.82625,
+    "failed_today": 3.026
+   },
+   "systematic": {
+    "n": 500,
+    "discovered": 2.97,
+    "trials": 73.254,
+    "random_trials": 14.84,
+    "steps_today": 61.65675,
+    "failed_today": 0.29525
+   },
+   "systematic-skipping": {
+    "n": 500,
+    "discovered": 3.89,
+    "trials": 58.038,
+    "random_trials": 17.586,
+    "steps_today": 57.776,
+    "failed_today": 0.06575
+   },
+   "curious": {
+    "n": 500,
+    "discovered": 3.996,
+    "trials": 109.06,
+    "random_trials": 15.786,
+    "steps_today": 57.31775,
+    "failed_today": 0.001
+   },
+   "curious-outcomes-only": {
+    "n": 500,
+    "discovered": 0.0,
+    "trials": 109.06,
+    "random_trials": 15.786,
+    "steps_today": 86.667,
+    "failed_today": 2.5405
+   },
+   "true-laws": {
+    "n": 500,
+    "discovered": 4.0,
+    "trials": 0.0,
+    "random_trials": 0.0,
+    "steps_today": 57.34625,
+    "failed_today": 0.0
+   }
+  }
+ },
+ "differences": {
+  "200": {
+   "laws": {
+    "random": {
+     "mean": 0.83,
+     "lo": 0.74,
+     "hi": 0.92
+    },
+    "systematic": {
+     "mean": 0.34,
+     "lo": 0.25,
+     "hi": 0.42
+    },
+    "systematic-skipping": {
+     "mean": 0.18,
+     "lo": 0.09,
+     "hi": 0.27
+    },
+    "nothing": {
+     "mean": 0.83,
+     "lo": 0.74,
+     "hi": 0.92
+    }
+   },
+   "steps": {
+    "random": {
+     "mean": 31.94,
+     "lo": 28.97,
+     "hi": 34.87
+    },
+    "systematic": {
+     "mean": 3.21,
+     "lo": 1.41,
+     "hi": 5.02
+    },
+    "systematic-skipping": {
+     "mean": -0.54,
+     "lo": -2.28,
+     "hi": 1.26
+    },
+    "curious-outcomes-only": {
+     "mean": 28.98,
+     "lo": 26.71,
+     "hi": 31.21
+    },
+    "nothing": {
+     "mean": 47.34,
+     "lo": 44.34,
+     "hi": 50.36
+    }
+   }
+  },
+  "300": {
+   "laws": {
+    "random": {
+     "mean": 2.26,
+     "lo": 2.13,
+     "hi": 2.39
+    },
+    "systematic": {
+     "mean": 1.07,
+     "lo": 0.95,
+     "hi": 1.2
+    },
+    "systematic-skipping": {
+     "mean": 0.51,
+     "lo": 0.4,
+     "hi": 0.62
+    },
+    "nothing": {
+     "mean": 2.26,
+     "lo": 2.13,
+     "hi": 2.39
+    }
+   },
+   "steps": {
+    "random": {
+     "mean": 42.0,
+     "lo": 39.02,
+     "hi": 45.05
+    },
+    "systematic": {
+     "mean": 9.36,
+     "lo": 7.63,
+     "hi": 11.19
+    },
+    "systematic-skipping": {
+     "mean": 2.98,
+     "lo": 1.42,
+     "hi": 4.53
+    },
+    "curious-outcomes-only": {
+     "mean": 34.35,
+     "lo": 32.09,
+     "hi": 36.64
+    },
+    "nothing": {
+     "mean": 64.14,
+     "lo": 60.93,
+     "hi": 67.26
+    }
+   }
+  },
+  "600": {
+   "laws": {
+    "random": {
+     "mean": 3.85,
+     "lo": 3.81,
+     "hi": 3.89
+    },
+    "systematic": {
+     "mean": 1.03,
+     "lo": 0.93,
+     "hi": 1.12
+    },
+    "systematic-skipping": {
+     "mean": 0.11,
+     "lo": 0.07,
+     "hi": 0.15
+    },
+    "nothing": {
+     "mean": 4.0,
+     "lo": 3.99,
+     "hi": 4.0
+    }
+   },
+   "steps": {
+    "random": {
+     "mean": 36.51,
+     "lo": 34.04,
+     "hi": 39.12
+    },
+    "systematic": {
+     "mean": 4.34,
+     "lo": 3.42,
+     "hi": 5.39
+    },
+    "systematic-skipping": {
+     "mean": 0.46,
+     "lo": 0.18,
+     "hi": 0.79
+    },
+    "curious-outcomes-only": {
+     "mean": 29.35,
+     "lo": 27.6,
+     "hi": 31.17
+    },
+    "nothing": {
+     "mean": 75.2,
+     "lo": 71.94,
+     "hi": 78.48
+    }
+   }
+  }
+ },
+ "worlds": {
+  "random": {
+   "laws": {
+    "better": 464,
+    "same": 36,
+    "worse": 0
+   },
+   "steps": {
+    "better": 483,
+    "same": 0,
+    "worse": 17
+   }
+  },
+  "systematic": {
+   "laws": {
+    "better": 342,
+    "same": 125,
+    "worse": 33
+   },
+   "steps": {
+    "better": 401,
+    "same": 4,
+    "worse": 95
+   }
+  },
+  "systematic-skipping": {
+   "laws": {
+    "better": 243,
+    "same": 194,
+    "worse": 63
+   },
+   "steps": {
+    "better": 316,
+    "same": 12,
+    "worse": 172
+   }
+  }
+ }
+}

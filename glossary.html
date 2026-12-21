@@ -61,6 +61,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="slippery-cell"><dt>Slippery cell (T)</dt><dd>A square where the move chosen does not count: the agent slides up, down, left or right at random. It tests how the agent copes with something that cannot be predicted.</dd></div>
         <div id="conveyor"><dt>Conveyor (^ v &lt; &gt;)</dt><dd>From 0.7: a square that pushes the agent one square in the direction of its arrow, whatever move it chooses. Unlike the slippery cell it always does the same thing, so its rule can be learned.</dd></div>
         <div id="lava"><dt>Lava (L)</dt><dd>From 0.8: a square that ends the episode with a penalty of 100 points, like falling off a cliff. The next episode starts again from S. It tests whether knowing the rules spares the agent costly mistakes.</dd></div>
+        <div id="machine"><dt>Object, machine</dt><dd>From 0.10: an object has a colour, a shape and a size. A machine opens, or stays shut, depending on the object tried in it. One machine in five answers at random.</dd></div>
         <div id="unseen-map"><dt>Map never seen</dt><dd>A maze the agent did not meet while it was training. It is the real test: knowing one maze by heart does not help in a new one.</dd></div>
       </dl>
     </div>
@@ -97,6 +98,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="seen-not-pursued"><dt>Seen, not pursued</dt><dd>In 0.9, while exploring with no task, the agent sees what the world pays (prizes, lava, the cost of a step) and its scientist writes it down, but it does not use it to choose where to go. In research this is called reward-free exploration.</dd></div>
         <div id="optimistic-start"><dt>Optimistic start</dt><dd>At the beginning, everything the agent has not tried yet is worth as much as the best it could ever get. Each try brings that value down to what is really there, so the agent is drawn to what it has not tried.</dd></div>
         <div id="zone"><dt>Zone</dt><dd>A kind of situation, like “standing next to a wall and moving towards it”. The learning progress is measured zone by zone. In 0.7 the zones are not given: they split by themselves where progress differs.</dd></div>
+        <div id="chosen-experiment"><dt>Curiosity as a question</dt><dd>The curiosity of 0.10: no prize. Before moving, the agent works out how much doubt each possible experiment is expected to remove, divides it by the steps it costs, and does the best one. The technical name is information gain.</dd></div>
+        <div id="systematic"><dt>Systematic trials</dt><dd>The diligent rival of 0.10: always try the pair of object and machine tried least so far, the nearest first. A stronger version also skips the trials whose answer it is already 80% sure of.</dd></div>
       </dl>
     </div>
   </section>
@@ -118,6 +121,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <h2>Rules</h2>
       <dl class="glossary">
         <div id="rule"><dt>Rule</dt><dd>A short sentence that holds everywhere, like “on the slippery cell the move chosen does not count”. Unlike the numbers the agent stores, a rule can be read and checked by a person.</dd></div>
+        <div id="law"><dt>Hidden law</dt><dd>From 0.10: the rule that decides which objects open a machine, like “green and not medium”. It joins one or two conditions with “and”, “or” and “not”. Two laws that open the machine with exactly the same objects count as the same law, however they are written.</dd></div>
+        <div id="belief"><dt>Belief</dt><dd>How likely the agent thinks each possible law is, from 0% to 100%. Every trial changes it: laws that predicted the wrong answer lose weight. A law counts as discovered when it is the single most likely one, and it is the right one.</dd></div>
         <div id="scientist"><dt>Scientist</dt><dd>A part of Aura that watches the agent's steps and tries to write the rules of its world. In 0.6 the “symbolic” one reasons about “the direction I tried”.</dd></div>
         <div id="decision-tree"><dt>Decision tree</dt><dd>A widely used method for getting rules out of examples: a chain of yes-or-no questions, like “is there a wall to the north?”. In 0.6 it is what the scientist is compared with.</dd></div>
         <div id="log-loss"><dt>Prediction error (log-loss)</dt><dd>A score for how wrong predictions are: lower is better. On the slippery cell, someone guessing blindly scores 1.61; someone who knows the true rule 1.226, and nobody can do better because the cell is random.</dd></div>
@@ -143,7 +148,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="chosen-fall"><dt>Chosen fall, random fall</dt><dd>A fall is chosen when the step into lava was at that moment one of the agent's best moves: what it knew had not yet turned it away. It is random when it came from the 10% of random moves, which no knowledge can prevent.</dd></div>
         <div id="baseline"><dt>Baseline</dt><dd>The simpler agent the new one is compared with, for example one with no curiosity or one that starts from zero.</dd></div>
         <div id="control"><dt>Control (ablation)</dt><dd>The same test with the new part switched off. If the effect stays without it, the new part was not what caused it.</dd></div>
-        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%.</dd></div>
+        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%; with four, as in 0.10, at 98.75%.</dd></div>
         <div id="preregistered"><dt>Rules fixed before the data</dt><dd>How to measure, and what counts as success, is written down before the experiment runs and not changed after. That way nobody can pick, afterwards, the measure that looks best.</dd></div>
         <div id="post-hoc"><dt>Looked at afterwards</dt><dd>A test decided after seeing the results, to understand why. Useful, but worth less than one decided in advance: it may find by chance what it was looking for.</dd></div>
       </dl>
@@ -154,7 +159,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 22 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

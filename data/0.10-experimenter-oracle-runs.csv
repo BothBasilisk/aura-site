@@ -1,0 +1,201 @@
+seed,laws,steps_nothing,steps_true
+100001,not green and not square; not square and not large; blue and small; blue and not round; at random,121.375,53.500
+100002,at random; not round and large; not red and round; not triangular and not medium; red and not small,184.000,54.375
+100003,blue and not triangular; red and large; not red and not triangular; not triangular and not large; at random,159.750,66.125
+100004,red or large; red and not triangular; at random; not blue and triangular; not round and not small,192.375,61.625
+100005,not green and not large; not red and not large; blue or large; at random; not red and triangular,97.125,51.750
+100006,not square and not medium; at random; green and square; square and not medium; not square and not medium,150.250,60.000
+100007,square and not medium; at random; blue or triangular; round or small; not blue and not triangular,108.250,42.625
+100008,not blue and triangular; at random; square or medium; red and large; round and not large,164.125,61.750
+100009,not blue and not medium; green or square; at random; green or medium; not square and not small,56.000,41.500
+100010,not red and small; round and not small; not blue and round; square and medium; at random,195.125,65.625
+100011,red and not triangular; red and round; at random; not square and large; not triangular and not large,185.750,50.250
+100012,not red and not square; blue or large; round and not medium; not square and not small; at random,89.750,49.625
+100013,square and medium; at random; green or small; square and large; square and not medium,191.625,64.750
+100014,not green and not triangular; at random; green and not medium; not red and medium; red and not large,134.125,68.625
+100015,at random; not square and medium; green or round; not blue and not medium; blue or small,99.125,44.625
+100016,blue and not large; at random; not red and small; not square and small; not triangular and not large,143.125,54.625
+100017,triangular and medium; green or large; red or medium; at random; green and not large,142.500,59.000
+100018,not round and not medium; at random; red and triangular; red or round; not blue and square,153.875,55.750
+100019,not green and triangular; not triangular and not small; at random; not square and large; blue or square,119.750,50.625
+100020,at random; red and not large; not square and medium; red and large; not green and not round,197.250,65.500
+100021,red and not round; blue and not round; round or medium; green and not medium; at random,135.000,62.375
+100022,not round and not large; blue and not small; triangular and not medium; at random; red and not small,132.875,57.250
+100023,at random; not triangular and small; not square and large; not green and square; not triangular and not large,143.375,54.750
+100024,not green and not square; at random; round or small; red and large; red and small,181.875,60.375
+100025,square and not large; square and medium; at random; triangular and small; round and small,164.500,59.750
+100026,triangular or medium; round and not small; not blue and not small; at random; round and small,132.375,57.000
+100027,blue or small; not square and large; not red and not small; at random; square or small,75.500,47.000
+100028,not square and small; square or small; at random; blue or small; red and not triangular,109.625,55.375
+100029,square and not small; blue and triangular; at random; green and not medium; red and not triangular,154.250,67.000
+100030,blue and not round; not blue and triangular; not round and not large; at random; red and not round,154.250,66.750
+100031,not blue and not square; not triangular and not small; blue and medium; not square and small; at random,168.625,63.375
+100032,triangular or medium; at random; not blue and not round; not red and round; round or large,120.875,54.000
+100033,round and large; red or square; at random; not green and round; blue or round,149.625,59.250
+100034,blue and not round; at random; green or small; square and medium; green and small,160.125,67.000
+100035,not green and round; square or large; not blue and not triangular; at random; not red and square,161.125,58.625
+100036,not square and not small; blue and triangular; at random; not blue and not triangular; green and large,153.625,57.625
+100037,square and not small; red or medium; not round and not small; blue or medium; at random,82.875,43.375
+100038,blue and large; blue or round; not red and large; at random; not red and not round,149.875,57.500
+100039,blue or medium; not triangular and not medium; blue or square; at random; blue or triangular,65.500,40.500
+100040,red and not square; at random; not round and not medium; red and triangular; not red and medium,126.625,49.750
+100041,not square and large; square and not medium; round and not small; at random; square and large,143.250,53.500
+100042,not red and not medium; blue or small; not green and square; square and not medium; at random,162.000,55.500
+100043,not blue and medium; red and not triangular; not blue and round; at random; blue and not round,156.000,62.250
+100044,at random; square and not large; red or small; red and square; round and not medium,153.750,51.375
+100045,at random; red and square; not square and not medium; triangular and medium; square or large,184.750,66.500
+100046,not green and not large; round and not medium; triangular and not small; at random; not blue and large,128.875,58.000
+100047,red and round; at random; round and small; not green and round; not triangular and not medium,87.125,42.875
+100048,not blue and not large; not red and not large; at random; not green and not small; not triangular and not large,80.250,48.875
+100049,at random; not blue and small; round or medium; not green and square; not blue and large,207.500,63.750
+100050,triangular and small; not blue and not large; square or small; at random; green or round,130.500,50.000
+100051,triangular and medium; blue or large; at random; triangular and not medium; not square and medium,182.750,59.875
+100052,green or triangular; not blue and not triangular; at random; green or square; not red and round,142.625,58.500
+100053,green and triangular; red and not square; green and not round; triangular and not small; at random,183.000,54.125
+100054,triangular and small; not green and not small; not square and not large; at random; not round and not large,103.375,55.375
+100055,at random; blue and not small; triangular or small; not red and not large; green or round,110.250,51.875
+100056,at random; not green and not small; not round and not small; not red and small; blue or square,104.750,53.625
+100057,not square and medium; not triangular and not small; not round and not small; not red and not small; at random,87.000,48.250
+100058,not blue and not medium; at random; not blue and not medium; blue and round; not square and not large,125.500,50.875
+100059,not blue and not large; green and medium; blue and square; not green and square; at random,263.500,72.625
+100060,not square and small; not green and not round; round or medium; at random; red and not medium,114.500,52.375
+100061,round and not small; not red and not square; at random; not triangular and medium; green and not medium,144.875,58.375
+100062,green or triangular; not green and medium; at random; not red and not small; triangular and not large,143.250,55.250
+100063,at random; not blue and triangular; red or triangular; not red and medium; not green and not triangular,124.250,52.875
+100064,at random; round or small; not red and not triangular; red and large; round or medium,201.125,61.500
+100065,blue and triangular; at random; red and medium; round or large; not red and triangular,111.875,48.250
+100066,blue or small; triangular or medium; at random; green or large; not red and not large,64.500,40.625
+100067,red and triangular; square and not medium; at random; not red and round; square or large,172.000,59.375
+100068,red or square; at random; square and large; green or large; triangular and large,147.125,61.625
+100069,at random; not triangular and small; not round and medium; blue or large; green or small,143.875,59.625
+100070,square and not medium; at random; not red and not square; triangular or large; not square and small,80.625,46.500
+100071,blue and not square; round or large; green and not medium; at random; square or large,110.500,57.000
+100072,round or small; red and small; blue and not small; not round and not small; at random,211.625,71.500
+100073,not blue and medium; at random; blue and not round; red and square; not green and medium,195.875,66.625
+100074,at random; blue or small; triangular and not medium; not triangular and small; not blue and not small,97.500,55.625
+100075,red or small; not square and medium; round or small; not blue and not square; at random,77.375,45.875
+100076,round and not small; not square and small; at random; blue and not small; not square and not small,141.875,52.625
+100077,not green and triangular; at random; green and large; green and not triangular; blue and not large,177.000,56.375
+100078,red and not triangular; round and small; triangular or small; at random; green and not small,203.000,61.625
+100079,square or small; not round and large; square or large; red or large; at random,113.125,57.625
+100080,not green and round; green and triangular; not round and medium; at random; red and triangular,261.500,76.375
+100081,at random; not round and small; not green and not medium; not round and not large; not green and square,159.000,60.625
+100082,round or small; not round and not small; red and not small; at random; blue or medium,123.375,58.000
+100083,at random; not blue and not round; round and not large; square or small; not red and small,151.250,58.000
+100084,red and not square; red and not triangular; red and not large; at random; not red and not small,127.250,51.250
+100085,not round and small; green and small; not square and not large; at random; blue and not small,149.125,54.625
+100086,round and medium; not red and not medium; not triangular and medium; green and not large; at random,223.125,65.000
+100087,not red and medium; at random; blue and not large; square or small; not red and large,131.500,62.500
+100088,not green and not round; not round and large; round and medium; at random; green and small,203.750,63.750
+100089,not blue and medium; not green and not round; at random; not square and not large; not green and medium,170.375,63.375
+100090,red or small; green and round; at random; red and not large; green or large,119.500,56.375
+100091,at random; blue or square; green or round; round or medium; green and not medium,88.625,47.625
+100092,not red and not square; not round and medium; at random; red and not square; green and square,175.500,68.750
+100093,not green and not large; not red and small; square or medium; at random; green or large,89.625,51.500
+100094,not green and round; at random; blue or triangular; green and not square; triangular and not small,151.500,62.500
+100095,square and not small; not green and round; green or triangular; at random; blue and not triangular,137.375,54.500
+100096,triangular or medium; not green and not round; triangular and not small; at random; not blue and small,120.000,53.125
+100097,not blue and not round; blue and not small; square or large; at random; square and small,207.875,65.000
+100098,blue or square; at random; blue or round; not blue and not medium; blue and not small,113.250,54.500
+100099,not red and large; at random; blue and small; square and not large; triangular and small,238.750,71.125
+100100,at random; not green and triangular; not green and not round; not triangular and small; green or round,103.000,52.375
+100101,not blue and not large; triangular and large; green and not round; at random; triangular and medium,188.500,70.000
+100102,green or large; at random; blue and round; blue and round; blue and medium,132.625,51.125
+100103,square and medium; blue and large; at random; green or round; not square and large,193.625,66.000
+100104,red and not round; not blue and triangular; at random; green and square; red and triangular,217.625,60.250
+100105,not green and not small; green or square; round and small; not red and medium; at random,145.625,63.625
+100106,not triangular and medium; not blue and square; at random; round and medium; triangular and not small,198.875,62.750
+100107,green and not round; not green and medium; not red and round; at random; blue or large,108.250,50.625
+100108,not round and medium; triangular or small; red or medium; triangular or small; at random,101.500,47.125
+100109,red and not small; round or small; not green and small; at random; not round and small,172.375,52.375
+100110,at random; square and medium; not red and round; not square and small; not triangular and small,220.375,72.375
+100111,not green and medium; red and not round; square or medium; at random; not triangular and not small,148.875,59.500
+100112,not green and not medium; not green and not square; not blue and large; red and small; at random,117.500,58.375
+100113,at random; not blue and not medium; round and medium; green or large; not red and small,160.500,62.875
+100114,not green and not small; not red and triangular; triangular or large; not round and small; at random,177.500,59.000
+100115,not square and small; not green and large; at random; triangular and medium; not green and medium,188.750,63.125
+100116,at random; red or triangular; not triangular and small; square and not small; green and large,133.000,63.000
+100117,square or small; green and not small; red and square; at random; not red and large,131.750,52.500
+100118,not round and not medium; not red and not round; at random; not square and small; blue or medium,100.250,52.625
+100119,not round and large; not green and large; red or square; triangular and not large; at random,200.750,60.750
+100120,red and not square; at random; not square and not medium; not blue and square; not blue and not small,90.625,50.125
+100121,round and not large; at random; not square and not small; red and triangular; not round and large,115.750,57.625
+100122,at random; square and not large; green or small; not green and small; not green and large,125.750,58.375
+100123,at random; not red and not small; not round and not small; triangular and not medium; round and small,116.250,57.000
+100124,blue and square; green and square; square and medium; not triangular and not small; at random,149.250,59.375
+100125,at random; blue and not round; not red and triangular; not triangular and not small; not triangular and not large,142.125,54.750
+100126,at random; triangular and not large; blue or large; not green and large; not green and not square,101.000,48.625
+100127,red and small; green or medium; not red and small; not red and triangular; at random,212.250,69.625
+100128,green and triangular; at random; blue and square; not green and triangular; not triangular and medium,267.125,69.625
+100129,red or large; at random; red and large; not blue and triangular; not red and not round,219.250,60.125
+100130,red or medium; green or medium; at random; not square and not large; triangular and not medium,88.375,49.500
+100131,at random; red and not medium; blue and large; green and not large; triangular or medium,139.500,60.625
+100132,red and not medium; at random; not green and not square; blue and not small; not green and triangular,193.125,52.500
+100133,round and not large; blue or large; at random; green and medium; not green and triangular,191.250,70.000
+100134,round and medium; blue and square; green and not triangular; not round and medium; at random,183.750,63.000
+100135,not blue and round; not round and not small; green and not medium; at random; blue and not triangular,163.500,60.875
+100136,green or triangular; blue and not round; at random; green or medium; red and not small,205.500,68.500
+100137,round or medium; red and not small; at random; triangular and large; round and small,175.250,67.750
+100138,not green and round; at random; green or round; not square and not medium; not blue and not round,124.000,58.625
+100139,not triangular and large; not blue and not medium; red and not small; at random; not blue and square,161.750,62.625
+100140,green or triangular; square and not medium; at random; not green and not square; not red and not round,104.500,49.250
+100141,not triangular and not large; at random; green or medium; round and medium; blue or round,111.125,50.250
+100142,not blue and not large; triangular and medium; green and not small; green and triangular; at random,141.125,57.125
+100143,green or large; not green and round; not blue and not medium; at random; not triangular and not small,93.125,50.250
+100144,triangular and medium; blue or triangular; red and round; at random; green and large,202.875,67.125
+100145,red and triangular; round and small; not blue and triangular; at random; not red and not small,185.625,61.875
+100146,not square and large; green and not medium; not round and not large; at random; green and small,82.000,53.000
+100147,not triangular and not large; not square and large; at random; not green and small; not round and medium,135.875,55.625
+100148,not red and not medium; at random; not red and medium; not red and not round; square and medium,131.125,49.375
+100149,red or small; red and square; at random; not blue and not round; square or small,98.375,47.125
+100150,at random; green and round; red and not round; not green and not large; round and not small,143.500,56.375
+100151,not blue and not large; blue and not square; at random; square and not medium; green or square,151.125,65.875
+100152,at random; green or small; not square and large; not green and not triangular; red and not medium,91.000,50.250
+100153,not square and not medium; at random; blue or square; not red and square; blue and not small,100.000,51.125
+100154,square and large; green and square; square and small; at random; not round and not large,210.750,69.250
+100155,green and square; not round and small; green and not large; at random; blue and round,176.375,65.875
+100156,triangular or large; blue and not large; round and small; round and small; at random,213.500,54.375
+100157,green and not large; green or small; red and not large; at random; red and large,193.500,71.500
+100158,at random; round or small; red and medium; square and large; not green and square,165.500,58.250
+100159,red and not square; square and small; green or medium; at random; blue or square,165.000,53.375
+100160,at random; triangular and not medium; not blue and not large; red or small; not round and large,129.125,49.750
+100161,green or large; not red and not square; triangular or small; not square and not large; at random,89.500,49.375
+100162,at random; green and not medium; not triangular and not medium; blue and square; round and not small,144.750,57.250
+100163,triangular or small; at random; not blue and not small; not green and not triangular; not green and medium,95.000,49.625
+100164,square and not large; blue and not triangular; not square and not medium; at random; red and not medium,146.000,55.000
+100165,not blue and not square; not blue and round; red and not large; not green and medium; at random,132.500,58.375
+100166,green and not large; at random; not square and not large; green or small; red and large,180.125,59.000
+100167,not green and not round; at random; blue and not small; red or round; not red and not large,140.250,53.375
+100168,not green and not square; triangular and not small; triangular and not large; at random; not green and not small,126.125,56.375
+100169,at random; not triangular and large; green and not large; red and small; not red and not triangular,131.000,60.500
+100170,not triangular and not small; at random; not blue and not large; red and not triangular; not blue and round,102.000,48.750
+100171,not square and small; at random; red or medium; green or medium; red or medium,109.625,47.750
+100172,green and not round; not red and square; at random; not blue and not small; not round and not large,117.750,47.500
+100173,not round and not medium; at random; square or small; not red and triangular; green and not square,139.250,55.250
+100174,not red and medium; not green and not large; round and medium; at random; square and not large,177.875,63.875
+100175,at random; triangular and large; blue and triangular; blue and not small; blue or medium,162.000,63.750
+100176,green and not small; at random; round and not large; not green and round; not red and small,201.500,59.500
+100177,red or square; not triangular and not large; triangular and not small; not blue and medium; at random,125.500,53.375
+100178,at random; not green and not triangular; not round and medium; square and not medium; green and large,224.500,65.375
+100179,square and not medium; red or round; at random; not square and small; round and small,141.625,58.625
+100180,not triangular and not medium; not blue and medium; blue and round; at random; not triangular and not large,127.625,57.875
+100181,at random; green and not small; not square and not small; square and not medium; blue or square,74.375,46.250
+100182,red and medium; blue and not square; not red and not large; round or large; at random,135.750,56.125
+100183,not blue and not round; not triangular and not medium; not green and not round; at random; not round and large,97.125,49.125
+100184,at random; not square and not medium; green and not round; red and square; red and square,182.875,59.750
+100185,round and not small; square or large; green and small; not square and large; at random,182.375,64.875
+100186,blue or small; not red and square; not red and medium; not blue and medium; at random,136.000,54.750
+100187,not green and triangular; green and not large; blue or round; not square and small; at random,153.125,47.625
+100188,not blue and not large; round and small; at random; green and not medium; square and not medium,205.750,61.750
+100189,not round and large; red and small; green or round; at random; green or triangular,142.250,56.375
+100190,green and small; not red and triangular; not square and medium; at random; not triangular and not large,193.750,63.500
+100191,red and not small; at random; green and large; not square and not medium; triangular and not small,192.250,55.375
+100192,blue and not square; blue and not round; green or large; at random; not green and medium,149.625,56.750
+100193,green or large; at random; green and not triangular; green or large; not red and not small,103.500,49.875
+100194,square or large; red and large; at random; square or large; green and small,199.500,65.750
+100195,at random; green and medium; not round and medium; not blue and not large; not red and not square,111.000,50.500
+100196,at random; square and small; not square and not small; red or large; blue or medium,123.500,56.625
+100197,green and large; at random; blue and not large; blue and triangular; red or large,192.750,62.375
+100198,at random; blue and triangular; not red and triangular; blue and square; not square and not small,118.750,51.875
+100199,not red and square; not square and not small; not blue and not square; round and not small; at random,114.125,47.875
+100200,at random; green and square; red and not triangular; not square and not small; not square and large,147.250,57.500

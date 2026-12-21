@@ -190,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 11; --fill: 76.5%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 11; --fill: 85%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -599,3 +599,21 @@ table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10
 .forest.one .f-ticks span { white-space: nowrap; }
 .forest.one .f-group { text-transform: none; letter-spacing: 0; font-size: .85rem; margin-top: .3rem; }
 @media (max-width: 48rem) { .forest.one .f-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Experiment 0.10: objects and machines. The colours name the objects ("red", "green", "blue"), so they stay close to their names. */
+.world-svg { --o-r: #cc3318; --o-g: #17a673; --o-b: #2a6bd0; --machine: #f2a600; }
+.world-svg .o-r { fill: var(--o-r); }
+.world-svg .o-g { fill: var(--o-g); }
+.world-svg .o-b { fill: var(--o-b); }
+.world-svg .m { fill: var(--machine); }
+.world-svg .t-m { fill: #191919; font-size: .62px; }
+.hero .world-svg { --floor: #f4f7fb; }
+@media (prefers-color-scheme: dark) { .doc .world-svg { --o-r: #f0603f; --o-g: #2cc48c; --o-b: #5b9bf2; } }
+.legend-cells i.machine-i { background: #f2a600; color: #191919; border-color: #f2a600; }
+.legend-cells i.object-i { border: 0; }
+@media (max-width: 40rem) { html { scroll-padding-top: 6.5rem; } }
+@media (max-width: 22.5rem) {
+  .cond-bars .bars { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3rem; }
+  .cond-bars .bars .lab { white-space: normal; }
+  .plain .words a { white-space: normal; }
+}

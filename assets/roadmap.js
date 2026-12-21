@@ -9,7 +9,7 @@
   document.documentElement.classList.add("js-roadmap");
 
   function show(id, { scroll = false } = {}) {
-    const stop = stops.find((s) => s.id === id) || stops.find((s) => s.classList.contains("now")) || stops[0];
+    const stop = stops.find((s) => s.id === id) || stops.find((s) => s.classList.contains("now")) || stops.findLast((s) => s.classList.contains("done")) || stops[0];
     stops.forEach((s) => s.classList.toggle("on", s === stop));
     links.forEach((a) => {
       const on = a.hash === "#" + stop.id;
