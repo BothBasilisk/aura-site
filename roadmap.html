@@ -50,7 +50,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </div>
     <p class="lede" style="margin:0">Each version closes on a result that can be seen and measured: tried over many <a href="glossary.html#run">runs</a>,
     compared with a simpler agent and with the new part switched off, to be sure the effect comes from it. There are no deadlines: a version is finished
-    when its result is there.</p>
+    when its result is there. Each result changes what is worth doing next, so only the next version is chosen in advance.</p>
   </div></div>
 
   <section class="band">
@@ -66,12 +66,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosity about learning</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memory of the rules</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Curious memory</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Grounded language</span><span class="sr-only">, next</span></a></li>
-        <li><a href="#v0-11"><span class="dot" aria-hidden="true"></span><span class="v">0.11</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
-        <li><a href="#later"><span class="dot" aria-hidden="true"></span><span class="v">Later</span><span class="t">Neural networks</span><span class="sr-only">, planned</span></a></li>
+        <li class="now"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">The experimenter</span><span class="sr-only">, next</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, the goal</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Released</span><span><i class="k now"></i>Next</span><span><i class="k"></i>Planned</span><span class="hint">Select a version to read about it.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Released</span><span><i class="k now"></i>Next</span><span class="hint">Select a version to read about it.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -222,35 +220,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <article class="stop now" id="v0-10">
         <div>
           <p class="st">● Next</p>
-          <h3><span class="ver">0.10</span> Grounded language</h3>
-          <p class="ps">Understanding simple instructions in words, tied to what it has experienced.</p>
-          <p>Simple commands tied to the agent's world, like “take the prize, then go to the exit”. Language is an
-          added ability grounded in experience, never the core of Aura.</p>
-        </div>
-        <div>
-          <p class="closes">Closes when it carries out new instructions made of words it already knows.</p>
-        </div>
-      </article>
-      <article class="stop" id="v0-11">
-        <div>
-          <p class="st">Planned</p>
-          <h3><span class="ver">0.11</span> Controlled autonomy</h3>
-          <p class="ps">Choosing on its own what to explore, with people keeping watch.</p>
-          <p>A continuous loop and “free time” in which Aura chooses what to explore, with safety and human
-          control in place.</p>
-        </div>
-        <div>
-          <p class="closes">Its closing result will be written in measurable terms before the work begins.</p>
-        </div>
-      </article>
-      <article class="stop" id="later">
-        <div>
-          <p class="st">Planned, later</p>
-          <h3><span class="ver">Later</span> Neural networks</h3>
-          <p class="ps">Bringing in neural networks only where simple descriptions are no longer enough.</p>
-          <p>Moved out of 0.8, which kept one capability. Neural networks come in only where the agent's simple
-          descriptions of what it sees are no longer enough; where to draw the line between the Java program and the
-          tools for training them is decided then.</p>
+          <h3><span class="ver">0.10</span> The experimenter</h3>
+          <p class="ps">Being curious by asking the right question, not by wandering.</p>
+          <p>Until now curiosity was a prize that pushed the agent to move. Here it becomes a question: Aura keeps several possible rules
+          in mind and chooses the experiment that best tells them apart.</p>
         </div>
         <div>
           <p class="closes">Its closing result will be written in measurable terms before the work begins.</p>
@@ -261,20 +234,31 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="st">The goal</p>
           <h3><span class="ver">1.0</span> Aura 1.0</h3>
           <p class="ps">An agent that, in a new world, explores, discovers, remembers and reuses on its own.</p>
-          <p>Placed in a <strong>new world it has never seen, with no task assigned</strong>, the agent:</p>
+          <p>Placed in <strong>new worlds it has never seen, with no task assigned</strong>, the agent:</p>
           <ol>
-            <li>chooses by itself what to explore, driven by curiosity;</li>
-            <li>discovers at least one hidden rule and states it explicitly;</li>
+            <li>chooses by itself what to try, out of curiosity;</li>
+            <li>discovers at least one hidden rule and states it in words that can be read and checked;</li>
             <li>remembers the rule from one session to the next;</li>
-            <li>reuses it to solve a later task faster.</li>
+            <li>reuses it to finish a later task, in another world of the same kind, in clearly fewer steps.</li>
           </ol>
         </div>
         <div>
-          <p class="closes">All of this is measured over many runs against a version without curiosity. Language is not
-          required for 1.0.</p>
+          <p class="closes">Reached when, on new worlds and over many runs, it discovers more true rules than agents without curiosity, given the same number of steps, and its memory
+          makes the later task clearly shorter than no memory does, and than theirs do. It must beat both an agent that tries at random and one that tries everything in order.
+          How many versions it takes is not decided. Language is not required.</p>
         </div>
       </article>
       </div>
+
+      <h2 id="ideas" class="ideas-title">Ideas</h2>
+      <p>With no number, no order and no promise. An idea becomes a version when a result calls for it.</p>
+      <ul>
+        <li><strong>What kinds of rules exist:</strong> remembering what the rules of many worlds have in common, so that a new world takes fewer experiments.</li>
+        <li><strong>Grounded language:</strong> simple instructions in words, tied to what the agent has experienced, never the core of Aura.</li>
+        <li><strong>Controlled autonomy:</strong> “free time” in which Aura chooses what to explore, with safety and human control in place.</li>
+        <li><strong>Neural networks,</strong> only where simple descriptions are no longer enough.</li>
+        <li><strong>A memory that corrects itself</strong> when the rules of yesterday are wrong today.</li>
+      </ul>
     </div>
   </section>
 </main>

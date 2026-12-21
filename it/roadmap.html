@@ -50,7 +50,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </div>
     <p class="lede" style="margin:0">Ogni versione si chiude con un risultato che si può vedere e misurare: provato su molte <a href="glossary.html#run">corse</a>,
     confrontato con un agente più semplice e con la parte nuova spenta, per essere sicuri che l'effetto venga da lì. Non ci sono scadenze: una versione è finita
-    quando il suo risultato c'è.</p>
+    quando il suo risultato c'è. Ogni risultato cambia ciò che vale la pena fare dopo, quindi si sceglie in anticipo solo la prossima versione.</p>
   </div></div>
 
   <section class="band">
@@ -66,12 +66,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosità per l'imparare</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memoria delle regole</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Memoria curiosa</span><span class="sr-only">, rilasciata</span></a></li>
-        <li class="now"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Linguaggio ancorato</span><span class="sr-only">, prossima</span></a></li>
-        <li><a href="#v0-11"><span class="dot" aria-hidden="true"></span><span class="v">0.11</span><span class="t">Autonomia controllata</span><span class="sr-only">, prevista</span></a></li>
-        <li><a href="#later"><span class="dot" aria-hidden="true"></span><span class="v">Più avanti</span><span class="t">Reti neurali</span><span class="sr-only">, prevista</span></a></li>
+        <li class="now"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">La sperimentatrice</span><span class="sr-only">, prossima</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span><i class="k now"></i>Prossima</span><span><i class="k"></i>Prevista</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span><i class="k now"></i>Prossima</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -224,35 +222,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <article class="stop now" id="v0-10">
         <div>
           <p class="st">● Prossima</p>
-          <h3><span class="ver">0.10</span> Linguaggio ancorato</h3>
-          <p class="ps">Capire semplici istruzioni a parole, legate a ciò che ha vissuto.</p>
-          <p>Comandi semplici legati al mondo dell'agente, come “prendi il premio, poi vai all'uscita”. Il linguaggio è una
-          capacità in più ancorata all'esperienza, mai il nucleo di Aura.</p>
-        </div>
-        <div>
-          <p class="closes">Si chiude quando esegue istruzioni nuove fatte di parole che conosce già.</p>
-        </div>
-      </article>
-      <article class="stop" id="v0-11">
-        <div>
-          <p class="st">Prevista</p>
-          <h3><span class="ver">0.11</span> Autonomia controllata</h3>
-          <p class="ps">Scegliere da sola cosa esplorare, con le persone che controllano.</p>
-          <p>Un ciclo continuo e del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo
-          umano.</p>
-        </div>
-        <div>
-          <p class="closes">Il suo risultato di chiusura sarà scritto in termini misurabili prima che il lavoro cominci.</p>
-        </div>
-      </article>
-      <article class="stop" id="later">
-        <div>
-          <p class="st">Prevista, più avanti</p>
-          <h3><span class="ver">Più avanti</span> Reti neurali</h3>
-          <p class="ps">Far entrare le reti neurali solo dove le descrizioni semplici non bastano più.</p>
-          <p>Spostate fuori dalla 0.8, che ha tenuto una capacità sola. Le reti neurali entrano solo dove le descrizioni
-          semplici di ciò che l'agente vede non bastano più; dove tracciare il confine tra il programma in Java e gli
-          strumenti per addestrarle si decide allora.</p>
+          <h3><span class="ver">0.10</span> La sperimentatrice</h3>
+          <p class="ps">Essere curiosi facendo la domanda giusta, non girando a caso.</p>
+          <p>Finora la curiosità era un premio che spingeva l'agente a muoversi. Qui diventa una domanda: Aura tiene a mente più regole
+          possibili e sceglie l'esperimento che le distingue meglio.</p>
         </div>
         <div>
           <p class="closes">Il suo risultato di chiusura sarà scritto in termini misurabili prima che il lavoro cominci.</p>
@@ -263,20 +236,31 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="st">L'obiettivo</p>
           <h3><span class="ver">1.0</span> Aura 1.0</h3>
           <p class="ps">Un agente che, in un mondo nuovo, da solo esplora, scopre, ricorda e riusa.</p>
-          <p>Messo in un <strong>mondo nuovo mai visto, senza alcun compito assegnato</strong>, l'agente:</p>
+          <p>Messo in <strong>mondi nuovi mai visti, senza alcun compito assegnato</strong>, l'agente:</p>
           <ol>
-            <li>sceglie da solo cosa esplorare, spinto dalla curiosità;</li>
-            <li>scopre almeno una regola nascosta e la enuncia in modo esplicito;</li>
+            <li>sceglie da solo cosa provare, per curiosità;</li>
+            <li>scopre almeno una regola nascosta e la scrive in parole che si possono leggere e verificare;</li>
             <li>ricorda la regola da una sessione all'altra;</li>
-            <li>la riusa per risolvere più in fretta un compito successivo.</li>
+            <li>la riusa per finire un compito successivo, in un altro mondo dello stesso tipo, in chiaramente meno passi.</li>
           </ol>
         </div>
         <div>
-          <p class="closes">Tutto questo è misurato su molte corse contro una versione senza curiosità. Il linguaggio non è
-          richiesto per la 1.0.</p>
+          <p class="closes">Raggiunta quando, su mondi nuovi e su molte corse, a parità di passi, scopre più regole vere degli agenti senza curiosità, e con la sua memoria il compito successivo
+          è chiaramente più corto che senza memoria e che con la memoria di quegli agenti. Deve battere sia un agente che prova a caso sia uno che prova tutto in ordine.
+          Quante versioni serviranno non è deciso. Il linguaggio non è richiesto.</p>
         </div>
       </article>
       </div>
+
+      <h2 id="ideas" class="ideas-title">Idee</h2>
+      <p>Senza numero, senza ordine e senza promesse. Un'idea diventa una versione quando un risultato la richiede.</p>
+      <ul>
+        <li><strong>Che tipo di regole esistono:</strong> ricordare ciò che le regole di molti mondi hanno in comune, così un mondo nuovo richiede meno esperimenti.</li>
+        <li><strong>Linguaggio ancorato:</strong> istruzioni semplici a parole, legate a ciò che l'agente ha vissuto, mai il nucleo di Aura.</li>
+        <li><strong>Autonomia controllata:</strong> del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo umano.</li>
+        <li><strong>Reti neurali,</strong> solo dove le descrizioni semplici non bastano più.</li>
+        <li><strong>Una memoria che si corregge</strong> quando le regole di ieri oggi sono sbagliate.</li>
+      </ul>
     </div>
   </section>
 </main>

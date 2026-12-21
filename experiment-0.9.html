@@ -438,8 +438,16 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="next">
   <h2>What comes next</h2>
   <p>This experiment leaves an open question: how to pass on rules learned from little evidence without making the agent too
-  cautious, or whether that is the reason at all. It is a candidate for a coming version, still to be decided. On the roadmap the
-  next step is 0.10, grounded language: simple instructions in words, tied to what the agent has experienced.</p>
+  cautious, or whether that is the reason at all. The update below looks at it.
+  The next step is 0.10, the experimenter: Aura keeps several possible rules in mind and chooses the experiment that best tells them apart.</p>
+  <p class="small"><strong>Update, 21 December 2026 (Aura 0.9.1).</strong> The results above do not change. Two things were found afterwards,
+  the second with a small new test, so they are hints and not proof. First, the task was too hard for this agent: in the third check, 83% to 89% of the tests
+  ran out of steps before the exit, depending on the memory, so the score left little room for what a memory knows. Second, the memories kept tiny chances, about 0.1%, of moves
+  that had never happened. With those removed, and a mistake corrected that let
+  a few rules in without evidence, on 40 new pairs of maps, the memory left by curiosity about new places scored 37.5 points more than before
+  (95% interval from 8.8 to 67.2). A first, stricter clean-up, dropped because it could hide places never seen, gained 18.7 points,
+  not clearly different from zero. This says that a cleaner memory helps, not that curiosity does.
+  <a href="data/0.9.1-clean-memory-runs.csv">Every run of this comparison</a>.</p>
   <p><a href="experiment-0.8.html">← Experiment 0.8</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
   </section>
     </div>
