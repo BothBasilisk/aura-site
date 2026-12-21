@@ -64,9 +64,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Pianificare</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Scoprire regole</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosità per l'imparare</span><span class="sr-only">, rilasciata</span></a></li>
-        <li class="now"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Una memoria che dura</span><span class="sr-only">, in corso</span></a></li>
-        <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Linguaggio ancorato</span><span class="sr-only">, prevista</span></a></li>
+        <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memoria delle regole</span><span class="sr-only">, rilasciata</span></a></li>
+        <li class="now"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Linguaggio ancorato</span><span class="sr-only">, in corso</span></a></li>
         <li><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Autonomia controllata</span><span class="sr-only">, prevista</span></a></li>
+        <li><a href="#later"><span class="dot" aria-hidden="true"></span><span class="v">Più avanti</span><span class="t">Reti neurali</span><span class="sr-only">, prevista</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
       </ol>
       <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span><i class="k now"></i>In corso</span><span><i class="k"></i>Prevista</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
@@ -184,21 +185,27 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.7.html">Leggi i risultati della 0.7<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-8">
+      <article class="stop done" id="v0-8">
         <div>
-          <p class="st">● In corso</p>
-          <h3><span class="ver">0.8</span> Una memoria che dura</h3>
+          <p class="st">✓ Rilasciata il 21 dicembre 2026</p>
+          <h3><span class="ver">0.8</span> Memoria delle regole</h3>
           <p class="ps">Ricordare domani quello che ha capito oggi.</p>
-          <p>Conoscenze e regole vengono salvate tra una sessione e l'altra, etichettate con la loro provenienza. Le reti neurali
-          entrano solo dove le descrizioni più semplici non bastano più.</p>
+          <p>Una capacità sola: ciò che lo scienziato ha imparato in una sessione, le sue regole e quanto ha pagato ogni tipo di
+          casella, viene salvato su un file etichettato con il tipo di mondo, e un agente nuovo lo carica il giorno dopo.
+          Provata in labirinti con la lava, dove un passo sbagliato costa caro, dopo aver controllato che lì le regole vere aiutino.</p>
         </div>
         <div>
-          <p class="closes">Si chiude quando una regola imparata ieri velocizza il compito di oggi.</p>
+          <p class="closes">Chiusa quando le regole imparate ieri hanno abbassato i danni di oggi su una mappa nuova, su molte
+          corse con regole fissate prima dei dati. <strong>Superato, con un effetto piccolo.</strong> Su 100 coppie di mappe
+          nuove, giocate due volte ciascuna, l'agente che carica la sua memoria cade 0,054 volte per arrivo accanto alla lava contro 0,058 partendo da zero,
+          e sceglie un passo nella lava meno della metà delle volte. La maggior parte delle cadute sono passi a caso, che
+          nessuna memoria può evitare.</p>
+          <a class="go" href="experiment-0.8.html">Leggi i risultati della 0.8<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="v0-9">
+      <article class="stop now" id="v0-9">
         <div>
-          <p class="st">Prevista</p>
+          <p class="st">● In corso</p>
           <h3><span class="ver">0.9</span> Linguaggio ancorato</h3>
           <p class="ps">Capire semplici istruzioni a parole, legate a ciò che ha vissuto.</p>
           <p>Comandi semplici legati al mondo dell'agente, come “prendi il premio, poi vai all'uscita”. Il linguaggio è una
@@ -215,6 +222,19 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="ps">Scegliere da sola cosa esplorare, con le persone che controllano.</p>
           <p>Un ciclo continuo e del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo
           umano.</p>
+        </div>
+        <div>
+          <p class="closes">Il suo risultato di chiusura sarà scritto in termini misurabili prima che il lavoro cominci.</p>
+        </div>
+      </article>
+      <article class="stop" id="later">
+        <div>
+          <p class="st">Prevista, più avanti</p>
+          <h3><span class="ver">Più avanti</span> Reti neurali</h3>
+          <p class="ps">Far entrare le reti neurali solo dove le descrizioni semplici non bastano più.</p>
+          <p>Spostate fuori dalla 0.8, che ha tenuto una capacità sola. Le reti neurali entrano solo dove le descrizioni
+          semplici di ciò che l'agente vede non bastano più; dove tracciare il confine tra il programma in Java e gli
+          strumenti per addestrarle si decide allora.</p>
         </div>
         <div>
           <p class="closes">Il suo risultato di chiusura sarà scritto in termini misurabili prima che il lavoro cominci.</p>
@@ -246,7 +266,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>

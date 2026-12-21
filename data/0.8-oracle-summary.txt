@@ -1,0 +1,25 @@
+Oracle pilot of 0.8: 40 pairs (map, agent seed)
+
+measure              TRUE median      mean   NOTHING median      mean
+d2                         0.355     0.426            0.327     0.391
+arrivals                 447.000   478.550          466.000   473.750
+lane_steps               176.500   194.500          157.500   179.475
+early_lane_steps          53.000    55.125           49.500    51.650
+entries_from_start        43.500    43.225           38.500    39.450
+entries_other             63.500    79.250           65.500    74.025
+first_reach             2350.000  2380.000         2300.000  2475.000
+area                    -201.950  -222.143         -199.350  -222.868
+
+Paired differences NOTHING - TRUE (bootstrap 95% CI of the mean):
+  d2                 mean    -0.034  median    -0.029  CI [-0.061, -0.008]  n=40
+  lane_steps         mean   -15.025  median   -14.000  CI [-25.925, -3.750]  n=40
+  early_lane_steps   mean    -3.475  median    -6.000  CI [-7.700, 1.000]  n=40
+  arrivals           mean    -4.800  median    -9.000  CI [-16.775, 8.050]  n=40
+  area               mean    -0.725  median    -8.092  CI [-11.735, 10.679]  n=40
+
+TRUE has the lower D2 in 38% of the pairs
+Go criterion (>= 70% and CI excluding 0): NOT MET
+
+Share of lane steps by side of entry (lane steps ~ 1 per start-side entry, ~ up to 3 per other entry):
+  true-rules entries from start   1729, other   3170, lane steps   7780, lane steps not explained by start-side entries   6051
+  nothing    entries from start   1578, other   2961, lane steps   7179, lane steps not explained by start-side entries   5601

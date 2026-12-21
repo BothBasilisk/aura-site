@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: curious about what it is learning, the agent was held far less by a room of pure noise than with curiosity as surprise.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: remembering the rules it learned the day before, the agent fell into lava less on a map it had never seen.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.7.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-0.8.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">2.1 <span class="vs">vs 4.6</span></div><div class="lab">steps into lava chosen per run on a new map: remembering yesterday's rules vs starting from nothing (0.8)</div><div class="say">That is: with what it learned the day before, it walked into danger on purpose less than half as often.</div></div>
       <div><div class="num">678 <span class="vs">vs 1,612</span></div><div class="lab">steps of 3,000 spent in a room of pure noise: curious about what it is learning vs curious about surprises (0.7)</div><div class="say">That is: the new curiosity gets bored of what cannot be learned far sooner, and its rules end up better than with surprise.</div></div>
       <div><div class="num">1.23 <span class="vs">vs 1.226</span></div><div class="lab">how wrong its predictions on the slippery cell are on maps never seen: the rule it found vs the true rule (0.6, lower is better)</div><div class="say">That is: the rule it found by itself predicts almost exactly like the true one. Someone guessing blindly scores 1.61.</div></div>
-      <div><div class="num">1,300 <span class="vs">vs 6,900</span></div><div class="lab">real steps until half of the runs are good: planning with the model vs no planning (0.5)</div><div class="say">That is: practising in its head too, it learned the best road with about a fifth of the real experience.</div></div>
-      <div><div class="num">0.7</div><div class="lab">latest release, of ten steps towards Aura 1.0</div><div class="say">That is: seven steps done out of ten; the next one is a memory that lasts.</div></div>
+      <div><div class="num">0.8</div><div class="lab">latest release, of ten steps towards Aura 1.0</div><div class="say">That is: eight steps done out of ten; the next one is simple language tied to experience.</div></div>
     </div>
   </div></div>
 
@@ -129,10 +129,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <ol class="path">
         <li class="done"><p class="verb">Explore</p><p class="when"><a href="roadmap.html#v0-2">Since version 0.2 · done</a></p><p class="muted">Choose what to look at next because it is new, not because a reward says so; since 0.7, because there is something to learn.</p></li>
         <li class="done"><p class="verb">Discover</p><p class="when"><a href="roadmap.html#v0-6">Since version 0.6 · done</a></p><p class="muted">Turn experience into explicit rules that can be read and checked, like “the key opens the door”.</p></li>
-        <li><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-8">Version 0.8 · in progress</a></p><p class="muted">Keep what was learned between sessions and use it to solve the next task faster.</p></li>
+        <li class="done"><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-8">Since version 0.8 · done</a></p><p class="muted">Keep what was learned between sessions and use it the next day, on a map never seen.</p></li>
       </ol>
-      <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Language is planned
-      much later, and only as something tied to what the agent has actually experienced.</p>
+      <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Simple language comes
+      next, in 0.9, and only as something tied to what the agent has actually experienced.</p>
     </div>
   </section>
 
@@ -140,19 +140,22 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: curious about learning, Aura ignored the noise far better</h2>
-          <p class="meta">Experiment 0.7 · December 2026</p>
-          <p class="muted">Curiosity for surprises keeps going back to things that can never be predicted, like a TV showing
-          static. In 0.7 Aura was curious instead about where its rules were improving. In mazes with a room of pure noise it
-          spent 700 of its 3,000 steps there, instead of 1,600, and it knew the rules of mazes never seen better than with
-          curiosity for surprises. Not better, though, than with no curiosity at all, and the rules it found did not clearly
-          help in a later task.</p>
-          <a class="more" href="experiment-0.7.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: remembering yesterday's rules, Aura fell into lava less</h2>
+          <p class="meta">Experiment 0.8 · December 2026</p>
+          <p class="muted">Until now Aura forgot everything at the end of each session. In 0.8 it writes down the rules it
+          learned and reads them back the next day, on a new map with lava, where one wrong step costs a lot. With its memory
+          it fell a little less each time it came near lava, about 7% less than starting from nothing, and walked into it on
+          purpose less than half as often. The gain is small, because most falls are random steps that no memory can prevent.</p>
+          <a class="more" href="experiment-0.8.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="How wrong the rules are on mazes never seen while exploring, by curiosity"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Falls into lava on a new map: starting from nothing, loading yesterday's memory, given the true rules"></div>
       </div>
       <div class="earlier">
-        <p><strong>Earlier, in experiment 0.6:</strong> watching its own steps, Aura wrote the hidden rule of the slippery
+        <p><strong>Earlier, in experiment 0.7:</strong> curious about where its rules were improving, Aura spent far less
+        time in a room of pure noise than when curious about surprises, and knew the rules of mazes never seen better.
+        Not better, though, than with no curiosity at all.
+        <a class="more" href="experiment-0.7.html">Read experiment 0.7<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>In experiment 0.6:</strong> watching its own steps, Aura wrote the hidden rule of the slippery
         cell by itself, and the rule works on mazes it had never seen almost as well as the true one.
         <a class="more" href="experiment-0.6.html">Read experiment 0.6<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In experiment 0.5:</strong> practising a few moves in its head after each real step, the
@@ -177,7 +180,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -197,7 +200,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
@@ -205,9 +208,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHome07 } from "./assets/charts-0.7.js";
+  import { renderHome08 } from "./assets/charts-0.8.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome07(document.getElementById("home-chart"));
+  renderHome08(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

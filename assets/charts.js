@@ -249,7 +249,7 @@ function distances(cells, from) {
   const q = [from];
   while (q.length) {
     const [r, c] = q.shift();
-    if (cells[r][c] === "F") continue; // reaching the exit ends the episode: nothing lies beyond it
+    if (cells[r][c] === "F" || cells[r][c] === "L") continue; // reaching the exit or lava ends the episode: nothing lies beyond it
     for (const [dr, dc] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
       const nr = r + dr, nc = c + dc;
       if (nr < 0 || nc < 0 || nr >= H || nc >= W || cells[nr][nc] === "#" || d[nr][nc] >= 0) continue;
@@ -267,8 +267,8 @@ function pathTo(cells, d, to) {
   let [r, c] = to;
   while (d[r][c] > 0) {
     path.add(`${r},${c}`);
-    // never step back through the exit: reaching F ends the episode
-    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].find(([nr, nc]) => d[nr]?.[nc] === d[r][c] - 1 && cells[nr][nc] !== "F");
+    // never step back through the exit or lava: reaching F or L ends the episode
+    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].find(([nr, nc]) => d[nr]?.[nc] === d[r][c] - 1 && cells[nr][nc] !== "F" && cells[nr][nc] !== "L");
     [r, c] = next;
   }
   return path;
@@ -278,7 +278,8 @@ function pathTo(cells, d, to) {
 const CONVEYOR = { "^": "↑", "v": "↓", "<": "←", ">": "→" };
 
 // Draws each map with the shortest road from S to the exit F and the shortest way from S to the big prize G
-// coloured cell by cell. A slippery cell T and a conveyor are walked like empty ones, so roads may cross them. Both are computed from the map itself, not from agent runs.
+// coloured cell by cell. A slippery cell T and a conveyor are walked like empty ones, so roads may cross them. Lava L
+// ends the episode like F (0.8), so roads never cross it. Both are computed from the map itself, not from agent runs.
 export function renderMaps(el) {
   for (const fig of el.querySelectorAll("[data-map]")) {
     const cells = fig.querySelector("script").textContent.trim().split("\n").map(l => l.trim().split(/\s+/));
@@ -296,12 +297,12 @@ export function renderMaps(el) {
       const at = `x="${c + .03}" y="${r + .03}" width=".94" height=".94" rx=".08"`;
       const title = d[r][c] >= 0 ? `<title>${tr(`${d[r][c]} step${d[r][c] === 1 ? "" : "s"} from S`, `${d[r][c]} pass${d[r][c] === 1 ? "o" : "i"} da S`)}</title>` : "";
       if (ch === "#") { svg += `<rect class="w" ${at} ${hatch.fill}/>`; continue; }
-      const cls = "gGFT".includes(ch) ? `c-${ch}` : CONVEYOR[ch] ? "c-C" : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
+      const cls = "gGFTL".includes(ch) ? `c-${ch}` : CONVEYOR[ch] ? "c-C" : ch === "S" ? "f" : roadF.has(k) ? "f road-f" : wayG.has(k) ? "f road-g" : "f";
       svg += `<rect class="${cls}" ${at}>${title}</rect>`;
     }
     svg += `<circle class="c-S" cx="${S[1] + .5}" cy="${S[0] + .5}" r=".42"/>`;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
-      if ("SgGFT".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
+      if ("SgGFTL".includes(cells[r][c])) svg += `<text class="t-${cells[r][c]}" x="${c + .5}" y="${r + .53}">${cells[r][c]}</text>`;
       else if (CONVEYOR[cells[r][c]]) svg += `<text class="t-C" x="${c + .5}" y="${r + .53}">${CONVEYOR[cells[r][c]]}</text>`;
     fig.insertAdjacentHTML("afterbegin", svg + "</svg>");
   }

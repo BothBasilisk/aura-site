@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.8 · Does Aura fall less on a new map when it remembers yesterday's rules? · Aura</title>
+<meta name="description" content="Memory of the rules: what Aura learned in one session is saved to a file and loaded the next day on a new map with lava. 600 runs on 100 pairs of new maps, rules fixed before the data. Setup, results, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.8: does an agent fall less on a new map when it remembers yesterday's rules?">
+<meta property="og:description" content="Loading the rules it learned the day before, Aura fell into lava a little less per encounter than starting from nothing, and chose a deadly step less than half as often. A small effect, measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.8.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.8.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.8.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.8.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Does Aura fall less on a new map when it remembers yesterday's rules?</h1>
+      <p class="meta">Experiment 0.8 · run on 21 December 2026 · 600 runs on 100 pairs of new maps · rules fixed before the data</p>
+      <p class="lede">Until now every agent started from zero. In 0.8 what Aura's <em>scientist</em> learned in one session
+      is written to a file, and the next day a new agent loads it on a map it has never seen, with lava that costs dearly.</p>
+    </div>
+    <figure class="hero-map" data-map="Map 87001, 15 by 15, with eight lava cells L">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . . g . # . . . . . # #
+# . . . . . . . . # # . # . #
+# . . # . # . . . . . . # . #
+# . # . . . . # # . . . . . #
+# . g # . . . . G . . . # # #
+# . . . . . L # . # . . . # #
+# . . g L F . . . . # # . # #
+# # . . . # L . L . L . . . #
+# # . . . . # . # . # . . . #
+# . . . . . . . L . . # . # #
+# . . . # # # . # # g L . . #
+# # # . # . # # # . . # . # #
+# . . . . . . # S . L . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 87001, the first map of “today” in the experiment. The red L cells are lava: a step in ends the
+      trip with −100 points. The blue cells are the shortest road from S to the exit F, 13 steps, always close to lava.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>If you burned your hand on a stove yesterday, today you are careful with a stove you have never seen. Until now
+        Aura forgot everything at the end of each session. In 0.8 it writes down what it understood, the rules of its world
+        and what each kind of square cost, and reads it back the next day. We put it on new maps with lava, where one wrong
+        step costs a lot. With yesterday's notes it fell into lava a little less often each time it came near it, and it
+        walked into it on purpose less than half as often. The gain is real but small, because most of its falls are the few random
+        steps every agent takes, and no memory can prevent those.</p>
+        <p class="words">Words on this page: <a href="glossary.html#lava">lava</a> · <a href="glossary.html#rule-memory">memory of the rules</a> · <a href="glossary.html#session">session</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#falls-per-arrival">falls per arrival</a> · <a href="glossary.html#chosen-fall">chosen fall</a> · <a href="glossary.html#random-moves">random moves</a> · <a href="glossary.html#oracle-check">oracle check</a> · <a href="glossary.html#area">area</a> · <a href="glossary.html#interval">95% interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>An agent that <strong>loads the rules it learned yesterday</strong> on another lava map falls
+        <strong>0.054 times per arrival next to lava</strong>, against 0.058 for one that starts from nothing: about 7%
+        fewer, a difference whose 95% interval stays above zero, the success criterion decided in advance. It chooses a
+        step into lava less than half as often (2.1 against 4.6 times per run). It still does not match an agent given the
+        true rules (0.051): it closes about 60% of the distance.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">0.054 <span class="vs">vs 0.058</span></div><div class="lab">falls per arrival next to lava, lower is better: loads yesterday's memory vs starts from nothing; difference 0.0042, interval 0.0023 to 0.0061</div><div class="say">That is: with yesterday's rules it fell a little less each time it met lava. Met: the criterion fixed in advance.</div></div>
+      <div><div class="num">2.1 <span class="vs">vs 4.6</span></div><div class="lab">falls it chose per run, where the step into lava was one of its best moves: with memory vs from nothing</div><div class="say">That is: knowing what lava does, it walked into it on purpose less than half as often.</div></div>
+      <div><div class="num">5.1 <span class="vs">vs 7.0</span></div><div class="lab">falls in the first 1,000 steps, per run: with memory vs from nothing (given the true rules: 3.8)</div><div class="say">That is: the memory spares falls also at the start, before the agent has learned the new map.</div></div>
+      <div><div class="num">94%</div><div class="lab">of the falls of the agent with memory came from its random moves (7,089 of 7,503)</div><div class="say">That is: most falls are the 10% of steps taken at random, which no knowledge can prevent. That is why the gain is small.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#new-way">A new way of working</a></li>
+        <li><a href="#oracle">First, would perfect rules help?</a></li>
+        <li><a href="#lava">A world with lava</a></li>
+        <li><a href="#memory">What the memory holds</a></li>
+        <li><a href="#sessions">Yesterday and today</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#pairs">Pair by pair</a></li>
+        <li><a href="#falls">Where the falls come from</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#way">Found on the way</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#new-way">A new way of working</a></li>
+        <li><a href="#oracle">First, would perfect rules help?</a></li>
+        <li><a href="#lava">A world with lava</a></li>
+        <li><a href="#memory">What the memory holds</a></li>
+        <li><a href="#sessions">Yesterday and today</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#pairs">Pair by pair</a></li>
+        <li><a href="#falls">Where the falls come from</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#way">Found on the way</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>Since 0.6 Aura has a <a href="glossary.html#scientist">scientist</a> that writes the rules of its world, like
+  “moving into a wall, you stay where you are”. But at the end of each session everything was thrown away, and the next
+  agent started from zero. In 0.7 the rules found by exploring gave no clear help in a later task; the likely reason was
+  that mistakes there were cheap, so an agent starting from zero caught up quickly.</p>
+  <p>0.8 adds one thing only: a <strong>memory of the rules</strong> that lasts from one session to the next. The question:</p>
+  <ol>
+    <li><strong>Do the rules learned yesterday, on one map, spare the agent damage today, on a new map of the same kind,
+    compared with starting from nothing?</strong></li>
+  </ol>
+  <p>Reaching the exit is secondary. What matters is how much it costs the agent to learn the new map.</p>
+  </section>
+
+  <section id="new-way">
+  <h2>A new way of working</h2>
+  <p>Earlier versions grew by fixes along the way. From 0.8 every version follows five rules, decided before starting:</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>One capability per version.</strong> Here, the memory. Neural networks, once planned
+    for 0.8, moved to later.</p></div>
+    <div class="tile"><p><strong>A design card before any code:</strong> the question, the hypothesis, the measure, the
+    expected result and what would say “no”.</p></div>
+    <div class="tile"><p><strong>An <a href="glossary.html#oracle-check">oracle check</a> before building:</strong> the
+    test is first run with a perfect version of the new part. If even that does not win, the world or the test changes
+    before anything is built.</p></div>
+    <div class="tile"><p><strong>Frozen scope:</strong> anything new found midway goes to the next version, and results
+    are reported as they are, also when negative.</p></div>
+    <div class="tile"><p><strong>Tests of the mechanism</strong> before the experiment: the new part is checked to work
+    as meant before any result is measured.</p></div>
+  </div>
+  </section>
+
+  <section id="oracle">
+  <h2>First, would perfect rules help?</h2>
+  <p>Before writing any memory, the agent was given the <strong>true rules</strong> of the world, the best a memory could
+  ever hold, and compared with one that starts from nothing. If even the true rules do not lower the damage, a memory
+  cannot either.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>First world: return lanes. Not met.</strong> Stretches of the road to the exit made of
+    conveyors pushing back towards the start. With the true rules the agent did <em>not</em> lose fewer steps on them:
+    it did better in only 38% of 40 pairs of runs. A likely reason, not tested: being pushed back costs little until the exit is
+    known, and the exit was found only after about 2,300 steps. No memory code was written for this world.</p></div>
+    <div class="tile"><p><strong>Second world: lava. Met.</strong> Cells that end the trip with a large penalty, like the
+    cliff of a well-known test called Cliff Walking. On 40 pairs the true rules did better in 75%; on 200 new pairs,
+    with the rules of the check written before the data, in 72%, with an interval above zero (0.005 to 0.008). Only then
+    was the memory built.</p></div>
+  </div>
+  </section>
+
+  <section id="lava">
+  <h2>A world with lava</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>Random 15 × 15 mazes, a quarter walls, a start S, an exit F, 4 small prizes g (+8) and one big prize G (+10).
+      Every step costs −1, bumping into a wall −2.</p>
+      <ul>
+        <li><strong>8 <a href="glossary.html#lava">lava</a> cells L</strong>, placed beside the shortest road from S to
+        F, never on it and never next to S. Every prize and the exit stay reachable without touching lava.</li>
+        <li><strong>A step into lava</strong> pays −100 and ends the trip, like the exit; the next trip starts again from
+        S. That lava ends the trip is told to the agent; how much it costs has to be learned.</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>The agent</strong> is the <a href="glossary.html#table">table</a> with <a href="glossary.html#planning">dreams</a>
+      of 0.5 and 0.7: after every real step it practises a few moves in its head, using the rules of its scientist. It
+      plans only on the part of the map it has seen.</p>
+      <p class="muted">The agent that sees was left out: in the trial runs of 0.7 it did not learn the task even with the true rules.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="memory">
+  <h2>What the memory holds</h2>
+  <p>Not the steps of yesterday, but what the scientist <strong>learned</strong> from them, in a text file a person can
+  read. Every line of numbers comes after a sentence that says it in words. A shortened example:</p>
+  <pre class="rules"><code># What follows an attempt toward z: it moves or it stays
+# IF toward z: wall THEN stay 100%, move 0% (n = 246)
+# OTHERWISE move 100%, stay 0% (n = 5754)
+
+# What the world paid: the sum of the rewards and how many steps
+# moved onto g: 7.00 on average, over 482 steps
+# moved onto LAVA: -100.00 on average, over 22 steps
+# stayed (into a wall): -2.00 on average, over 246 steps</code></pre>
+  <ul>
+    <li><strong>The rules</strong> of moves, as learned, with how sure the scientist is and on how many steps.</li>
+    <li><strong>What each kind of cell paid</strong>, lava included.</li>
+    <li><strong>A label</strong>: the kind of world, the words of the rules, the format. A memory with another label is
+    refused, and so is a broken file.</li>
+  </ul>
+  <p>Today the loaded rules work as a starting belief that today's experience slowly adds to.</p>
+  <p class="small">The full example file: <a href="data/0.8-memory-example.txt">0.8-memory-example.txt</a>. Moving onto g
+  shows 7.00 because a step costs −1 and g pays +8.</p>
+  </section>
+
+  <section id="sessions">
+  <h2>Yesterday and today</h2>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--cell-L);color:#fff">L</i>lava</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-map="Map 86001, yesterday's map of the first pair">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . g . # . . . . . # . . . #
+# # . . # . # . . . # . . . #
+# # # . . . # . . # . # # . #
+# . # . G # . . . . . . # . #
+# . . . . # . # # . . L L L #
+# . . . . # # # . . . . . F #
+# S . # . # L # # # . . . . #
+# . . . . . . . . . . L . # #
+# . . . . L L L . # . . # . #
+# g . . . . . # . . . # . g #
+# . # . . # . . . # g . . . #
+# # . . . . # . . # . # . # #
+# . . . # . # . . . . . . # #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Yesterday · map 86001</b> · exit 15 steps</figcaption>
+    </figure>
+    <figure class="map" data-map="Map 87001, today's map of the first pair">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . . g . # . . . . . # #
+# . . . . . . . . # # . # . #
+# . . # . # . . . . . . # . #
+# . # . . . . # # . . . . . #
+# . g # . . . . G . . . # # #
+# . . . . . L # . # . . . # #
+# . . g L F . . . . # # . # #
+# # . . . # L . L . L . . . #
+# # . . . . # . # . # . . . #
+# . . . . . . . L . . # . # #
+# . . . # # # . # # g L . . #
+# # # . # . # # # . . # . # #
+# . . . . . . # S . L . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Today · map 87001</b> · exit 13 steps</figcaption>
+    </figure>
+  </div>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Session 1, yesterday.</strong> A new agent does the task for 6,000 steps on yesterday's map,
+    with no curiosity and a scientist that starts from zero. At the end its memory is saved to a file.</p></div>
+    <div class="tile"><p><strong>Session 2, today.</strong> Another new agent does the task for 6,000 steps on today's map,
+    never seen. Every 100 steps a check plays one trip with no random moves.</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:1.2rem"><table class="wrap-head">
+    <thead><tr><th>Today, the agent…</th><th>What it knows at the start</th></tr></thead>
+    <tbody>
+      <tr><td>starts from nothing</td><td>nothing: its scientist starts from zero</td></tr>
+      <tr><td><strong>loads yesterday's memory</strong></td><td>the file of session 1: the rules it learned and what each cell paid</td></tr>
+      <tr><td>is given the true rules</td><td>the true rules and the cost of lava: a ceiling, not a rival</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">100 pairs of maps (yesterday 86001–86100, today 87001–87100, the first with the first) × 2 agent seeds:
+  200 pairs, 3 conditions, <strong>600 runs</strong>. All maps and seeds were new. All 200 memories of session 1 held the
+  cost of lava.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Rules fixed before the data</h2>
+  <p>The measure, the comparison, the size and the criterion were written and saved before the experiment ran, and not changed after.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The main measure: <a href="glossary.html#falls-per-arrival">falls per arrival</a>.</strong>
+    Every fall into lava during today's task, divided by the times the agent arrived next to lava. Dividing by the
+    arrivals means an agent that stays away from lava, and so learns little of the map, is not rewarded.</p></div>
+    <div class="tile"><p><strong>The main comparison and criterion:</strong> starts from nothing minus loads the memory,
+    run by run on the same maps and seeds. The experiment succeeds if the <a href="glossary.html#interval">95% interval</a>
+    of the mean difference is above zero.</p></div>
+  </div>
+  <p class="small">Reported as description only: the agent given the true rules, the share of pairs, the falls it chose,
+  the falls in the first 1,000 steps, the <a href="glossary.html#area">area</a> and the first check that reaches the exit.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · Met, with a small effect</h2>
+  <figure class="chart" id="chart-conditions">
+    <div class="chart-title">Falls into lava on today's map, three ways of starting</div>
+    <div class="chart-sub">Means of 200 runs of session 2. Hover or tap a bar for details.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Mean of 200 runs</th><th class="num">from nothing</th><th class="num">memory</th><th class="num">true rules</th></tr></thead>
+    <tbody>
+      <tr><td><strong>falls per arrival next to lava</strong></td><td class="num">0.058</td><td class="num"><strong>0.054</strong></td><td class="num">0.051</td></tr>
+      <tr><td>falls it chose</td><td class="num">4.6</td><td class="num">2.1</td><td class="num">0.5</td></tr>
+      <tr><td>falls in the first 1,000 steps</td><td class="num">7.0</td><td class="num">5.1</td><td class="num">3.8</td></tr>
+      <tr><td>score over the whole task (area)</td><td class="num">−188.3</td><td class="num">−183.3</td><td class="num">−173.6</td></tr>
+      <tr><td>first check that reaches the exit (steps, runs that do)</td><td class="num">2,133</td><td class="num">1,864</td><td class="num">1,933</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>The main comparison is met:</strong> from nothing minus memory, <strong>+0.0042</strong> falls per arrival
+    (95% interval +0.0023 to +0.0061). About 7% fewer falls each time it meets lava.</li>
+    <li><strong>Falls it chose:</strong> 2.5 fewer per run with the memory (2.2 to 2.8). <strong>In the first 1,000
+    steps:</strong> 1.9 fewer (1.5 to 2.4).</li>
+    <li><strong>The score over the whole task</strong> is 5.0 points higher with the memory, but the interval
+    (−0.6 to +10.6) holds zero: no clear difference.</li>
+    <li><strong>The exit is reached sooner:</strong> the first check that gets there comes about 285 steps earlier
+    (171 to 400). The memory also knows what the prizes and the exit paid, which the true rules do not tell.</li>
+    <li><strong>Against the true rules</strong> the memory is still behind (0.003 per arrival, 0.001 to 0.004). It closes
+    about 60% of the distance from nothing to the true rules.</li>
+  </ul>
+  </section>
+
+  <section id="pairs">
+  <h2>Pair by pair</h2>
+  <figure class="chart" id="chart-pairs">
+    <div class="chart-title">How much less the memory falls, pair by pair</div>
+    <div class="chart-sub">Falls per arrival, from nothing minus with memory, for each of the 200 pairs (same maps, same
+    seed). Right of zero, the memory fell less.</div>
+  </figure>
+  <p>The memory fell less in <strong>69% of the 200 pairs</strong>. The spread is wide: in many pairs the luck of the
+  random moves weighs more than the memory, which is why 200 pairs were needed to see the difference clearly.</p>
+  </section>
+
+  <section id="falls">
+  <h2>Where the falls come from</h2>
+  <figure class="chart" id="chart-falls">
+    <div class="chart-title">Falls into lava per run, chosen and random</div>
+    <div class="chart-sub">Means of 200 runs. The number on the right is all the falls of a run.</div>
+  </figure>
+  <ul>
+    <li><strong>In total every agent falls about the same</strong>, 37 times per run. A fall is <em>chosen</em> when the
+    step into lava was one of the agent's best moves, <em>random</em> when it came from the
+    <a href="glossary.html#random-moves">10% of moves made at random</a>.</li>
+    <li><strong>Random falls are most of them</strong> in every condition: 94% with the memory, 88% from nothing. No
+    knowledge can prevent a random step.</li>
+    <li><strong>The agents that know lava meet it more often</strong> (748 arrivals next to lava with the memory, 702
+    from nothing); why is not measured here. That is why the main measure counts falls per arrival, not falls
+    alone.</li>
+  </ul>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Do the rules learned yesterday spare the agent damage on a new map?</strong> Yes, a
+    little. With the memory it falls less each time it meets lava, by about 7%, a difference measured over 200 pairs
+    with rules fixed in advance.</p></div>
+    <div class="tile"><p><strong>Where does the gain come from?</strong> From the falls it chose: knowing what lava does,
+    it walks into it on purpose less than half as often. The random steps, most of the falls,
+    stay.</p></div>
+  </div>
+  </section>
+
+  <section id="way">
+  <h2>Found on the way</h2>
+  <p>The checks before the experiment found two things, both reported in full in the project.</p>
+  <ul>
+    <li><strong>A bug in planning, fixed.</strong> In its dreams the agent never looked at a step into lava from places
+    it had only imagined, so in the checks the agent with the true rules fell <em>more</em> than the one starting from
+    nothing. A test showed it, the fix followed, and the oracle check was run again: 70% of the pairs became 75%. The
+    data before the fix are kept.</li>
+    <li><strong>Why the memory chooses more falls than the true rules, explained.</strong> The rules it learned keep tiny
+    doubts about things almost never seen (0.02% to 0.4%). Because of them, the agent takes longer to practise in its head
+    the step into lava, and meanwhile it can still choose it. Setting those doubts to zero by hand, the memory falls like
+    the true rules. It is not a bug of the memory: the file
+    gives back exactly what was learned. It was left as it is, as the frozen scope asks.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The memory works.</strong> For the first time something Aura learned survives the end of
+    a session and is useful the next day, on a map it has never seen.</p></div>
+    <div class="tile"><p><strong>The effect is small.</strong> 7% fewer falls per arrival. Most falls are random steps,
+    and even the true rules lower the measure by only 12%.</p></div>
+    <div class="tile"><p><strong>The new way of working paid off.</strong> The oracle check threw away the first world
+    before any memory was built, and the checks found a bug in planning before the experiment.</p></div>
+    <div class="tile"><p><strong>The world was chosen so that knowing helps.</strong> In the world of 0.7 even the true
+    rules did not help. This result says that a memory helps where mistakes are costly, not everywhere.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The memory never doubts itself.</strong> If yesterday's rules were wrong today, nothing would notice:
+    only today's experience slowly corrects them. Checking loaded rules is left for later.</li>
+    <li><strong>Yesterday was the same task</strong> on another map of the same kind, with curiosity off. A curious
+    agent that explores and then remembers is a test still to come.</li>
+    <li><strong>That lava ends the trip is told to the agent</strong>, as for the exit; only its cost is learned.</li>
+    <li><strong>The memory knows a little more than the true rules</strong>: what the prizes and the exit paid. It
+    may help it reach the exit sooner.</li>
+    <li><strong>One kind of world</strong>: 15 × 15, 8 lava cells beside the road, the table with dreams.</li>
+    <li><strong>The words were given</strong>, as in 0.6 and 0.7: the scientist chooses among conditions it was given.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.8-memory-runs.csv">the experiment, every run (600 rows)</a> ·
+    <a href="data/0.8-memory-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.8-memory-example.txt">an example memory file</a> ·
+    <a href="data/0.8-lava-confirmation-runs.csv">the oracle check on lava, every run</a> ·
+    <a href="data/0.8-lava-confirmation-summary.txt">its summary</a> ·
+    <a href="data/0.8-oracle-summary.txt">the oracle check on return lanes, summary</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Version 0.9 is about grounded language: simple instructions in words, tied to what the agent has experienced, like
+  “take the prize, then go to the exit”. Neural networks, and where to draw the line between the Java program and the
+  tools for training them, come later, when simple descriptions are no longer enough.</p>
+  <p><a href="experiment-0.7.html">← Experiment 0.7</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderConditions, renderPaired, renderFalls } from "./assets/charts-0.8.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderConditions(document.getElementById("chart-conditions"));
+  renderPaired(document.getElementById("chart-pairs"));
+  renderFalls(document.getElementById("chart-falls"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

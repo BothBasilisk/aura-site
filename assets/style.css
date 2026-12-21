@@ -22,6 +22,7 @@
   --cell-G: #00a37a;
   --cell-F: #16191d;
   --cell-T: #7a4cc9;
+  --cell-L: #d2361e;
   --base: #737373;
   --route-f: #1b64be;
   --b01: #84b9f3;
@@ -55,6 +56,7 @@
     --cell-G: #00a888;
     --cell-F: #eef0f3;
     --cell-T: #9a74e2;
+    --cell-L: #ef5a3c;
     --base: #8f8f8f;
     --route-f: #6aabf1;
     --b01: #1757ac;
@@ -135,7 +137,7 @@ a.more .arr { display: inline-block; margin-left: .35em; transition: transform .
 .hero-figure { margin: 0; }
 .hero-figure .map-svg { max-width: 26rem; margin-left: auto; }
 .hero-figure figcaption { color: var(--hero-2); font-size: .88rem; margin-top: .7rem; max-width: 26rem; margin-left: auto; }
-.hero .map-svg { --route-f: #1b64be; --cell-G: #00a37a; --cell-g: #f2a600; --cell-T: #7a4cc9; --wall: #08182e; --wall-hatch: #23395a; --floor: #e9eef6; --rule: transparent; --ink: #0f2f57; --paper: #fff; }
+.hero .map-svg { --route-f: #1b64be; --cell-G: #00a37a; --cell-g: #f2a600; --cell-T: #7a4cc9; --cell-L: #d2361e; --wall: #08182e; --wall-hatch: #23395a; --floor: #e9eef6; --rule: transparent; --ink: #0f2f57; --paper: #fff; }
 /* Figures row */
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
 .figures > div { padding: 1.6rem 1.5rem 1.6rem 0; }
@@ -188,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 11; --fill: 59%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 12; --fill: 62.5%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -267,6 +269,8 @@ html:not(.js-roadmap) .track-key .hint { display: none; }
 .map-svg .c-G { fill: var(--cell-G); }
 .map-svg .c-T { fill: var(--cell-T); }
 .map-svg .t-T { fill: #fff; }
+.map-svg .c-L { fill: var(--cell-L); }
+.map-svg .t-L { fill: #fff; }
 .map-svg .c-F { fill: var(--paper); stroke: var(--ink); stroke-width: .1; }
 .map-svg .c-S { fill: var(--ink); }
 .map-svg text { font: 700 .5px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
@@ -574,3 +578,12 @@ section.band.plain-band { padding: 2.8rem 0; border-bottom: 1px solid var(--rule
 @media (max-width: 40rem) { .bars-07 .b-row { grid-template-columns: 1fr 1fr; } .bars-07 .b-row > :first-child { grid-column: 1 / -1; } }
 .map-svg .c-C { fill: color-mix(in srgb, var(--ink) 22%, var(--floor)); }
 .map-svg .t-C { fill: var(--ink); }
+
+/* 0.8: three conditions side by side, and the paired differences */
+.cond-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+.line-chart .bin { fill: var(--c-trained); }
+.line-chart .bin.neg { fill: var(--c-newborn); }
+.line-chart .zero { stroke: var(--text-2); stroke-width: 1.5; }
+.line-chart .ci { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.line-chart .mean { fill: var(--text); }
+@media (min-width: 48.01rem) and (max-width: 56rem) { ol.track .t { font-size: .7rem; } }

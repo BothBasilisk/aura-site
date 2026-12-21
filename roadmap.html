@@ -64,9 +64,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-5"><span class="dot" aria-hidden="true"></span><span class="v">0.5</span><span class="t">Planning</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Discovering rules</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosity about learning</span><span class="sr-only">, released</span></a></li>
-        <li class="now"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memory that lasts</span><span class="sr-only">, in progress</span></a></li>
-        <li><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Grounded language</span><span class="sr-only">, planned</span></a></li>
+        <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memory of the rules</span><span class="sr-only">, released</span></a></li>
+        <li class="now"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Grounded language</span><span class="sr-only">, in progress</span></a></li>
         <li><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Controlled autonomy</span><span class="sr-only">, planned</span></a></li>
+        <li><a href="#later"><span class="dot" aria-hidden="true"></span><span class="v">Later</span><span class="t">Neural networks</span><span class="sr-only">, planned</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, the goal</span></a></li>
       </ol>
       <p class="small track-key"><span><i class="k done"></i>Released</span><span><i class="k now"></i>In progress</span><span><i class="k"></i>Planned</span><span class="hint">Select a version to read about it.</span></p>
@@ -183,21 +184,26 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.7.html">Read the results of 0.7<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-8">
+      <article class="stop done" id="v0-8">
         <div>
-          <p class="st">● In progress</p>
-          <h3><span class="ver">0.8</span> Memory that lasts</h3>
+          <p class="st">✓ Released 21 December 2026</p>
+          <h3><span class="ver">0.8</span> Memory of the rules</h3>
           <p class="ps">Remembering tomorrow what it understood today.</p>
-          <p>Knowledge and rules are saved between sessions, labelled with where they came from. Neural networks
-          come in only where simpler descriptions are no longer enough.</p>
+          <p>One capability: what the scientist learned in a session, its rules and what each kind of square paid, is
+          saved to a file labelled with the kind of world, and a new agent loads it the next day. Tested in mazes with
+          lava, where a wrong step costs dearly, after checking that the true rules would help there.</p>
         </div>
         <div>
-          <p class="closes">Closes when a rule learned yesterday speeds up today's task.</p>
+          <p class="closes">Closed when the rules learned yesterday lowered today's damage on a new map, over many runs with
+          rules fixed before the data. <strong>Met, with a small effect.</strong> On 100 pairs of new maps, run twice each, the agent that
+          loads its memory falls 0.054 times per arrival next to lava against 0.058 starting from nothing, and chooses a
+          step into lava less than half as often. Most falls are random steps, which no memory can prevent.</p>
+          <a class="go" href="experiment-0.8.html">Read the results of 0.8<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="v0-9">
+      <article class="stop now" id="v0-9">
         <div>
-          <p class="st">Planned</p>
+          <p class="st">● In progress</p>
           <h3><span class="ver">0.9</span> Grounded language</h3>
           <p class="ps">Understanding simple instructions in words, tied to what it has experienced.</p>
           <p>Simple commands tied to the agent's world, like “take the prize, then go to the exit”. Language is an
@@ -214,6 +220,19 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="ps">Choosing on its own what to explore, with people keeping watch.</p>
           <p>A continuous loop and “free time” in which Aura chooses what to explore, with safety and human
           control in place.</p>
+        </div>
+        <div>
+          <p class="closes">Its closing result will be written in measurable terms before the work begins.</p>
+        </div>
+      </article>
+      <article class="stop" id="later">
+        <div>
+          <p class="st">Planned, later</p>
+          <h3><span class="ver">Later</span> Neural networks</h3>
+          <p class="ps">Bringing in neural networks only where simple descriptions are no longer enough.</p>
+          <p>Moved out of 0.8, which kept one capability. Neural networks come in only where the agent's simple
+          descriptions of what it sees are no longer enough; where to draw the line between the Java program and the
+          tools for training them is decided then.</p>
         </div>
         <div>
           <p class="closes">Its closing result will be written in measurable terms before the work begins.</p>
@@ -245,7 +264,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.8 · Aura cade di meno su una mappa nuova se ricorda le regole di ieri? · Aura</title>
+<meta name="description" content="Memoria delle regole: ciò che Aura ha imparato in una sessione viene salvato su un file e caricato il giorno dopo su una mappa nuova con la lava. 600 corse su 100 coppie di mappe nuove, regole fissate prima dei dati. Impostazione, risultati, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.8 di Aura: un agente cade di meno su una mappa nuova se ricorda le regole di ieri?">
+<meta property="og:description" content="Caricando le regole imparate il giorno prima, Aura è caduta nella lava un po' meno a ogni incontro che partendo da zero, e ha scelto un passo mortale meno della metà delle volte. Un effetto piccolo, misurato con regole fissate prima dei dati.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.8.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.8.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.8.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.8.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.8.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.8.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.8.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura cade di meno su una mappa nuova se ricorda le regole di ieri?</h1>
+      <p class="meta">Esperimento 0.8 · eseguito il 21 dicembre 2026 · 600 corse su 100 coppie di mappe nuove · regole fissate prima dei dati</p>
+      <p class="lede">Finora ogni agente partiva da zero. Nella 0.8 ciò che lo <em>scienziato</em> di Aura ha imparato in una
+      sessione viene scritto su un file, e il giorno dopo un agente nuovo lo carica su una mappa mai vista, con una lava che costa cara.</p>
+    </div>
+    <figure class="hero-map" data-map="Mappa 87001, 15 per 15, con otto celle di lava L">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . . g . # . . . . . # #
+# . . . . . . . . # # . # . #
+# . . # . # . . . . . . # . #
+# . # . . . . # # . . . . . #
+# . g # . . . . G . . . # # #
+# . . . . . L # . # . . . # #
+# . . g L F . . . . # # . # #
+# # . . . # L . L . L . . . #
+# # . . . . # . # . # . . . #
+# . . . . . . . L . . # . # #
+# . . . # # # . # # g L . . #
+# # # . # . # # # . . # . # #
+# . . . . . . # S . L . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption>La mappa 87001, la prima mappa di “oggi” dell'esperimento. Le celle rosse L sono lava: un passo dentro
+      chiude il viaggio con −100 punti. Le celle blu sono la strada più breve da S all'uscita F, 13 passi, sempre vicina alla lava.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Se ieri ti sei scottato la mano su un fornello, oggi stai attento anche a un fornello che non hai mai visto. Finora
+        Aura dimenticava tutto alla fine di ogni sessione. Nella 0.8 scrive ciò che ha capito, le regole del suo mondo e quanto
+        costava ogni tipo di casella, e lo rilegge il giorno dopo. L'abbiamo messa su mappe nuove con la lava, dove un passo
+        sbagliato costa molto. Con gli appunti di ieri è caduta nella lava un po' meno spesso ogni volta che ci si è avvicinata,
+        e ci è entrata apposta meno della metà delle volte. Il guadagno è reale ma piccolo, perché la maggior parte delle sue cadute viene dai
+        pochi passi a caso che ogni agente fa, e nessuna memoria può evitarli.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#lava">lava</a> · <a href="glossary.html#rule-memory">memoria delle regole</a> · <a href="glossary.html#session">sessione</a> · <a href="glossary.html#scientist">scienziato</a> · <a href="glossary.html#falls-per-arrival">cadute per arrivo</a> · <a href="glossary.html#chosen-fall">caduta scelta</a> · <a href="glossary.html#random-moves">mosse a caso</a> · <a href="glossary.html#oracle-check">prova dell'oracolo</a> · <a href="glossary.html#area">area</a> · <a href="glossary.html#interval">intervallo al 95%</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>Un agente che <strong>carica le regole imparate ieri</strong> su un'altra mappa con la lava cade
+        <strong>0,054 volte per ogni arrivo accanto alla lava</strong>, contro 0,058 di uno che parte da zero: circa il 7%
+        in meno, una differenza il cui intervallo al 95% resta sopra zero, il criterio di successo deciso in anticipo.
+        Sceglie un passo nella lava meno della metà delle volte (2,1 contro 4,6 per corsa). Non arriva ancora a un agente che
+        riceve le regole vere (0,051): copre circa il 60% della distanza.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">0,054 <span class="vs">vs 0,058</span></div><div class="lab">cadute per arrivo accanto alla lava, più basso è meglio: carica la memoria di ieri contro parte da zero; differenza 0,0042, intervallo da 0,0023 a 0,0061</div><div class="say">Cioè: con le regole di ieri è caduta un po' meno ogni volta che ha incontrato la lava. Superato: il criterio fissato in anticipo.</div></div>
+      <div><div class="num">2,1 <span class="vs">vs 4,6</span></div><div class="lab">cadute scelte per corsa, quando il passo nella lava era una delle sue mosse migliori: con la memoria contro da zero</div><div class="say">Cioè: sapendo cosa fa la lava, ci è entrata apposta meno della metà delle volte.</div></div>
+      <div><div class="num">5,1 <span class="vs">vs 7,0</span></div><div class="lab">cadute nei primi 1.000 passi, per corsa: con la memoria contro da zero (con le regole vere: 3,8)</div><div class="say">Cioè: la memoria risparmia cadute anche all'inizio, prima che l'agente abbia imparato la mappa nuova.</div></div>
+      <div><div class="num">94%</div><div class="lab">delle cadute dell'agente con la memoria è venuta dalle sue mosse a caso (7.089 su 7.503)</div><div class="say">Cioè: la maggior parte delle cadute sono il 10% di passi fatti a caso, che nessuna conoscenza può evitare. Per questo il guadagno è piccolo.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#new-way">Un nuovo modo di lavorare</a></li>
+        <li><a href="#oracle">Prima: le regole perfette aiuterebbero?</a></li>
+        <li><a href="#lava">Un mondo con la lava</a></li>
+        <li><a href="#memory">Cosa contiene la memoria</a></li>
+        <li><a href="#sessions">Ieri e oggi</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#pairs">Coppia per coppia</a></li>
+        <li><a href="#falls">Da dove vengono le cadute</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#way">Trovato per strada</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#new-way">Un nuovo modo di lavorare</a></li>
+        <li><a href="#oracle">Prima: le regole perfette aiuterebbero?</a></li>
+        <li><a href="#lava">Un mondo con la lava</a></li>
+        <li><a href="#memory">Cosa contiene la memoria</a></li>
+        <li><a href="#sessions">Ieri e oggi</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#pairs">Coppia per coppia</a></li>
+        <li><a href="#falls">Da dove vengono le cadute</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#way">Trovato per strada</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Dalla 0.6 Aura ha uno <a href="glossary.html#scientist">scienziato</a> che scrive le regole del suo mondo, come
+  “se ti muovi contro un muro, resti dove sei”. Ma alla fine di ogni sessione tutto veniva buttato via, e l'agente
+  successivo ripartiva da zero. Nella 0.7 le regole trovate esplorando non hanno aiutato chiaramente in un compito
+  successivo; il motivo probabile era che lì gli errori costavano poco, così un agente partito da zero recuperava in fretta.</p>
+  <p>La 0.8 aggiunge una cosa sola: una <strong>memoria delle regole</strong> che dura da una sessione all'altra. La domanda:</p>
+  <ol>
+    <li><strong>Le regole imparate ieri, su una mappa, risparmiano danni all'agente oggi, su una mappa nuova dello stesso
+    tipo, rispetto a partire da zero?</strong></li>
+  </ol>
+  <p>Arrivare all'uscita è secondario. Conta quanto costa all'agente imparare la mappa nuova.</p>
+  </section>
+
+  <section id="new-way">
+  <h2>Un nuovo modo di lavorare</h2>
+  <p>Le versioni precedenti sono cresciute a forza di correzioni lungo la strada. Dalla 0.8 ogni versione segue cinque regole, decise prima di iniziare:</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Una capacità per versione.</strong> Qui, la memoria. Le reti neurali, previste un
+    tempo per la 0.8, sono passate a più avanti.</p></div>
+    <div class="tile"><p><strong>Una scheda di progetto prima del codice:</strong> la domanda, l'ipotesi, la misura, il
+    risultato atteso e cosa direbbe “no”.</p></div>
+    <div class="tile"><p><strong>Una <a href="glossary.html#oracle-check">prova dell'oracolo</a> prima di costruire:</strong>
+    il test si fa prima con una versione perfetta della parte nuova. Se nemmeno quella vince, cambia il mondo o il test
+    prima di costruire qualunque cosa.</p></div>
+    <div class="tile"><p><strong>Ambito congelato:</strong> ogni cosa nuova trovata a metà va alla versione dopo, e i
+    risultati si riportano così come sono, anche quando sono negativi.</p></div>
+    <div class="tile"><p><strong>Test del meccanismo</strong> prima dell'esperimento: si controlla che la parte nuova
+    funzioni come previsto prima di misurare qualunque risultato.</p></div>
+  </div>
+  </section>
+
+  <section id="oracle">
+  <h2>Prima: le regole perfette aiuterebbero?</h2>
+  <p>Prima di scrivere qualunque memoria, l'agente ha ricevuto le <strong>regole vere</strong> del mondo, il meglio che
+  una memoria potrebbe mai contenere, ed è stato confrontato con uno che parte da zero. Se nemmeno le regole vere
+  abbassano i danni, non può farlo nemmeno una memoria.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Primo mondo: corsie all'indietro. Non superato.</strong> Tratti della strada verso
+    l'uscita fatti di nastri che spingono indietro verso la partenza. Con le regole vere l'agente <em>non</em> ha perso
+    meno passi su di essi: ha fatto meglio solo nel 38% di 40 coppie di corse. Un motivo probabile, non verificato: essere spinti indietro costa poco finché
+    l'uscita non è nota, e l'uscita è stata trovata solo dopo circa 2.300 passi. Per questo mondo non è stato scritto codice di memoria.</p></div>
+    <div class="tile"><p><strong>Secondo mondo: la lava. Superato.</strong> Celle che chiudono il viaggio con una penalità
+    grande, come la scogliera di un test noto chiamato Cliff Walking. Su 40 coppie le regole vere hanno fatto meglio nel
+    75%; su 200 coppie nuove, con le regole della prova scritte prima dei dati, nel 72%, con un intervallo sopra zero
+    (da 0,005 a 0,008). Solo allora è stata costruita la memoria.</p></div>
+  </div>
+  </section>
+
+  <section id="lava">
+  <h2>Un mondo con la lava</h2>
+  <div class="split" style="gap:2.5rem">
+    <div>
+      <p>Labirinti casuali 15 × 15, un quarto muri, una partenza S, un'uscita F, 4 premi piccoli g (+8) e un premio
+      grande G (+10). Ogni passo costa −1, sbattere contro un muro −2.</p>
+      <ul>
+        <li><strong>8 celle di <a href="glossary.html#lava">lava</a> L</strong>, messe accanto alla strada più breve da S
+        a F, mai sopra e mai vicino a S. Tutti i premi e l'uscita restano raggiungibili senza toccare la lava.</li>
+        <li><strong>Un passo nella lava</strong> vale −100 e chiude il viaggio, come l'uscita; il viaggio successivo
+        riparte da S. Che la lava chiuda il viaggio viene detto all'agente; quanto costa lo deve imparare.</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>L'agente</strong> è la <a href="glossary.html#table">tabella</a> con i <a href="glossary.html#planning">sogni</a>
+      della 0.5 e della 0.7: dopo ogni passo reale si esercita con qualche mossa nella testa, usando le regole del suo
+      scienziato. Pianifica solo sulla parte di mappa che ha visto.</p>
+      <p class="muted">L'agente che vede è stato lasciato fuori: nelle prove pilota della 0.7 non imparava il compito nemmeno con le regole vere.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="memory">
+  <h2>Cosa contiene la memoria</h2>
+  <p>Non i passi di ieri, ma ciò che lo scienziato ne ha <strong>imparato</strong>, in un file di testo che una persona
+  può leggere. Ogni riga di numeri viene dopo una frase che la dice a parole. Un esempio accorciato (il file è in inglese):</p>
+  <pre class="rules"><code># What follows an attempt toward z: it moves or it stays
+# IF toward z: wall THEN stay 100%, move 0% (n = 246)
+# OTHERWISE move 100%, stay 0% (n = 5754)
+
+# What the world paid: the sum of the rewards and how many steps
+# moved onto g: 7.00 on average, over 482 steps
+# moved onto LAVA: -100.00 on average, over 22 steps
+# stayed (into a wall): -2.00 on average, over 246 steps</code></pre>
+  <ul>
+    <li><strong>Le regole</strong> delle mosse, come sono state imparate, con quanto è sicuro lo scienziato e su quanti passi.</li>
+    <li><strong>Quanto ha pagato ogni tipo di cella</strong>, lava compresa.</li>
+    <li><strong>Un'etichetta</strong>: il tipo di mondo, le parole delle regole, il formato. Una memoria con un'altra
+    etichetta viene rifiutata, e così un file rovinato.</li>
+  </ul>
+  <p>Oggi le regole caricate fanno da convinzione di partenza, a cui l'esperienza di oggi si aggiunge piano piano.</p>
+  <p class="small">Il file di esempio completo: <a href="../data/0.8-memory-example.txt">0.8-memory-example.txt</a>. Il
+  passo su g mostra 7,00 perché un passo costa −1 e g vale +8.</p>
+  </section>
+
+  <section id="sessions">
+  <h2>Ieri e oggi</h2>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i style="background:var(--cell-L);color:#fff">L</i>lava</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-map="Mappa 86001, la mappa di ieri della prima coppia">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . g . # . . . . . # . . . #
+# # . . # . # . . . # . . . #
+# # # . . . # . . # . # # . #
+# . # . G # . . . . . . # . #
+# . . . . # . # # . . L L L #
+# . . . . # # # . . . . . F #
+# S . # . # L # # # . . . . #
+# . . . . . . . . . . L . # #
+# . . . . L L L . # . . # . #
+# g . . . . . # . . . # . g #
+# . # . . # . . . # g . . . #
+# # . . . . # . . # . # . # #
+# . . . # . # . . . . . . # #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Ieri · mappa 86001</b> · uscita a 15 passi</figcaption>
+    </figure>
+    <figure class="map" data-map="Mappa 87001, la mappa di oggi della prima coppia">
+      <script type="text/plain">
+# # # # # # # # # # # # # # #
+# . . . . g . # . . . . . # #
+# . . . . . . . . # # . # . #
+# . . # . # . . . . . . # . #
+# . # . . . . # # . . . . . #
+# . g # . . . . G . . . # # #
+# . . . . . L # . # . . . # #
+# . . g L F . . . . # # . # #
+# # . . . # L . L . L . . . #
+# # . . . . # . # . # . . . #
+# . . . . . . . L . . # . # #
+# . . . # # # . # # g L . . #
+# # # . # . # # # . . # . # #
+# . . . . . . # S . L . . . #
+# # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Oggi · mappa 87001</b> · uscita a 13 passi</figcaption>
+    </figure>
+  </div>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Sessione 1, ieri.</strong> Un agente nuovo fa il compito per 6.000 passi sulla mappa di ieri,
+    senza curiosità e con uno scienziato che parte da zero. Alla fine la sua memoria viene salvata su un file.</p></div>
+    <div class="tile"><p><strong>Sessione 2, oggi.</strong> Un altro agente nuovo fa il compito per 6.000 passi sulla
+    mappa di oggi, mai vista. Ogni 100 passi una verifica gioca un viaggio senza mosse a caso.</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:1.2rem"><table class="wrap-head">
+    <thead><tr><th>Oggi l'agente…</th><th>Cosa sa all'inizio</th></tr></thead>
+    <tbody>
+      <tr><td>parte da zero</td><td>niente: il suo scienziato parte da zero</td></tr>
+      <tr><td><strong>carica la memoria di ieri</strong></td><td>il file della sessione 1: le regole imparate e quanto ha pagato ogni cella</td></tr>
+      <tr><td>riceve le regole vere</td><td>le regole vere e il costo della lava: un tetto, non un rivale</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">100 coppie di mappe (ieri 86001–86100, oggi 87001–87100, la prima con la prima) × 2 seed dell'agente:
+  200 coppie, 3 condizioni, <strong>600 corse</strong>. Tutte le mappe e i seed erano nuovi. Tutte le 200 memorie della
+  sessione 1 contenevano il costo della lava.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Regole fissate prima dei dati</h2>
+  <p>La misura, il confronto, la dimensione e il criterio sono stati scritti e salvati prima che l'esperimento
+  girasse, e non cambiati dopo.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La misura principale: <a href="glossary.html#falls-per-arrival">cadute per arrivo</a>.</strong>
+    Ogni caduta nella lava durante il compito di oggi, divisa per le volte che l'agente è arrivato accanto alla lava.
+    Dividere per gli arrivi fa sì che un agente che resta lontano dalla lava, e quindi impara poco della mappa, non
+    venga premiato.</p></div>
+    <div class="tile"><p><strong>Il confronto principale e il criterio:</strong> parte da zero meno carica la memoria,
+    corsa per corsa sulle stesse mappe e gli stessi seed. L'esperimento riesce se l'<a href="glossary.html#interval">intervallo al 95%</a>
+    della differenza media sta sopra zero.</p></div>
+  </div>
+  <p class="small">Riportati solo come descrizione: l'agente con le regole vere, la quota di coppie, le cadute scelte,
+  le cadute nei primi 1.000 passi, l'<a href="glossary.html#area">area</a> e la prima verifica che arriva all'uscita.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Superato, con un effetto piccolo</h2>
+  <figure class="chart" id="chart-conditions">
+    <div class="chart-title">Cadute nella lava sulla mappa di oggi, tre modi di partire</div>
+    <div class="chart-sub">Medie di 200 corse della sessione 2. Passa sopra una barra o toccala per i dettagli.</div>
+  </figure>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Media di 200 corse</th><th class="num">da zero</th><th class="num">memoria</th><th class="num">regole vere</th></tr></thead>
+    <tbody>
+      <tr><td><strong>cadute per arrivo accanto alla lava</strong></td><td class="num">0,058</td><td class="num"><strong>0,054</strong></td><td class="num">0,051</td></tr>
+      <tr><td>cadute scelte</td><td class="num">4,6</td><td class="num">2,1</td><td class="num">0,5</td></tr>
+      <tr><td>cadute nei primi 1.000 passi</td><td class="num">7,0</td><td class="num">5,1</td><td class="num">3,8</td></tr>
+      <tr><td>punteggio su tutto il compito (area)</td><td class="num">−188,3</td><td class="num">−183,3</td><td class="num">−173,6</td></tr>
+      <tr><td>prima verifica che arriva all'uscita (passi, corse che ci arrivano)</td><td class="num">2.133</td><td class="num">1.864</td><td class="num">1.933</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Il confronto principale è superato:</strong> da zero meno memoria, <strong>+0,0042</strong> cadute per
+    arrivo (intervallo al 95% da +0,0023 a +0,0061). Circa il 7% di cadute in meno ogni volta che incontra la lava.</li>
+    <li><strong>Cadute scelte:</strong> 2,5 in meno per corsa con la memoria (da 2,2 a 2,8). <strong>Nei primi 1.000
+    passi:</strong> 1,9 in meno (da 1,5 a 2,4).</li>
+    <li><strong>Il punteggio su tutto il compito</strong> è più alto di 5,0 punti con la memoria, ma l'intervallo
+    (da −0,6 a +10,6) contiene lo zero: nessuna differenza chiara.</li>
+    <li><strong>L'uscita arriva prima:</strong> la prima verifica che ci arriva viene circa 285 passi prima
+    (da 171 a 400). La memoria sa anche quanto hanno pagato i premi e l'uscita, cosa che le regole vere non dicono.</li>
+    <li><strong>Rispetto alle regole vere</strong> la memoria resta indietro (0,003 per arrivo, da 0,001 a 0,004). Copre
+    circa il 60% della distanza tra partire da zero e le regole vere.</li>
+  </ul>
+  </section>
+
+  <section id="pairs">
+  <h2>Coppia per coppia</h2>
+  <figure class="chart" id="chart-pairs">
+    <div class="chart-title">Quanto cade di meno la memoria, coppia per coppia</div>
+    <div class="chart-sub">Cadute per arrivo, da zero meno con la memoria, per ognuna delle 200 coppie (stesse mappe,
+    stesso seed). A destra dello zero, la memoria è caduta di meno.</div>
+  </figure>
+  <p>La memoria è caduta di meno nel <strong>69% delle 200 coppie</strong>. La dispersione è ampia: in molte coppie la
+  fortuna delle mosse a caso pesa più della memoria, ed è per questo che servivano 200 coppie per vedere la differenza con chiarezza.</p>
+  </section>
+
+  <section id="falls">
+  <h2>Da dove vengono le cadute</h2>
+  <figure class="chart" id="chart-falls">
+    <div class="chart-title">Cadute nella lava per corsa, scelte e a caso</div>
+    <div class="chart-sub">Medie di 200 corse. Il numero a destra è il totale delle cadute di una corsa.</div>
+  </figure>
+  <ul>
+    <li><strong>In totale ogni agente cade più o meno lo stesso numero di volte</strong>, 37 per corsa. Una caduta è <em>scelta</em>
+    quando il passo nella lava era una delle mosse migliori dell'agente, <em>a caso</em> quando veniva dal
+    <a href="glossary.html#random-moves">10% di mosse fatte a caso</a>.</li>
+    <li><strong>Le cadute a caso sono la maggior parte</strong> in ogni condizione: 94% con la memoria, 88% da zero.
+    Nessuna conoscenza può evitare un passo a caso.</li>
+    <li><strong>Gli agenti che conoscono la lava la incontrano più spesso</strong> (748 arrivi accanto alla lava con la
+    memoria, 702 da zero); il perché qui non è misurato. Per questo la misura principale conta le cadute per arrivo, non
+    le cadute da sole.</li>
+  </ul>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Le regole imparate ieri risparmiano danni all'agente su una mappa nuova?</strong> Sì, un
+    po'. Con la memoria cade di meno ogni volta che incontra la lava, di circa il 7%, una differenza misurata su 200 coppie
+    con regole fissate in anticipo.</p></div>
+    <div class="tile"><p><strong>Da dove viene il guadagno?</strong> Dalle cadute scelte: sapendo cosa fa la lava, ci entra
+    apposta meno della metà delle volte. I passi a caso, la maggior parte delle cadute, restano.</p></div>
+  </div>
+  </section>
+
+  <section id="way">
+  <h2>Trovato per strada</h2>
+  <p>Le prove prima dell'esperimento hanno trovato due cose, entrambe riportate per intero nel progetto.</p>
+  <ul>
+    <li><strong>Un errore nella pianificazione, corretto.</strong> Nei sogni l'agente non guardava mai un passo nella
+    lava da posti che aveva solo immaginato, così nelle verifiche l'agente con le regole vere cadeva <em>di più</em> di
+    quello partito da zero. Un test lo ha mostrato, è seguita la correzione, e la prova dell'oracolo è stata rifatta: il
+    70% delle coppie è diventato 75%. I dati di prima della correzione sono conservati.</li>
+    <li><strong>Perché la memoria sceglie più cadute delle regole vere, spiegato.</strong> Le regole imparate tengono
+    dubbi minuscoli su cose quasi mai viste (dallo 0,02% allo 0,4%). Per colpa loro l'agente ci mette di più a esercitarsi
+    nella testa sul passo nella lava, e intanto può ancora sceglierlo. Azzerando a mano quei dubbi, la memoria cade come
+    le regole vere. Non è un errore della
+    memoria: il file restituisce esattamente ciò che è stato imparato. È stato lasciato così, come chiede l'ambito congelato.</li>
+  </ul>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La memoria funziona.</strong> Per la prima volta qualcosa che Aura ha imparato sopravvive
+    alla fine di una sessione ed è utile il giorno dopo, su una mappa mai vista.</p></div>
+    <div class="tile"><p><strong>L'effetto è piccolo.</strong> Il 7% di cadute per arrivo in meno. La maggior parte delle
+    cadute sono passi a caso, e anche le regole vere abbassano la misura solo del 12%.</p></div>
+    <div class="tile"><p><strong>Il nuovo modo di lavorare ha pagato.</strong> La prova dell'oracolo ha scartato il primo
+    mondo prima che si costruisse qualunque memoria, e le prove hanno trovato un errore nella pianificazione prima dell'esperimento.</p></div>
+    <div class="tile"><p><strong>Il mondo è stato scelto perché sapere aiuti.</strong> Nel mondo della 0.7 nemmeno le
+    regole vere aiutavano. Questo risultato dice che una memoria aiuta dove gli errori costano cari, non ovunque.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>La memoria non dubita mai di sé.</strong> Se le regole di ieri oggi fossero sbagliate, niente se ne
+    accorgerebbe: solo l'esperienza di oggi le corregge piano piano. Controllare le regole caricate è rimandato.</li>
+    <li><strong>Ieri c'era lo stesso compito</strong> su un'altra mappa dello stesso tipo, con la curiosità spenta. Un
+    agente curioso che esplora e poi ricorda è una prova ancora da fare.</li>
+    <li><strong>Che la lava chiuda il viaggio viene detto all'agente</strong>, come per l'uscita; si impara solo il suo costo.</li>
+    <li><strong>La memoria sa un po' più delle regole vere</strong>: quanto hanno pagato i premi e l'uscita. Forse la aiuta ad
+    arrivare prima all'uscita.</li>
+    <li><strong>Un solo tipo di mondo</strong>: 15 × 15, 8 celle di lava accanto alla strada, la tabella con i sogni.</li>
+    <li><strong>Le parole erano date</strong>, come nella 0.6 e nella 0.7: lo scienziato sceglie tra condizioni che gli sono state date.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.8-memory-runs.csv">l'esperimento, ogni corsa (600 righe)</a> ·
+    <a href="../data/0.8-memory-summary.txt">il suo riepilogo con ogni intervallo</a> ·
+    <a href="../data/0.8-memory-example.txt">un file di memoria di esempio</a> ·
+    <a href="../data/0.8-lava-confirmation-runs.csv">la prova dell'oracolo sulla lava, ogni corsa</a> ·
+    <a href="../data/0.8-lava-confirmation-summary.txt">il suo riepilogo</a> ·
+    <a href="../data/0.8-oracle-summary.txt">la prova dell'oracolo sulle corsie all'indietro, riepilogo</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La versione 0.9 riguarda il linguaggio ancorato all'esperienza: istruzioni semplici a parole, legate a ciò che
+  l'agente ha vissuto, come “prendi il premio, poi vai all'uscita”. Le reti neurali, e dove tracciare il confine tra il
+  programma in Java e gli strumenti per addestrarle, vengono più avanti, quando le descrizioni semplici non bastano più.</p>
+  <p><a href="experiment-0.7.html">← Esperimento 0.7</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderConditions, renderPaired, renderFalls } from "../assets/charts-0.8.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderConditions(document.getElementById("chart-conditions"));
+  renderPaired(document.getElementById("chart-pairs"));
+  renderFalls(document.getElementById("chart-falls"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

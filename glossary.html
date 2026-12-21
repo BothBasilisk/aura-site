@@ -57,9 +57,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="agent"><dt>Agent</dt><dd>The program that learns. It lives inside a maze and moves one square at a time. On this site “Aura” and “the agent” mean the same thing.</dd></div>
         <div id="maze"><dt>Maze, map</dt><dd>A grid of squares with walls. Since 0.3 the computer generates the mazes at random, so there can be as many as needed. Each has a number, like map 40001.</dd></div>
-        <div id="cells"><dt>S, F, g, G</dt><dd>S is the start and F the exit: the episode ends there. g is a small prize (+2 points), G the big prize (+10, more in some tests). Each prize can be taken once per episode.</dd></div>
+        <div id="cells"><dt>S, F, g, G</dt><dd>S is the start and F the exit: the episode ends there. g is a small prize (+2 points; +8 from 0.8), G the big prize (+10, more in some tests). Each prize can be taken once per episode.</dd></div>
         <div id="slippery-cell"><dt>Slippery cell (T)</dt><dd>A square where the move chosen does not count: the agent slides up, down, left or right at random. It tests how the agent copes with something that cannot be predicted.</dd></div>
         <div id="conveyor"><dt>Conveyor (^ v &lt; &gt;)</dt><dd>From 0.7: a square that pushes the agent one square in the direction of its arrow, whatever move it chooses. Unlike the slippery cell it always does the same thing, so its rule can be learned.</dd></div>
+        <div id="lava"><dt>Lava (L)</dt><dd>From 0.8: a square that ends the episode with a penalty of 100 points, like falling off a cliff. The next episode starts again from S. It tests whether knowing the rules spares the agent costly mistakes.</dd></div>
         <div id="unseen-map"><dt>Map never seen</dt><dd>A maze the agent did not meet while it was training. It is the real test: knowing one maze by heart does not help in a new one.</dd></div>
       </dl>
     </div>
@@ -118,6 +119,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="decision-tree"><dt>Decision tree</dt><dd>A widely used method for getting rules out of examples: a chain of yes-or-no questions, like “is there a wall to the north?”. In 0.6 it is what the scientist is compared with.</dd></div>
         <div id="log-loss"><dt>Prediction error (log-loss)</dt><dd>A score for how wrong predictions are: lower is better. On the slippery cell, someone guessing blindly scores 1.61; someone who knows the true rule 1.226, and nobody can do better because the cell is random.</dd></div>
         <div id="explore-then-task"><dt>Explore first, then a task</dt><dd>In 0.7 the agent first explores a maze with no prize at all, only curiosity. Then it gets a task in a new maze and may bring along what it learned (its rules), or nothing.</dd></div>
+        <div id="session"><dt>Session</dt><dd>One working day of an agent: from when it starts until it stops. Until 0.7 everything it learned was lost at the end of a session.</dd></div>
+        <div id="rule-memory"><dt>Memory of the rules</dt><dd>From 0.8: at the end of a session, what the scientist learned (its rules, and what each kind of square paid) is written to a text file a person can read. The next day a new agent loads it. A memory from another kind of world is refused.</dd></div>
+        <div id="oracle-check"><dt>Oracle check</dt><dd>Before building a new part, the test is run with a perfect version of it, for example the true rules instead of a memory. If even the perfect version does not win, building the real one is pointless, and the world or the test changes first.</dd></div>
       </dl>
     </div>
   </section>
@@ -132,6 +136,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="good-run"><dt>Good run</dt><dd>From 0.5: every 100 real steps the agent takes a test with no random moves and no learning. The run is good when the test gets the best score ever seen on that map, 3 times in a row.</dd></div>
         <div id="half-good"><dt>Half of the runs good (survival curve)</dt><dd>To tell how fast an agent is, we look at after how many real steps half of its runs have become good. Runs that never get there still count, without inventing a value for them.</dd></div>
         <div id="area"><dt>Score over the whole task (area)</dt><dd>From 0.7: every 100 real steps of the task the agent takes a test, and the score is the average of all these tests. An agent that learns sooner collects better tests for longer, so its average is higher.</dd></div>
+        <div id="falls-per-arrival"><dt>Falls per arrival</dt><dd>The main measure of 0.8: how many times the agent fell into lava, divided by how many times it arrived next to it. Lower is better. Dividing by the arrivals means an agent that simply stays away from lava is not rewarded.</dd></div>
+        <div id="chosen-fall"><dt>Chosen fall, random fall</dt><dd>A fall is chosen when the step into lava was at that moment one of the agent's best moves: what it knew had not yet turned it away. It is random when it came from the 10% of random moves, which no knowledge can prevent.</dd></div>
         <div id="baseline"><dt>Baseline</dt><dd>The simpler agent the new one is compared with, for example one with no curiosity or one that starts from zero.</dd></div>
         <div id="control"><dt>Control (ablation)</dt><dd>The same test with the new part switched off. If the effect stays without it, the new part was not what caused it.</dd></div>
         <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other.</dd></div>
@@ -145,7 +151,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 20 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

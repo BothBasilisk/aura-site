@@ -1,0 +1,28 @@
+Lava oracle pilot of 0.8: 200 pairs (map, agent seed)
+
+measure        TRUE median      mean   NOTHING median      mean
+d2                   0.040     0.049            0.045     0.055
+falls               29.000    32.555           28.500    33.080
+chosen_falls         0.000     0.630            4.000     4.270
+random_falls        28.000    31.925           24.000    28.810
+early_falls          3.000     3.665            6.000     6.815
+arrivals           699.000   721.115          628.500   651.370
+check_falls          1.000     2.090            1.000     1.785
+first_reach       1900.000  2033.495         2100.000  2243.490
+area              -171.042  -190.168         -174.650  -200.604
+
+Paired differences NOTHING - TRUE (bootstrap 95% CI of the mean):
+  d2             mean     0.007  median     0.005  CI [0.005, 0.008]  n=200
+  falls          mean     0.525  median     1.000  CI [-0.880, 1.880]  n=200
+  chosen_falls   mean     3.640  median     3.000  CI [3.335, 3.955]  n=200
+  random_falls   mean    -3.115  median    -2.000  CI [-4.470, -1.820]  n=200
+  early_falls    mean     3.150  median     3.000  CI [2.690, 3.640]  n=200
+  arrivals       mean   -69.745  median   -51.000  CI [-86.375, -54.840]  n=200
+  area           mean   -10.436  median    -8.983  CI [-16.356, -4.240]  n=200
+
+TRUE has the lower D2 in 72% of the pairs
+Go criterion (>= 70% and CI above 0): MET
+
+Falls chosen (one of the best actions) and random (epsilon), totals over the runs:
+  true-rules falls   6511, chosen    126 (2%), random   6385
+  nothing    falls   6616, chosen    854 (13%), random   5762

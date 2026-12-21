@@ -57,9 +57,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <dl class="glossary">
         <div id="agent"><dt>Agente</dt><dd>Il programma che impara. Vive dentro un labirinto e si muove una casella alla volta. In queste pagine “Aura” e “l'agente” sono la stessa cosa.</dd></div>
         <div id="maze"><dt>Labirinto, mappa</dt><dd>Una griglia di caselle con dei muri. Dalla 0.3 i labirinti li genera il computer a caso, così se ne possono avere quanti ne servono. Ognuno ha un numero, come la mappa 40001.</dd></div>
-        <div id="cells"><dt>S, F, g, G</dt><dd>S è la partenza e F l'uscita: l'episodio finisce lì. g è un premio piccolo (+2 punti), G il premio grande (+10, di più in alcune prove). Ogni premio si prende una volta per episodio.</dd></div>
+        <div id="cells"><dt>S, F, g, G</dt><dd>S è la partenza e F l'uscita: l'episodio finisce lì. g è un premio piccolo (+2 punti; +8 dalla 0.8), G il premio grande (+10, di più in alcune prove). Ogni premio si prende una volta per episodio.</dd></div>
         <div id="slippery-cell"><dt>Cella scivolosa (T)</dt><dd>Una casella dove la mossa scelta non conta: l'agente scivola su, giù, a sinistra o a destra, a caso. Serve a vedere come se la cava con qualcosa che non si può prevedere.</dd></div>
         <div id="conveyor"><dt>Nastro (^ v &lt; &gt;)</dt><dd>Dalla 0.7: una casella che spinge l'agente di una casella nella direzione della freccia, qualunque mossa scelga. A differenza della cella scivolosa fa sempre la stessa cosa, quindi la sua regola si può imparare.</dd></div>
+        <div id="lava"><dt>Lava (L)</dt><dd>Dalla 0.8: una casella che chiude l'episodio con una penalità di 100 punti, come cadere da una scogliera. L'episodio successivo riparte da S. Serve a vedere se conoscere le regole risparmia all'agente errori che costano cari.</dd></div>
         <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
       </dl>
     </div>
@@ -118,6 +119,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="decision-tree"><dt>Albero di decisione</dt><dd>Un metodo molto usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
         <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
         <div id="explore-then-task"><dt>Prima esplorare, poi un compito</dt><dd>Nella 0.7 l'agente prima esplora un labirinto senza nessun premio, solo la curiosità. Poi riceve un compito in un labirinto nuovo e può portarsi dietro quello che ha imparato (le sue regole), oppure niente.</dd></div>
+        <div id="session"><dt>Sessione</dt><dd>Una giornata di lavoro di un agente: da quando parte a quando si ferma. Fino alla 0.7 tutto ciò che imparava andava perso alla fine di una sessione.</dd></div>
+        <div id="rule-memory"><dt>Memoria delle regole</dt><dd>Dalla 0.8: alla fine di una sessione, ciò che lo scienziato ha imparato (le sue regole, e quanto ha pagato ogni tipo di casella) viene scritto su un file di testo che una persona può leggere. Il giorno dopo un agente nuovo lo carica. Una memoria di un altro tipo di mondo viene rifiutata.</dd></div>
+        <div id="oracle-check"><dt>Prova dell'oracolo</dt><dd>Prima di costruire una parte nuova, il test si fa con una versione perfetta di quella parte, per esempio le regole vere al posto di una memoria. Se nemmeno la versione perfetta vince, costruire quella vera non serve, e prima si cambia il mondo o il test.</dd></div>
       </dl>
     </div>
   </section>
@@ -132,6 +136,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="good-run"><dt>Corsa buona</dt><dd>Dalla 0.5: ogni 100 passi reali l'agente fa una prova senza mosse a caso e senza imparare. La corsa è buona quando la prova ottiene il punteggio migliore mai visto su quella mappa, 3 volte di fila.</dd></div>
         <div id="half-good"><dt>Metà delle corse buona (curva di sopravvivenza)</dt><dd>Per dire quanto è veloce un agente si guarda dopo quanti passi reali metà delle sue corse è diventata buona. Le corse che non ci arrivano mai restano contate, senza inventare un valore.</dd></div>
         <div id="area"><dt>Punteggio su tutto il compito (area)</dt><dd>Dalla 0.7: ogni 100 passi reali del compito l'agente fa una prova, e il punteggio è la media di tutte queste prove. Un agente che impara prima fa prove migliori più a lungo, quindi la sua media è più alta.</dd></div>
+        <div id="falls-per-arrival"><dt>Cadute per arrivo</dt><dd>La misura principale della 0.8: quante volte l'agente è caduto nella lava, diviso per quante volte ci è arrivato accanto. Più basso è meglio. Dividere per gli arrivi fa sì che un agente che semplicemente sta lontano dalla lava non venga premiato.</dd></div>
+        <div id="chosen-fall"><dt>Caduta scelta, caduta a caso</dt><dd>Una caduta è scelta quando il passo nella lava era in quel momento una delle mosse migliori dell'agente: ciò che sapeva non l'aveva ancora tenuto lontano. È a caso quando veniva dal 10% di mosse a caso, che nessuna conoscenza può evitare.</dd></div>
         <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
         <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
         <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro.</dd></div>
@@ -145,7 +151,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 20 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>

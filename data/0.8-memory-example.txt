@@ -1,0 +1,33 @@
+# Aura: the memory of the rules, written at the end of a session for the next one.
+# Lines with # say in words what the next line holds; the others are read back exactly.
+format 1
+world LavaWorldGenerator LavaWorldSettings[base=MapGenerationSettings[rows=15, columns=15, wallDensity=0.25, smallRewards=4, bigRewards=1, slipperyCells=0], lavaCells=8]
+language WITH_LAVA
+
+# What the agent attempts, for the move chosen (the first rule that holds answers)
+attempts the move
+# ALWAYS the move chosen 100%, down 0%, left 0%, right 0%, up 0%, its opposite 0%, right of it 0%, left of it 0% (n = 6000)
+rule | 0.9985788697033645 1.6869346718868778E-4 1.6716966557567633E-4 1.6716967275938655E-4 1.920113338323114E-4 2.928194305381329E-4 2.3041415410958509E-4 2.0285257263123982E-4 | 6000.0
+
+# What follows an attempt toward z: it moves or it stays
+effects z
+# IF toward z: wall THEN stay 100%, move 0% (n = 246)
+rule toward=wall | 0.004032258745220542 0.9959677412547795 | 245.99995813396288
+# OTHERWISE move 100%, stay 0% (n = 5754)
+rule | 0.999826260969638 1.7373903036199678E-4 | 5754.0000418660375
+
+# What the world paid: the sum of the rewards and how many steps
+rewards
+# moved onto empty: -1.00 on average, over 4964 steps
+moved EMPTY -4964.0 4964.0
+# moved onto g: 7.00 on average, over 482 steps
+moved SMALL_REWARD 3374.0 482.0
+# moved onto G: 9.00 on average, over 145 steps
+moved BIG_REWARD 1305.0 145.0
+# moved onto F: -1.00 on average, over 141 steps
+moved FINISH -141.0 141.0
+# moved onto LAVA: -100.00 on average, over 22 steps
+moved LAVA -2200.0 22.0
+# stayed (into a wall): -2.00 on average, over 246 steps
+stayed -492.0 246.0
+end

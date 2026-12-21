@@ -1,0 +1,52 @@
+Memory runs of 0.8: 200 pairs (map of today, agent seed); measures of session 2
+
+measure           loaded median      mean   nothing median      mean true-rules median      mean
+d2                        0.048     0.054            0.051     0.058            0.045     0.051
+falls                    33.500    37.515           32.000    37.050           32.000    37.105
+chosen_falls              2.000     2.070            4.000     4.580            0.000     0.530
+random_falls             31.000    35.445           28.500    32.470           31.500    36.575
+early_falls               5.000     5.055            6.000     7.000            3.000     3.770
+arrivals                680.000   748.405          632.000   701.780          690.500   776.740
+check_falls               1.000     1.355            1.000     1.735            1.000     2.085
+first_reach            1800.000  1863.500         2200.000  2132.828         1900.000  1932.500
+area                   -170.600  -183.300         -172.383  -188.252         -162.567  -173.592
+  (first_reach: real steps before the first greedy check reaching F; runs that never reach it left out)
+
+Paired differences nothing - loaded (lower is better for all but area; bootstrap 95% CI of the mean):
+  d2             mean     0.004  median     0.003  CI [0.002, 0.006]  n=200
+  chosen_falls   mean     2.510  median     2.000  CI [2.215, 2.815]  n=200
+  early_falls    mean     1.945  median     2.000  CI [1.495, 2.405]  n=200
+  area           mean    -4.952  median    -2.558  CI [-10.558, 0.557]  n=200
+  first_reach    mean   285.354  median   300.000  CI [170.707, 400.000]  n=198
+  loaded has the lower D2 in 69% of the pairs
+
+Paired differences loaded - true-rules (lower is better for all but area; bootstrap 95% CI of the mean):
+  d2             mean     0.003  median     0.003  CI [0.001, 0.004]  n=200
+  chosen_falls   mean     1.540  median     1.000  CI [1.340, 1.740]  n=200
+  early_falls    mean     1.285  median     1.000  CI [0.900, 1.660]  n=200
+  area           mean    -9.708  median   -11.783  CI [-14.566, -4.719]  n=200
+  first_reach    mean   -69.000  median     0.000  CI [-177.500, 34.000]  n=200
+  true-rules has the lower D2 in 62% of the pairs
+
+Paired differences nothing - true-rules (lower is better for all but area; bootstrap 95% CI of the mean):
+  d2             mean     0.007  median     0.006  CI [0.005, 0.009]  n=200
+  chosen_falls   mean     4.050  median     4.000  CI [3.700, 4.405]  n=200
+  early_falls    mean     3.230  median     2.500  CI [2.745, 3.740]  n=200
+  area           mean   -14.660  median   -14.558  CI [-21.135, -8.205]  n=200
+  first_reach    mean   232.323  median   200.000  CI [108.081, 355.051]  n=198
+  true-rules has the lower D2 in 71% of the pairs
+
+Share of the gap NOTHING - TRUE closed by LOADED, (NOTHING - LOADED) / (NOTHING - TRUE), on the means:
+  d2                 60%
+  chosen_falls       62%
+  early_falls        60%
+  area               34%
+  first_reach       134%
+
+Falls chosen (one of the best actions) and random (epsilon), totals over the runs:
+  loaded     falls   7503, chosen    414 (6%), random   7089
+  nothing    falls   7410, chosen    916 (12%), random   6494
+  true-rules falls   7421, chosen    106 (1%), random   7315
+
+Criterion C1: NOTHING - LOADED of D2, mean 0.0042, bootstrap 95% CI [0.0023, 0.0061], n=200
+C1 MET: the CI is above 0
