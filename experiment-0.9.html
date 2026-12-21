@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.9 · Does what curiosity found yesterday help with today's task? · Aura</title>
+<meta name="description" content="Curious memory: Aura explores with no task, saves the rules it found, and a new agent uses them the next day on a new map. 2,310 runs on 165 pairs of new maps, rules fixed before the data. No clear help over a random walk. Setup, results, an honest reading and known limits.">
+<meta property="og:title" content="Aura experiment 0.9: does what curiosity found yesterday help with today's task?">
+<meta property="og:description" content="Curiosity explored almost twice as much as a random walk and found the danger twice as often, but its memory did not clearly raise the score of the next day's task. Measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.9.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.9.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.9.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.9.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Does what curiosity found yesterday help with today's task?</h1>
+      <p class="meta">Experiment 0.9 · run on 21 December 2026 · 2,310 runs on 165 pairs of new maps · rules fixed before the data</p>
+      <p class="lede">For the first time the whole chain was tried together: Aura explores a map with <em>no task</em>, moved only by
+      curiosity, writes down the rules it found, and the next day a new agent uses them for a task on a map never seen.</p>
+    </div>
+    <figure class="hero-map" data-road="18,12 17,12 16,12 15,12 14,12 13,12 12,12 12,11 11,11 10,11 9,11 8,11 7,11 6,11 5,11 5,10 5,9 5,8 4,8 3,8 3,7 3,6 3,5 3,4 3,3 3,2" data-map="Map 97001, 25 by 25, with eight lava cells L far from the start">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . # . . . . . . # . . # . . # . # . . . . . . #
+# . # # L L # L . . # . # . . . . . . # . . . . #
+# . F . . . . . . # . . # . # . . # # . . # # . #
+# . . # # . L . . # L L . . # . . . # # . # # . #
+# . . . # # . # . . . . . # . . . # . . . # # . #
+# # # . . . . . L L . . . . . . . . . . . . . . #
+# . # . # # . . # # . . . # . . # . . . . . . . #
+# . . . . . . . # # . . # . . . # . # . . # # . #
+# . . . # . . . # . . . # # # . # . . . # . . . #
+# . . . . # . . . . # g . . . . . . # . # # . . #
+# . # . . . . . . . . . # . . . . # # . # # # . #
+# . . . . . . . . . # . . . . . . . # # . . # . #
+# # . . # . . . . g . # . . . . . . . . . # . # #
+# . # # . . . . # . . . . # . . . . . . . # . # #
+# . . . . . . # . . . # . # # # # . # . . . . # #
+# # . . # . # . . . . # . . . . # . . . . . . . #
+# . . . . # . . . g . . . # # . . . . . . . . . #
+# . . . . . . # . . . . S . # . . . . . . . . . #
+# . . . . # . . # . . . # . . # . . . # . # . . #
+# . # # # . . . . # . . # . . # . . . # . . . . #
+# . . . . # # . . . . . . # . . # . . . . . # # #
+# . . . # # g # # . # . . . . G # . . # . . . # #
+# . # . . . . . . . . . . . # . . . . . . # . # #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption>Map 97001, the first map of “today”. The blue cells are a shortest road from S to the exit F, 25 steps; the green ones lead to the big prize G.
+      The red lava cells L lie only beside its far part, so an agent walking at random rarely meets them.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>Imagine a free day in a town you don't know. One person wanders wherever something looks new; another turns left
+        or right by tossing a coin. The next day both have an errand to run in a similar town, with yesterday's notes in their
+        pocket. Do the curious person's notes help more? In 0.9 we asked this of Aura. Curiosity did its part: it saw almost twice as
+        much of the map and found the danger, lava, about twice as often. But on the next day's task its notes did not
+        help clearly more than those of the random walk. They did spare some falls into lava. And notes from such a short
+        exploration, curious or not, left the agent doing a little worse than with no notes at all.</p>
+        <p class="words">Words on this page: <a href="glossary.html#lava">lava</a> · <a href="glossary.html#rule-memory">memory of the rules</a> · <a href="glossary.html#scientist">scientist</a> · <a href="glossary.html#learning-progress">curiosity as learning progress</a> · <a href="glossary.html#novelty-bonus">novelty bonus</a> · <a href="glossary.html#random-walk">random walk</a> · <a href="glossary.html#seen-not-pursued">seen, not pursued</a> · <a href="glossary.html#optimistic-start">optimistic start</a> · <a href="glossary.html#area">score over the whole task</a> · <a href="glossary.html#oracle-check">oracle check</a> · <a href="glossary.html#interval">interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Over 330 pairs of runs, the memory of a curious yesterday scored <strong>+3.3 points</strong> (curious about
+        learning) and <strong>+6.1 points</strong> (curious about rarely visited places) against the memory of a random walk,
+        on scores around −1,140. Both 97.5% intervals contain zero (−7.8 to +14.1 and −5.0 to +17.4):
+        <strong>neither curiosity helps clearly</strong>. The rules for reading the result were written before the data.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">+3.3 <span class="vs">and +6.1</span></div><div class="lab">points on today's task, curious yesterday against random walk yesterday: the two kinds of curiosity; both intervals contain zero</div><div class="say">That is: no clear help. This was the main question, and the answer is not a yes.</div></div>
+      <div><div class="num">199 <span class="vs">vs 109</span></div><div class="lab">different squares stood on in 1,000 steps with no task: curious about learning vs random walk</div><div class="say">That is: curiosity explored almost twice as much of the map.</div></div>
+      <div><div class="num">86% <span class="vs">vs 39%</span></div><div class="lab">of the memories know what lava costs: curious about learning vs random walk</div><div class="say">That is: curiosity found the danger about twice as often.</div></div>
+      <div><div class="num">0.055 <span class="vs">vs 0.062</span></div><div class="lab">falls per arrival next to lava today, lower is better: memory of either curiosity vs memory of a random walk</div><div class="say">That is: the curious notes did spare some falls, but this was not the main measure.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#yesterday-today">Yesterday and today</a></li>
+        <li><a href="#checks">Before the experiment: three checks</a></li>
+        <li><a href="#stuck">Found on the way: a curiosity that stayed home</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#found">What was found yesterday</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#nothing">The surprise: starting with no memory was better</a></li>
+        <li><a href="#falls">What the curious memory did spare: falls</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#yesterday-today">Yesterday and today</a></li>
+        <li><a href="#checks">Before the experiment: three checks</a></li>
+        <li><a href="#stuck">Found on the way: a curiosity that stayed home</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#found">What was found yesterday</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#nothing">The surprise: starting with no memory was better</a></li>
+        <li><a href="#falls">What the curious memory did spare: falls</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#reading">An honest reading</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>The goal of Aura 1.0 is a chain: explore out of curiosity, discover a rule, remember it, reuse it later. Every link
+  had been built, but never tried together. In 0.7 curiosity was tested without a memory that lasts; in
+  <a href="experiment-0.8.html">0.8</a> the memory came from doing the task, with curiosity switched off.</p>
+  <p>0.9 adds no new part to the brain. It joins the ones that exist and asks:</p>
+  <ol>
+    <li><strong>Does the memory of a yesterday spent exploring out of curiosity, with no task, help today's task on a new
+    map more than the memory of a yesterday spent walking at random?</strong></li>
+  </ol>
+  <p>The comparison with a <a href="glossary.html#random-walk">random walk</a> is what makes it a test of curiosity: both agents
+  have the same steps, the same scientist and the same memory. Only the way of exploring changes.</p>
+  </section>
+
+  <section id="yesterday-today">
+  <h2>Yesterday and today</h2>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>exit</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>small prize</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>big prize</span>
+    <span><i style="background:var(--cell-L);color:#fff">L</i>lava</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span><i class="rf"></i>shortest road to F</span>
+    <span><i class="rg"></i>shortest way to G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-road="13,10 13,11 13,12 13,13 13,14 12,14 12,15 11,15 11,16 11,17 10,17 10,18 10,19 9,19 9,20 9,21 8,21 7,21 6,21 5,21 4,21 3,21 2,21" data-map="Map 96001, yesterday's map of the first pair">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . . # . # # . . . . # . . # . . . . . # L . . #
+# . . . . . # . . # . # . . . . # . . . L F L # #
+# . . . # # . . . . . . # . . . . . # . L . . . #
+# . # . G g . . . # # . . . # . . # . . # . . . #
+# # . # . . . . . # # . . # # # . . . . # . L . #
+# . . # . . # . . . . . . . . . # # . . L . L . #
+# g . . . . . . . # . . . . . . . # . # . . . . #
+# . . # . . . # # # . . # . . . . . # . # . g . #
+# . . # # . . . . . . . . # . . # . # . . . L . #
+# . . . . . g . . . # . . . . . # . . . . # # . #
+# . . . # # # # # # . # # . # . . . . # . . # # #
+# . # . . . . . . . . # . # . . . # . . . . . . #
+# # # # . . . . . . S . . . . . . . . # . . . . #
+# . # . . . . . . . . # . . . . . . . # . . # # #
+# . . . . # . # # . # . . . # # . # . # . # . . #
+# # . . . . . # . . . # . # . . . . . . . . # . #
+# . . . . # . . . . . . . . . . . . # # . . . . #
+# . . # . . # # . . . . # . # . # . . . . . . . #
+# . # # . . . . . . . # . . # . . . # . # # # . #
+# . . . . . . . # . # . . . . # . . . . . . . . #
+# . . . # . . # # # # . . . . # . . . # . # . . #
+# . # # # . . . # . # # . . # . . . . . # . . . #
+# . . . . # # . . . . . . # . . . . . . # . # . #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Yesterday · map 96001</b> · exit 22 steps</figcaption>
+    </figure>
+    <figure class="map" data-road="18,12 17,12 16,12 15,12 14,12 13,12 12,12 12,11 11,11 10,11 9,11 8,11 7,11 6,11 5,11 5,10 5,9 5,8 4,8 3,8 3,7 3,6 3,5 3,4 3,3 3,2" data-map="Map 97001, today's map of the first pair">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . # . . . . . . # . . # . . # . # . . . . . . #
+# . # # L L # L . . # . # . . . . . . # . . . . #
+# . F . . . . . . # . . # . # . . # # . . # # . #
+# . . # # . L . . # L L . . # . . . # # . # # . #
+# . . . # # . # . . . . . # . . . # . . . # # . #
+# # # . . . . . L L . . . . . . . . . . . . . . #
+# . # . # # . . # # . . . # . . # . . . . . . . #
+# . . . . . . . # # . . # . . . # . # . . # # . #
+# . . . # . . . # . . . # # # . # . . . # . . . #
+# . . . . # . . . . # g . . . . . . # . # # . . #
+# . # . . . . . . . . . # . . . . # # . # # # . #
+# . . . . . . . . . # . . . . . . . # # . . # . #
+# # . . # . . . . g . # . . . . . . . . . # . # #
+# . # # . . . . # . . . . # . . . . . . . # . # #
+# . . . . . . # . . . # . # # # # . # . . . . # #
+# # . . # . # . . . . # . . . . # . . . . . . . #
+# . . . . # . . . g . . . # # . . . . . . . . . #
+# . . . . . . # . . . . S . # . . . . . . . . . #
+# . . . . # . . # . . . # . . # . . . # . # . . #
+# . # # # . . . . # . . # . . # . . . # . . . . #
+# . . . . # # . . . . . . # . . # . . . . . # # #
+# . . . # # g # # . # . . . . G # . . # . . . # #
+# . # . . . . . . . . . . . # . . . . . . # . # #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Today · map 97001</b> · exit 25 steps</figcaption>
+    </figure>
+  </div>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Yesterday: 1,000 steps, no task.</strong> The world pays as usual (−1 a step, −100 in lava,
+    the prizes), and the <a href="glossary.html#scientist">scientist</a> writes it all down, but the agent does not chase
+    points: it chooses only by curiosity. Rewards are <a href="glossary.html#seen-not-pursued">seen, not pursued</a>.</p></div>
+    <div class="tile"><p><strong>Today: 6,000 steps, the task.</strong> A new agent loads the file and plays for points on a
+    new map. Curiosity is off. Every 100 steps a test plays one trip with no random moves.</p></div>
+  </div>
+  <p style="margin-top:1.2rem">The mazes are 25 × 25, a quarter walls, with 8 lava cells beside the shortest road, but only <strong>after its first
+  14 cells</strong>. The agent is the same as in 0.8: the <a href="glossary.html#table">table</a> with
+  <a href="glossary.html#planning">dreams</a>.</p>
+  <div class="table-scroll" style="margin-top:1.2rem"><table class="wrap-head">
+    <thead><tr><th>Yesterday the agent…</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><strong>was curious about learning</strong>: goes where its rules are improving (from 0.7)</td><td>main</td></tr>
+      <tr><td><strong>was curious about rarely visited places</strong> (from 0.2)</td><td>main</td></tr>
+      <tr><td><strong>walked at random</strong>, with no curiosity</td><td>what the two are compared with</td></tr>
+      <tr><td>had only an <a href="glossary.html#optimistic-start">optimistic start</a>, with no curiosity</td><td>reference: how much of the exploring comes from the start alone</td></tr>
+      <tr><td>did not exist: today starts with no memory</td><td>reference</td></tr>
+      <tr><td>did the task for 6,000 steps, as in 0.8</td><td>reference</td></tr>
+      <tr><td>is not needed: today gets the true rules</td><td>reference: a ceiling, not a rival</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="checks">
+  <h2>Before the experiment: three checks</h2>
+  <p>As in 0.8, small trials came first, each to find out whether the test could answer the question at all. Two of the three said no,
+  and each time something changed before going on.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>1. The lava world of 0.8. Not suitable.</strong> On 15 × 15 maps with lava near the road, a random
+    walk of 6,000 steps found the lava every time, 40 runs of 40, and its memory did as well as the curious ones. A world
+    where chance is enough cannot say anything about curiosity. The lava was moved far from the start, the maps grew and
+    yesterday became short.</p></div>
+    <div class="tile"><p><strong>2. Far lava, counting falls. Not met.</strong> Even with the <em>true</em> rules the agent
+    did not fall less per arrival than with the memory of a random walk (0.042 against 0.042, 40 pairs). This is the
+    <a href="glossary.html#oracle-check">oracle check</a>: if perfect knowledge does not show in the measure, a memory
+    cannot either.</p></div>
+    <div class="tile"><p><strong>3. Far lava, the score of the task. Met.</strong> In the same trial the true rules clearly
+    raised the score. So the score became the main measure, and the check was repeated on new maps with its rule
+    written first: +73 points for the true rules against the random walk's memory (95% interval 36 to 113).</p></div>
+    <div class="tile"><p><strong>How many runs.</strong> From the spread seen in the trial, 330 pairs of runs were needed to
+    have a good chance (80%) of seeing a difference of 15 points. The experiment used exactly those.</p></div>
+  </div>
+  </section>
+
+  <section id="stuck">
+  <h2>Found on the way: a curiosity that stayed home</h2>
+  <p>While preparing yesterday's exploration, curiosity explored <strong>less</strong> than chance. In a small trial (20 runs of 1,500 steps)
+  the random walk stood on 103 squares; curiosity about rare places on 33, curiosity about learning on 25.</p>
+  <p>The reason: with no points to chase, every square already seen carried a little curiosity prize, while squares never
+  seen were worth zero. The agent preferred what it knew. From 0.2 to 0.6 the cost of each step had hidden this.</p>
+  <p>The remedy is a known one, <a href="glossary.html#optimistic-start">optimistic start</a>: everything not yet tried is
+  worth the most curiosity could ever give, until proven otherwise. With it, in another small trial (20 runs of 1,000 steps), the two kinds of curiosity stood
+  on 171 and 182 squares and the random walk on 90. But the optimistic start <em>alone</em>, with no curiosity prize,
+  reached 213. That is why it is in the experiment as a reference.
+  These two small trials are reported here only; their files are not among the downloads.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Rules fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The main measure: the <a href="glossary.html#area">score over the whole task</a>.</strong>
+    The average of the 60 tests of today. Higher is better. A test that never reaches the exit goes on for up to 1,250 moves at
+    −1 each or worse, which is why the scores are around −1,100.</p></div>
+    <div class="tile"><p><strong>Two main comparisons:</strong> each curiosity against the random walk, run by run on the same
+    maps and seeds. Because there are two, each has a stricter <a href="glossary.html#interval">interval</a>, 97.5% instead of
+    95%. A curiosity helps if its interval is above zero; if it contains zero, it does not help clearly.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">165 pairs of maps (yesterday 96001–96165, today 97001–97165, the first with the first) × 2 agent seeds:
+  330 pairs, 7 conditions, <strong>2,310 runs</strong>. None of these maps was used in the checks. It was also written in
+  advance that a gain would be credited to the curiosity prize only if it also beat the optimistic start alone.</p>
+  </section>
+
+  <section id="found">
+  <h2>What was found yesterday</h2>
+  <figure class="chart" id="chart-yesterday">
+    <div class="chart-title">Yesterday: 1,000 steps of exploration with no task</div>
+    <div class="chart-sub">330 runs for each way of exploring. Hover or tap a bar for details.</div>
+  </figure>
+  <p>Curiosity did what it was built for. It stood on almost twice as many squares as the random walk, and its memory knew the
+  cost of lava in 86% and 81% of the runs, against 39%. The optimistic start alone did as much: 217 squares, 91%.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · No clear help</h2>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">Today's score: curious yesterday against random walk yesterday</div>
+    <div class="chart-sub">Difference in points, mean of 330 pairs, with 97.5% intervals. Right of zero, curiosity helps.</div>
+  </figure>
+  <ul>
+    <li><strong>Curious about learning: +3.3 points</strong> (97.5% interval −7.8 to +14.1).</li>
+    <li><strong>Curious about rare places: +6.1 points</strong> (−5.0 to +17.4).</li>
+    <li>Both intervals contain zero, and each curiosity did better in 49% of the pairs: like tossing a coin.</li>
+  </ul>
+  <p>By the rules fixed in advance, <strong>neither curiosity helps clearly</strong>. This does not prove that the difference is
+  exactly zero: a gain of up to about 14 or 17 points would still fit these data.</p>
+  </section>
+
+  <section id="nothing">
+  <h2>The surprise: starting with no memory was better</h2>
+  <figure class="chart" id="chart-nothing">
+    <div class="chart-title">Today's score: each memory against starting with none</div>
+    <div class="chart-sub">Difference in points, mean of 330 pairs, with 95% intervals. Right of zero, the memory helps.</div>
+  </figure>
+  <p>The memories of a 1,000-step exploration, curious or at random, <strong>lowered</strong> today's score, by 15 to 22 points.
+  (The optimistic start alone, in the table below, scored about the same.) The
+  memory of yesterday's task, learned over 6,000 steps, raised it by 12, and the true rules by 41. Knowing helps in this world;
+  what was learned in a short exploration did not.</p>
+  <div class="table-scroll"><table class="first-wide">
+    <thead><tr><th>Mean of 330 runs</th><th class="num">learning</th><th class="num">rare places</th><th class="num">random walk</th><th class="num">optimistic only</th><th class="num">no memory</th><th class="num">yesterday's task</th><th class="num">true rules</th></tr></thead>
+    <tbody>
+      <tr><td><strong>score over the whole task</strong></td><td class="num"><strong>−1,142</strong></td><td class="num"><strong>−1,139</strong></td><td class="num"><strong>−1,146</strong></td><td class="num">−1,147</td><td class="num">−1,124</td><td class="num">−1,112</td><td class="num">−1,083</td></tr>
+      <tr><td>runs with at least one test that reaches the exit</td><td class="num">65%</td><td class="num">64%</td><td class="num">60%</td><td class="num">66%</td><td class="num">77%</td><td class="num">72%</td><td class="num">80%</td></tr>
+      <tr><td>first test that reaches the exit (steps, those runs only)</td><td class="num">4,479</td><td class="num">4,406</td><td class="num">4,388</td><td class="num">4,349</td><td class="num">4,344</td><td class="num">4,270</td><td class="num">4,131</td></tr>
+      <tr><td>arrivals next to lava</td><td class="num">87</td><td class="num">89</td><td class="num">88</td><td class="num">89</td><td class="num">109</td><td class="num">122</td><td class="num">143</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <p><strong>A possible reason, not tested.</strong> This idea came after seeing the data. Rules learned in only 1,000 steps
+    keep small leftover doubts, about 0.1% to 0.15% for each direction a move did not take. Loaded as if they were certain, they may make every
+    step beside known lava look a little dangerous. The agent would then keep away from the far part of the road, where the exit is. The
+    fewer arrivals next to lava would fit this, but so could other explanations. It needs its own experiment.</p>
+  </div>
+  </section>
+
+  <section id="falls">
+  <h2>What the curious memory did spare: falls</h2>
+  <figure class="chart" id="chart-falls">
+    <div class="chart-title">Falls into lava on today's map</div>
+    <div class="chart-sub">Means of 330 runs. Reported alongside, not the main measure.</div>
+  </figure>
+  <ul>
+    <li><strong>Falls per arrival next to lava:</strong> 0.055 with either curious memory against 0.062 with the random walk's.
+    The differences, 0.0077 and 0.0073, have 97.5% intervals above zero (0.0018 to 0.0140 and 0.0012 to 0.0137).</li>
+    <li><strong>Falls it chose:</strong> 0.37 per run against 0.68. Knowing the lava, the agent walked into it on purpose about half
+    as often.</li>
+    <li><strong>The optimistic start alone spared as many</strong> (0.050 per arrival, 0.34 chosen), so this gain too cannot be credited to the
+    curiosity prize.</li>
+    <li>The memory of a random walk falls no less per arrival than having no memory: in six runs out of ten it had never fallen into the lava.</li>
+  </ul>
+  <p>So what curiosity found was real and was used. It just did not turn into a better score.</p>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Does what curiosity found yesterday help today's task more than chance?</strong> Not clearly.
+    The differences are small and their intervals contain zero.</p></div>
+    <div class="tile"><p><strong>Does the chain work?</strong> Its links hold together: explore with no task, write the rules, load them,
+    use them. The curious memories fall less. But the last link, solving a later task better, is not there yet.</p></div>
+  </div>
+  </section>
+
+  <section id="reading">
+  <h2>An honest reading</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Curiosity is not the weak link here.</strong> It explored more and found the danger more often.
+    What failed to pay off is what happens next, when little evidence becomes a memory.</p></div>
+    <div class="tile"><p><strong>No credit to the curiosity prize itself.</strong> An optimistic start with no curiosity
+    explored as much and scored about the same. What beat the random walk at exploring may be the start, not the
+    curiosity.</p></div>
+    <div class="tile"><p><strong>The falls are a side result.</strong> They favour the curious memories over the random walk's, but the main measure was
+    chosen before the data, and the answer is read on that one.</p></div>
+    <div class="tile"><p><strong>The checks changed the experiment, not the result.</strong> The world changed once and
+    the measure once during the trials, always before the final data and on other maps. The curious agents were also given an optimistic start. The three checks are published below.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>One length of yesterday:</strong> 1,000 steps. A longer exploration might leave a better memory, or let the random
+    walk catch up.</li>
+    <li><strong>The curious agents also had an optimistic start,</strong> the random walk did not. The main comparison mixes the two.</li>
+    <li><strong>The score counts everything the memory knows,</strong> prizes and exit included, not only the lava.</li>
+    <li><strong>Many runs never reach the exit:</strong> between 20% and 40% of them, depending on the memory. The task is hard for this agent on maps this large.</li>
+    <li><strong>One kind of world and one agent:</strong> 25 × 25, 8 lava cells far from the start, the table with dreams.</li>
+    <li><strong>The words were given,</strong> as in the versions before: the scientist chooses among conditions it was given.
+    That lava ends the trip is told to the agent; only its cost is learned.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.9-curious-memory-runs.csv">the experiment, every run (2,310 rows)</a> ·
+    <a href="data/0.9-curious-memory-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.9-curious-pilot-runs.csv">check 1, every run</a> ·
+    <a href="data/0.9-curious-pilot-summary.txt">its summary</a> ·
+    <a href="data/0.9-far-lava-oracle-runs.csv">check 2, every run</a> ·
+    <a href="data/0.9-far-lava-oracle-summary.txt">its summary</a> ·
+    <a href="data/0.9-far-lava-pilot-runs.csv">check 3, every run</a> ·
+    <a href="data/0.9-far-lava-pilot-summary.txt">its summary</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>This experiment leaves an open question: how to pass on rules learned from little evidence without making the agent too
+  cautious, or whether that is the reason at all. It is a candidate for a coming version, still to be decided. On the roadmap the
+  next step is 0.10, grounded language: simple instructions in words, tied to what the agent has experienced.</p>
+  <p><a href="experiment-0.8.html">← Experiment 0.8</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 21 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "./assets/charts.js";
+  import { renderYesterday, renderMain, renderAgainstNothing, renderFalls } from "./assets/charts-0.9.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderYesterday(document.getElementById("chart-yesterday"));
+  renderMain(document.getElementById("chart-main"));
+  renderAgainstNothing(document.getElementById("chart-nothing"));
+  renderFalls(document.getElementById("chart-falls"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

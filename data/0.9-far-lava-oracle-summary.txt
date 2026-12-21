@@ -1,0 +1,41 @@
+Curious memory pilot of 0.9: 40 pairs (map of today, agent seed)
+
+Yesterday:
+measure            not-curious med      mean
+yesterday_falls             0.000     0.625
+yesterday_arrivals          0.000     1.750
+yesterday_cells           108.500   109.575
+lava_paid                   0.000     0.625
+remembered_rules            3.000     3.000
+  not-curious: memory knows the penalty of lava in 19 of 40
+
+Today:
+measure            not-curious med      mean    nothing med      mean true-rules med      mean
+d2                          0.042     0.042          0.045     0.047          0.040     0.042
+falls                       3.000     3.675          4.000     5.075          6.000     6.075
+chosen_falls                1.000     0.650          1.000     1.000          0.000     0.000
+random_falls                2.500     3.025          3.000     4.075          6.000     6.075
+early_falls                 1.000     0.725          1.000     1.000          0.000     0.400
+arrivals                   64.500    89.750        104.000   112.600        130.500   150.050
+check_falls                 1.000     1.825          0.500     1.325          1.000     2.225
+first_reach              4500.000  3967.742       4600.000  4582.353       4300.000  4023.529
+area                    -1155.208 -1152.278      -1134.192 -1143.759      -1094.075 -1096.521
+  (first_reach: real steps before the first greedy check reaching F; runs that never reach it left out)
+
+Paired differences nothing - not-curious (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0050  CI [-0.0032, +0.0133]  not-curious better in 60% of 40
+  chosen_falls   mean   +0.3500  CI [+0.1750, +0.5250]  not-curious better in 40% of 40
+  early_falls    mean   +0.2750  CI [-0.0250, +0.5500]  not-curious better in 48% of 40
+  area           mean   +8.5192  CI [-17.2808, +34.3917]  not-curious better in 50% of 40
+
+Paired differences not-curious - true-rules (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   -0.0006  CI [-0.0105, +0.0090]  true-rules better in 45% of 40
+  chosen_falls   mean   +0.6500  CI [+0.4750, +0.8250]  true-rules better in 62% of 40
+  early_falls    mean   +0.3250  CI [+0.0250, +0.6250]  true-rules better in 38% of 40
+  area           mean  -55.7567  CI [-88.2100, -24.6533]  true-rules better in 70% of 40
+
+Paired differences nothing - true-rules (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0044  CI [-0.0038, +0.0124]  true-rules better in 60% of 40
+  chosen_falls   mean   +1.0000  CI [+0.9000, +1.1000]  true-rules better in 95% of 40
+  early_falls    mean   +0.6000  CI [+0.3250, +0.8750]  true-rules better in 65% of 40
+  area           mean  -47.2375  CI [-75.4308, -20.0987]  true-rules better in 72% of 40

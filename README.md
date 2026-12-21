@@ -10,6 +10,8 @@ It contains texts and experiment data only; the agent's code lives in a separate
 - `versions.html`: every released version, with what it showed and a link to its results
 - `experiment-0.6.html`: experiment 0.6, can the agent discover a hidden rule, write it down and use it?
 - `experiment-0.7.html`: experiment 0.7, is the agent a better explorer when curious about what it is learning?
+- `experiment-0.8.html`: experiment 0.8, does an agent fall less when it remembers yesterday's rules?
+- `experiment-0.9.html`: experiment 0.9, does what curiosity found yesterday help with today's task?
 - `experiment-0.5.html`: experiment 0.5, does planning with the model of the world need less experience?
 - `experiment-0.4.html`: experiment 0.4, is surprise a better curiosity than counting visits, and does noise capture it?
 - `experiment-0.3.html`: experiment 0.3, does the agent generalize to mazes it has never seen?

@@ -1,0 +1,105 @@
+Curious memory pilot of 0.9: 330 pairs (map of today, agent seed)
+
+Yesterday:
+measure              progress med      mean     visits med      mean not-curious med      mean optimistic-only med      mean       task med      mean
+yesterday_falls             2.000     1.815          1.000     1.509          0.000     0.503          2.000     2.239          5.000     5.806
+yesterday_arrivals          3.000     3.800          3.000     4.388          0.000     1.452          4.000     4.494        103.500   117.158
+yesterday_cells           202.000   199.421        194.000   190.942        107.000   108.903        222.500   217.079                        -
+lava_paid                   2.000     1.815          1.000     1.509          0.000     0.503          2.000     2.239          5.000     5.806
+remembered_rules            3.000     3.039          3.000     3.036          3.000     3.042          3.000     3.027          3.000     3.009
+  progress: memory knows the penalty of lava in 285 of 330
+  visits: memory knows the penalty of lava in 266 of 330
+  not-curious: memory knows the penalty of lava in 129 of 330
+  optimistic-only: memory knows the penalty of lava in 301 of 330
+  task: memory knows the penalty of lava in 330 of 330
+
+Today:
+measure              progress med      mean     visits med      mean not-curious med      mean optimistic-only med      mean    nothing med      mean       task med      mean true-rules med      mean
+d2                          0.044     0.055          0.047     0.055          0.052     0.062          0.041     0.050          0.053     0.060          0.042     0.049          0.043     0.049
+falls                       3.000     4.167          3.000     4.252          4.000     4.518          3.000     3.985          5.000     5.812          5.000     5.542          6.000     6.394
+chosen_falls                0.000     0.367          0.000     0.373          1.000     0.682          0.000     0.336          1.000     1.006          0.000     0.224          0.000     0.000
+random_falls                3.000     3.800          3.000     3.879          3.000     3.836          3.000     3.648          4.000     4.806          4.000     5.318          6.000     6.394
+early_falls                 0.000     0.585          0.000     0.588          1.000     0.733          0.000     0.509          1.000     0.964          0.000     0.488          0.000     0.382
+arrivals                   76.000    87.364         74.000    88.791         74.000    87.779         73.000    88.912         94.000   108.879        108.500   121.921        128.000   142.961
+check_falls                 1.000     1.870          1.000     1.848          1.000     1.800          1.000     1.779          1.000     1.470          1.000     1.873          2.000     2.718
+first_reach              4600.000  4478.704       4500.000  4405.714       4500.000  4388.442       4500.000  4349.309       4500.000  4344.314       4300.000  4269.874       4300.000  4131.321
+area                    -1191.658 -1142.268      -1192.683 -1139.429      -1199.875 -1145.562      -1196.825 -1146.572      -1176.017 -1124.054      -1156.433 -1111.846      -1132.992 -1083.021
+  (first_reach: real steps before the first greedy check reaching F; runs that never reach it left out)
+
+Paired differences not-curious - progress (lower is better for all but area; bootstrap 97.5% CI):
+  d2             mean   +0.0077  CI [+0.0018, +0.0140]  progress better in 60% of 330
+  chosen_falls   mean   +0.3152  CI [+0.2212, +0.4091]  progress better in 43% of 330
+  early_falls    mean   +0.1485  CI [+0.0364, +0.2636]  progress better in 33% of 330
+  area           mean   -3.2945  CI [-14.1238, +7.8176]  progress better in 49% of 330
+
+Paired differences not-curious - visits (lower is better for all but area; bootstrap 97.5% CI):
+  d2             mean   +0.0073  CI [+0.0012, +0.0137]  visits better in 55% of 330
+  chosen_falls   mean   +0.3091  CI [+0.2242, +0.3939]  visits better in 40% of 330
+  early_falls    mean   +0.1455  CI [+0.0364, +0.2545]  visits better in 35% of 330
+  area           mean   -6.1328  CI [-17.4057, +5.0189]  visits better in 49% of 330
+
+Paired differences nothing - progress (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0050  CI [+0.0010, +0.0090]  progress better in 56% of 330
+  chosen_falls   mean   +0.6394  CI [+0.5727, +0.7061]  progress better in 64% of 330
+  early_falls    mean   +0.3788  CI [+0.2848, +0.4727]  progress better in 48% of 330
+  area           mean  +18.2136  CI [+7.0206, +29.3217]  progress better in 43% of 330
+
+Paired differences nothing - visits (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0046  CI [+0.0002, +0.0088]  visits better in 56% of 330
+  chosen_falls   mean   +0.6333  CI [+0.5636, +0.7000]  visits better in 64% of 330
+  early_falls    mean   +0.3758  CI [+0.2788, +0.4697]  visits better in 46% of 330
+  area           mean  +15.3753  CI [+3.5625, +27.1084]  visits better in 44% of 330
+
+Paired differences nothing - not-curious (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   -0.0027  CI [-0.0079, +0.0022]  not-curious better in 54% of 330
+  chosen_falls   mean   +0.3242  CI [+0.2515, +0.3970]  not-curious better in 39% of 330
+  early_falls    mean   +0.2303  CI [+0.1333, +0.3273]  not-curious better in 39% of 330
+  area           mean  +21.5081  CI [+10.4110, +32.3505]  not-curious better in 45% of 330
+
+Paired differences progress - optimistic-only (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0043  CI [-0.0000, +0.0086]  optimistic-only better in 55% of 330
+  chosen_falls   mean   +0.0303  CI [-0.0485, +0.1091]  optimistic-only better in 22% of 330
+  early_falls    mean   +0.0758  CI [-0.0182, +0.1667]  optimistic-only better in 29% of 330
+  area           mean   +4.3048  CI [-5.0387, +13.8275]  optimistic-only better in 48% of 330
+
+Paired differences visits - optimistic-only (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0047  CI [+0.0001, +0.0093]  optimistic-only better in 54% of 330
+  chosen_falls   mean   +0.0364  CI [-0.0455, +0.1182]  optimistic-only better in 25% of 330
+  early_falls    mean   +0.0788  CI [-0.0121, +0.1697]  optimistic-only better in 26% of 330
+  area           mean   +7.1431  CI [-2.6107, +17.1372]  optimistic-only better in 48% of 330
+
+Paired differences progress - task (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0052  CI [+0.0012, +0.0091]  task better in 55% of 330
+  chosen_falls   mean   +0.1424  CI [+0.0727, +0.2121]  task better in 23% of 330
+  early_falls    mean   +0.0970  CI [+0.0061, +0.1879]  task better in 28% of 330
+  area           mean  -30.4215  CI [-40.4266, -20.6405]  task better in 64% of 330
+
+Paired differences visits - task (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0056  CI [+0.0014, +0.0100]  task better in 55% of 330
+  chosen_falls   mean   +0.1485  CI [+0.0758, +0.2212]  task better in 26% of 330
+  early_falls    mean   +0.1000  CI [+0.0061, +0.1970]  task better in 30% of 330
+  area           mean  -27.5832  CI [-37.8730, -17.2289]  task better in 61% of 330
+
+Paired differences progress - true-rules (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0056  CI [+0.0016, +0.0097]  true-rules better in 55% of 330
+  chosen_falls   mean   +0.3667  CI [+0.3091, +0.4273]  true-rules better in 34% of 330
+  early_falls    mean   +0.2030  CI [+0.1152, +0.2939]  true-rules better in 34% of 330
+  area           mean  -59.2467  CI [-71.8286, -46.7757]  true-rules better in 68% of 330
+
+Paired differences not-curious - true-rules (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0133  CI [+0.0086, +0.0185]  true-rules better in 58% of 330
+  chosen_falls   mean   +0.6818  CI [+0.6212, +0.7455]  true-rules better in 63% of 330
+  early_falls    mean   +0.3515  CI [+0.2545, +0.4485]  true-rules better in 44% of 330
+  area           mean  -62.5412  CI [-73.8067, -51.1347]  true-rules better in 72% of 330
+
+Paired differences nothing - task (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0102  CI [+0.0066, +0.0138]  task better in 65% of 330
+  chosen_falls   mean   +0.7818  CI [+0.7212, +0.8394]  task better in 75% of 330
+  early_falls    mean   +0.4758  CI [+0.3788, +0.5727]  task better in 51% of 330
+  area           mean  -12.2079  CI [-22.0179, -2.7208]  task better in 59% of 330
+
+Paired differences nothing - true-rules (lower is better for all but area; bootstrap 95.0% CI):
+  d2             mean   +0.0106  CI [+0.0069, +0.0143]  true-rules better in 62% of 330
+  chosen_falls   mean   +1.0061  CI [+0.9667, +1.0455]  true-rules better in 94% of 330
+  early_falls    mean   +0.5818  CI [+0.4939, +0.6727]  true-rules better in 55% of 330
+  area           mean  -41.0331  CI [-52.9518, -29.4786]  true-rules better in 65% of 330

@@ -190,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 12; --fill: 62.5%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 13; --fill: 65.4%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -587,3 +587,14 @@ section.band.plain-band { padding: 2.8rem 0; border-bottom: 1px solid var(--rule
 .line-chart .ci { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
 .line-chart .mean { fill: var(--text); }
 @media (min-width: 48.01rem) and (max-width: 56rem) { ol.track .t { font-size: .7rem; } }
+
+/* experiment 0.9: one column of differences, two large maps */
+.forest.one .f-row { grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr); }
+.forest.one .f-cell { grid-template-columns: minmax(0, 1fr) 3.4em; }
+.cond-bars.stacked { grid-template-columns: minmax(0, 1fr); }
+.tip .muted { color: inherit; opacity: .75; }
+table.first-wide th.num { white-space: normal; vertical-align: bottom; }
+table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10rem; }
+.forest.one .f-ticks span { white-space: nowrap; }
+.forest.one .f-group { text-transform: none; letter-spacing: 0; font-size: .85rem; margin-top: .3rem; }
+@media (max-width: 48rem) { .forest.one .f-row { grid-template-columns: minmax(0, 1fr); } }

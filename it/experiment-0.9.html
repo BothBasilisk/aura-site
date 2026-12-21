@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.9 · Ciò che la curiosità ha trovato ieri aiuta nel compito di oggi? · Aura</title>
+<meta name="description" content="Memoria curiosa: Aura esplora senza compito, salva le regole che ha trovato, e il giorno dopo un agente nuovo le usa su una mappa nuova. 2.310 corse su 165 coppie di mappe nuove, regole fissate prima dei dati. Nessun aiuto chiaro rispetto a un cammino a caso. Impostazione, risultati, una lettura onesta e i limiti noti.">
+<meta property="og:title" content="Esperimento 0.9 di Aura: ciò che la curiosità ha trovato ieri aiuta nel compito di oggi?">
+<meta property="og:description" content="La curiosità ha esplorato quasi il doppio di un cammino a caso e ha trovato il pericolo il doppio delle volte, ma la sua memoria non ha alzato chiaramente il punteggio del compito del giorno dopo. Misurato con regole fissate prima dei dati.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.9.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.9.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.9.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.9.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.9.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.9.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.9.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Ciò che la curiosità ha trovato ieri aiuta nel compito di oggi?</h1>
+      <p class="meta">Esperimento 0.9 · eseguito il 21 dicembre 2026 · 2.310 corse su 165 coppie di mappe nuove · regole fissate prima dei dati</p>
+      <p class="lede">Per la prima volta l'intera catena è stata provata tutta insieme: Aura esplora una mappa <em>senza compito</em>, mossa solo
+      dalla curiosità, scrive le regole che ha trovato, e il giorno dopo un agente nuovo le usa per un compito su una mappa mai vista.</p>
+    </div>
+    <figure class="hero-map" data-road="18,12 17,12 16,12 15,12 14,12 13,12 12,12 12,11 11,11 10,11 9,11 8,11 7,11 6,11 5,11 5,10 5,9 5,8 4,8 3,8 3,7 3,6 3,5 3,4 3,3 3,2" data-map="Mappa 97001, 25 per 25, con otto celle di lava L lontane dalla partenza">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . # . . . . . . # . . # . . # . # . . . . . . #
+# . # # L L # L . . # . # . . . . . . # . . . . #
+# . F . . . . . . # . . # . # . . # # . . # # . #
+# . . # # . L . . # L L . . # . . . # # . # # . #
+# . . . # # . # . . . . . # . . . # . . . # # . #
+# # # . . . . . L L . . . . . . . . . . . . . . #
+# . # . # # . . # # . . . # . . # . . . . . . . #
+# . . . . . . . # # . . # . . . # . # . . # # . #
+# . . . # . . . # . . . # # # . # . . . # . . . #
+# . . . . # . . . . # g . . . . . . # . # # . . #
+# . # . . . . . . . . . # . . . . # # . # # # . #
+# . . . . . . . . . # . . . . . . . # # . . # . #
+# # . . # . . . . g . # . . . . . . . . . # . # #
+# . # # . . . . # . . . . # . . . . . . . # . # #
+# . . . . . . # . . . # . # # # # . # . . . . # #
+# # . . # . # . . . . # . . . . # . . . . . . . #
+# . . . . # . . . g . . . # # . . . . . . . . . #
+# . . . . . . # . . . . S . # . . . . . . . . . #
+# . . . . # . . # . . . # . . # . . . # . # . . #
+# . # # # . . . . # . . # . . # . . . # . . . . #
+# . . . . # # . . . . . . # . . # . . . . . # # #
+# . . . # # g # # . # . . . . G # . . # . . . # #
+# . # . . . . . . . . . . . # . . . . . . # . # #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption>La mappa 97001, la prima mappa di “oggi”. Le celle blu sono una delle strade più brevi da S all'uscita F, 25 passi; quelle verdi portano al premio grande G.
+      Le celle rosse di lava L stanno solo accanto alla sua parte lontana, così chi cammina a caso le incontra di rado.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Immagina una giornata libera in una città che non conosci. Una persona va dove qualcosa le sembra nuovo; un'altra gira a destra
+        o a sinistra lanciando una moneta. Il giorno dopo tutte e due hanno una commissione da fare in una città simile, con gli appunti di ieri in
+        tasca. Gli appunti della persona curiosa aiutano di più? Nella 0.9 lo abbiamo chiesto ad Aura. La curiosità ha fatto la sua parte: ha visto quasi
+        il doppio della mappa e ha trovato il pericolo, la lava, circa il doppio delle volte. Ma nel compito del giorno dopo i suoi appunti non
+        hanno aiutato chiaramente più di quelli di chi camminava a caso. Qualche caduta nella lava l'hanno risparmiata. E gli appunti di
+        un'esplorazione così breve, curiosa o no, hanno fatto andare l'agente un po' peggio che senza nessun appunto.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#lava">lava</a> · <a href="glossary.html#rule-memory">memoria delle regole</a> · <a href="glossary.html#scientist">scienziato</a> · <a href="glossary.html#learning-progress">curiosità come progresso di apprendimento</a> · <a href="glossary.html#novelty-bonus">bonus di novità</a> · <a href="glossary.html#random-walk">cammino a caso</a> · <a href="glossary.html#seen-not-pursued">visti, non inseguiti</a> · <a href="glossary.html#optimistic-start">partenza ottimista</a> · <a href="glossary.html#area">punteggio su tutto il compito</a> · <a href="glossary.html#oracle-check">prova dell'oracolo</a> · <a href="glossary.html#interval">intervallo</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p>Su 330 coppie di corse, la memoria di un ieri curioso ha fatto <strong>+3,3 punti</strong> (curioso di
+        imparare) e <strong>+6,1 punti</strong> (curioso dei posti visitati di rado) rispetto alla memoria di un cammino a caso,
+        su punteggi intorno a −1.140. Tutti e due gli intervalli al 97,5% contengono lo zero (da −7,8 a +14,1 e da −5,0 a +17,4):
+        <strong>nessuna delle due curiosità aiuta chiaramente</strong>. Le regole per leggere il risultato sono state scritte prima dei dati.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">+3,3 <span class="vs">e +6,1</span></div><div class="lab">punti nel compito di oggi, ieri curioso contro ieri a caso: i due tipi di curiosità; tutti e due gli intervalli contengono lo zero</div><div class="say">Cioè: nessun aiuto chiaro. Questa era la domanda principale, e la risposta non è un sì.</div></div>
+      <div><div class="num">199 <span class="vs">vs 109</span></div><div class="lab">caselle diverse calpestate in 1.000 passi senza compito: curioso di imparare contro cammino a caso</div><div class="say">Cioè: la curiosità ha esplorato quasi il doppio della mappa.</div></div>
+      <div><div class="num">86% <span class="vs">vs 39%</span></div><div class="lab">delle memorie sa quanto costa la lava: curioso di imparare contro cammino a caso</div><div class="say">Cioè: la curiosità ha trovato il pericolo circa il doppio delle volte.</div></div>
+      <div><div class="num">0,055 <span class="vs">vs 0,062</span></div><div class="lab">cadute per arrivo accanto alla lava oggi, più basso è meglio: memoria di una delle due curiosità contro memoria di un cammino a caso</div><div class="say">Cioè: gli appunti curiosi hanno risparmiato qualche caduta, ma non era la misura principale.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#yesterday-today">Ieri e oggi</a></li>
+        <li><a href="#checks">Prima dell'esperimento: tre prove</a></li>
+        <li><a href="#stuck">Trovato per strada: una curiosità che restava a casa</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#found">Cosa è stato trovato ieri</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#nothing">La sorpresa: partire senza memoria è stato meglio</a></li>
+        <li><a href="#falls">Cosa ha risparmiato la memoria curiosa: le cadute</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#yesterday-today">Ieri e oggi</a></li>
+        <li><a href="#checks">Prima dell'esperimento: tre prove</a></li>
+        <li><a href="#stuck">Trovato per strada: una curiosità che restava a casa</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#found">Cosa è stato trovato ieri</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#nothing">La sorpresa: partire senza memoria è stato meglio</a></li>
+        <li><a href="#falls">Cosa ha risparmiato la memoria curiosa: le cadute</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#reading">Una lettura onesta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>L'obiettivo di Aura 1.0 è una catena: esplorare per curiosità, scoprire una regola, ricordarla, riusarla più tardi. Ogni anello
+  era stato costruito, ma non erano mai stati provati insieme. Nella 0.7 la curiosità è stata provata senza una memoria che dura; nella
+  <a href="experiment-0.8.html">0.8</a> la memoria veniva dal fare il compito, con la curiosità spenta.</p>
+  <p>La 0.9 non aggiunge nessuna parte nuova al cervello. Unisce quelle che esistono e chiede:</p>
+  <ol>
+    <li><strong>La memoria di un ieri passato a esplorare per curiosità, senza compito, aiuta il compito di oggi su una mappa
+    nuova più della memoria di un ieri passato a camminare a caso?</strong></li>
+  </ol>
+  <p>È il confronto con un <a href="glossary.html#random-walk">cammino a caso</a> a renderla una prova della curiosità: i due agenti
+  hanno gli stessi passi, lo stesso scienziato e la stessa memoria. Cambia solo il modo di esplorare.</p>
+  </section>
+
+  <section id="yesterday-today">
+  <h2>Ieri e oggi</h2>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i style="background:var(--bg);color:var(--text);border:2px solid var(--text)">F</i>uscita</span>
+    <span><i style="background:var(--cell-g);color:#191919">g</i>premio piccolo</span>
+    <span><i style="background:var(--cell-G);color:#fff">G</i>premio grande</span>
+    <span><i style="background:var(--cell-L);color:#fff">L</i>lava</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span><i class="rf"></i>strada più breve per F</span>
+    <span><i class="rg"></i>via più breve per G</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-road="13,10 13,11 13,12 13,13 13,14 12,14 12,15 11,15 11,16 11,17 10,17 10,18 10,19 9,19 9,20 9,21 8,21 7,21 6,21 5,21 4,21 3,21 2,21" data-map="Mappa 96001, la mappa di ieri della prima coppia">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . . # . # # . . . . # . . # . . . . . # L . . #
+# . . . . . # . . # . # . . . . # . . . L F L # #
+# . . . # # . . . . . . # . . . . . # . L . . . #
+# . # . G g . . . # # . . . # . . # . . # . . . #
+# # . # . . . . . # # . . # # # . . . . # . L . #
+# . . # . . # . . . . . . . . . # # . . L . L . #
+# g . . . . . . . # . . . . . . . # . # . . . . #
+# . . # . . . # # # . . # . . . . . # . # . g . #
+# . . # # . . . . . . . . # . . # . # . . . L . #
+# . . . . . g . . . # . . . . . # . . . . # # . #
+# . . . # # # # # # . # # . # . . . . # . . # # #
+# . # . . . . . . . . # . # . . . # . . . . . . #
+# # # # . . . . . . S . . . . . . . . # . . . . #
+# . # . . . . . . . . # . . . . . . . # . . # # #
+# . . . . # . # # . # . . . # # . # . # . # . . #
+# # . . . . . # . . . # . # . . . . . . . . # . #
+# . . . . # . . . . . . . . . . . . # # . . . . #
+# . . # . . # # . . . . # . # . # . . . . . . . #
+# . # # . . . . . . . # . . # . . . # . # # # . #
+# . . . . . . . # . # . . . . # . . . . . . . . #
+# . . . # . . # # # # . . . . # . . . # . # . . #
+# . # # # . . . # . # # . . # . . . . . # . . . #
+# . . . . # # . . . . . . # . . . . . . # . # . #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Ieri · mappa 96001</b> · uscita a 22 passi</figcaption>
+    </figure>
+    <figure class="map" data-road="18,12 17,12 16,12 15,12 14,12 13,12 12,12 12,11 11,11 10,11 9,11 8,11 7,11 6,11 5,11 5,10 5,9 5,8 4,8 3,8 3,7 3,6 3,5 3,4 3,3 3,2" data-map="Mappa 97001, la mappa di oggi della prima coppia">
+      <script type="text/plain">
+# # # # # # # # # # # # # # # # # # # # # # # # #
+# . # . . . . . . # . . # . . # . # . . . . . . #
+# . # # L L # L . . # . # . . . . . . # . . . . #
+# . F . . . . . . # . . # . # . . # # . . # # . #
+# . . # # . L . . # L L . . # . . . # # . # # . #
+# . . . # # . # . . . . . # . . . # . . . # # . #
+# # # . . . . . L L . . . . . . . . . . . . . . #
+# . # . # # . . # # . . . # . . # . . . . . . . #
+# . . . . . . . # # . . # . . . # . # . . # # . #
+# . . . # . . . # . . . # # # . # . . . # . . . #
+# . . . . # . . . . # g . . . . . . # . # # . . #
+# . # . . . . . . . . . # . . . . # # . # # # . #
+# . . . . . . . . . # . . . . . . . # # . . # . #
+# # . . # . . . . g . # . . . . . . . . . # . # #
+# . # # . . . . # . . . . # . . . . . . . # . # #
+# . . . . . . # . . . # . # # # # . # . . . . # #
+# # . . # . # . . . . # . . . . # . . . . . . . #
+# . . . . # . . . g . . . # # . . . . . . . . . #
+# . . . . . . # . . . . S . # . . . . . . . . . #
+# . . . . # . . # . . . # . . # . . . # . # . . #
+# . # # # . . . . # . . # . . # . . . # . . . . #
+# . . . . # # . . . . . . # . . # . . . . . # # #
+# . . . # # g # # . # . . . . G # . . # . . . # #
+# . # . . . . . . . . . . . # . . . . . . # . # #
+# # # # # # # # # # # # # # # # # # # # # # # # #
+      </script>
+      <figcaption><b>Oggi · mappa 97001</b> · uscita a 25 passi</figcaption>
+    </figure>
+  </div>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Ieri: 1.000 passi, nessun compito.</strong> Il mondo paga come sempre (−1 a passo, −100 nella lava,
+    i premi), e lo <a href="glossary.html#scientist">scienziato</a> annota tutto, ma l'agente non va a caccia di
+    punti: sceglie solo per curiosità. I premi sono <a href="glossary.html#seen-not-pursued">visti, non inseguiti</a>.</p></div>
+    <div class="tile"><p><strong>Oggi: 6.000 passi, il compito.</strong> Un agente nuovo carica il file e gioca per i punti su una
+    mappa nuova. La curiosità è spenta. Ogni 100 passi una verifica gioca un viaggio senza mosse a caso.</p></div>
+  </div>
+  <p style="margin-top:1.2rem">I labirinti sono 25 × 25, un quarto muri, con 8 celle di lava accanto alla strada più breve, ma solo <strong>dopo le sue prime
+  14 celle</strong>. L'agente è lo stesso della 0.8: la <a href="glossary.html#table">tabella</a> con i
+  <a href="glossary.html#planning">sogni</a>.</p>
+  <div class="table-scroll" style="margin-top:1.2rem"><table class="wrap-head">
+    <thead><tr><th>Ieri l'agente…</th><th>Ruolo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>era curioso di imparare</strong>: va dove le sue regole stanno migliorando (dalla 0.7)</td><td>principale</td></tr>
+      <tr><td><strong>era curioso dei posti visitati di rado</strong> (dalla 0.2)</td><td>principale</td></tr>
+      <tr><td><strong>camminava a caso</strong>, senza curiosità</td><td>quello con cui si confrontano i due</td></tr>
+      <tr><td>aveva solo una <a href="glossary.html#optimistic-start">partenza ottimista</a>, senza curiosità</td><td>riferimento: quanta esplorazione viene dalla sola partenza</td></tr>
+      <tr><td>non esisteva: oggi si parte senza memoria</td><td>riferimento</td></tr>
+      <tr><td>faceva il compito per 6.000 passi, come nella 0.8</td><td>riferimento</td></tr>
+      <tr><td>non serve: oggi si ricevono le regole vere</td><td>riferimento: un tetto, non un rivale</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="checks">
+  <h2>Prima dell'esperimento: tre prove</h2>
+  <p>Come nella 0.8, prima sono venute delle prove piccole, ognuna per capire se il test potesse rispondere alla domanda. Due su tre hanno detto di no,
+  e ogni volta qualcosa è cambiato prima di andare avanti.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>1. Il mondo di lava della 0.8. Non adatto.</strong> Su mappe 15 × 15 con la lava vicina alla strada, un cammino
+    a caso di 6.000 passi ha trovato la lava ogni volta, 40 corse su 40, e la sua memoria è andata bene quanto quelle curiose. Un mondo
+    dove basta il caso non può dire niente sulla curiosità. La lava è stata spostata lontano dalla partenza, le mappe sono cresciute e
+    ieri è diventato breve.</p></div>
+    <div class="tile"><p><strong>2. Lava lontana, contando le cadute. Non superata.</strong> Nemmeno con le regole <em>vere</em> l'agente
+    è caduto meno per arrivo che con la memoria di un cammino a caso (0,042 contro 0,042, 40 coppie). È la
+    <a href="glossary.html#oracle-check">prova dell'oracolo</a>: se la conoscenza perfetta non si vede nella misura, non può
+    vedersi nemmeno una memoria.</p></div>
+    <div class="tile"><p><strong>3. Lava lontana, il punteggio del compito. Superata.</strong> Nella stessa prova le regole vere alzavano
+    chiaramente il punteggio. Così il punteggio è diventato la misura principale, e la prova è stata ripetuta su mappe nuove con la sua regola
+    scritta prima: +73 punti per le regole vere contro la memoria del cammino a caso (intervallo al 95% da 36 a 113).</p></div>
+    <div class="tile"><p><strong>Quante corse.</strong> Da quanto variavano i risultati nella prova, servivano 330 coppie di corse per
+    avere una buona probabilità (80%) di vedere una differenza di 15 punti. L'esperimento ne ha usate esattamente 330.</p></div>
+  </div>
+  </section>
+
+  <section id="stuck">
+  <h2>Trovato per strada: una curiosità che restava a casa</h2>
+  <p>Mentre si preparava l'esplorazione di ieri, la curiosità esplorava <strong>meno</strong> del caso. In una piccola prova (20 corse da 1.500 passi)
+  il cammino a caso ha calpestato 103 caselle; la curiosità per i posti rari 33, la curiosità di imparare 25.</p>
+  <p>Il motivo: senza punti da inseguire, ogni casella già vista portava con sé un piccolo premio di curiosità, mentre le caselle mai
+  viste valevano zero. L'agente preferiva ciò che conosceva. Dalla 0.2 alla 0.6 il costo di ogni passo lo aveva nascosto.</p>
+  <p>Il rimedio è noto, la <a href="glossary.html#optimistic-start">partenza ottimista</a>: tutto ciò che non è ancora stato provato
+  vale il massimo che la curiosità potrebbe mai dare, fino a prova contraria. Così, in un'altra piccola prova (20 corse da 1.000 passi), i due tipi di curiosità hanno calpestato
+  171 e 182 caselle e il cammino a caso 90. Ma la partenza ottimista <em>da sola</em>, senza premio di curiosità,
+  è arrivata a 213. Per questo nell'esperimento c'è anche lei, come riferimento.
+  Queste due piccole prove sono riportate solo qui; i loro file non sono tra quelli da scaricare.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Regole fissate prima dei dati</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>La misura principale: il <a href="glossary.html#area">punteggio su tutto il compito</a>.</strong>
+    La media delle 60 verifiche di oggi. Più alto è meglio. Una verifica che non arriva mai all'uscita va avanti fino a 1.250 mosse da
+    −1 l'una o peggio: per questo i punteggi stanno intorno a −1.100.</p></div>
+    <div class="tile"><p><strong>Due confronti principali:</strong> ogni curiosità contro il cammino a caso, corsa per corsa sulle stesse
+    mappe e gli stessi seed. Dato che sono due, ognuno ha un <a href="glossary.html#interval">intervallo</a> più severo, al 97,5% invece che al
+    95%. Una curiosità aiuta se il suo intervallo sta sopra zero; se contiene lo zero, non aiuta chiaramente.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">165 coppie di mappe (ieri 96001–96165, oggi 97001–97165, la prima con la prima) × 2 seed dell'agente:
+  330 coppie, 7 condizioni, <strong>2.310 corse</strong>. Nessuna di queste mappe era stata usata nelle prove. Era anche scritto in
+  anticipo che un guadagno sarebbe stato attribuito al premio di curiosità solo se avesse battuto anche la sola partenza ottimista.</p>
+  </section>
+
+  <section id="found">
+  <h2>Cosa è stato trovato ieri</h2>
+  <figure class="chart" id="chart-yesterday">
+    <div class="chart-title">Ieri: 1.000 passi di esplorazione senza compito</div>
+    <div class="chart-sub">330 corse per ogni modo di esplorare. Passa sopra una barra o toccala per i dettagli.</div>
+  </figure>
+  <p>La curiosità ha fatto ciò per cui è stata costruita. Ha calpestato quasi il doppio delle caselle del cammino a caso, e la sua memoria sapeva
+  il costo della lava nell'86% e nell'81% delle corse, contro il 39%. La sola partenza ottimista ha fatto altrettanto: 217 caselle, 91%.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Nessun aiuto chiaro</h2>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">Il punteggio di oggi: ieri curioso contro ieri a caso</div>
+    <div class="chart-sub">Differenza in punti, media di 330 coppie, con intervalli al 97,5%. A destra dello zero, la curiosità aiuta.</div>
+  </figure>
+  <ul>
+    <li><strong>Curioso di imparare: +3,3 punti</strong> (intervallo al 97,5% da −7,8 a +14,1).</li>
+    <li><strong>Curioso dei posti rari: +6,1 punti</strong> (da −5,0 a +17,4).</li>
+    <li>Tutti e due gli intervalli contengono lo zero, e ogni curiosità ha fatto meglio nel 49% delle coppie: come lanciare una moneta.</li>
+  </ul>
+  <p>Per le regole fissate in anticipo, <strong>nessuna delle due curiosità aiuta chiaramente</strong>. Questo non dimostra che la differenza sia
+  esattamente zero: un guadagno fino a circa 14 o 17 punti sarebbe ancora compatibile con questi dati.</p>
+  </section>
+
+  <section id="nothing">
+  <h2>La sorpresa: partire senza memoria è stato meglio</h2>
+  <figure class="chart" id="chart-nothing">
+    <div class="chart-title">Il punteggio di oggi: ogni memoria contro partire senza</div>
+    <div class="chart-sub">Differenza in punti, media di 330 coppie, con intervalli al 95%. A destra dello zero, la memoria aiuta.</div>
+  </figure>
+  <p>Le memorie di un'esplorazione di 1.000 passi, curiosa o a caso, hanno <strong>abbassato</strong> il punteggio di oggi, da 15 a 22 punti.
+  (La sola partenza ottimista, nella tabella qui sotto, ha fatto più o meno lo stesso punteggio.) La
+  memoria del compito di ieri, imparata in 6.000 passi, lo ha alzato di 12, e le regole vere di 41. In questo mondo sapere aiuta;
+  ciò che è stato imparato in un'esplorazione breve no.</p>
+  <div class="table-scroll"><table class="first-wide">
+    <thead><tr><th>Media di 330 corse</th><th class="num">imparare</th><th class="num">posti rari</th><th class="num">cammino a caso</th><th class="num">solo ottimista</th><th class="num">nessuna memoria</th><th class="num">compito di ieri</th><th class="num">regole vere</th></tr></thead>
+    <tbody>
+      <tr><td><strong>punteggio su tutto il compito</strong></td><td class="num"><strong>−1.142</strong></td><td class="num"><strong>−1.139</strong></td><td class="num"><strong>−1.146</strong></td><td class="num">−1.147</td><td class="num">−1.124</td><td class="num">−1.112</td><td class="num">−1.083</td></tr>
+      <tr><td>corse con almeno una verifica che arriva all'uscita</td><td class="num">65%</td><td class="num">64%</td><td class="num">60%</td><td class="num">66%</td><td class="num">77%</td><td class="num">72%</td><td class="num">80%</td></tr>
+      <tr><td>prima verifica che arriva all'uscita (passi, solo quelle corse)</td><td class="num">4.479</td><td class="num">4.406</td><td class="num">4.388</td><td class="num">4.349</td><td class="num">4.344</td><td class="num">4.270</td><td class="num">4.131</td></tr>
+      <tr><td>arrivi accanto alla lava</td><td class="num">87</td><td class="num">89</td><td class="num">88</td><td class="num">89</td><td class="num">109</td><td class="num">122</td><td class="num">143</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <p><strong>Un motivo possibile, non verificato.</strong> Questa idea è nata dopo aver visto i dati. Le regole imparate in soli 1.000 passi
+    conservano piccoli dubbi residui, tra lo 0,1% e lo 0,15% per ogni direzione che una mossa non ha preso. Caricati come se fossero certezze, potrebbero far sembrare ogni
+    passo accanto alla lava conosciuta un po' pericoloso. L'agente allora eviterebbe la parte finale della strada, dove c'è l'uscita. Il
+    minor numero di arrivi accanto alla lava sarebbe compatibile con questa idea, ma anche con altre spiegazioni. Serve un esperimento apposta.</p>
+  </div>
+  </section>
+
+  <section id="falls">
+  <h2>Cosa ha risparmiato la memoria curiosa: le cadute</h2>
+  <figure class="chart" id="chart-falls">
+    <div class="chart-title">Cadute nella lava sulla mappa di oggi</div>
+    <div class="chart-sub">Medie di 330 corse. Riportate a fianco, non sono la misura principale.</div>
+  </figure>
+  <ul>
+    <li><strong>Cadute per arrivo accanto alla lava:</strong> 0,055 con l'una o l'altra memoria curiosa contro 0,062 con quella del cammino a caso.
+    Le differenze, 0,0077 e 0,0073, hanno intervalli al 97,5% sopra zero (da 0,0018 a 0,0140 e da 0,0012 a 0,0137).</li>
+    <li><strong>Cadute scelte:</strong> 0,37 per corsa contro 0,68. Conoscendo la lava, l'agente ci è entrato apposta circa la metà
+    delle volte.</li>
+    <li><strong>La sola partenza ottimista ne ha risparmiate altrettante</strong> (0,050 per arrivo, 0,34 scelte), quindi nemmeno questo guadagno si può attribuire al
+    premio di curiosità.</li>
+    <li>Con la memoria di un cammino a caso non si cade meno per arrivo che senza memoria: in sei corse su dieci chi camminava a caso non era mai caduto nella lava.</li>
+  </ul>
+  <p>Quindi ciò che la curiosità ha trovato era vero ed è stato usato. Solo che non è diventato un punteggio migliore.</p>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Ciò che la curiosità ha trovato ieri aiuta il compito di oggi più del caso?</strong> Non chiaramente.
+    Le differenze sono piccole e i loro intervalli contengono lo zero.</p></div>
+    <div class="tile"><p><strong>La catena funziona?</strong> Gli anelli tengono: esplorare senza compito, scrivere le regole, caricarle,
+    usarle. Le memorie curiose cadono meno. Ma l'ultimo anello, risolvere meglio un compito successivo, ancora non c'è.</p></div>
+  </div>
+  </section>
+
+  <section id="reading">
+  <h2>Una lettura onesta</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Qui l'anello debole non è la curiosità.</strong> Ha esplorato di più e ha trovato il pericolo più spesso.
+    A non dare frutto è ciò che succede dopo, quando poca esperienza diventa una memoria.</p></div>
+    <div class="tile"><p><strong>Nessun merito al premio di curiosità in sé.</strong> Una partenza ottimista senza curiosità
+    ha esplorato altrettanto e ha fatto più o meno lo stesso punteggio. A battere il cammino a caso nell'esplorare può essere stata la partenza, non la
+    curiosità.</p></div>
+    <div class="tile"><p><strong>Le cadute sono un risultato secondario.</strong> Sono a favore delle memorie curiose rispetto a quella del cammino a caso, ma la misura principale è stata
+    scelta prima dei dati, e la risposta si legge su quella.</p></div>
+    <div class="tile"><p><strong>Le prove hanno cambiato l'esperimento, non il risultato.</strong> Il mondo è cambiato una volta e la misura una volta
+    durante le prove, sempre prima dei dati finali e su altre mappe. Agli agenti curiosi è stata data anche una partenza ottimista. Le tre prove preliminari sono pubblicate qui sotto.</p></div>
+  </div>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Una sola durata di ieri:</strong> 1.000 passi. Un'esplorazione più lunga potrebbe lasciare una memoria migliore, o permettere al cammino
+    a caso di recuperare.</li>
+    <li><strong>Gli agenti curiosi avevano anche una partenza ottimista,</strong> il cammino a caso no. Il confronto principale mescola le due cose.</li>
+    <li><strong>Il punteggio conta tutto ciò che la memoria sa,</strong> premi e uscita compresi, non solo la lava.</li>
+    <li><strong>Molte corse non arrivano mai all'uscita:</strong> tra il 20% e il 40%, a seconda della memoria. Il compito è difficile per questo agente su mappe così grandi.</li>
+    <li><strong>Un solo tipo di mondo e un solo agente:</strong> 25 × 25, 8 celle di lava lontane dalla partenza, la tabella con i sogni.</li>
+    <li><strong>Le parole erano date,</strong> come nelle versioni precedenti: lo scienziato sceglie tra condizioni che gli sono state date.
+    Che la lava chiuda il viaggio viene detto all'agente; si impara solo il suo costo.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.9-curious-memory-runs.csv">l'esperimento, ogni corsa (2.310 righe)</a> ·
+    <a href="../data/0.9-curious-memory-summary.txt">il suo riepilogo con ogni intervallo</a> ·
+    <a href="../data/0.9-curious-pilot-runs.csv">prova 1, ogni corsa</a> ·
+    <a href="../data/0.9-curious-pilot-summary.txt">il suo riepilogo</a> ·
+    <a href="../data/0.9-far-lava-oracle-runs.csv">prova 2, ogni corsa</a> ·
+    <a href="../data/0.9-far-lava-oracle-summary.txt">il suo riepilogo</a> ·
+    <a href="../data/0.9-far-lava-pilot-runs.csv">prova 3, ogni corsa</a> ·
+    <a href="../data/0.9-far-lava-pilot-summary.txt">il suo riepilogo</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>Questo esperimento lascia una domanda aperta: come passare regole imparate da poca esperienza senza rendere l'agente troppo
+  prudente, o se il motivo è davvero quello. È un candidato per una delle prossime versioni, ancora da decidere. Sulla roadmap il
+  prossimo passo è la 0.10, il linguaggio ancorato: istruzioni semplici a parole, legate a ciò che l'agente ha vissuto.</p>
+  <p><a href="experiment-0.8.html">← Esperimento 0.8</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 21 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { renderMaps, initToc } from "../assets/charts.js";
+  import { renderYesterday, renderMain, renderAgainstNothing, renderFalls } from "../assets/charts-0.9.js";
+  initToc(document.querySelector(".toc"));
+  renderMaps(document.querySelector(".hero"));
+  renderMaps(document.querySelector(".maps"));
+  renderYesterday(document.getElementById("chart-yesterday"));
+  renderMain(document.getElementById("chart-main"));
+  renderAgainstNothing(document.getElementById("chart-nothing"));
+  renderFalls(document.getElementById("chart-falls"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -65,12 +65,13 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-6"><span class="dot" aria-hidden="true"></span><span class="v">0.6</span><span class="t">Scoprire regole</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosità per l'imparare</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memoria delle regole</span><span class="sr-only">, rilasciata</span></a></li>
-        <li class="now"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Linguaggio ancorato</span><span class="sr-only">, in corso</span></a></li>
-        <li><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Autonomia controllata</span><span class="sr-only">, prevista</span></a></li>
+        <li class="done"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Memoria curiosa</span><span class="sr-only">, rilasciata</span></a></li>
+        <li class="now"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">Linguaggio ancorato</span><span class="sr-only">, prossima</span></a></li>
+        <li><a href="#v0-11"><span class="dot" aria-hidden="true"></span><span class="v">0.11</span><span class="t">Autonomia controllata</span><span class="sr-only">, prevista</span></a></li>
         <li><a href="#later"><span class="dot" aria-hidden="true"></span><span class="v">Più avanti</span><span class="t">Reti neurali</span><span class="sr-only">, prevista</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span><i class="k now"></i>In corso</span><span><i class="k"></i>Prevista</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span><i class="k now"></i>Prossima</span><span><i class="k"></i>Prevista</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -203,10 +204,27 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.8.html">Leggi i risultati della 0.8<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop now" id="v0-9">
+      <article class="stop done" id="v0-9">
         <div>
-          <p class="st">● In corso</p>
-          <h3><span class="ver">0.9</span> Linguaggio ancorato</h3>
+          <p class="st">✓ Rilasciata il 21 dicembre 2026</p>
+          <h3><span class="ver">0.9</span> Memoria curiosa</h3>
+          <p class="ps">Esplorare oggi per curiosità, usare domani ciò che ha trovato.</p>
+          <p>Nessuna parte nuova: curiosità, scienziato, pianificazione e memoria unite per la prima volta. Ieri l'agente esplora una mappa
+          senza compito, vedendo i premi senza inseguirli; oggi un agente nuovo carica ciò che è stato trovato e fa un compito su una mappa
+          nuova. Il confronto è con un ieri passato a camminare a caso.</p>
+        </div>
+        <div>
+          <p class="closes">Chiusa quando la memoria di un'esplorazione curiosa è stata misurata contro quella di un cammino a caso, con regole fissate prima dei dati.
+          <strong>Misurato: nessun aiuto chiaro.</strong> Su 330 coppie di corse la curiosità ha esplorato quasi il doppio e ha trovato la lava
+          circa il doppio delle volte, e la sua memoria ha risparmiato qualche caduta, ma non ha alzato chiaramente il punteggio del compito. Ogni memoria
+          di un'esplorazione così breve ha fatto peggio di nessuna memoria.</p>
+          <a class="go" href="experiment-0.9.html">Leggi i risultati della 0.9<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="stop now" id="v0-10">
+        <div>
+          <p class="st">● Prossima</p>
+          <h3><span class="ver">0.10</span> Linguaggio ancorato</h3>
           <p class="ps">Capire semplici istruzioni a parole, legate a ciò che ha vissuto.</p>
           <p>Comandi semplici legati al mondo dell'agente, come “prendi il premio, poi vai all'uscita”. Il linguaggio è una
           capacità in più ancorata all'esperienza, mai il nucleo di Aura.</p>
@@ -215,10 +233,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <p class="closes">Si chiude quando esegue istruzioni nuove fatte di parole che conosce già.</p>
         </div>
       </article>
-      <article class="stop" id="v0-10">
+      <article class="stop" id="v0-11">
         <div>
           <p class="st">Prevista</p>
-          <h3><span class="ver">0.10</span> Autonomia controllata</h3>
+          <h3><span class="ver">0.11</span> Autonomia controllata</h3>
           <p class="ps">Scegliere da sola cosa esplorare, con le persone che controllano.</p>
           <p>Un ciclo continuo e del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo
           umano.</p>

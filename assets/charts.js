@@ -288,7 +288,8 @@ export function renderMaps(el) {
     const d = distances(cells, S);
     // With conveyors a shortest road on the grid may not be walkable (a conveyor pushes back), so none is drawn.
     const hasConveyors = cells.some(row => row.some(ch => CONVEYOR[ch]));
-    const roadF = hasConveyors ? new Set() : pathTo(cells, d, findCell(cells, "F"));
+    // When several shortest roads exist, data-road names the one the generator used (0.9), as "row,column" cells.
+    const roadF = fig.dataset.road ? new Set(fig.dataset.road.split(" ")) : hasConveyors ? new Set() : pathTo(cells, d, findCell(cells, "F"));
     const wayG = hasConveyors ? new Set() : pathTo(cells, d, findCell(cells, "G"));
     const hatch = wallHatch();
     let svg = `<svg class="map-svg" viewBox="-0.05 -0.05 ${W + .1} ${H + .1}" role="img" aria-label="${fig.dataset.map}">${hatch.defs}`;
