@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.13 · What if a law of yesterday is wrong today? · Aura</title>
+<meta name="description" content="A memory that corrects itself: some laws change overnight and nobody says so. Aura doubts a little of all it knows and checks out of curiosity. 1,500 new worlds, rules fixed before the data. Setup, results and known limits.">
+<meta property="og:title" content="Aura experiment 0.13: what if a law of yesterday is wrong today?">
+<meta property="og:description" content="Aura noticed 95% of the laws that changed overnight and lost no true memory. A much simpler rule did almost as well. Measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.13.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.13.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.13.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.13.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>What if a law of yesterday is wrong today?</h1>
+      <p class="meta">Experiment 0.13 · run on 22 December 2026 · 1,500 new worlds · rules fixed before the data</p>
+      <p class="lede">Until now Aura trusted its memory completely. Here some laws change overnight and nobody says so. Can it find which memories have become false
+      and correct them, without throwing away the true ones?</p>
+    </div>
+    <figure class="hero-map" data-world="The map of the morning of world 132001: 27 objects and five machines, A to E">
+      <script type="text/plain">
+. . . # . . . . rc3 . # . # . .
+. # . . . . bc3 # . # bs2 . . . .
+# . . . . # . . bc1 . . . gc2 # gc3
+. . bt1 gs3 # rt1 . . . gc1 # # . . .
+# . # . M2 . . . . # . . . . .
+. . . # . . . . M4 S rs1 . . . .
+. . rt2 # . . . # . # . bt2 . # #
+. . . . . . . . . rs2 . . . . #
+. . . gt1 . . # # . . . . . # .
+. . bs3 # . . # rc2 # # . . . . .
+# . . # . . . . . bc2 . . . rt3 #
+. . M0 . . rc1 . # . . . . . bt3 #
+. # . # M1 . # # gt3 M3 . . . bs1 .
+gs1 . . . rs3 gt2 . . gs2 . . . . # .
+. # . # # . . # # . # . . . .
+      </script>
+      <figcaption>World 132001, the first with a change, in the morning. Overnight the law of machine D changed. Nobody tells Aura.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>You know which key opens each door of the house. One morning a key does not work. Perhaps that lock was changed. You could go on trusting your memory and keep trying the same key.
+        You could forget every key and start again. Or you could doubt a little of everything you know, check, and learn again only the lock that changed. Aura now does the third.
+        It works: it corrects the false memories and keeps the true ones. But a much simpler rule, “at the first surprise, forget that machine”, does almost as well.</p>
+        <p class="words">Words on this page: <a href="glossary.html#machine">machine</a> · <a href="glossary.html#law">hidden law</a> · <a href="glossary.html#belief">belief</a> · <a href="glossary.html#two-stories">two stories</a> · <a href="glossary.html#simple-rule">simple rule</a> · <a href="glossary.html#systematic">systematic trials</a> · <a href="glossary.html#interval">interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p><strong>Partly.</strong> Aura noticed <strong>95%</strong> of the laws that changed and learned the new one in <strong>83%</strong> of the cases, without losing any true memory. Trusting its memory, as in 0.12, it learned 2%.</p>
+        <p><strong>It clearly beats checking everything in order. It barely beats the simple rule:</strong> 0.045 more laws right out of 4, an advantage not shown when two laws change, and no steps saved.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">83% <span class="vs">vs 2%</span></div><div class="lab">of the laws that changed, learned again by the end of the morning: with the doubt vs trusting the memory</div><div class="say">That is: if it simply trusts its memory, a false memory almost always stays false.</div></div>
+      <div><div class="num">0</div><div class="lab">true memories lost, out of 4,500 laws that had not changed</div><div class="say">That is: checking did not make it forget what was still right.</div></div>
+      <div><div class="num">+1.08</div><div class="lab">more laws right, out of 4, than an agent with the same doubt that checks in order</div><div class="say">That is: choosing what to check, out of curiosity, matters a lot here.</div></div>
+      <div><div class="num">+0.045</div><div class="lab">more laws right, out of 4, than the simple rule that forgets a machine at the first surprise</div><div class="say">That is: one more law right every 22 worlds. A very small advantage.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">The world, with a night in the middle</a></li>
+        <li><a href="#stories">Two stories for each machine</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">The world, with a night in the middle</a></li>
+        <li><a href="#stories">Two stories for each machine</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>Aura remembers the laws it discovers from one day to the next. But in every experiment so far, what was true yesterday was still true today. A memory is really useful only if it can also be corrected.</p>
+  <ol>
+    <li><strong>If some laws change overnight and nobody says so, can Aura find which memories have become false and correct them, without throwing away those still true?</strong></li>
+  </ol>
+  </section>
+
+  <section id="world">
+  <h2>The world, with a night in the middle</h2>
+  <p>Four <a href="glossary.html#machine">machines</a> have a <a href="glossary.html#law">hidden law</a>, one answers at random. Every law, old or new, is among the 234 Aura can think of: here the aim is to correct, not to build.</p>
+  <ul>
+    <li><strong>Yesterday:</strong> 900 steps to explore, with no task.</li>
+    <li><strong>Overnight:</strong> 0, 1 or 2 of the four laws change, each in a third of the worlds. Aura knows that a night can change things, not whether it did, nor where.</li>
+    <li><strong>In the morning:</strong> 300 free steps on a new map, to check whatever it wants.</li>
+    <li><strong>Today:</strong> the task, on 8 other maps: open the four machines that have a law in as few steps as possible.</li>
+  </ul>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i class="machine-i">A</i>machine</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span>objects: circle, square or triangle; red, green or blue; small, medium or large</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-world="Yesterday's map of world 132001">
+      <script type="text/plain">
+# # . . . # . # . . rc2 # M1 . bc1
+. . . # . . # . . gs1 . . . . .
+. . . rc1 . . . M0 . bs1 . M4 gc1 rt2 gc2
+. # # rs1 . . . gc3 . . bt3 # . # #
+. rt1 bc3 rs3 # . . . . M2 . # . . .
+. # . . . . bt2 . # # . . # # .
+. . . . # . . . . # rc3 . . . .
+gs3 rs2 . # # rt3 . . . bt1 # . . . .
+. . . . . . . . . # gt1 # . # .
+. . . . # . . # . . . . . # .
+. . . . . S . . . # . . . # .
+. . bs2 . gt3 . . . . . # . . # .
+gt2 . . . bs3 # . . . M3 . . . . .
+. . # . . . . # # . bc2 . # # #
+gs2 # . . . . . . # # . . # . .
+      </script>
+      <figcaption><b>Yesterday</b> · no task, 900 steps, 27 objects, one of each kind</figcaption>
+    </figure>
+    <figure class="map" data-world="The map of the morning of world 132001">
+      <script type="text/plain">
+. . . # . . . . rc3 . # . # . .
+. # . . . . bc3 # . # bs2 . . . .
+# . . . . # . . bc1 . . . gc2 # gc3
+. . bt1 gs3 # rt1 . . . gc1 # # . . .
+# . # . M2 . . . . # . . . . .
+. . . # . . . . M4 S rs1 . . . .
+. . rt2 # . . . # . # . bt2 . # #
+. . . . . . . . . rs2 . . . . #
+. . . gt1 . . # # . . . . . # .
+. . bs3 # . . # rc2 # # . . . . .
+# . . # . . . . . bc2 . . . rt3 #
+. . M0 . . rc1 . # . . . . . bt3 #
+. # . # M1 . # # gt3 M3 . . . bs1 .
+gs1 . . . rs3 gt2 . . gs2 . . . . # .
+. # . # # . . # # . # . . . .
+      </script>
+      <figcaption><b>This morning</b> · a new map, 300 free steps, the same machines, but D has a new law</figcaption>
+    </figure>
+  </div>
+  <p class="small">Both maps are from world 132001. A opens with “green and medium”, B answers at random, C opens with “blue or medium”, E with “green and large”. D opened yesterday with “blue or triangular”; today it opens with “round and large”.</p>
+  </section>
+
+  <section id="stories">
+  <h2>Two stories for each machine</h2>
+  <p>In the morning Aura keeps <a href="glossary.html#two-stories">two stories</a> about each machine. “The law is yesterday's” starts with 90% of the <a href="glossary.html#belief">belief</a> and with everything it knew. “The law changed” starts with 10%, and from nothing.</p>
+  <p class="formula prose">belief in a story = belief before the trial × how much that story expected what happened, then the two are brought back to 100%</p>
+  <p>That 10% is also what wakes up its curiosity. A machine it is sure of has nothing left to teach. With a little doubt, checking it is worth a few steps again.</p>
+  <p>This is what really happened in front of machine D.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Trial of the morning</th><th>What happened</th><th class="num">“It changed”</th></tr></thead>
+    <tbody>
+      <tr><td>3 · small red square</td><td>does not open, as yesterday's law said</td><td class="num">5%</td></tr>
+      <tr><td>4 · medium blue circle</td><td>does not open, and yesterday it would have</td><td class="num">60%</td></tr>
+      <tr><td>5 and 6 · medium blue circle, again</td><td>does not open</td><td class="num">98%, then 100%</td></tr>
+      <tr><td>7 to 21 · other objects</td><td>none opens it</td><td class="num">100%</td></tr>
+      <tr><td>28 · large blue circle</td><td>opens: Aura says “round and large”, which is right</td><td class="num">100%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The trials in between were in other machines. This world was chosen before the data: the first one with a change.</p>
+  </section>
+
+  <section id="who">
+  <h2>Who is compared</h2>
+  <p>Two rivals decide the answer. The first tells what curiosity adds. The second tells whether the doubt is worth more than a rule anyone could write in a line.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>In the morning</th><th>Why it is here</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td>the new part: the doubt, and curiosity choosing what to check</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In order</a></strong></td><td>main comparison: the same doubt, but it tries everything in order</td></tr>
+      <tr><td><strong><a href="glossary.html#simple-rule">Simple rule</a></strong></td><td>main comparison: no doubt. It goes round the machines with objects that should open them; at the first surprise it forgets that machine and studies it again, with curiosity</td></tr>
+      <tr><td>Memory as it is</td><td>reference: Aura 0.12, which trusts yesterday</td></tr>
+      <tr><td>From scratch</td><td>reference: it forgets everything every morning</td></tr>
+      <tr><td>Told</td><td>reference: it is told which laws changed</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>Checks, and rules fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>First, was there room to win?</strong>
+    The <a href="glossary.html#oracle-check">oracle check</a>, on 600 worlds, compared the memory as it is with one told which laws had changed: 15 steps fewer with one change and 53 with two. At least 5 were required. Passed.</p></div>
+    <div class="tile"><p><strong>Two measures, two rivals:</strong>
+    laws right at the end of the morning, and steps of today's task. A full “yes” needs all four comparisons, each with a 98.75% <a href="glossary.html#interval">interval</a> all above zero.</p></div>
+    <div class="tile"><p><strong>What would have been a “no”:</strong>
+    not having more laws right than one of the two rivals, or losing more than one true memory out of twenty when nothing had changed.</p></div>
+    <div class="tile"><p><strong>We knew it would be hard:</strong>
+    a pilot, a smaller trial run on other worlds, had shown the simple rule almost level with Aura. We kept the rivals and the measures as they were, and made only one rule narrower (see <a href="#answer">the answer</a>), knowing that a full “yes” was unlikely.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">Then 1,500 new worlds (132001–133500), 500 for each number of changes, 11 ways of spending the morning (the six above and five variants, all in the data): <strong>16,500 runs</strong>.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · It corrects itself, but a simple rule does almost as well</h2>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">Laws right at the end of the morning, and steps of today's task</div>
+    <div class="chart-sub">Averages over 500 worlds with one law changed and 500 with two.</div>
+  </figure>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">What Aura adds, against each rival</div>
+    <div class="chart-sub">The 1,000 worlds with one or two changes. Average differences, with 98.75% intervals. Right of zero, Aura is better.</div>
+  </figure>
+  <ul>
+    <li><strong>Doubting pays.</strong> Against trusting the memory as it is, 1.22 more laws right out of 4 and about 30 steps fewer.</li>
+    <li><strong>Curiosity pays, against checking in order.</strong> On average 1.08 more laws right and 7.9 steps fewer. It wins on both measures with one change and with two.</li>
+    <li><strong>Forgetting everything does not pay.</strong> Starting from scratch leaves less than one law right out of 4, and costs about 9 steps more than Aura.</li>
+    <li><strong>Against the simple rule the advantage is tiny.</strong> In 1,000 worlds Aura has more laws right in 106, fewer in 61, as many in 833.</li>
+  </ul>
+  <p>Taken apart, the two groups do not say the same thing about the simple rule.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>More laws right, out of 4</th><th>One law changed</th><th>Two laws changed</th></tr></thead>
+    <tbody>
+      <tr><td>Against checking in order</td><td>+0.89, from 0.85 to 0.92</td><td>+1.26, from 1.20 to 1.33</td></tr>
+      <tr><td>Against the simple rule</td><td>+0.058, from 0.030 to 0.088</td><td>+0.032, from −0.024 to 0.090: not shown</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <p><strong>Partly.</strong> Aura corrects a memory that has become false, by itself, and keeps what is still true. Choosing what to check out of curiosity is much better than checking in order. But it is not shown
+  that it finishes the task sooner than a simple rule, and the laws it gets right more are very few.</p>
+  <p class="small">The first design also said: if it works only with one change, or only with two, the answer is “it depends on how many change”. After the pilot and before the data this was made narrower: only if in one group Aura were shown to be worse. That did not happen,
+  so the answer stays “partly”. Read as first written, it would be “it depends”: with one change Aura saves steps too, by a hair (0.218, from 0.004 to 0.461), with two changes it beats the simple rule on neither measure.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>Aura did not learn that the world changes.</strong> The two stories, the 10% and starting from nothing were written by us. With a doubt of 30% it would have taken 0.7 steps fewer.</li>
+    <li><strong>The machines with a law never fail.</strong> So one surprise is enough to know that a law changed, and this helps the simple rule. If a machine could sometimes jam, a surprise could be a fault or a change. This was not tested.</li>
+    <li><strong>Small changes are harder.</strong> When the new law differs from the old on 6 kinds of object or fewer out of 27, Aura learned 119 out of 179, the simple rule 125.</li>
+    <li><strong>When everything changes, doubt is not enough.</strong> In the pilot, with all four laws changed, starting from scratch took 24 steps fewer than Aura, even with fewer laws right (0.85 against 1.78).</li>
+    <li><strong>The “in order” rival could be better.</strong> It spends about a fifth of its trials on the machine that answers at random. The simple rule leaves it out.</li>
+    <li><strong>It is not as good as being told.</strong> Knowing which laws changed gives 0.16 more laws right and 1.7 steps fewer.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.13-changed-laws-runs.csv">the experiment, every run (16,500 rows)</a> ·
+    <a href="data/0.13-changed-laws-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.13-changed-laws-example.txt">the morning of machine D, trial by trial</a> ·
+    <a href="data/0.13-changed-laws-pilot-runs.csv">the pilot, every run</a> ·
+    <a href="data/0.13-changed-laws-pilot-summary.txt">its summary</a> ·
+    <a href="data/0.13-changed-laws-oracle-runs.csv">the oracle check, every run</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>The next version is not decided yet. This result leaves some open questions: could Aura learn by itself how often things change, and so how much to doubt? Could it tell a fault from a change? And could it remember what kinds of
+  law exist, so that a new world takes fewer experiments?</p>
+  <p><a href="experiment-0.12.html">← Experiment 0.12</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 22 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "./assets/charts.js";
+  import { renderWorlds } from "./assets/machine-world.js";
+  import { renderMain, renderMeans } from "./assets/charts-0.13.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderMain(document.getElementById("chart-main"));
+  renderMeans(document.getElementById("chart-means"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

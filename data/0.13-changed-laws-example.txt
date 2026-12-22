@@ -1,0 +1,29 @@
+World 132001, 41 trials in the morning
+machine 3
+  true yesterday: blue or triangular
+  believed yesterday: blue or triangular
+  true today: round and large
+  trial 3: small red square does not open, doubt 0.054, law blue or triangular
+  trial 4: medium blue round does not open, doubt 0.598, law none declared
+  trial 5: medium blue round does not open, doubt 0.985, law none declared
+  trial 6: medium blue round does not open, doubt 1.000, law none declared
+  trial 7: large green triangular does not open, doubt 1.000, law none declared
+  trial 8: medium green square does not open, doubt 1.000, law none declared
+  trial 9: medium green square does not open, doubt 1.000, law none declared
+  trial 10: small blue square does not open, doubt 1.000, law none declared
+  trial 11: large red triangular does not open, doubt 1.000, law none declared
+  trial 12: medium red round does not open, doubt 1.000, law none declared
+  trial 13: large blue triangular does not open, doubt 1.000, law none declared
+  trial 14: small red round does not open, doubt 1.000, law none declared
+  trial 15: medium green triangular does not open, doubt 1.000, law none declared
+  trial 16: large red square does not open, doubt 1.000, law none declared
+  trial 17: large red square does not open, doubt 1.000, law none declared
+  trial 18: small green triangular does not open, doubt 1.000, law none declared
+  trial 19: small green triangular does not open, doubt 1.000, law none declared
+  trial 20: medium green round does not open, doubt 1.000, law none declared
+  trial 21: medium green round does not open, doubt 1.000, law none declared
+  trial 28: large blue round opens, doubt 1.000, law round and large
+  trial 29: large blue round opens, doubt 1.000, law round and large
+  trial 36: small green round does not open, doubt 1.000, law round and large
+  trial 37: large blue triangular does not open, doubt 1.000, law round and large
+  declared at the end: round and large

@@ -1,0 +1,256 @@
+
+MORNING OF 300 STEPS, 0 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      31.475      56.989
+AURA                     4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      46.690      57.044
+AURA_1                   4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      44.830      56.984
+AURA_30                  4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      47.910      56.967
+IN_ORDER                 4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.010       4.000       0.000      43.030      57.020
+IN_ORDER_SKIPPING        4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.030       4.000       0.000      17.705      57.163
+SIMPLE_RULE_1            4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      20.600      56.868
+SIMPLE_RULE_2            4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      20.600      56.868
+FROM_SCRATCH             0.990       0.000       0.990       0.000       0.000       0.000       0.000       0.000       4.000       3.010      62.175      66.335
+TOLD                     4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      31.475      56.989
+TRUE_LAWS                4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000       0.000      57.127
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  MEMORY_AS_IS       steps saved        -0.055 [-0.229, +0.119]  sd 0.983
+  AURA_1             laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  AURA_1             steps saved        -0.061 [-0.228, +0.099]  sd 0.925
+  AURA_30            laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  AURA_30            steps saved        -0.077 [-0.231, +0.076]  sd 0.872
+  IN_ORDER           laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER           steps saved        -0.024 [-0.206, +0.148]  sd 1.004
+  IN_ORDER_SKIPPING  laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER_SKIPPING  steps saved        +0.119 [-0.074, +0.314]  sd 1.100
+  SIMPLE_RULE_1      laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  SIMPLE_RULE_1      steps saved        -0.176 [-0.356, +0.009]  sd 1.032
+  SIMPLE_RULE_2      laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  SIMPLE_RULE_2      steps saved        -0.176 [-0.356, +0.009]  sd 1.032
+  FROM_SCRATCH       laws right more    +3.010 [+2.795, +3.205]  sd 1.160
+  FROM_SCRATCH       steps saved        +9.291 [+7.221, +11.468]  sd 12.218
+  TOLD               laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  TOLD               steps saved        -0.055 [-0.229, +0.119]  sd 0.983
+  TRUE_LAWS          laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  TRUE_LAWS          steps saved        +0.083 [-0.111, +0.282]  sd 1.119
+
+MORNING OF 300 STEPS, 1 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             3.020       0.020       3.000       0.110       0.795       0.000       0.000       0.000       3.000       0.000      35.490      70.192
+AURA                     3.990       0.990       3.000       0.000       0.000       1.000       0.000       0.005       3.000       0.000      43.235      57.215
+AURA_1                   3.990       0.990       3.000       0.000       0.000       1.000       0.000       0.000       3.000       0.000      38.880      57.179
+AURA_30                  3.975       0.975       3.000       0.000       0.000       1.000       0.000       0.000       3.000       0.000      45.615      57.249
+IN_ORDER                 3.150       0.150       3.000       0.140       0.000       0.860       0.000       0.010       3.000       0.000      42.535      62.549
+IN_ORDER_SKIPPING        3.000       0.000       3.000       0.995       0.000       0.005       0.000       0.030       3.000       0.000      17.685      84.151
+SIMPLE_RULE_1            3.925       0.925       3.000       0.055       0.000       0.945       0.000       0.000       3.000       0.000      28.045      57.342
+SIMPLE_RULE_2            3.880       0.880       3.000       0.090       0.000       0.910       0.000       0.000       3.000       0.000      26.740      57.699
+FROM_SCRATCH             0.945       0.240       0.705       0.000       0.000       0.000       0.000       0.000       3.000       2.295      61.030      68.610
+TOLD                     3.995       0.995       3.000       0.000       0.000       1.000       0.000       0.000       3.000       0.000      29.500      57.142
+TRUE_LAWS                4.000       1.000       3.000       0.000       0.000       1.000       0.000       0.000       3.000       0.000       0.000      57.257
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +0.970 [+0.935, +0.995]  sd 0.171
+  MEMORY_AS_IS       steps saved       +12.977 [+10.136, +16.213]  sd 17.563
+  AURA_1             laws right more    +0.000 [-0.020, +0.020]  sd 0.100
+  AURA_1             steps saved        -0.036 [-0.229, +0.136]  sd 1.038
+  AURA_30            laws right more    +0.015 [+0.000, +0.040]  sd 0.122
+  AURA_30            steps saved        +0.034 [-0.169, +0.253]  sd 1.202
+  IN_ORDER           laws right more    +0.840 [+0.775, +0.900]  sd 0.368
+  IN_ORDER           steps saved        +5.334 [+3.794, +7.057]  sd 9.462
+  IN_ORDER_SKIPPING  laws right more    +0.990 [+0.970, +1.000]  sd 0.100
+  IN_ORDER_SKIPPING  steps saved       +26.936 [+23.212, +30.916]  sd 21.699
+  SIMPLE_RULE_1      laws right more    +0.065 [+0.020, +0.115]  sd 0.267
+  SIMPLE_RULE_1      steps saved        +0.127 [-0.219, +0.560]  sd 2.251
+  SIMPLE_RULE_2      laws right more    +0.110 [+0.055, +0.170]  sd 0.329
+  SIMPLE_RULE_2      steps saved        +0.484 [+0.032, +1.030]  sd 2.771
+  FROM_SCRATCH       laws right more    +3.045 [+2.855, +3.230]  sd 1.062
+  FROM_SCRATCH       steps saved       +11.395 [+9.096, +13.921]  sd 13.491
+  TOLD               laws right more    -0.005 [-0.020, +0.000]  sd 0.071
+  TOLD               steps saved        -0.072 [-0.366, +0.174]  sd 1.501
+  TRUE_LAWS          laws right more    -0.010 [-0.030, +0.000]  sd 0.100
+  TRUE_LAWS          steps saved        +0.042 [-0.257, +0.306]  sd 1.577
+
+MORNING OF 300 STEPS, 2 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             2.055       0.055       2.000       1.030       0.840       0.000       0.000       0.000       2.000       0.000      35.855     108.570
+AURA                     3.555       1.555       2.000       0.110       0.000       1.890       0.000       0.000       2.000       0.000      44.615      62.736
+AURA_1                   3.275       1.275       2.000       0.265       0.000       1.735       0.000       0.000       2.000       0.000      40.375      67.951
+AURA_30                  3.575       1.575       2.000       0.065       0.000       1.935       0.000       0.000       2.000       0.000      47.590      61.123
+IN_ORDER                 2.230       0.230       2.000       0.375       0.000       1.625       0.000       0.010       2.000       0.000      42.370      72.371
+IN_ORDER_SKIPPING        2.000       0.000       2.000       1.980       0.000       0.020       0.000       0.020       2.000       0.000      17.280     115.960
+SIMPLE_RULE_1            3.520       1.520       2.000       0.195       0.000       1.805       0.000       0.000       2.000       0.000      35.185      61.976
+SIMPLE_RULE_2            3.430       1.430       2.000       0.275       0.000       1.725       0.000       0.000       2.000       0.000      32.730      62.877
+FROM_SCRATCH             0.880       0.440       0.440       0.000       0.000       0.000       0.000       0.000       2.000       1.560      61.170      71.525
+TOLD                     3.855       1.855       2.000       0.000       0.000       2.000       0.000       0.000       2.000       0.000      39.325      59.042
+TRUE_LAWS                4.000       2.000       2.000       0.000       0.000       2.000       0.000       0.000       2.000       0.000       0.000      58.654
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +1.500 [+1.405, +1.595]  sd 0.558
+  MEMORY_AS_IS       steps saved       +45.834 [+40.377, +51.487]  sd 31.685
+  AURA_1             laws right more    +0.280 [+0.195, +0.370]  sd 0.503
+  AURA_1             steps saved        +5.215 [+3.096, +7.561]  sd 12.304
+  AURA_30            laws right more    -0.020 [-0.095, +0.060]  sd 0.448
+  AURA_30            steps saved        -1.613 [-3.047, -0.297]  sd 7.798
+  IN_ORDER           laws right more    +1.325 [+1.220, +1.430]  sd 0.584
+  IN_ORDER           steps saved        +9.635 [+6.897, +12.654]  sd 16.186
+  IN_ORDER_SKIPPING  laws right more    +1.555 [+1.465, +1.645]  sd 0.518
+  IN_ORDER_SKIPPING  steps saved       +53.224 [+48.454, +58.144]  sd 28.024
+  SIMPLE_RULE_1      laws right more    +0.035 [-0.055, +0.120]  sd 0.505
+  SIMPLE_RULE_1      steps saved        -0.760 [-2.390, +0.730]  sd 8.799
+  SIMPLE_RULE_2      laws right more    +0.125 [+0.025, +0.225]  sd 0.567
+  SIMPLE_RULE_2      steps saved        +0.141 [-1.373, +1.570]  sd 8.297
+  FROM_SCRATCH       laws right more    +2.675 [+2.475, +2.860]  sd 1.079
+  FROM_SCRATCH       steps saved        +8.789 [+6.178, +11.508]  sd 15.352
+  TOLD               laws right more    -0.300 [-0.395, -0.205]  sd 0.558
+  TOLD               steps saved        -3.693 [-5.294, -2.301]  sd 8.410
+  TRUE_LAWS          laws right more    -0.445 [-0.535, -0.355]  sd 0.518
+  TRUE_LAWS          steps saved        -4.082 [-5.836, -2.527]  sd 9.493
+
+MORNING OF 300 STEPS, 1 AND 2 TOGETHER, 400 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             2.538       0.037       2.500       0.570       0.818       0.000       0.000       0.000       2.500       0.000      35.672      89.381
+AURA                     3.772       1.272       2.500       0.055       0.000       1.445       0.000       0.003       2.500       0.000      43.925      59.975
+AURA_1                   3.632       1.133       2.500       0.133       0.000       1.367       0.000       0.000       2.500       0.000      39.627      62.565
+AURA_30                  3.775       1.275       2.500       0.033       0.000       1.468       0.000       0.000       2.500       0.000      46.602      59.186
+IN_ORDER                 2.690       0.190       2.500       0.258       0.000       1.242       0.000       0.010       2.500       0.000      42.453      67.460
+IN_ORDER_SKIPPING        2.500       0.000       2.500       1.488       0.000       0.013       0.000       0.025       2.500       0.000      17.483     100.056
+SIMPLE_RULE_1            3.723       1.222       2.500       0.125       0.000       1.375       0.000       0.000       2.500       0.000      31.615      59.659
+SIMPLE_RULE_2            3.655       1.155       2.500       0.182       0.000       1.317       0.000       0.000       2.500       0.000      29.735      60.288
+FROM_SCRATCH             0.912       0.340       0.573       0.000       0.000       0.000       0.000       0.000       2.500       1.927      61.100      70.067
+TOLD                     3.925       1.425       2.500       0.000       0.000       1.500       0.000       0.000       2.500       0.000      34.413      58.093
+TRUE_LAWS                4.000       1.500       2.500       0.000       0.000       1.500       0.000       0.000       2.500       0.000       0.000      57.955
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +1.235 [+1.175, +1.298]  sd 0.490
+  MEMORY_AS_IS       steps saved       +29.406 [+25.674, +33.385]  sd 30.416
+  AURA_1             laws right more    +0.140 [+0.092, +0.190]  sd 0.388
+  AURA_1             steps saved        +2.589 [+1.500, +3.771]  sd 9.108
+  AURA_30            laws right more    -0.003 [-0.043, +0.040]  sd 0.328
+  AURA_30            steps saved        -0.789 [-1.539, -0.113]  sd 5.633
+  IN_ORDER           laws right more    +1.083 [+1.015, +1.153]  sd 0.544
+  IN_ORDER           steps saved        +7.485 [+5.794, +9.225]  sd 13.415
+  IN_ORDER_SKIPPING  laws right more    +1.272 [+1.215, +1.333]  sd 0.468
+  IN_ORDER_SKIPPING  steps saved       +40.080 [+36.432, +43.727]  sd 28.279
+  SIMPLE_RULE_1      laws right more    +0.050 [+0.000, +0.100]  sd 0.404
+  SIMPLE_RULE_1      steps saved        -0.317 [-1.133, +0.472]  sd 6.430
+  SIMPLE_RULE_2      laws right more    +0.117 [+0.060, +0.175]  sd 0.463
+  SIMPLE_RULE_2      steps saved        +0.313 [-0.459, +1.061]  sd 6.180
+  FROM_SCRATCH       laws right more    +2.860 [+2.720, +2.995]  sd 1.086
+  FROM_SCRATCH       steps saved       +10.092 [+8.242, +11.971]  sd 14.492
+  TOLD               laws right more    -0.152 [-0.205, -0.100]  sd 0.424
+  TOLD               steps saved        -1.883 [-2.725, -1.148]  sd 6.299
+  TRUE_LAWS          laws right more    -0.228 [-0.282, -0.175]  sd 0.432
+  TRUE_LAWS          steps saved        -2.020 [-2.985, -1.177]  sd 7.103
+
+Rule 1, the opponents that count: IN_ORDER and SIMPLE_RULE_1
+Rule 2, true memories lost by AURA with no law changed: 0 of 800, 0.00%, at most 5%: go on
+Rule 3, worlds for a power of 90% with 98.75% intervals; those with 1 and 2 changes are two thirds
+  IN_ORDER           laws right more    +1.083 [+1.015, +1.153]  sd 0.544  5 worlds in all
+  SIMPLE_RULE_1      laws right more    +0.050 [+0.000, +0.100]  sd 0.404  1396 worlds in all
+  IN_ORDER           steps saved        +7.485 [+5.794, +9.225]  sd 13.415  69 worlds in all
+  SIMPLE_RULE_1      steps saved        -0.317 [-1.133, +0.472]  sd 6.430  reported, not counted
+  Worlds: 1500
+Rule 4, the doubt in the morning stays 10%
+
+REPORTED APART, OF NO VALUE FOR THE RULES
+
+MORNING OF 300 STEPS, 4 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             0.020       0.020       0.000       2.995       0.905       0.000       0.000       0.000       0.000       0.000      34.760     175.274
+AURA                     1.780       1.780       0.000       1.230       0.000       2.770       0.000       0.000       0.000       0.000      47.210      93.816
+IN_ORDER                 0.455       0.455       0.000       0.745       0.000       3.255       0.000       0.005       0.000       0.000      42.140      81.354
+IN_ORDER_SKIPPING        0.000       0.000       0.000       4.000       0.000       0.000       0.000       0.005       0.000       0.000      17.440     159.458
+SIMPLE_RULE_1            1.790       1.790       0.000       1.375       0.000       2.625       0.000       0.000       0.000       0.000      41.095      86.693
+SIMPLE_RULE_2            1.675       1.675       0.000       1.625       0.000       2.375       0.000       0.000       0.000       0.000      37.150      96.580
+FROM_SCRATCH             0.850       0.850       0.000       0.000       0.000       0.000       0.000       0.000       0.000       0.000      61.475      69.541
+TOLD                     1.050       1.050       0.000       0.000       0.000       4.000       0.000       0.000       0.000       0.000      55.795      68.094
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +1.760 [+1.640, +1.880]  sd 0.682
+  MEMORY_AS_IS       steps saved       +81.459 [+73.630, +89.126]  sd 43.641
+  IN_ORDER           laws right more    +1.325 [+1.175, +1.470]  sd 0.862
+  IN_ORDER           steps saved       -12.462 [-16.723, -8.291]  sd 23.717
+  IN_ORDER_SKIPPING  laws right more    +1.780 [+1.660, +1.895]  sd 0.674
+  IN_ORDER_SKIPPING  steps saved       +65.642 [+60.579, +70.745]  sd 28.671
+  SIMPLE_RULE_1      laws right more    -0.010 [-0.125, +0.100]  sd 0.650
+  SIMPLE_RULE_1      steps saved        -7.122 [-11.657, -2.780]  sd 24.856
+  SIMPLE_RULE_2      laws right more    +0.105 [-0.020, +0.225]  sd 0.697
+  SIMPLE_RULE_2      steps saved        +2.764 [-1.830, +7.224]  sd 25.899
+  FROM_SCRATCH       laws right more    +0.930 [+0.765, +1.095]  sd 0.954
+  FROM_SCRATCH       steps saved       -24.274 [-28.806, -19.867]  sd 24.966
+  TOLD               laws right more    +0.730 [+0.555, +0.900]  sd 1.001
+  TOLD               steps saved       -25.722 [-30.188, -21.364]  sd 24.798
+
+MORNING OF 150 STEPS, 0 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      16.485      57.006
+AURA                     4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      25.425      56.981
+IN_ORDER                 4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      23.835      57.123
+IN_ORDER_SKIPPING        4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.030       4.000       0.000      11.050      57.143
+SIMPLE_RULE_1            4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      11.315      56.898
+SIMPLE_RULE_2            4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      11.315      56.898
+FROM_SCRATCH             0.040       0.000       0.040       0.000       0.000       0.000       0.000       0.000       4.000       3.960      37.920      93.151
+TOLD                     4.000       0.000       4.000       0.000       0.000       0.000       0.000       0.000       4.000       0.000      16.485      57.006
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  MEMORY_AS_IS       steps saved        +0.024 [-0.189, +0.233]  sd 1.171
+  IN_ORDER           laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER           steps saved        +0.141 [-0.035, +0.327]  sd 1.034
+  IN_ORDER_SKIPPING  laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER_SKIPPING  steps saved        +0.162 [-0.063, +0.381]  sd 1.258
+  SIMPLE_RULE_1      laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  SIMPLE_RULE_1      steps saved        -0.083 [-0.297, +0.129]  sd 1.205
+  SIMPLE_RULE_2      laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  SIMPLE_RULE_2      steps saved        -0.083 [-0.297, +0.129]  sd 1.205
+  FROM_SCRATCH       laws right more    +3.960 [+3.920, +3.990]  sd 0.196
+  FROM_SCRATCH       steps saved       +36.169 [+32.143, +40.316]  sd 23.032
+  TOLD               laws right more    +0.000 [+0.000, +0.000]  sd 0.000
+  TOLD               steps saved        +0.024 [-0.189, +0.233]  sd 1.171
+
+MORNING OF 150 STEPS, 1 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             3.005       0.005       3.000       0.270       0.585       0.000       0.000       0.000       3.000       0.000      18.420      80.614
+AURA                     3.460       0.460       3.000       0.070       0.000       0.930       0.000       0.000       3.000       0.000      24.015      59.796
+IN_ORDER                 3.000       0.000       3.000       0.390       0.000       0.610       0.000       0.000       3.000       0.000      23.585      70.570
+IN_ORDER_SKIPPING        3.000       0.000       3.000       1.000       0.000       0.000       0.000       0.025       3.000       0.000      11.075      84.201
+SIMPLE_RULE_1            3.500       0.500       3.000       0.105       0.000       0.895       0.000       0.000       3.000       0.000      17.885      59.517
+SIMPLE_RULE_2            3.460       0.460       3.000       0.190       0.000       0.810       0.000       0.000       3.000       0.000      16.525      60.529
+FROM_SCRATCH             0.015       0.005       0.010       0.000       0.000       0.000       0.000       0.000       3.000       2.990      37.330      92.037
+TOLD                     3.760       0.760       3.000       0.000       0.000       1.000       0.000       0.000       3.000       0.000      18.725      57.799
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +0.455 [+0.365, +0.545]  sd 0.509
+  MEMORY_AS_IS       steps saved       +20.819 [+16.856, +25.127]  sd 23.541
+  IN_ORDER           laws right more    +0.460 [+0.370, +0.550]  sd 0.500
+  IN_ORDER           steps saved       +10.774 [+8.091, +13.697]  sd 15.797
+  IN_ORDER_SKIPPING  laws right more    +0.460 [+0.370, +0.550]  sd 0.500
+  IN_ORDER_SKIPPING  steps saved       +24.406 [+20.840, +28.203]  sd 20.550
+  SIMPLE_RULE_1      laws right more    -0.040 [-0.115, +0.040]  sd 0.435
+  SIMPLE_RULE_1      steps saved        -0.278 [-1.242, +0.646]  sd 5.248
+  SIMPLE_RULE_2      laws right more    +0.000 [-0.080, +0.080]  sd 0.459
+  SIMPLE_RULE_2      steps saved        +0.734 [-0.488, +1.897]  sd 6.784
+  FROM_SCRATCH       laws right more    +3.445 [+3.350, +3.540]  sd 0.528
+  FROM_SCRATCH       steps saved       +32.241 [+28.555, +36.044]  sd 20.777
+  TOLD               laws right more    -0.300 [-0.385, -0.220]  sd 0.470
+  TOLD               steps saved        -1.997 [-3.131, -1.091]  sd 5.672
+
+MORNING OF 150 STEPS, 2 LAWS CHANGED, 200 worlds
+                         right   right ch. right unch.       wrong        none    said ch.   false ch.  random ch.    memories        lost      trials       steps
+MEMORY_AS_IS             2.020       0.020       2.000       1.075       0.765       0.000       0.000       0.000       2.000       0.000      19.015     118.854
+AURA                     2.515       0.515       2.000       0.670       0.000       1.330       0.000       0.000       2.000       0.000      24.905      81.329
+IN_ORDER                 2.015       0.015       2.000       0.740       0.000       1.260       0.000       0.000       2.000       0.000      23.830      85.657
+IN_ORDER_SKIPPING        2.000       0.000       2.000       1.995       0.000       0.005       0.000       0.020       2.000       0.000      10.870     116.591
+SIMPLE_RULE_1            2.630       0.630       2.000       0.775       0.000       1.225       0.000       0.000       2.000       0.000      19.905      79.847
+SIMPLE_RULE_2            2.580       0.580       2.000       0.905       0.000       1.095       0.000       0.000       2.000       0.000      17.985      84.837
+FROM_SCRATCH             0.020       0.010       0.010       0.000       0.000       0.000       0.000       0.000       2.000       1.990      37.355      98.939
+TOLD                     2.170       0.170       2.000       0.000       0.000       2.000       0.000       0.000       2.000       0.000      25.820      68.676
+AURA against (above 0 is better for AURA):
+  MEMORY_AS_IS       laws right more    +0.495 [+0.400, +0.585]  sd 0.521
+  MEMORY_AS_IS       steps saved       +37.525 [+31.749, +43.526]  sd 33.065
+  IN_ORDER           laws right more    +0.500 [+0.405, +0.595]  sd 0.540
+  IN_ORDER           steps saved        +4.327 [+0.799, +8.054]  sd 20.471
+  IN_ORDER_SKIPPING  laws right more    +0.515 [+0.425, +0.605]  sd 0.511
+  IN_ORDER_SKIPPING  steps saved       +35.261 [+30.817, +39.819]  sd 26.086
+  SIMPLE_RULE_1      laws right more    -0.115 [-0.215, -0.010]  sd 0.577
+  SIMPLE_RULE_1      steps saved        -1.482 [-5.334, +2.409]  sd 21.985
+  SIMPLE_RULE_2      laws right more    -0.065 [-0.175, +0.045]  sd 0.610
+  SIMPLE_RULE_2      steps saved        +3.507 [-0.383, +7.627]  sd 22.768
+  FROM_SCRATCH       laws right more    +2.495 [+2.400, +2.595]  sd 0.549
+  FROM_SCRATCH       steps saved       +17.610 [+13.397, +21.869]  sd 23.912
+  TOLD               laws right more    +0.345 [+0.240, +0.450]  sd 0.598
+  TOLD               steps saved       -12.653 [-15.967, -9.428]  sd 18.944

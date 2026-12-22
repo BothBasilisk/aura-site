@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: when no law it knows is right, Aura can often write a new one, and tests it before believing it.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: when some laws change overnight, Aura finds which memories have become false and corrects them, but a much simpler rule does almost as well.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.12.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-0.13.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">83% <span class="vs">vs 2%</span></div><div class="lab">of the laws that changed overnight, learned again in the morning: doubting a little of its memory vs trusting it completely (0.13)</div><div class="say">That is: Aura corrects a memory that has become false, and keeps the true ones.</div></div>
       <div><div class="num">40% <span class="vs">and</span> 71%</div><div class="lab">of the laws missing from its list written right by Aura itself: with three conditions, and “one or the other, but not both” (0.12)</div><div class="say">That is: it no longer only says “I don't know”. It proposes a rule and checks it on objects it never tried.</div></div>
       <div><div class="num">65%</div><div class="lab">of the laws it could not even think of, noticed as “none of mine”, with no false alarm (0.11)</div><div class="say">That is: two times out of three Aura knew that it did not know, instead of being sure of a wrong answer.</div></div>
-      <div><div class="num">2.26 <span class="vs">vs 1.19</span></div><div class="lab">hidden laws discovered out of 4, in 300 steps: choosing experiments out of curiosity vs trying everything in order (0.10)</div><div class="say">That is: asking the right question found almost twice as many laws, and the next day's task was shorter.</div></div>
-      <div><div class="num">0.12</div><div class="lab">latest version with an experiment, on the way to Aura 1.0</div><div class="say">That is: twelve versions done. How many are left is not decided: each result chooses the next step.</div></div>
+      <div><div class="num">0.13</div><div class="lab">latest version with an experiment, on the way to Aura 1.0</div><div class="say">That is: thirteen versions done. How many are left is not decided: each result chooses the next step.</div></div>
     </div>
   </div></div>
 
@@ -140,17 +140,19 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: Aura can write a law that was not on its list</h2>
-          <p class="meta">Experiment 0.12 · December 2026</p>
-          <p class="muted">In 0.11 Aura could say “none of mine”, and stopped there. Now it joins the laws that came closest, and believes the new one only after five right predictions in a row on objects
-          never tried. It writes right 40% of the laws with three conditions and 71% of “one or the other, but not both”, more than when it builds only at the end. In front of laws too strange to
-          be built it does worse than before: it admits less often that it does not know.</p>
-          <a class="more" href="experiment-0.12.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: Aura corrects a memory that has become false</h2>
+          <p class="meta">Experiment 0.13 · December 2026</p>
+          <p class="muted">Overnight some laws change and nobody says so. In the morning Aura doubts a little of all it knows, checks out of curiosity, and learns again only what changed. It noticed 95% of the
+          changes and lost no true memory. It clearly beats checking everything in order. But a much simpler rule, “at the first surprise, forget that machine”, does almost as well: the answer is “partly”.</p>
+          <a class="more" href="experiment-0.13.html">Read the experiment, the data and its limits<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Laws written right, for two kinds of law: in order, building at the end, building while exploring"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Laws right at the end of the morning, with one law changed and with two: memory as it is, in order, simple rule, Aura"></div>
       </div>
       <div class="earlier">
-        <p><strong>Before that, in experiment 0.11:</strong> when the true law was not among those it can think of, Aura said “none of mine” two times out of three,
+        <p><strong>Before that, in experiment 0.12:</strong> when no law it knew was right, Aura wrote a new one by joining two: 40% right for laws with three conditions,
+        71% for “one or the other, but not both”. In front of laws too strange to be built it did worse than before.
+        <a class="more" href="experiment-0.12.html">Read experiment 0.12<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>In experiment 0.11:</strong> when the true law was not among those it can think of, Aura said “none of mine” two times out of three,
         with no false alarm, instead of becoming sure of a wrong one.
         <a class="more" href="experiment-0.11.html">Read experiment 0.11<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In experiment 0.10:</strong> choosing its experiments out of curiosity, in front of machines with a hidden law, Aura discovered
@@ -191,7 +193,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8, 330 per way of spending yesterday in 0.9, 500 per way of choosing the experiments in 0.10, 1,000 in 0.11, 600 per kind of law in 0.12), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8, 330 per way of spending yesterday in 0.9, 500 per way of choosing the experiments in 0.10, 1,000 in 0.11, 600 per kind of law in 0.12, 500 per number of changes in 0.13), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -219,9 +221,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHome012 } from "./assets/charts-0.12.js";
+  import { renderHome013 } from "./assets/charts-0.13.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome012(document.getElementById("home-chart"));
+  renderHome013(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

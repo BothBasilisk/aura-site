@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.13 · E se una legge di ieri oggi è sbagliata? · Aura</title>
+<meta name="description" content="Una memoria che si corregge: di notte alcune leggi cambiano e nessuno lo dice. Aura dubita un poco di tutto ciò che sa e controlla per curiosità. 1.500 mondi nuovi, regole fissate prima dei dati. Impostazione, risultati e limiti noti.">
+<meta property="og:title" content="Esperimento 0.13 di Aura: e se una legge di ieri oggi è sbagliata?">
+<meta property="og:description" content="Aura si è accorta del 95% delle leggi cambiate nella notte e non ha perso nessun ricordo vero. Una regola molto più semplice ha fatto quasi altrettanto. Misurato con regole fissate prima dei dati.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.13.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.13.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.13.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.13.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.13.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.13.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.13.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>E se una legge di ieri oggi è sbagliata?</h1>
+      <p class="meta">Esperimento 0.13 · eseguito il 22 dicembre 2026 · 1.500 mondi nuovi · regole fissate prima dei dati</p>
+      <p class="lede">Finora Aura si fidava del tutto della sua memoria. Qui alcune leggi cambiano durante la notte e nessuno lo dice. Sa trovare i ricordi diventati falsi
+      e correggerli, senza buttare quelli veri?</p>
+    </div>
+    <figure class="hero-map" data-world="La mappa del mattino del mondo 132001: 27 oggetti e cinque macchine, da A a E">
+      <script type="text/plain">
+. . . # . . . . rc3 . # . # . .
+. # . . . . bc3 # . # bs2 . . . .
+# . . . . # . . bc1 . . . gc2 # gc3
+. . bt1 gs3 # rt1 . . . gc1 # # . . .
+# . # . M2 . . . . # . . . . .
+. . . # . . . . M4 S rs1 . . . .
+. . rt2 # . . . # . # . bt2 . # #
+. . . . . . . . . rs2 . . . . #
+. . . gt1 . . # # . . . . . # .
+. . bs3 # . . # rc2 # # . . . . .
+# . . # . . . . . bc2 . . . rt3 #
+. . M0 . . rc1 . # . . . . . bt3 #
+. # . # M1 . # # gt3 M3 . . . bs1 .
+gs1 . . . rs3 gt2 . . gs2 . . . . # .
+. # . # # . . # # . # . . . .
+      </script>
+      <figcaption>Il mondo 132001, il primo con un cambiamento, la mattina. Nella notte la legge della macchina D è cambiata. Nessuno lo dice ad Aura.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Sai quale chiave apre ogni porta di casa. Una mattina una chiave non funziona. Forse quella serratura è stata cambiata. Potresti continuare a fidarti della memoria e riprovare la stessa chiave.
+        Potresti dimenticare tutte le chiavi e ricominciare. Oppure dubitare un poco di tutto ciò che sai, controllare, e imparare di nuovo solo la serratura cambiata. Aura adesso fa la terza cosa.
+        Funziona: corregge i ricordi falsi e tiene quelli veri. Ma una regola molto più semplice, “alla prima sorpresa, dimentica quella macchina”, fa quasi altrettanto bene.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#machine">macchina</a> · <a href="glossary.html#law">legge nascosta</a> · <a href="glossary.html#belief">convinzione</a> · <a href="glossary.html#two-stories">due storie</a> · <a href="glossary.html#simple-rule">regola semplice</a> · <a href="glossary.html#systematic">prove sistematiche</a> · <a href="glossary.html#interval">intervallo</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p><strong>In parte.</strong> Aura si è accorta del <strong>95%</strong> delle leggi cambiate e ha imparato la nuova nell'<strong>83%</strong> dei casi, senza perdere nessun ricordo vero. Fidandosi della memoria, come nella 0.12, ne imparava il 2%.</p>
+        <p><strong>Batte nettamente chi controlla tutto in ordine. Batte appena la regola semplice:</strong> 0,045 leggi giuste in più su 4, un vantaggio non dimostrato quando cambiano due leggi, e nessun passo risparmiato.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">83% <span class="vs">vs 2%</span></div><div class="lab">delle leggi cambiate, imparate di nuovo entro la fine della mattina: con il dubbio, contro chi si fida della memoria</div><div class="say">Cioè: se si fida e basta, un ricordo falso resta quasi sempre falso.</div></div>
+      <div><div class="num">0</div><div class="lab">ricordi veri persi, su 4.500 leggi che non erano cambiate</div><div class="say">Cioè: controllare non le ha fatto dimenticare ciò che era ancora giusto.</div></div>
+      <div><div class="num">+1,08</div><div class="lab">leggi giuste in più, su 4, di chi ha lo stesso dubbio ma controlla in ordine</div><div class="say">Cioè: scegliere cosa controllare, per curiosità, qui conta molto.</div></div>
+      <div><div class="num">+0,045</div><div class="lab">leggi giuste in più, su 4, della regola semplice che dimentica una macchina alla prima sorpresa</div><div class="say">Cioè: una legge giusta in più ogni 22 mondi. Un vantaggio piccolissimo.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo, con una notte in mezzo</a></li>
+        <li><a href="#stories">Due storie per ogni macchina</a></li>
+        <li><a href="#who">Chi viene confrontato</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo, con una notte in mezzo</a></li>
+        <li><a href="#stories">Due storie per ogni macchina</a></li>
+        <li><a href="#who">Chi viene confrontato</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Aura ricorda da un giorno all'altro le leggi che scopre. Ma in tutti gli esperimenti fatti finora, ciò che era vero ieri lo era ancora oggi. Una memoria è utile davvero solo se si può anche correggere.</p>
+  <ol>
+    <li><strong>Se di notte alcune leggi cambiano e nessuno lo dice, Aura sa trovare i ricordi diventati falsi e correggerli, senza buttare quelli ancora veri?</strong></li>
+  </ol>
+  </section>
+
+  <section id="world">
+  <h2>Il mondo, con una notte in mezzo</h2>
+  <p>Quattro <a href="glossary.html#machine">macchine</a> hanno una <a href="glossary.html#law">legge nascosta</a>, una risponde a caso. Tutte le leggi, vecchie e nuove, sono fra le 234 a cui Aura sa pensare: qui lo scopo è correggere, non costruire.</p>
+  <ul>
+    <li><strong>Ieri:</strong> 900 passi per esplorare, senza compito.</li>
+    <li><strong>Nella notte:</strong> cambiano 0, 1 o 2 delle quattro leggi, ognuno in un terzo dei mondi. Aura sa che una notte può cambiare le cose, non se è successo, né dove.</li>
+    <li><strong>La mattina:</strong> 300 passi liberi su una mappa nuova, per controllare ciò che vuole.</li>
+    <li><strong>Oggi:</strong> il compito, su altre 8 mappe: aprire le quattro macchine che hanno una legge in meno passi possibile.</li>
+  </ul>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i class="machine-i">A</i>macchina</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span>oggetti: cerchio, quadrato o triangolo; rosso, verde o blu; piccolo, medio o grande</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-world="La mappa di ieri del mondo 132001">
+      <script type="text/plain">
+# # . . . # . # . . rc2 # M1 . bc1
+. . . # . . # . . gs1 . . . . .
+. . . rc1 . . . M0 . bs1 . M4 gc1 rt2 gc2
+. # # rs1 . . . gc3 . . bt3 # . # #
+. rt1 bc3 rs3 # . . . . M2 . # . . .
+. # . . . . bt2 . # # . . # # .
+. . . . # . . . . # rc3 . . . .
+gs3 rs2 . # # rt3 . . . bt1 # . . . .
+. . . . . . . . . # gt1 # . # .
+. . . . # . . # . . . . . # .
+. . . . . S . . . # . . . # .
+. . bs2 . gt3 . . . . . # . . # .
+gt2 . . . bs3 # . . . M3 . . . . .
+. . # . . . . # # . bc2 . # # #
+gs2 # . . . . . . # # . . # . .
+      </script>
+      <figcaption><b>Ieri</b> · nessun compito, 900 passi, 27 oggetti, uno per tipo</figcaption>
+    </figure>
+    <figure class="map" data-world="La mappa del mattino del mondo 132001">
+      <script type="text/plain">
+. . . # . . . . rc3 . # . # . .
+. # . . . . bc3 # . # bs2 . . . .
+# . . . . # . . bc1 . . . gc2 # gc3
+. . bt1 gs3 # rt1 . . . gc1 # # . . .
+# . # . M2 . . . . # . . . . .
+. . . # . . . . M4 S rs1 . . . .
+. . rt2 # . . . # . # . bt2 . # #
+. . . . . . . . . rs2 . . . . #
+. . . gt1 . . # # . . . . . # .
+. . bs3 # . . # rc2 # # . . . . .
+# . . # . . . . . bc2 . . . rt3 #
+. . M0 . . rc1 . # . . . . . bt3 #
+. # . # M1 . # # gt3 M3 . . . bs1 .
+gs1 . . . rs3 gt2 . . gs2 . . . . # .
+. # . # # . . # # . # . . . .
+      </script>
+      <figcaption><b>Stamattina</b> · una mappa nuova, 300 passi liberi, le stesse macchine, ma D ha una legge nuova</figcaption>
+    </figure>
+  </div>
+  <p class="small">Tutte e due le mappe sono del mondo 132001. A si apre con “verde e medio”, B risponde a caso, C si apre con “blu o medio”, E con “verde e grande”. D ieri si apriva con “blu o triangolare”; oggi si apre con “tondo e grande”.</p>
+  </section>
+
+  <section id="stories">
+  <h2>Due storie per ogni macchina</h2>
+  <p>La mattina Aura tiene <a href="glossary.html#two-stories">due storie</a> su ogni macchina. “La legge è quella di ieri” parte con il 90% della <a href="glossary.html#belief">convinzione</a> e con tutto ciò che sapeva. “La legge è cambiata” parte con il 10%, e da zero.</p>
+  <p class="formula prose">convinzione in una storia = convinzione prima della prova × quanto quella storia si aspettava ciò che è successo, poi le due si riportano al 100%</p>
+  <p>Quel 10% è anche ciò che risveglia la sua curiosità. Una macchina di cui è sicura non ha più niente da insegnare. Con un po' di dubbio, controllarla torna a valere qualche passo.</p>
+  <p>Questo è ciò che è successo davvero davanti alla macchina D.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Prova della mattina</th><th>Cosa è successo</th><th class="num">“È cambiata”</th></tr></thead>
+    <tbody>
+      <tr><td>3 · quadrato rosso piccolo</td><td>non si apre, come diceva la legge di ieri</td><td class="num">5%</td></tr>
+      <tr><td>4 · cerchio blu medio</td><td>non si apre, e ieri si sarebbe aperta</td><td class="num">60%</td></tr>
+      <tr><td>5 e 6 · cerchio blu medio, di nuovo</td><td>non si apre</td><td class="num">98%, poi 100%</td></tr>
+      <tr><td>da 7 a 21 · altri oggetti</td><td>nessuno la apre</td><td class="num">100%</td></tr>
+      <tr><td>28 · cerchio blu grande</td><td>si apre: Aura dice “tondo e grande”, ed è giusto</td><td class="num">100%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Le prove in mezzo erano su altre macchine. Questo mondo è stato scelto prima dei dati: il primo con un cambiamento.</p>
+  </section>
+
+  <section id="who">
+  <h2>Chi viene confrontato</h2>
+  <p>Due rivali decidono la risposta. Il primo dice cosa aggiunge la curiosità. Il secondo dice se il dubbio vale più di una regola che chiunque scriverebbe in una riga.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>La mattina</th><th>Perché c'è</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td>la parte nuova: il dubbio, e la curiosità che sceglie cosa controllare</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In ordine</a></strong></td><td>confronto principale: lo stesso dubbio, ma prova tutto in ordine</td></tr>
+      <tr><td><strong><a href="glossary.html#simple-rule">Regola semplice</a></strong></td><td>confronto principale: nessun dubbio. Fa il giro delle macchine con oggetti che dovrebbero aprirle; alla prima sorpresa dimentica quella macchina e la studia di nuovo, con curiosità</td></tr>
+      <tr><td>Memoria com'è</td><td>riferimento: Aura 0.12, che si fida di ieri</td></tr>
+      <tr><td>Da zero</td><td>riferimento: ogni mattina dimentica tutto</td></tr>
+      <tr><td>Avvisata</td><td>riferimento: le viene detto quali leggi sono cambiate</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>Prove preliminari, e regole fissate prima dei dati</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Prima, c'era margine per vincere?</strong>
+    La <a href="glossary.html#oracle-check">prova dell'oracolo</a>, su 600 mondi, ha confrontato la memoria com'è con una avvisata di quali leggi erano cambiate: 15 passi in meno con un cambiamento e 53 con due. Ne erano richiesti almeno 5. Superata.</p></div>
+    <div class="tile"><p><strong>Due misure, due rivali:</strong>
+    leggi giuste alla fine della mattina, e passi del compito di oggi. Un “sì” pieno richiede tutti e quattro i confronti, ognuno con un <a href="glossary.html#interval">intervallo</a> al 98,75% tutto sopra lo zero.</p></div>
+    <div class="tile"><p><strong>Cosa sarebbe stato un “no”:</strong>
+    non avere più leggi giuste di uno dei due rivali, o perdere più di un ricordo vero su venti quando non era cambiato niente.</p></div>
+    <div class="tile"><p><strong>Sapevamo che sarebbe stato difficile:</strong>
+    una prova pilota, cioè una prova più piccola su altri mondi, aveva mostrato la regola semplice quasi alla pari con Aura. Abbiamo lasciato i rivali e le misure com'erano, e ristretto una sola regola (vedi <a href="#answer">la risposta</a>), sapendo che un “sì” pieno era improbabile.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">Poi 1.500 mondi nuovi (132001–133500), 500 per ogni numero di cambiamenti, 11 modi di passare la mattina (i sei qui sopra e cinque varianti, tutte nei dati): <strong>16.500 corse</strong>.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Si corregge, ma una regola semplice fa quasi altrettanto</h2>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">Leggi giuste alla fine della mattina, e passi del compito di oggi</div>
+    <div class="chart-sub">Medie su 500 mondi con una legge cambiata e 500 con due.</div>
+  </figure>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">Cosa aggiunge Aura, contro ogni rivale</div>
+    <div class="chart-sub">I 1.000 mondi con uno o due cambiamenti. Differenze medie, con intervalli al 98,75%. A destra dello zero, Aura è meglio.</div>
+  </figure>
+  <ul>
+    <li><strong>Dubitare conviene.</strong> Rispetto a fidarsi della memoria com'è, 1,22 leggi giuste in più su 4 e circa 30 passi in meno.</li>
+    <li><strong>La curiosità conviene, rispetto a controllare in ordine.</strong> In media 1,08 leggi giuste in più e 7,9 passi in meno. Vince in tutte e due le misure, con un cambiamento e con due.</li>
+    <li><strong>Dimenticare tutto non conviene.</strong> Ripartire da zero lascia meno di una legge giusta su 4, e costa circa 9 passi più di Aura.</li>
+    <li><strong>Contro la regola semplice il vantaggio è minuscolo.</strong> Su 1.000 mondi Aura ha più leggi giuste in 106, meno in 61, altrettante in 833.</li>
+  </ul>
+  <p>Presi da soli, i due gruppi non dicono la stessa cosa sulla regola semplice.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Leggi giuste in più, su 4</th><th>Una legge cambiata</th><th>Due leggi cambiate</th></tr></thead>
+    <tbody>
+      <tr><td>Contro chi va in ordine</td><td>+0,89, da 0,85 a 0,92</td><td>+1,26, da 1,20 a 1,33</td></tr>
+      <tr><td>Contro la regola semplice</td><td>+0,058, da 0,030 a 0,088</td><td>+0,032, da −0,024 a 0,090: non dimostrato</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <p><strong>In parte.</strong> Aura corregge da sola una memoria diventata falsa, e tiene ciò che è ancora vero. Scegliere cosa controllare per curiosità è molto meglio che controllare in ordine. Ma non è dimostrato
+  che finisca il compito prima di una regola semplice, e le leggi giuste in più sono pochissime.</p>
+  <p class="small">Il primo piano dell'esperimento diceva anche: se funziona solo con un cambiamento, o solo con due, la risposta è “dipende da quanti cambiano”. Dopo la prova pilota e prima dei dati questa frase è stata ristretta: solo se in un gruppo Aura fosse dimostrata peggiore. Non è successo,
+  quindi la risposta resta “in parte”. Letta com'era scritta all'inizio, sarebbe “dipende”: con un cambiamento Aura risparmia anche dei passi, per un soffio (0,218, da 0,004 a 0,461), con due non batte la regola semplice in nessuna delle due misure.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Aura non ha imparato che il mondo cambia.</strong> Le due storie, il 10% e la ripartenza da zero li abbiamo scritti noi. Con un dubbio del 30% avrebbe fatto 0,7 passi in meno.</li>
+    <li><strong>Le macchine che hanno una legge non sbagliano mai.</strong> Quindi basta una sorpresa per sapere che una legge è cambiata, e questo aiuta la regola semplice. Se una macchina a volte si inceppasse, una sorpresa potrebbe essere un guasto o un cambiamento. Non è stato provato.</li>
+    <li><strong>I cambiamenti piccoli sono più difficili.</strong> Quando la legge nuova è diversa dalla vecchia su 6 tipi di oggetto o meno su 27, Aura ne ha imparate 119 su 179, la regola semplice 125.</li>
+    <li><strong>Quando cambia tutto, il dubbio non basta.</strong> Nella prova pilota, con tutte e quattro le leggi cambiate, ripartire da zero ha richiesto 24 passi in meno di Aura, pur con meno leggi giuste (0,85 contro 1,78).</li>
+    <li><strong>Il rivale “in ordine” potrebbe essere migliore.</strong> Spende circa un quinto delle prove sulla macchina che risponde a caso. La regola semplice la lascia stare.</li>
+    <li><strong>Non vale quanto essere avvisata.</strong> Sapere quali leggi sono cambiate dà 0,16 leggi giuste in più e 1,7 passi in meno.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.13-changed-laws-runs.csv">l'esperimento, ogni corsa (16.500 righe)</a> ·
+    <a href="../data/0.13-changed-laws-summary.txt">il suo riepilogo con ogni intervallo</a> ·
+    <a href="../data/0.13-changed-laws-example.txt">la mattina della macchina D, prova per prova</a> ·
+    <a href="../data/0.13-changed-laws-pilot-runs.csv">la prova pilota, ogni corsa</a> ·
+    <a href="../data/0.13-changed-laws-pilot-summary.txt">il suo riepilogo</a> ·
+    <a href="../data/0.13-changed-laws-oracle-runs.csv">la prova dell'oracolo, ogni corsa</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La prossima versione non è ancora decisa. Questo risultato lascia alcune domande aperte: Aura potrebbe imparare da sola quanto spesso cambiano le cose, e quindi quanto dubitare? Saprebbe distinguere un guasto da un cambiamento? E potrebbe ricordare che tipi di
+  legge esistono, così che un mondo nuovo richieda meno esperimenti?</p>
+  <p><a href="experiment-0.12.html">← Esperimento 0.12</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 22 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "../assets/charts.js";
+  import { renderWorlds } from "../assets/machine-world.js";
+  import { renderMain, renderMeans } from "../assets/charts-0.13.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderMain(document.getElementById("chart-main"));
+  renderMeans(document.getElementById("chart-means"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
