@@ -1,0 +1,290 @@
+{
+ "level": 98.75,
+ "summary": {
+  "three-conditions": {
+   "aura-0-11": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.0,
+    "false_from_list": 0.675,
+    "none": 1.29,
+    "mistakes_percent": 15.683333,
+    "mean_error": 0.389608,
+    "steps_today": 59.62125,
+    "never_opens_percent": 37.466667
+   },
+   "builds-5": {
+    "n": 600,
+    "right": 0.795,
+    "invented": 0.008333,
+    "false_from_list": 0.383333,
+    "none": 0.14,
+    "mistakes_percent": 7.066667,
+    "mean_error": 0.127237,
+    "steps_today": 56.75625,
+    "never_opens_percent": 37.466667
+   },
+   "at-the-end-5": {
+    "n": 600,
+    "right": 0.498333,
+    "invented": 0.003333,
+    "false_from_list": 0.673333,
+    "none": 0.163333,
+    "mistakes_percent": 9.733333,
+    "mean_error": 0.151194,
+    "steps_today": 58.239583,
+    "never_opens_percent": 37.466667
+   },
+   "random-laws-5": {
+    "n": 600,
+    "right": 0.145,
+    "invented": 0.108333,
+    "false_from_list": 0.61,
+    "none": 1.056667,
+    "mistakes_percent": 15.966667,
+    "mean_error": 0.340965,
+    "steps_today": 59.371875,
+    "never_opens_percent": 37.466667
+   },
+   "in-order-twice-5": {
+    "n": 600,
+    "right": 0.24,
+    "invented": 0.001667,
+    "false_from_list": 0.366667,
+    "none": 0.211667,
+    "mistakes_percent": 10.766667,
+    "mean_error": 0.182585,
+    "steps_today": 58.946875,
+    "never_opens_percent": 37.466667
+   },
+   "long-list": {
+    "n": 600,
+    "right": 1.628333,
+    "invented": 0.0,
+    "false_from_list": 0.048333,
+    "none": 0.0,
+    "mistakes_percent": 3.916667,
+    "mean_error": 0.059042,
+    "steps_today": 55.665,
+    "never_opens_percent": 37.466667
+   },
+   "true-laws": {
+    "n": 600,
+    "right": 2.0,
+    "invented": 0.0,
+    "false_from_list": 0.0,
+    "none": 0.0,
+    "mistakes_percent": 0.0,
+    "mean_error": 0.0,
+    "steps_today": 55.219583,
+    "never_opens_percent": 37.466667
+   }
+  },
+  "exactly-one": {
+   "aura-0-11": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.0,
+    "false_from_list": 0.33,
+    "none": 1.655,
+    "mistakes_percent": 17.283333,
+    "mean_error": 0.458118,
+    "steps_today": 54.940833,
+    "never_opens_percent": 50.3
+   },
+   "builds-5": {
+    "n": 600,
+    "right": 1.428333,
+    "invented": 0.006667,
+    "false_from_list": 0.158333,
+    "none": 0.266667,
+    "mistakes_percent": 5.566667,
+    "mean_error": 0.109972,
+    "steps_today": 53.339167,
+    "never_opens_percent": 50.3
+   },
+   "at-the-end-5": {
+    "n": 600,
+    "right": 0.973333,
+    "invented": 0.003333,
+    "false_from_list": 0.326667,
+    "none": 0.453333,
+    "mistakes_percent": 8.85,
+    "mean_error": 0.161341,
+    "steps_today": 53.890208,
+    "never_opens_percent": 50.3
+   },
+   "random-laws-5": {
+    "n": 600,
+    "right": 0.093333,
+    "invented": 0.045,
+    "false_from_list": 0.311667,
+    "none": 1.516667,
+    "mistakes_percent": 20.533333,
+    "mean_error": 0.430612,
+    "steps_today": 54.848958,
+    "never_opens_percent": 50.3
+   },
+   "in-order-twice-5": {
+    "n": 600,
+    "right": 0.771667,
+    "invented": 0.005,
+    "false_from_list": 0.101667,
+    "none": 0.596667,
+    "mistakes_percent": 9.516667,
+    "mean_error": 0.184412,
+    "steps_today": 54.050625,
+    "never_opens_percent": 50.3
+   },
+   "long-list": {
+    "n": 600,
+    "right": 1.99,
+    "invented": 0.0,
+    "false_from_list": 0.0,
+    "none": 0.0,
+    "mistakes_percent": 0.0,
+    "mean_error": 0.021233,
+    "steps_today": 52.870833,
+    "never_opens_percent": 50.3
+   },
+   "true-laws": {
+    "n": 600,
+    "right": 2.0,
+    "invented": 0.0,
+    "false_from_list": 0.0,
+    "none": 0.0,
+    "mistakes_percent": 0.0,
+    "mean_error": 0.0,
+    "steps_today": 52.8625,
+    "never_opens_percent": 50.3
+   }
+  },
+  "too-strange": {
+   "aura-0-11": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.0,
+    "false_from_list": 0.148333,
+    "none": 1.826667,
+    "mistakes_percent": 42.233333,
+    "mean_error": 0.498581,
+    "steps_today": 61.37125,
+    "never_opens_percent": 33.616667
+   },
+   "builds-5": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.08,
+    "false_from_list": 0.125,
+    "none": 1.021667,
+    "mistakes_percent": 46.683333,
+    "mean_error": 0.488245,
+    "steps_today": 63.95875,
+    "never_opens_percent": 33.616667
+   },
+   "at-the-end-5": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.016667,
+    "false_from_list": 0.148333,
+    "none": 1.163333,
+    "mistakes_percent": 45.75,
+    "mean_error": 0.486781,
+    "steps_today": 62.776667,
+    "never_opens_percent": 33.616667
+   },
+   "random-laws-5": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.013333,
+    "false_from_list": 0.158333,
+    "none": 1.783333,
+    "mistakes_percent": 44.3,
+    "mean_error": 0.496257,
+    "steps_today": 61.746458,
+    "never_opens_percent": 33.616667
+   },
+   "in-order-twice-5": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.01,
+    "false_from_list": 0.011667,
+    "none": 0.888333,
+    "mistakes_percent": 47.533333,
+    "mean_error": 0.490627,
+    "steps_today": 64.289792,
+    "never_opens_percent": 33.616667
+   },
+   "long-list": {
+    "n": 600,
+    "right": 0.0,
+    "invented": 0.076667,
+    "false_from_list": 0.06,
+    "none": 1.751667,
+    "mistakes_percent": 46.35,
+    "mean_error": 0.496587,
+    "steps_today": 61.462917,
+    "never_opens_percent": 33.616667
+   },
+   "true-laws": {
+    "n": 600,
+    "right": 2.0,
+    "invented": 0.0,
+    "false_from_list": 0.0,
+    "none": 0.0,
+    "mistakes_percent": 0.0,
+    "mean_error": 0.0,
+    "steps_today": 56.186875,
+    "never_opens_percent": 33.616667
+   }
+  }
+ },
+ "main": {
+  "three-conditions": {
+   "right": {
+    "mean": 0.297,
+    "lo": 0.245,
+    "hi": 0.348
+   },
+   "predictions": {
+    "mean": 2.667,
+    "lo": 1.85,
+    "hi": 3.467
+   }
+  },
+  "exactly-one": {
+   "right": {
+    "mean": 0.455,
+    "lo": 0.387,
+    "hi": 0.522
+   },
+   "predictions": {
+    "mean": 3.283,
+    "lo": 2.3,
+    "hi": 4.25
+   }
+  }
+ },
+ "harm": {
+  "wrong predictions": {
+   "mean": 4.45,
+   "lo": 2.817,
+   "hi": 6.083
+  },
+  "mean error": {
+   "mean": -0.01,
+   "lo": -0.019,
+   "hi": -0.001
+  },
+  "steps of today": {
+   "mean": 2.587,
+   "lo": 1.885,
+   "hi": 3.303
+  },
+  "\"none of mine\", of 2": {
+   "mean": -0.805,
+   "lo": -0.873,
+   "hi": -0.738
+  }
+ }
+}

@@ -1,0 +1,206 @@
+
+THREE_CONDITIONS, 200 worlds
+                       right   invented false list       none mistakes %      error   in right   in false     alarms random law     trials  kinds out     rounds      steps     failed
+AURA_0_11              0.000      0.000      0.665      1.320     17.750      0.407      1.965      0.000      0.000      0.000    117.935     17.852      0.000     60.558      0.279
+BUILDS_3               0.895      0.005      0.420      0.015      8.400      0.127      1.985      0.000      0.000      0.000    118.760     17.788      0.785     57.685      0.099
+BUILDS_5               0.790      0.005      0.455      0.085      8.750      0.137      1.985      0.000      0.000      0.000    118.395     17.760      0.777     57.693      0.109
+AT_THE_END_3           0.590      0.005      0.665      0.080     10.950      0.156      1.955      0.000      0.000      0.000    117.935     17.852      0.667     58.617      0.160
+AT_THE_END_5           0.540      0.005      0.665      0.130     10.950      0.162      1.955      0.000      0.000      0.000    117.935     17.852      0.667     58.637      0.161
+RANDOM_LAWS_3          0.185      0.100      0.640      0.995     17.600      0.345      1.970      0.000      0.000      0.000    118.680     17.585      1.762     59.951      0.246
+RANDOM_LAWS_5          0.170      0.085      0.655      1.020     17.450      0.345      1.960      0.000      0.000      0.000    118.825     17.605      1.730     59.932      0.241
+IN_ORDER_TWICE_3       0.395      0.000      0.435      0.130     11.200      0.172      1.720      0.000      0.000      0.000    177.515     17.940      0.660     58.843      0.176
+IN_ORDER_TWICE_5       0.320      0.000      0.435      0.205     11.200      0.181      1.720      0.000      0.000      0.000    177.515     17.940      0.660     58.835      0.177
+LONG_LIST              1.535      0.000      0.065      0.000      5.200      0.071      1.785      0.000      0.000      0.000    118.245     18.390      0.000     56.333      0.019
+TRUE_LAWS              2.000      0.000      0.000      0.000      0.000      0.000      2.000      0.000      0.000      0.000      0.000      0.000      0.000     55.939      0.000
+BUILDS_3 against (above 0 is better for BUILDS_3):
+  AT_THE_END_3      laws right more     +0.305 [+0.220, +0.395]  sd 0.503
+  AT_THE_END_3      wrong pred. less    +2.550 [+1.200, +3.900]  sd 7.700
+  AT_THE_END_3      error less          +0.029 [+0.017, +0.040]  sd 0.064
+  AT_THE_END_3      steps saved         +0.932 [+0.432, +1.525]  sd 3.039
+  AURA_0_11         laws right more     +0.895 [+0.770, +1.020]  sd 0.733
+  AURA_0_11         wrong pred. less    +9.350 [+7.350, +11.350]  sd 11.257
+  AURA_0_11         error less          +0.280 [+0.258, +0.302]  sd 0.127
+  AURA_0_11         steps saved         +2.873 [+2.112, +3.775]  sd 4.644
+  RANDOM_LAWS_3     laws right more     +0.710 [+0.575, +0.845]  sd 0.774
+  RANDOM_LAWS_3     wrong pred. less    +9.200 [+7.050, +11.400]  sd 12.415
+  RANDOM_LAWS_3     error less          +0.218 [+0.195, +0.239]  sd 0.127
+  RANDOM_LAWS_3     steps saved         +2.266 [+1.566, +3.046]  sd 4.270
+  IN_ORDER_TWICE_3  laws right more     +0.500 [+0.360, +0.645]  sd 0.814
+  IN_ORDER_TWICE_3  wrong pred. less    +2.800 [+0.900, +4.700]  sd 10.805
+  IN_ORDER_TWICE_3  error less          +0.044 [+0.028, +0.060]  sd 0.093
+  IN_ORDER_TWICE_3  steps saved         +1.157 [+0.334, +2.046]  sd 4.769
+BUILDS_5 against (above 0 is better for BUILDS_5):
+  AT_THE_END_5      laws right more     +0.250 [+0.165, +0.340]  sd 0.499
+  AT_THE_END_5      wrong pred. less    +2.200 [+0.900, +3.500]  sd 7.446
+  AT_THE_END_5      error less          +0.025 [+0.013, +0.037]  sd 0.069
+  AT_THE_END_5      steps saved         +0.944 [+0.468, +1.519]  sd 2.967
+  AURA_0_11         laws right more     +0.790 [+0.675, +0.905]  sd 0.669
+  AURA_0_11         wrong pred. less    +9.000 [+7.050, +10.900]  sd 11.118
+  AURA_0_11         error less          +0.270 [+0.249, +0.293]  sd 0.126
+  AURA_0_11         steps saved         +2.866 [+2.111, +3.742]  sd 4.596
+  RANDOM_LAWS_5     laws right more     +0.620 [+0.490, +0.750]  sd 0.734
+  RANDOM_LAWS_5     wrong pred. less    +8.700 [+6.600, +10.750]  sd 11.917
+  RANDOM_LAWS_5     error less          +0.208 [+0.186, +0.230]  sd 0.126
+  RANDOM_LAWS_5     steps saved         +2.240 [+1.549, +3.016]  sd 4.247
+  IN_ORDER_TWICE_5  laws right more     +0.470 [+0.335, +0.600]  sd 0.769
+  IN_ORDER_TWICE_5  wrong pred. less    +2.450 [+0.450, +4.450]  sd 11.231
+  IN_ORDER_TWICE_5  error less          +0.044 [+0.027, +0.061]  sd 0.097
+  IN_ORDER_TWICE_5  steps saved         +1.143 [+0.324, +2.027]  sd 4.708
+
+EXACTLY_ONE, 200 worlds
+                       right   invented false list       none mistakes %      error   in right   in false     alarms random law     trials  kinds out     rounds      steps     failed
+AURA_0_11              0.000      0.000      0.385      1.600     17.050      0.446      1.915      0.000      0.000      0.010    118.775     18.652      0.000     54.964      0.128
+BUILDS_3               1.535      0.025      0.140      0.195      4.550      0.093      1.965      0.000      0.000      0.005    120.005     18.608      1.110     53.427      0.026
+BUILDS_5               1.470      0.015      0.140      0.285      4.350      0.102      1.960      0.000      0.000      0.005    120.320     18.477      1.105     53.432      0.033
+AT_THE_END_3           1.150      0.005      0.380      0.230      7.550      0.129      1.905      0.000      0.000      0.010    118.775     18.652      0.980     54.001      0.069
+AT_THE_END_5           1.010      0.005      0.380      0.370      7.550      0.146      1.905      0.000      0.000      0.010    118.775     18.652      0.980     54.014      0.070
+RANDOM_LAWS_3          0.075      0.035      0.380      1.485     18.150      0.420      1.925      0.000      0.000      0.010    120.490     18.470      2.312     54.772      0.137
+RANDOM_LAWS_5          0.070      0.025      0.380      1.505     18.400      0.422      1.915      0.000      0.000      0.010    120.655     18.512      2.312     54.756      0.134
+IN_ORDER_TWICE_3       1.065      0.015      0.110      0.270      9.800      0.145      1.765      0.000      0.000      0.000    178.110     17.742      1.127     54.584      0.102
+IN_ORDER_TWICE_5       0.830      0.010      0.110      0.510      9.800      0.173      1.765      0.000      0.000      0.000    178.110     17.742      1.127     54.639      0.104
+LONG_LIST              1.990      0.000      0.000      0.000      0.000      0.021      1.820      0.000      0.000      0.000    118.385     16.747      0.000     53.023      0.003
+TRUE_LAWS              2.000      0.000      0.000      0.000      0.000      0.000      2.000      0.000      0.000      0.000      0.000      0.000      0.000     53.078      0.000
+BUILDS_3 against (above 0 is better for BUILDS_3):
+  AT_THE_END_3      laws right more     +0.385 [+0.275, +0.495]  sd 0.615
+  AT_THE_END_3      wrong pred. less    +3.000 [+1.450, +4.550]  sd 8.682
+  AT_THE_END_3      error less          +0.036 [+0.020, +0.052]  sd 0.091
+  AT_THE_END_3      steps saved         +0.574 [+0.282, +0.896]  sd 1.752
+  AURA_0_11         laws right more     +1.535 [+1.425, +1.640]  sd 0.609
+  AURA_0_11         wrong pred. less   +12.500 [+10.300, +14.700]  sd 12.551
+  AURA_0_11         error less          +0.353 [+0.329, +0.376]  sd 0.131
+  AURA_0_11         steps saved         +1.537 [+1.119, +1.975]  sd 2.443
+  RANDOM_LAWS_3     laws right more     +1.460 [+1.340, +1.570]  sd 0.648
+  RANDOM_LAWS_3     wrong pred. less   +13.600 [+11.250, +16.000]  sd 13.600
+  RANDOM_LAWS_3     error less          +0.327 [+0.302, +0.351]  sd 0.137
+  RANDOM_LAWS_3     steps saved         +1.345 [+0.943, +1.768]  sd 2.330
+  IN_ORDER_TWICE_3  laws right more     +0.470 [+0.320, +0.625]  sd 0.879
+  IN_ORDER_TWICE_3  wrong pred. less    +5.250 [+2.800, +7.850]  sd 13.670
+  IN_ORDER_TWICE_3  error less          +0.052 [+0.027, +0.076]  sd 0.137
+  IN_ORDER_TWICE_3  steps saved         +1.157 [+0.511, +2.006]  sd 4.276
+BUILDS_5 against (above 0 is better for BUILDS_5):
+  AT_THE_END_5      laws right more     +0.460 [+0.350, +0.575]  sd 0.648
+  AT_THE_END_5      wrong pred. less    +3.200 [+1.550, +4.900]  sd 9.338
+  AT_THE_END_5      error less          +0.044 [+0.026, +0.061]  sd 0.098
+  AT_THE_END_5      steps saved         +0.581 [+0.265, +0.927]  sd 1.882
+  AURA_0_11         laws right more     +1.470 [+1.360, +1.570]  sd 0.609
+  AURA_0_11         wrong pred. less   +12.700 [+10.350, +15.100]  sd 13.289
+  AURA_0_11         error less          +0.344 [+0.320, +0.368]  sd 0.136
+  AURA_0_11         steps saved         +1.531 [+1.109, +1.990]  sd 2.566
+  RANDOM_LAWS_5     laws right more     +1.400 [+1.285, +1.510]  sd 0.642
+  RANDOM_LAWS_5     wrong pred. less   +14.050 [+11.500, +16.700]  sd 14.634
+  RANDOM_LAWS_5     error less          +0.321 [+0.295, +0.344]  sd 0.141
+  RANDOM_LAWS_5     steps saved         +1.324 [+0.902, +1.780]  sd 2.492
+  IN_ORDER_TWICE_5  laws right more     +0.640 [+0.495, +0.785]  sd 0.815
+  IN_ORDER_TWICE_5  wrong pred. less    +5.450 [+3.100, +7.950]  sd 13.254
+  IN_ORDER_TWICE_5  error less          +0.071 [+0.049, +0.093]  sd 0.125
+  IN_ORDER_TWICE_5  steps saved         +1.207 [+0.591, +2.021]  sd 4.182
+
+TOO_STRANGE, 200 worlds
+                       right   invented false list       none mistakes %      error   in right   in false     alarms random law     trials  kinds out     rounds      steps     failed
+AURA_0_11              0.000      0.000      0.160      1.820     43.300      0.498      1.905      0.000      0.000      0.005    121.550     19.448      0.000     60.524      0.333
+BUILDS_3               0.000      0.250      0.075      0.905     47.700      0.495      1.940      0.000      0.000      0.005    121.530     18.340      2.440     62.863      0.457
+BUILDS_5               0.000      0.085      0.085      1.015     48.050      0.493      1.925      0.000      0.000      0.005    121.615     18.442      2.458     62.549      0.445
+AT_THE_END_3           0.000      0.045      0.160      1.160     48.800      0.501      1.900      0.000      0.000      0.005    121.550     19.448      2.447     62.171      0.404
+AT_THE_END_5           0.000      0.020      0.160      1.195     48.800      0.501      1.900      0.000      0.000      0.005    121.550     19.448      2.447     62.117      0.401
+RANDOM_LAWS_3          0.000      0.060      0.145      1.740     46.150      0.495      1.880      0.000      0.000      0.005    122.785     19.285      2.683     61.084      0.372
+RANDOM_LAWS_5          0.000      0.030      0.145      1.775     45.800      0.496      1.885      0.000      0.000      0.010    122.930     19.337      2.692     60.773      0.352
+IN_ORDER_TWICE_3       0.000      0.020      0.010      0.900     49.350      0.498      1.795      0.000      0.000      0.000    177.320     17.795      2.587     63.449      0.498
+IN_ORDER_TWICE_5       0.000      0.005      0.010      0.920     49.350      0.498      1.795      0.000      0.000      0.000    177.320     17.795      2.587     63.395      0.494
+LONG_LIST              0.000      0.055      0.065      1.770     46.400      0.497      1.330      0.000      0.000      0.000    123.590     19.675      0.000     59.642      0.270
+TRUE_LAWS              2.000      0.000      0.000      0.000      0.000      0.000      2.000      0.000      0.000      0.000      0.000      0.000      0.000     55.528      0.000
+BUILDS_3 against (above 0 is better for BUILDS_3):
+  AT_THE_END_3      laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  AT_THE_END_3      wrong pred. less    +1.100 [-1.450, +3.650]  sd 14.346
+  AT_THE_END_3      error less          +0.006 [-0.010, +0.022]  sd 0.089
+  AT_THE_END_3      steps saved         -0.692 [-1.846, +0.506]  sd 6.612
+  AURA_0_11         laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  AURA_0_11         wrong pred. less    -4.400 [-7.300, -1.500]  sd 16.644
+  AURA_0_11         error less          +0.003 [-0.013, +0.020]  sd 0.094
+  AURA_0_11         steps saved         -2.339 [-3.474, -1.163]  sd 6.523
+  RANDOM_LAWS_3     laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  RANDOM_LAWS_3     wrong pred. less    -1.550 [-4.700, +1.450]  sd 17.425
+  RANDOM_LAWS_3     error less          +0.000 [-0.017, +0.018]  sd 0.101
+  RANDOM_LAWS_3     steps saved         -1.779 [-2.938, -0.584]  sd 6.730
+  IN_ORDER_TWICE_3  laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER_TWICE_3  wrong pred. less    +1.650 [-1.100, +4.450]  sd 15.876
+  IN_ORDER_TWICE_3  error less          +0.004 [-0.015, +0.023]  sd 0.109
+  IN_ORDER_TWICE_3  steps saved         +0.586 [-0.874, +2.065]  sd 8.440
+BUILDS_5 against (above 0 is better for BUILDS_5):
+  AT_THE_END_5      laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  AT_THE_END_5      wrong pred. less    +0.750 [-1.650, +3.150]  sd 13.743
+  AT_THE_END_5      error less          +0.008 [-0.007, +0.022]  sd 0.080
+  AT_THE_END_5      steps saved         -0.432 [-1.484, +0.694]  sd 6.158
+  AURA_0_11         laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  AURA_0_11         wrong pred. less    -4.750 [-7.500, -1.950]  sd 15.529
+  AURA_0_11         error less          +0.005 [-0.010, +0.019]  sd 0.084
+  AURA_0_11         steps saved         -2.026 [-3.063, -0.968]  sd 5.868
+  RANDOM_LAWS_5     laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  RANDOM_LAWS_5     wrong pred. less    -2.250 [-5.200, +0.600]  sd 16.241
+  RANDOM_LAWS_5     error less          +0.003 [-0.013, +0.019]  sd 0.089
+  RANDOM_LAWS_5     steps saved         -1.777 [-2.859, -0.675]  sd 6.281
+  IN_ORDER_TWICE_5  laws right more     +0.000 [+0.000, +0.000]  sd 0.000
+  IN_ORDER_TWICE_5  wrong pred. less    +1.300 [-1.450, +4.100]  sd 15.734
+  IN_ORDER_TWICE_5  error less          +0.005 [-0.013, +0.022]  sd 0.098
+  IN_ORDER_TWICE_5  steps saved         +0.846 [-0.529, +2.312]  sd 8.165
+
+THE TWO KINDS THAT CAN BE BUILT, 400 worlds
+                       right   invented false list       none mistakes %      error   in right   in false     alarms random law     trials  kinds out     rounds      steps     failed
+AURA_0_11              0.000      0.000      0.525      1.460     17.400      0.427      1.940      0.000      0.000      0.005    118.355     18.253      0.000     57.761      0.204
+BUILDS_3               1.215      0.015      0.280      0.105      6.475      0.110      1.975      0.000      0.000      0.003    119.382     18.198      0.948     55.556      0.062
+BUILDS_5               1.130      0.010      0.297      0.185      6.550      0.119      1.972      0.000      0.000      0.003    119.358     18.119      0.941     55.562      0.071
+AT_THE_END_3           0.870      0.005      0.522      0.155      9.250      0.142      1.930      0.000      0.000      0.005    118.355     18.253      0.824     56.309      0.115
+AT_THE_END_5           0.775      0.005      0.522      0.250      9.250      0.154      1.930      0.000      0.000      0.005    118.355     18.253      0.824     56.325      0.115
+RANDOM_LAWS_3          0.130      0.068      0.510      1.240     17.875      0.383      1.948      0.000      0.000      0.005    119.585     18.027      2.038     57.361      0.192
+RANDOM_LAWS_5          0.120      0.055      0.517      1.262     17.925      0.384      1.938      0.000      0.000      0.005    119.740     18.059      2.021     57.344      0.188
+IN_ORDER_TWICE_3       0.730      0.007      0.273      0.200     10.500      0.158      1.742      0.000      0.000      0.000    177.812     17.841      0.894     56.713      0.139
+IN_ORDER_TWICE_5       0.575      0.005      0.273      0.357     10.500      0.177      1.742      0.000      0.000      0.000    177.812     17.841      0.894     56.737      0.141
+LONG_LIST              1.762      0.000      0.033      0.000      2.600      0.046      1.802      0.000      0.000      0.000    118.315     17.569      0.000     54.678      0.011
+TRUE_LAWS              2.000      0.000      0.000      0.000      0.000      0.000      2.000      0.000      0.000      0.000      0.000      0.000      0.000     54.508      0.000
+BUILDS_3 against (above 0 is better for BUILDS_3):
+  AT_THE_END_3      laws right more     +0.345 [+0.278, +0.415]  sd 0.563
+  AT_THE_END_3      wrong pred. less    +2.775 [+1.775, +3.800]  sd 8.199
+  AT_THE_END_3      error less          +0.032 [+0.023, +0.042]  sd 0.079
+  AT_THE_END_3      steps saved         +0.753 [+0.460, +1.085]  sd 2.484
+  AURA_0_11         laws right more     +1.215 [+1.123, +1.305]  sd 0.745
+  AURA_0_11         wrong pred. less   +10.925 [+9.450, +12.450]  sd 12.011
+  AURA_0_11         error less          +0.316 [+0.300, +0.333]  sd 0.134
+  AURA_0_11         steps saved         +2.205 [+1.749, +2.711]  sd 3.766
+  RANDOM_LAWS_3     laws right more     +1.085 [+0.985, +1.185]  sd 0.806
+  RANDOM_LAWS_3     wrong pred. less   +11.400 [+9.775, +13.050]  sd 13.190
+  RANDOM_LAWS_3     error less          +0.273 [+0.255, +0.290]  sd 0.143
+  RANDOM_LAWS_3     steps saved         +1.805 [+1.390, +2.263]  sd 3.466
+  IN_ORDER_TWICE_3  laws right more     +0.485 [+0.380, +0.590]  sd 0.847
+  IN_ORDER_TWICE_3  wrong pred. less    +4.025 [+2.500, +5.575]  sd 12.367
+  IN_ORDER_TWICE_3  error less          +0.048 [+0.033, +0.063]  sd 0.117
+  IN_ORDER_TWICE_3  steps saved         +1.157 [+0.632, +1.765]  sd 4.523
+BUILDS_5 against (above 0 is better for BUILDS_5):
+  AT_THE_END_5      laws right more     +0.355 [+0.282, +0.425]  sd 0.587
+  AT_THE_END_5      wrong pred. less    +2.700 [+1.650, +3.750]  sd 8.449
+  AT_THE_END_5      error less          +0.034 [+0.024, +0.045]  sd 0.085
+  AT_THE_END_5      steps saved         +0.763 [+0.469, +1.087]  sd 2.488
+  AURA_0_11         laws right more     +1.130 [+1.042, +1.218]  sd 0.724
+  AURA_0_11         wrong pred. less   +10.850 [+9.325, +12.425]  sd 12.376
+  AURA_0_11         error less          +0.307 [+0.290, +0.324]  sd 0.136
+  AURA_0_11         steps saved         +2.198 [+1.750, +2.710]  sd 3.777
+  RANDOM_LAWS_5     laws right more     +1.010 [+0.910, +1.107]  sd 0.791
+  RANDOM_LAWS_5     wrong pred. less   +11.375 [+9.700, +13.100]  sd 13.595
+  RANDOM_LAWS_5     error less          +0.264 [+0.246, +0.283]  sd 0.145
+  RANDOM_LAWS_5     steps saved         +1.782 [+1.360, +2.239]  sd 3.508
+  IN_ORDER_TWICE_5  laws right more     +0.555 [+0.460, +0.655]  sd 0.796
+  IN_ORDER_TWICE_5  wrong pred. less    +3.950 [+2.425, +5.525]  sd 12.360
+  IN_ORDER_TWICE_5  error less          +0.058 [+0.043, +0.071]  sd 0.113
+  IN_ORDER_TWICE_5  steps saved         +1.175 [+0.660, +1.770]  sd 4.447
+
+Laws too strange, out of 100 machines, 200 worlds
+  AURA_0_11         invented  0.00 [0.00, 0.00]     false, from the list  8.00 [5.00, 11.25]
+  BUILDS_3          invented 12.50 [8.50, 16.75]    false, from the list  3.75 [1.75, 6.25]
+  BUILDS_5          invented  4.25 [2.00, 6.75]     false, from the list  4.25 [2.00, 6.75]
+  AT_THE_END_3      invented  2.25 [0.75, 4.25]     false, from the list  8.00 [5.00, 11.25]
+  AT_THE_END_5      invented  1.00 [0.00, 2.50]     false, from the list  8.00 [5.00, 11.25]
+  RANDOM_LAWS_3     invented  3.00 [1.25, 5.25]     false, from the list  7.25 [4.25, 10.50]
+  RANDOM_LAWS_5     invented  1.50 [0.25, 3.25]     false, from the list  7.25 [4.25, 10.50]
+  IN_ORDER_TWICE_3  invented  1.00 [0.00, 2.25]     false, from the list  0.50 [0.00, 1.50]
+  IN_ORDER_TWICE_5  invented  0.25 [0.00, 1.00]     false, from the list  0.50 [0.00, 1.50]
+  LONG_LIST         invented  2.75 [1.00, 5.00]     false, from the list  3.25 [1.25, 5.75]
+Rule: three predictions if with three it invents on at most 8%, otherwise five; back to the design if with five on more than 10%
+  12.50% with three, 4.25% with five: FIVE PREDICTIONS

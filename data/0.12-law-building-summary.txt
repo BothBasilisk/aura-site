@@ -1,0 +1,105 @@
+
+THREE_CONDITIONS, 600 worlds
+                         right     invented   false list         none   mistakes %        error     in right     in false       alarms   random law       trials    kinds out       rounds        steps       failed right anyway  never opens
+AURA_0_11                0.000        0.000        0.675        1.290       15.683        0.390        1.942        0.000        0.000        0.003      117.853       17.863        0.000       59.621        0.273        0.000       37.467
+BUILDS_5                 0.795        0.008        0.383        0.140        7.067        0.127        1.977        0.000        0.000        0.000      118.707       17.801        0.807       56.756        0.080        0.932       37.467
+AT_THE_END_5             0.498        0.003        0.673        0.163        9.733        0.151        1.937        0.000        0.000        0.003      117.853       17.863        0.661       58.240        0.162        0.657       37.467
+RANDOM_LAWS_5            0.145        0.108        0.610        1.057       15.967        0.341        1.937        0.000        0.000        0.002      119.138       17.694        1.808       59.372        0.247        0.168       37.467
+IN_ORDER_TWICE_5         0.240        0.002        0.367        0.212       10.767        0.183        1.788        0.000        0.000        0.002      177.707       17.825        0.664       58.947        0.202        0.448       37.467
+LONG_LIST                1.628        0.000        0.048        0.000        3.917        0.059        1.800        0.000        0.000        0.002      118.420       18.429        0.000       55.665        0.016        1.628       37.467
+TRUE_LAWS                2.000        0.000        0.000        0.000        0.000        0.000        2.000        0.000        0.000        0.000        0.000        0.000        0.000       55.220        0.000        2.000       37.467
+
+EXACTLY_ONE, 600 worlds
+                         right     invented   false list         none   mistakes %        error     in right     in false       alarms   random law       trials    kinds out       rounds        steps       failed right anyway  never opens
+AURA_0_11                0.000        0.000        0.330        1.655       17.283        0.458        1.915        0.000        0.000        0.002      120.568       18.871        0.000       54.941        0.144        0.000       50.300
+BUILDS_5                 1.428        0.007        0.158        0.267        5.567        0.110        1.967        0.000        0.000        0.002      121.583       18.535        1.157       53.339        0.041        1.540       50.300
+AT_THE_END_5             0.973        0.003        0.327        0.453        8.850        0.161        1.910        0.000        0.000        0.002      120.568       18.871        1.052       53.890        0.073        1.257       50.300
+RANDOM_LAWS_5            0.093        0.045        0.312        1.517       20.533        0.431        1.912        0.000        0.000        0.005      122.285       18.707        2.406       54.849        0.139        0.105       50.300
+IN_ORDER_TWICE_5         0.772        0.005        0.102        0.597        9.517        0.184        1.750        0.000        0.000        0.000      179.927       17.968        1.168       54.051        0.079        1.267       50.300
+LONG_LIST                1.990        0.000        0.000        0.000        0.000        0.021        1.812        0.000        0.000        0.000      118.928       16.992        0.000       52.871        0.002        1.990       50.300
+TRUE_LAWS                2.000        0.000        0.000        0.000        0.000        0.000        2.000        0.000        0.000        0.000        0.000        0.000        0.000       52.862        0.000        2.000       50.300
+
+TOO_STRANGE, 600 worlds
+                         right     invented   false list         none   mistakes %        error     in right     in false       alarms   random law       trials    kinds out       rounds        steps       failed right anyway  never opens
+AURA_0_11                0.000        0.000        0.148        1.827       42.233        0.499        1.853        0.000        0.000        0.007      121.593       19.585        0.000       61.371        0.343        0.000       33.617
+BUILDS_5                 0.000        0.080        0.125        1.022       46.683        0.488        1.920        0.000        0.000        0.005      121.008       18.399        2.404       63.959        0.454        0.000       33.617
+AT_THE_END_5             0.000        0.017        0.148        1.163       45.750        0.487        1.845        0.000        0.000        0.005      121.593       19.585        2.492       62.777        0.391        0.000       33.617
+RANDOM_LAWS_5            0.000        0.013        0.158        1.783       44.300        0.496        1.867        0.000        0.000        0.007      122.912       19.329        2.697       61.746        0.348        0.000       33.617
+IN_ORDER_TWICE_5         0.000        0.010        0.012        0.888       47.533        0.491        1.793        0.000        0.000        0.000      178.133       17.782        2.536       64.290        0.513        0.000       33.617
+LONG_LIST                0.000        0.077        0.060        1.752       46.350        0.497        1.372        0.000        0.000        0.005      123.098       19.569        0.000       61.463        0.345        0.000       33.617
+TRUE_LAWS                2.000        0.000        0.000        0.000        0.000        0.000        2.000        0.000        0.000        0.000        0.000        0.000        0.000       56.187        0.000        2.000       33.617
+
+MAIN COMPARISON, BUILDS_5 against AT_THE_END_5 (above 0 is better for BUILDS_5)
+  THREE_CONDITIONS
+    laws right                       +0.297 [+0.245, +0.348]
+    wrong predictions                +2.667 [+1.850, +3.467]
+    works
+  EXACTLY_ONE
+    laws right                       +0.455 [+0.387, +0.522]
+    wrong predictions                +3.283 [+2.300, +4.250]
+    works
+  Invented, on the machines with a law too strange: 4.00% [2.67, 5.42], limit 10%
+
+VERDICT: YES
+
+BESIDES, WITHOUT CHANGING THE VERDICT (above 0 is better for who builds while exploring)
+  The two kinds together, against AT_THE_END_5; it decides nothing
+    laws right                       +0.376 [+0.334, +0.419]
+    wrong predictions                +2.975 [+2.325, +3.608]
+  THREE_CONDITIONS, against AT_THE_END_5
+    mean error                       +0.024 [+0.016, +0.031]
+    steps of today                   +1.483 [+1.010, +2.013]
+  EXACTLY_ONE, against AT_THE_END_5
+    mean error                       +0.051 [+0.041, +0.061]
+    steps of today                   +0.551 [+0.355, +0.756]
+  THREE_CONDITIONS, against RANDOM_LAWS_5
+    laws right                       +0.650 [+0.578, +0.722]
+    wrong predictions                +8.900 [+7.667, +10.133]
+    mean error                       +0.214 [+0.201, +0.227]
+    steps of today                   +2.616 [+2.048, +3.292]
+  EXACTLY_ONE, against RANDOM_LAWS_5
+    laws right                       +1.335 [+1.258, +1.407]
+    wrong predictions                +14.967 [+13.383, +16.617]
+    mean error                       +0.321 [+0.305, +0.335]
+    steps of today                   +1.510 [+1.252, +1.775]
+  -> starting from the laws that explain best is what makes building work: shown
+  THREE_CONDITIONS, against IN_ORDER_TWICE_5
+    laws right                       +0.555 [+0.488, +0.625]
+    wrong predictions                +3.700 [+2.617, +4.783]
+    mean error                       +0.055 [+0.046, +0.065]
+    steps of today                   +2.191 [+1.514, +2.956]
+  EXACTLY_ONE, against IN_ORDER_TWICE_5
+    laws right                       +0.657 [+0.562, +0.750]
+    wrong predictions                +3.950 [+2.550, +5.283]
+    mean error                       +0.074 [+0.059, +0.089]
+    steps of today                   +0.711 [+0.429, +1.005]
+  -> curiosity helps to build: shown
+  THREE_CONDITIONS, against AURA_0_11; the laws right say nothing
+    wrong predictions                +8.617 [+7.450, +9.767]
+    mean error                       +0.262 [+0.250, +0.275]
+    steps of today                   +2.865 [+2.330, +3.469]
+  EXACTLY_ONE, against AURA_0_11; the laws right say nothing
+    wrong predictions                +11.717 [+10.317, +13.167]
+    mean error                       +0.348 [+0.334, +0.361]
+    steps of today                   +1.602 [+1.326, +1.872]
+  THREE_CONDITIONS, laws right ignoring the confirmation, against AT_THE_END_5: +0.275 [+0.228, +0.323]
+  -> the gain in laws is not only in confirming them
+  EXACTLY_ONE, laws right ignoring the confirmation, against AT_THE_END_5: +0.283 [+0.225, +0.342]
+  -> the gain in laws is not only in confirming them
+
+False laws, on the machines with a law outside
+  THREE_CONDITIONS  AURA_0_11     from the list 33.75% [31.17, 36.33]      with the invented ones 33.75% [31.17, 36.33]
+  THREE_CONDITIONS  BUILDS_5      from the list 19.17% [16.50, 21.92]      with the invented ones 19.58% [16.92, 22.33]
+  THREE_CONDITIONS  AT_THE_END_5  from the list 33.67% [31.08, 36.25]      with the invented ones 33.83% [31.25, 36.42]
+  EXACTLY_ONE       AURA_0_11     from the list 16.50% [14.17, 18.83]      with the invented ones 16.50% [14.17, 18.83]
+  EXACTLY_ONE       BUILDS_5      from the list 7.92% [6.17, 9.83]         with the invented ones 8.25% [6.42, 10.17]
+  EXACTLY_ONE       AT_THE_END_5  from the list 16.33% [14.00, 18.67]      with the invented ones 16.50% [14.08, 18.83]
+  TOO_STRANGE       AURA_0_11     from the list 7.42% [5.67, 9.25]         with the invented ones 7.42% [5.67, 9.25]
+  TOO_STRANGE       BUILDS_5      from the list 6.25% [4.67, 8.00]         with the invented ones 10.25% [8.17, 12.42]
+  TOO_STRANGE       AT_THE_END_5  from the list 7.42% [5.67, 9.25]         with the invented ones 8.25% [6.33, 10.17]
+
+Laws too strange, BUILDS_5 less AURA_0_11 (more wrong predictions, error and steps are worse)
+  wrong predictions      +4.450 [+2.817, +6.083]
+  mean error             -0.010 [-0.019, -0.001]
+  steps of today         +2.587 [+1.885, +3.303]
+  "none of mine", of 2   -0.805 [-0.873, -0.738]

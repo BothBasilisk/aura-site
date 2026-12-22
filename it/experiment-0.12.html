@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperimento 0.12 · Aura sa scrivere una legge nuova? · Aura</title>
+<meta name="description" content="Scrivere leggi nuove: quando nessuna legge che conosce è giusta, Aura unisce le più vicine e mette alla prova il risultato su oggetti mai provati. 1.800 mondi nuovi, regole fissate prima dei dati. Impostazione, risultati, il danno che fa e limiti noti.">
+<meta property="og:title" content="Esperimento 0.12 di Aura: Aura sa scrivere una legge che non è nel suo elenco?">
+<meta property="og:description" content="Aura ha scritto giuste il 40% e il 71% di due tipi di legge che non erano nel suo elenco. Davanti a leggi troppo strane per essere scritte, ha ammesso meno spesso di non sapere. Misurato con regole fissate prima dei dati.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-0.12.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-0.12.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.12.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.12.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.12.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.12.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Versioni</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-0.12.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-0.12.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura sa scrivere una legge che non è nel suo elenco?</h1>
+      <p class="meta">Esperimento 0.12 · eseguito il 22 dicembre 2026 · 1.800 mondi nuovi · regole fissate prima dei dati</p>
+      <p class="lede">Aura sapeva già dire “questa legge non è fra le mie”. Ma poi ricordava solo i casi che aveva visto. Ora prova a scrivere da sola la legge
+      che manca, e la mette alla prova prima di crederci.</p>
+    </div>
+    <figure class="hero-map" data-world="La mappa di ieri del mondo 122001: 27 oggetti e cinque macchine, da A a E">
+      <script type="text/plain">
+# # . # # # # . . . . . rt3 . .
+. . . # . # . rc1 # . . . . # .
+. . . . . M3 . . . M4 # . . bc2 M1
+. . . . . bt1 . . . . gt3 # . # .
+. # . . rt1 . # . . . M2 . # . .
+. gc2 . . . . . . . rc2 bt3 . . gs1 #
+. . bs2 . # # # # . # # # # # .
+. . # . # . . . . . . . . rc2 bc1
+# . . . . . . . . . gc1 . # bc3 #
+gt2 gs2 # . . # . . # . # . rs3 . rc1
+. rs2 # . . . # . . . . . . rs2 .
+. bs3 S . . gc3 . . # . . bs1 . . bc2
+. . # # . . . . # M0 . . . . .
+. # bc3 . . . . . . . . . . . #
+. . . . rt2 # . . . . . . . . #
+      </script>
+      <figcaption>Il mondo 122001, il primo dell'esperimento, ieri. D ed E seguono una legge con tre condizioni, che non è nell'elenco di Aura. Nessuno glielo dice.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Stai indovinando la regola di una scatola chiusa, e nessuna delle regole che conosci va bene. Potresti arrenderti e segnare solo ciò che hai visto. Oppure prendere le
+        regole che ci sono andate più vicino e combinarle: “questa <em>e</em> quella”, “questa <em>o</em> quella”. Fra centinaia di combinazioni, qualcuna spiega il passato per fortuna.
+        Allora fai prevedere alla regola nuova cosa succede con oggetti mai provati, e ti fidi solo dopo cinque previsioni giuste di fila.
+        È quello che fa Aura adesso. Spesso trova la regola vera. Ma quando la regola è troppo strana per essere trovata così, a forza di combinare
+        si dimentica di dire “non lo so”.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#machine">macchina</a> · <a href="glossary.html#law">legge nascosta</a> · <a href="glossary.html#belief">convinzione</a> · <a href="glossary.html#unknown-law">legge sconosciuta</a> · <a href="glossary.html#built-law">legge costruita</a> · <a href="glossary.html#invented-law">legge inventata</a> · <a href="glossary.html#systematic">prove sistematiche</a> · <a href="glossary.html#interval">intervallo</a> · <a href="glossary.html#preregistered">regole fissate prima dei dati</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p><strong>Sì.</strong> Aura scrive giuste il <strong>40%</strong> delle leggi con tre condizioni e il <strong>71%</strong> di quelle “l'una o l'altra, ma non entrambe”. Costruendo solo alla fine, sulle
+        prove della 0.11, ne scrive il 25% e il 49%. Sbaglia meno anche sugli oggetti che non ha mai provato.</p>
+        <p><strong>Ma fa danno davanti a leggi che nessuno potrebbe scrivere in questo modo.</strong> Lì Aura dice “non è fra le mie” sul 51% delle macchine, contro il 91% della 0.11, e
+        sbaglia di più.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">40% <span class="vs">vs 25%</span></div><div class="lab">delle leggi con tre condizioni scritte giuste: costruendo mentre esplora contro solo alla fine</div><div class="say">Cioè: una legge nuova può essere giusta, ma con il tipo più difficile non ci riesce ancora più di metà delle volte.</div></div>
+      <div><div class="num">71% <span class="vs">vs 49%</span></div><div class="lab">delle leggi “l'una o l'altra, ma non entrambe” scritte giuste, nello stesso confronto</div><div class="say">Cioè: con questo tipo ci arriva sette volte su dieci.</div></div>
+      <div><div class="num">4,0%</div><div class="lab">delle macchine con una legge troppo strana, su cui ha dichiarato una legge falsa costruita da lei</div><div class="say">Cioè: inventa di rado. Il limite fissato prima dei dati era il 10%.</div></div>
+      <div><div class="num">51% <span class="vs">vs 91%</span></div><div class="lab">“non è fra le mie”, detto di leggi troppo strane: Aura 0.12 contro 0.11</div><div class="say">Cioè: qui la vecchia Aura era migliore, perché ammetteva più spesso di non sapere.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo, con oggetti che non vede mai</a></li>
+        <li><a href="#building">Come Aura costruisce una legge</a></li>
+        <li><a href="#who">Chi viene confrontato</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#harm">Il danno</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#world">Il mondo, con oggetti che non vede mai</a></li>
+        <li><a href="#building">Come Aura costruisce una legge</a></li>
+        <li><a href="#who">Chi viene confrontato</a></li>
+        <li><a href="#rules">Regole fissate prima dei dati</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#harm">Il danno</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Nella <a href="experiment-0.11.html">0.11</a> Aura ha imparato ad accorgersi che una legge non è fra le 234 a cui sa pensare. Poi si fermava lì: ricordava cosa era successo con ogni oggetto, uno per uno.
+  Una legge scritta fa di più, perché dice anche cosa succederà con un oggetto mai provato.</p>
+  <ol>
+    <li><strong>Quando Aura si accorge che nessuna legge che conosce è giusta, sa scriverne una nuova che lo sia?</strong></li>
+  </ol>
+  <p>Essere più veloce qui non è lo scopo. I passi del giorno dopo sono riportati, ma non decidono la risposta.</p>
+  </section>
+
+  <section id="world">
+  <h2>Il mondo, con oggetti che non vede mai</h2>
+  <p>Il mondo è quello della 0.11: quattro <a href="glossary.html#machine">macchine</a> con una <a href="glossary.html#law">legge nascosta</a>, due delle quali fuori dall'elenco di Aura, e una che risponde a caso. Due cose sono nuove.</p>
+  <ul>
+    <li><strong>Cinque tipi di oggetto su 27 ieri non ci sono mai.</strong> Dicono se Aura prevede, o ricorda soltanto.</li>
+    <li><strong>Ci sono tre tipi di legge fuori dall'elenco,</strong> uno per ogni mondo: tre condizioni; “l'una o l'altra, ma non entrambe”; e leggi troppo strane, che si aprono con nove tipi di oggetto presi a caso. Per
+    queste la risposta giusta è ancora “non è fra le mie”.</li>
+  </ul>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>partenza</span>
+    <span><i class="machine-i">A</i>macchina</span>
+    <span><i class="wall-i"></i>muro</span>
+    <span>oggetti: cerchio, quadrato o triangolo; rosso, verde o blu; piccolo, medio o grande</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-world="La mappa di ieri del mondo 122001">
+      <script type="text/plain">
+# # . # # # # . . . . . rt3 . .
+. . . # . # . rc1 # . . . . # .
+. . . . . M3 . . . M4 # . . bc2 M1
+. . . . . bt1 . . . . gt3 # . # .
+. # . . rt1 . # . . . M2 . # . .
+. gc2 . . . . . . . rc2 bt3 . . gs1 #
+. . bs2 . # # # # . # # # # # .
+. . # . # . . . . . . . . rc2 bc1
+# . . . . . . . . . gc1 . # bc3 #
+gt2 gs2 # . . # . . # . # . rs3 . rc1
+. rs2 # . . . # . . . . . . rs2 .
+. bs3 S . . gc3 . . # . . bs1 . . bc2
+. . # # . . . . # M0 . . . . .
+. # bc3 . . . . . . . . . . . #
+. . . . rt2 # . . . . . . . . #
+      </script>
+      <figcaption><b>Ieri</b> · nessun compito, 900 passi, 27 oggetti di 22 tipi</figcaption>
+    </figure>
+    <figure class="map" data-world="La prima delle mappe di oggi del mondo 122001">
+      <script type="text/plain">
+M4 . . . . . . . . . . . . . M3
+# . # # . . . . . . . . . . .
+# rc2 . . gs2 # . . M0 . . # # . #
+# . # # . . # . . . . . . . .
+. . . # . . . . . . . . . . .
+# . . # . . . # # . . rc1 M1 . .
+. . # S . . . gc2 . # . . . . #
+# . . # . . . . . # . . # bt1 .
+. . . gs1 . . # . . # . rc2 . . .
+. . . . . . . . . # . # . . #
+rc3 . . . . . . bc1 . # . . . . .
+. . . # # . . # . . gs1 . . . .
+. . rt2 . . . . . . M2 . # . . #
+# . . . # . . bt1 . . # . . # .
+. . # # . # . . # # . . # . .
+      </script>
+      <figcaption><b>Oggi</b> · una mappa nuova, 12 oggetti, le stesse macchine: aprire le quattro che hanno una legge</figcaption>
+    </figure>
+  </div>
+  <p class="small">Tutte e due le mappe sono del mondo 122001. Quello che ad Aura non viene detto: A si apre con “piccolo e non rosso”, B con “non quadrato e non grande”, C risponde a caso; D si apre con “non verde, non quadrato e non piccolo”,
+  E con “triangolare o non piccolo, e non rosso”. D ed E sono fuori dal suo elenco.</p>
+  </section>
+
+  <section id="building">
+  <h2>Come Aura costruisce una legge</h2>
+  <ol>
+    <li>Prova oggetti come nella 0.11, scegliendo le prove che tolgono più dubbio per ogni passo.</li>
+    <li>Quando crede a “non è fra le mie” più del 50%, prende le 40 leggi che spiegano meglio ciò che ha visto.</li>
+    <li>Le unisce a due a due, con “e” oppure con “o”. Le leggi nuove si dividono metà della <a href="glossary.html#belief">convinzione</a> che il dubbio aveva all'inizio.</li>
+    <li>Pesa ogni legge, vecchia e nuova, su tutte le prove già fatte. A volte passa in testa una nuova.</li>
+    <li>Una legge nuova in testa deve prevedere giusto <strong>cinque tipi di oggetto mai provati, di fila</strong>. Un errore e il conto riparte. Fino ad allora Aura le crede solo a metà, per quanto vada bene.</li>
+  </ol>
+  <p class="formula prose">convinzione in una legge = convinzione di partenza × quanto bene spiega ogni prova</p>
+  <p>Questo è ciò che dice la sua memoria, alla fine di ieri, sulle due macchine qui sopra.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th></th><th>La legge scritta da Aura</th><th>Previsioni</th><th>Cosa dice</th></tr></thead>
+    <tbody>
+      <tr><td><strong>D</strong></td><td>(non verde e non piccolo) e (non quadrato e non piccolo)</td><td>5 giuste su 5</td><td><strong>dichiarata, e giusta</strong></td></tr>
+      <tr><td><strong>E</strong></td><td>(non rosso e non piccolo) o (non rosso e triangolare)</td><td>3 delle 5 richieste</td><td>non dichiarata</td></tr>
+    </tbody>
+  </table></div>
+  <p>Anche la legge scritta per E è giusta, ma Aura ha fatto bene a non dichiararla. Un'altra legge costruita da lei, con “blu e triangolare” alla fine, spiegava altrettanto bene tutto ciò che aveva visto, e a ciascuna credeva al 50%. Le due
+  sono diverse solo per il triangolo verde piccolo, che era uno degli oggetti assenti ieri.</p>
+  </section>
+
+  <section id="who">
+  <h2>Chi viene confrontato</h2>
+  <p>Battere la 0.11 direbbe poco, perché non sa scrivere leggi. Il rivale principale ha lo stesso cervello che costruisce, ma ripercorre le prove scelte dalla 0.11 e costruisce su quelle. La differenza
+  dice quanto vale costruire <em>mentre</em> si esplora.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Ieri</th><th>Perché c'è</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Costruisce mentre esplora</strong></td><td>la parte nuova</td></tr>
+      <tr><td><strong>Costruisce alla fine</strong></td><td>confronto principale</td></tr>
+      <tr><td>Aura 0.11</td><td>riferimento: si accorge, non costruisce</td></tr>
+      <tr><td>Costruisce da leggi a caso</td><td>riferimento: conta da quali leggi parte?</td></tr>
+      <tr><td>In ordine, due volte</td><td>riferimento: ogni oggetto provato due volte, in ordine, senza curiosità</td></tr>
+      <tr><td>Elenco lungo</td><td>riferimento: ha nell'elenco fin dall'inizio ogni legge di questi due tipi</td></tr>
+      <tr><td>Leggi vere</td><td>riferimento: quanto vale sapere già tutto</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>Prove preliminari, e regole fissate prima dei dati</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Prima, c'era margine per vincere?</strong>
+    La <a href="glossary.html#oracle-check">prova dell'oracolo</a>, su 600 mondi, ha confrontato la 0.11 con chi conosce già le leggi vere: circa 15 previsioni sbagliate in meno su 100 con tre condizioni, e 16 con “non entrambe”. Ne erano richieste almeno 10. Superata.</p></div>
+    <div class="tile"><p><strong>Due misure principali:</strong>
+    leggi scritte giuste, e previsioni sbagliate sugli oggetti mai visti. Ogni tipo di legge è giudicato da solo, e devono vincere tutte e due le misure, con un <a href="glossary.html#interval">intervallo</a> al 98,75% tutto sopra lo zero.</p></div>
+    <div class="tile"><p><strong>Un limite alle invenzioni:</strong>
+    la risposta è “no” se Aura dichiara una legge falsa costruita da lei su più del 10% delle macchine con una legge troppo strana.</p></div>
+    <div class="tile"><p><strong>Tre previsioni, o cinque?</strong>
+    L'ha deciso una prova pilota su altri 600 mondi, con una regola scritta prima. Con tre Aura inventava sul 12,5% di quelle macchine, con cinque sul 4,25%. Quindi cinque.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">La prova pilota aveva mostrato anche il danno davanti alle leggi troppo strane. Prima dei dati si è deciso di riportarlo accanto alla risposta, senza che la cambiasse. Poi 1.800 mondi nuovi
+  (122001–123800), 600 per ogni tipo di legge, 7 modi di passare ieri: <strong>12.600 corse</strong>.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Sì, scrive leggi nuove</h2>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">Leggi scritte giuste, ed errori su oggetti mai visti</div>
+    <div class="chart-sub">Medie su 600 mondi per ogni tipo di legge, sulle due macchine con la legge fuori dall'elenco.</div>
+  </figure>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">Cosa aggiunge costruire mentre si esplora</div>
+    <div class="chart-sub">Contro costruire alla fine. Differenze medie, con intervalli al 98,75%. A destra dello zero, costruire mentre si esplora è meglio.</div>
+  </figure>
+  <ul>
+    <li><strong>Funziona con tutti e due i tipi di legge, su tutte e due le misure.</strong> E il guadagno non sta solo nel confermare: contando anche le leggi giuste non ancora confermate, resta.</li>
+    <li><strong>A farla funzionare è partire dalle leggi che spiegano meglio.</strong> Partendo da leggi a caso, ne scrive giuste solo il 7% e il 5%.</li>
+    <li><strong>La curiosità aiuta a costruire.</strong> Provare ogni oggetto due volte, in ordine, dà il 12% e il 39%.</li>
+    <li><strong>È anche un po' più veloce il giorno dopo,</strong> anche se non era lo scopo: 2,9 passi in meno della 0.11 su 60, e 1,6 su 55.</li>
+  </ul>
+  </section>
+
+  <section id="harm">
+  <h2>Il danno · Leggi troppo strane</h2>
+  <p>Quando la legge non si può scrivere unendo due leggi, la cosa migliore da dire è “non è fra le mie”. Qui la nuova Aura fa peggio della vecchia.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Con leggi troppo strane</th><th class="num">Aura 0.11</th><th class="num">Aura 0.12</th><th>Differenza, con il suo intervallo</th></tr></thead>
+    <tbody>
+      <tr><td>Dice “non è fra le mie”</td><td class="num">91%</td><td class="num">51%</td><td>40 punti in meno, da 37 a 44</td></tr>
+      <tr><td>Previsioni sbagliate</td><td class="num">42,2%</td><td class="num">46,7%</td><td>4,5 punti in più, da 2,8 a 6,1</td></tr>
+      <tr><td>Passi del giorno dopo</td><td class="num">61,4</td><td class="num">64,0</td><td>2,6 in più, da 1,9 a 3,3</td></tr>
+      <tr><td>Distanza media delle sue previsioni dalla verità</td><td class="num">0,4986</td><td class="num">0,4882</td><td>0,010 in meno, da 0,001 a 0,019: appena meglio</td></tr>
+    </tbody>
+  </table></div>
+  <p>Su quelle macchine perfino dire sempre “non si apre” sbaglierebbe meno, il 33,6% delle volte. Un indizio, visto su altri mondi: su molte di queste macchine diverse leggi costruite spiegano ciò che si è visto, nessuna
+  vince, e Aura non dice niente. Se sia questa la causa non è stato verificato.</p>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <p><strong>Sì, quando la legge si può costruire.</strong> Aura scrive leggi che non erano nel suo elenco, le controlla su oggetti nuovi, e ci riesce meglio se costruisce mentre esplora. Il prezzo
+  si paga dove nessuna legge si può costruire: lì ammette meno spesso di non sapere.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Non inventa un linguaggio.</strong> Colori, forme, grandezze, “e”, “o” e il modo di unire le leggi li abbiamo scritti noi.</li>
+    <li><strong>Crede ancora a cose false.</strong> Con tre condizioni è sicura di una legge sbagliata del suo vecchio elenco sul 19% delle macchine (0.11: 34%). A quelle leggi non è chiesta una conferma. Con leggi troppo strane, le leggi false
+    dei due generi insieme sono sul 10,3% delle macchine (0.11: 7,4%).</li>
+    <li><strong>Un costruttore perfetto farebbe molto di più.</strong> Chi ha nell'elenco fin dall'inizio ogni legge di questi due tipi trova l'81% di quelle con tre condizioni, il doppio di Aura.</li>
+    <li><strong>I mondi erano nuovi, le leggi “non entrambe” no.</strong> Ne esistono solo 54, le stesse della prova pilota.</li>
+    <li><strong>Se una legge serva più avanti non è stato provato.</strong> Ogni mondo riparte dallo stesso elenco.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/0.12-law-building-runs.csv">l'esperimento, ogni corsa (12.600 righe)</a> ·
+    <a href="../data/0.12-law-building-summary.txt">il suo riepilogo con ogni intervallo</a> ·
+    <a href="../data/0.12-law-building-pilot-runs.csv">la prova pilota, ogni corsa</a> ·
+    <a href="../data/0.12-law-building-pilot-summary.txt">il suo riepilogo</a> ·
+    <a href="../data/0.12-law-building-oracle-runs.csv">la prova dell'oracolo, ogni corsa</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>La prossima versione non è ancora decisa. Questo risultato lascia alcune domande aperte: come può Aura capire quando non conviene costruire? E se una legge di ieri oggi è sbagliata? E potrebbe ricordare che tipi di
+  legge esistono, così che un mondo nuovo richieda meno esperimenti?</p>
+  <p><a href="experiment-0.11.html">← Esperimento 0.11</a> · <a href="versions.html">Tutte le versioni</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 22 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "../assets/charts.js";
+  import { renderWorlds } from "../assets/machine-world.js";
+  import { renderMain, renderMeans } from "../assets/charts-0.12.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderMain(document.getElementById("chart-main"));
+  renderMeans(document.getElementById("chart-means"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

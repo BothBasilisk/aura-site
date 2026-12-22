@@ -14,6 +14,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 - `experiment-0.9.html`: experiment 0.9, does what curiosity found yesterday help with today's task?
 - `experiment-0.10.html`: experiment 0.10, does an experiment chosen out of curiosity teach more than trying everything in order?
 - `experiment-0.11.html`: experiment 0.11, does Aura notice that it does not know?
+- `experiment-0.12.html`: experiment 0.12, can Aura write a law that is not on its list?
 - `experiment-0.5.html`: experiment 0.5, does planning with the model of the world need less experience?
 - `experiment-0.4.html`: experiment 0.4, is surprise a better curiosity than counting visits, and does noise capture it?
 - `experiment-0.3.html`: experiment 0.3, does the agent generalize to mazes it has never seen?
