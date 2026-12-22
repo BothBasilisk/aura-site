@@ -1,0 +1,250 @@
+
+Yesterday 300 steps, ALL, 200 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         113.88           6.08
+NO_DOUBT                     0.00           1.24           1.18           0.00           0.00          62.28           7.14           7.50          68.17           0.88
+DOUBT_AFTER                  0.08           0.16           1.17           0.01           0.00          62.28           7.14           7.50          67.97           0.92
+DOUBT                        0.37           0.27           1.07           0.00           0.00          62.68           8.08           7.64          69.44           1.03
+SYSTEMATIC_DOUBT             0.00           0.08           0.66           0.00           0.00          42.77           8.66           8.27          73.00           1.56
+RANDOM_DOUBT                 0.00           0.00           0.00           0.00           0.00          12.84           2.48           2.50          98.93           4.12
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          54.03           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.29 [+0.19, +0.39]  sd 0.55
+  DOUBT_AFTER       sure wrong less    -0.10 [-0.20, -0.01]  sd 0.52
+  DOUBT_AFTER       steps saved        -1.47 [-3.42, +0.31]  sd 10.42
+  NO_DOUBT          noticed more       +0.37 [+0.27, +0.48]  sd 0.60
+  NO_DOUBT          sure wrong less    +0.97 [+0.83, +1.12]  sd 0.81
+  NO_DOUBT          steps saved        -1.28 [-3.24, +0.55]  sd 10.89
+  SYSTEMATIC_DOUBT  noticed more       +0.37 [+0.27, +0.48]  sd 0.60
+  SYSTEMATIC_DOUBT  sure wrong less    -0.18 [-0.28, -0.09]  sd 0.53
+  SYSTEMATIC_DOUBT  steps saved        +3.56 [+0.79, +6.20]  sd 15.74
+  RANDOM_DOUBT      noticed more       +0.37 [+0.27, +0.48]  sd 0.60
+  RANDOM_DOUBT      sure wrong less    -0.27 [-0.35, -0.18]  sd 0.49
+  RANDOM_DOUBT      steps saved       +29.49 [+25.27, +33.77]  sd 24.18
+  NOTHING           noticed more       +0.37 [+0.27, +0.48]  sd 0.60
+  NOTHING           sure wrong less    -0.27 [-0.35, -0.18]  sd 0.49
+  NOTHING           steps saved       +44.44 [+39.90, +48.90]  sd 25.71
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +0.19 [-0.63, +0.97]
+
+Yesterday 300 steps, THREE_CONDITIONS, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         123.55           6.82
+NO_DOUBT                     0.00           0.95           1.05           0.00           0.00          61.37           7.35           7.42          71.62           0.95
+DOUBT_AFTER                  0.03           0.22           1.04           0.01           0.00          61.37           7.35           7.42          71.72           1.02
+DOUBT                        0.16           0.36           1.03           0.00           0.00          61.58           7.90           7.64          74.41           1.19
+SYSTEMATIC_DOUBT             0.00           0.07           0.59           0.00           0.00          42.74           8.69           8.24          77.43           1.62
+RANDOM_DOUBT                 0.00           0.00           0.00           0.00           0.00          12.69           2.40           2.46         109.12           4.76
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          55.97           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.13 [+0.04, +0.23]  sd 0.39
+  DOUBT_AFTER       sure wrong less    -0.14 [-0.28, +0.00]  sd 0.55
+  DOUBT_AFTER       steps saved        -2.69 [-5.68, +0.06]  sd 11.51
+  NO_DOUBT          noticed more       +0.16 [+0.07, +0.26]  sd 0.39
+  NO_DOUBT          sure wrong less    +0.59 [+0.39, +0.78]  sd 0.79
+  NO_DOUBT          steps saved        -2.78 [-5.87, +0.06]  sd 11.87
+  SYSTEMATIC_DOUBT  noticed more       +0.16 [+0.07, +0.26]  sd 0.39
+  SYSTEMATIC_DOUBT  sure wrong less    -0.29 [-0.44, -0.15]  sd 0.59
+  SYSTEMATIC_DOUBT  steps saved        +3.02 [-1.86, +7.51]  sd 19.11
+  RANDOM_DOUBT      noticed more       +0.16 [+0.07, +0.26]  sd 0.39
+  RANDOM_DOUBT      sure wrong less    -0.36 [-0.51, -0.23]  sd 0.56
+  RANDOM_DOUBT      steps saved       +34.72 [+28.06, +41.71]  sd 27.45
+  NOTHING           noticed more       +0.16 [+0.07, +0.26]  sd 0.39
+  NOTHING           sure wrong less    -0.36 [-0.51, -0.23]  sd 0.56
+  NOTHING           steps saved       +49.14 [+42.46, +55.89]  sd 27.30
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved -0.09 [-1.30, +0.94]
+
+Yesterday 300 steps, EXACTLY_ONE, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         104.22           5.35
+NO_DOUBT                     0.00           1.53           1.31           0.00           0.00          63.20           6.92           7.58          64.71           0.80
+DOUBT_AFTER                  0.13           0.10           1.29           0.02           0.00          63.20           6.92           7.58          64.23           0.82
+DOUBT                        0.58           0.17           1.11           0.00           0.00          63.78           8.26           7.64          64.48           0.86
+SYSTEMATIC_DOUBT             0.00           0.09           0.72           0.00           0.00          42.81           8.62           8.30          68.58           1.51
+RANDOM_DOUBT                 0.00           0.00           0.00           0.00           0.00          12.99           2.55           2.54          88.74           3.47
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          52.09           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.45 [+0.30, +0.61]  sd 0.64
+  DOUBT_AFTER       sure wrong less    -0.07 [-0.19, +0.06]  sd 0.50
+  DOUBT_AFTER       steps saved        -0.26 [-2.47, +2.17]  sd 9.10
+  NO_DOUBT          noticed more       +0.58 [+0.42, +0.75]  sd 0.68
+  NO_DOUBT          sure wrong less    +1.36 [+1.21, +1.52]  sd 0.63
+  NO_DOUBT          steps saved        +0.23 [-2.12, +2.67]  sd 9.64
+  SYSTEMATIC_DOUBT  noticed more       +0.58 [+0.42, +0.75]  sd 0.68
+  SYSTEMATIC_DOUBT  sure wrong less    -0.08 [-0.19, +0.03]  sd 0.44
+  SYSTEMATIC_DOUBT  steps saved        +4.10 [+1.40, +7.09]  sd 11.51
+  RANDOM_DOUBT      noticed more       +0.58 [+0.42, +0.75]  sd 0.68
+  RANDOM_DOUBT      sure wrong less    -0.17 [-0.27, -0.08]  sd 0.38
+  RANDOM_DOUBT      steps saved       +24.26 [+19.77, +29.35]  sd 19.15
+  NOTHING           noticed more       +0.58 [+0.42, +0.75]  sd 0.68
+  NOTHING           sure wrong less    -0.17 [-0.27, -0.08]  sd 0.38
+  NOTHING           steps saved       +39.73 [+34.17, +45.67]  sd 23.20
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +0.48 [-0.63, +1.63]
+
+Yesterday 600 steps, ALL, 200 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         113.88           6.08
+NO_DOUBT                     0.00           1.93           2.00           0.00           0.00         119.98          10.35          10.27          61.71           0.47
+DOUBT_AFTER                  0.74           0.99           2.00           0.00           0.00         119.98          10.35          10.27          61.13           0.49
+DOUBT                        1.00           0.78           1.96           0.00           0.00          95.33          14.41          10.25          59.56           0.35
+SYSTEMATIC_DOUBT             0.00           0.49           1.45           0.00           0.00          74.14          14.94          14.60          61.76           0.59
+RANDOM_DOUBT                 0.03           0.00           0.07           0.00           0.01          26.09           4.79           4.74          85.94           2.65
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          54.03           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.27 [+0.14, +0.40]  sd 0.73
+  DOUBT_AFTER       sure wrong less    +0.21 [+0.06, +0.36]  sd 0.87
+  DOUBT_AFTER       steps saved        +1.57 [+0.49, +2.69]  sd 6.25
+  NO_DOUBT          noticed more       +1.00 [+0.92, +1.09]  sd 0.51
+  NO_DOUBT          sure wrong less    +1.15 [+1.03, +1.26]  sd 0.66
+  NO_DOUBT          steps saved        +2.15 [+0.82, +3.63]  sd 8.08
+  SYSTEMATIC_DOUBT  noticed more       +1.00 [+0.92, +1.09]  sd 0.51
+  SYSTEMATIC_DOUBT  sure wrong less    -0.29 [-0.43, -0.15]  sd 0.81
+  SYSTEMATIC_DOUBT  steps saved        +2.20 [+0.63, +3.69]  sd 8.76
+  RANDOM_DOUBT      noticed more       +0.97 [+0.88, +1.07]  sd 0.53
+  RANDOM_DOUBT      sure wrong less    -0.78 [-0.89, -0.67]  sd 0.61
+  RANDOM_DOUBT      steps saved       +26.38 [+22.83, +29.93]  sd 20.36
+  NOTHING           noticed more       +1.00 [+0.92, +1.09]  sd 0.51
+  NOTHING           sure wrong less    -0.78 [-0.89, -0.67]  sd 0.61
+  NOTHING           steps saved       +54.32 [+49.61, +59.12]  sd 27.70
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +0.58 [-0.42, +1.75]
+
+Yesterday 600 steps, THREE_CONDITIONS, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         123.55           6.82
+NO_DOUBT                     0.00           1.90           2.00           0.00           0.00         112.75          10.82          10.06          65.06           0.54
+DOUBT_AFTER                  0.84           0.90           2.00           0.00           0.00         112.75          10.82          10.06          64.66           0.60
+DOUBT                        0.88           0.94           1.99           0.00           0.00          94.22          13.85          10.61          63.06           0.45
+SYSTEMATIC_DOUBT             0.00           0.55           1.45           0.00           0.00          74.36          15.06          14.65          64.52           0.56
+RANDOM_DOUBT                 0.01           0.00           0.09           0.00           0.01          25.90           4.72           4.66          91.28           2.89
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          55.97           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.04 [-0.14, +0.22]  sd 0.71
+  DOUBT_AFTER       sure wrong less    -0.04 [-0.24, +0.17]  sd 0.83
+  DOUBT_AFTER       steps saved        +1.60 [-0.09, +3.26]  sd 6.73
+  NO_DOUBT          noticed more       +0.88 [+0.76, +1.00]  sd 0.50
+  NO_DOUBT          sure wrong less    +0.96 [+0.80, +1.12]  sd 0.65
+  NO_DOUBT          steps saved        +2.00 [+0.11, +4.08]  sd 7.96
+  SYSTEMATIC_DOUBT  noticed more       +0.88 [+0.76, +1.00]  sd 0.50
+  SYSTEMATIC_DOUBT  sure wrong less    -0.39 [-0.59, -0.18]  sd 0.82
+  SYSTEMATIC_DOUBT  steps saved        +1.46 [-0.91, +3.60]  sd 9.14
+  RANDOM_DOUBT      noticed more       +0.87 [+0.74, +0.99]  sd 0.51
+  RANDOM_DOUBT      sure wrong less    -0.94 [-1.08, -0.79]  sd 0.58
+  RANDOM_DOUBT      steps saved       +28.22 [+22.84, +34.11]  sd 22.61
+  NOTHING           noticed more       +0.88 [+0.76, +1.00]  sd 0.50
+  NOTHING           sure wrong less    -0.94 [-1.08, -0.79]  sd 0.58
+  NOTHING           steps saved       +60.48 [+53.29, +68.25]  sd 30.01
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +0.40 [-1.11, +2.25]
+
+Yesterday 600 steps, EXACTLY_ONE, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         104.22           5.35
+NO_DOUBT                     0.00           1.96           2.00           0.00           0.00         127.22           9.88          10.47          58.36           0.39
+DOUBT_AFTER                  0.64           1.08           2.00           0.00           0.00         127.22           9.88          10.47          57.59           0.37
+DOUBT                        1.13           0.62           1.92           0.00           0.00          96.44          14.98           9.89          56.05           0.26
+SYSTEMATIC_DOUBT             0.00           0.43           1.44           0.00           0.00          73.93          14.81          14.54          58.99           0.62
+RANDOM_DOUBT                 0.05           0.00           0.06           0.00           0.00          26.29           4.86           4.82          80.59           2.41
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          52.09           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.49 [+0.32, +0.66]  sd 0.69
+  DOUBT_AFTER       sure wrong less    +0.46 [+0.25, +0.67]  sd 0.83
+  DOUBT_AFTER       steps saved        +1.54 [+0.09, +2.97]  sd 5.77
+  NO_DOUBT          noticed more       +1.13 [+1.01, +1.25]  sd 0.49
+  NO_DOUBT          sure wrong less    +1.34 [+1.19, +1.48]  sd 0.61
+  NO_DOUBT          steps saved        +2.31 [+0.32, +4.49]  sd 8.24
+  SYSTEMATIC_DOUBT  noticed more       +1.13 [+1.01, +1.25]  sd 0.49
+  SYSTEMATIC_DOUBT  sure wrong less    -0.19 [-0.39, +0.01]  sd 0.80
+  SYSTEMATIC_DOUBT  steps saved        +2.93 [+0.98, +5.12]  sd 8.35
+  RANDOM_DOUBT      noticed more       +1.08 [+0.94, +1.22]  sd 0.54
+  RANDOM_DOUBT      sure wrong less    -0.62 [-0.77, -0.48]  sd 0.60
+  RANDOM_DOUBT      steps saved       +24.53 [+20.48, +29.26]  sd 17.77
+  NOTHING           noticed more       +1.13 [+1.01, +1.25]  sd 0.49
+  NOTHING           sure wrong less    -0.62 [-0.77, -0.48]  sd 0.60
+  NOTHING           steps saved       +48.16 [+42.48, +54.29]  sd 23.77
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +0.77 [-0.42, +2.25]
+
+Yesterday 900 steps, ALL, 200 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         113.88           6.08
+NO_DOUBT                     0.00           1.90           2.00           0.00           0.00         193.53          12.24          11.92          62.10           0.50
+DOUBT_AFTER                  1.19           0.78           2.00           0.00           0.00         193.53          12.24          11.92          60.04           0.44
+DOUBT                        1.30           0.66           2.00           0.00           0.00         119.37          19.47          11.34          57.41           0.21
+SYSTEMATIC_DOUBT             0.00           0.78           1.88           0.00           0.00         100.85          20.16          20.07          58.09           0.32
+RANDOM_DOUBT                 0.12           0.02           0.32           0.00           0.00          39.34           6.85           6.83          76.83           1.76
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          54.03           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.12 [-0.02, +0.25]  sd 0.76  main
+  DOUBT_AFTER       sure wrong less    +0.12 [-0.01, +0.26]  sd 0.77
+  DOUBT_AFTER       steps saved        +2.63 [+1.46, +3.80]  sd 6.63  main
+  NO_DOUBT          noticed more       +1.30 [+1.22, +1.39]  sd 0.49
+  NO_DOUBT          sure wrong less    +1.25 [+1.14, +1.35]  sd 0.61
+  NO_DOUBT          steps saved        +4.69 [+2.61, +6.82]  sd 11.81
+  SYSTEMATIC_DOUBT  noticed more       +1.30 [+1.22, +1.39]  sd 0.49
+  SYSTEMATIC_DOUBT  sure wrong less    +0.12 [-0.03, +0.28]  sd 0.87
+  SYSTEMATIC_DOUBT  steps saved        +0.68 [-0.44, +1.77]  sd 6.21
+  RANDOM_DOUBT      noticed more       +1.19 [+1.08, +1.28]  sd 0.57
+  RANDOM_DOUBT      sure wrong less    -0.64 [-0.72, -0.54]  sd 0.52
+  RANDOM_DOUBT      steps saved       +19.42 [+16.62, +22.30]  sd 16.08
+  NOTHING           noticed more       +1.30 [+1.22, +1.39]  sd 0.49
+  NOTHING           sure wrong less    -0.66 [-0.74, -0.56]  sd 0.50
+  NOTHING           steps saved       +56.47 [+51.66, +61.41]  sd 27.86
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +2.06 [+0.47, +3.85]
+
+Yesterday 900 steps, THREE_CONDITIONS, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         123.55           6.82
+NO_DOUBT                     0.00           1.85           2.00           0.00           0.00         178.52          12.68          11.63          65.57           0.59
+DOUBT_AFTER                  1.38           0.55           2.00           0.00           0.00         178.52          12.68          11.63          63.27           0.56
+DOUBT                        1.15           0.82           2.00           0.00           0.00         117.33          18.62          11.55          61.01           0.32
+SYSTEMATIC_DOUBT             0.00           0.95           1.87           0.00           0.00         100.84          20.28          20.10          60.87           0.30
+RANDOM_DOUBT                 0.02           0.01           0.31           0.00           0.00          39.00           6.78           6.70          81.39           1.87
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          55.97           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       -0.23 [-0.39, -0.07]  sd 0.63  main
+  DOUBT_AFTER       sure wrong less    -0.27 [-0.42, -0.11]  sd 0.62
+  DOUBT_AFTER       steps saved        +2.26 [+0.09, +4.34]  sd 8.34  main
+  NO_DOUBT          noticed more       +1.15 [+1.05, +1.26]  sd 0.44
+  NO_DOUBT          sure wrong less    +1.03 [+0.89, +1.17]  sd 0.56
+  NO_DOUBT          steps saved        +4.56 [+0.82, +8.41]  sd 14.67
+  SYSTEMATIC_DOUBT  noticed more       +1.15 [+1.05, +1.26]  sd 0.44
+  SYSTEMATIC_DOUBT  sure wrong less    +0.13 [-0.08, +0.34]  sd 0.85
+  SYSTEMATIC_DOUBT  steps saved        -0.14 [-2.12, +1.64]  sd 7.49
+  RANDOM_DOUBT      noticed more       +1.13 [+1.02, +1.24]  sd 0.44
+  RANDOM_DOUBT      sure wrong less    -0.81 [-0.92, -0.70]  sd 0.44
+  RANDOM_DOUBT      steps saved       +20.38 [+16.03, +25.41]  sd 18.74
+  NOTHING           noticed more       +1.15 [+1.05, +1.26]  sd 0.44
+  NOTHING           sure wrong less    -0.82 [-0.92, -0.71]  sd 0.44
+  NOTHING           steps saved       +62.54 [+55.27, +70.39]  sd 30.11
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +2.30 [-0.27, +5.37]
+
+Yesterday 900 steps, EXACTLY_ONE, 100 worlds
+                          noticed     sure_wrong     discovered   false_alarms random_noticed         trials  kinds_outside   kinds_inside    steps_today   failed_today
+NOTHING                      0.00           0.00           0.00           0.00           0.00           0.00           0.00           0.00         104.22           5.35
+NO_DOUBT                     0.00           1.95           2.00           0.00           0.00         208.54          11.80          12.21          58.63           0.41
+DOUBT_AFTER                  0.99           1.00           2.00           0.00           0.00         208.54          11.80          12.21          56.82           0.33
+DOUBT                        1.45           0.49           2.00           0.00           0.00         121.41          20.31          11.12          53.82           0.11
+SYSTEMATIC_DOUBT             0.00           0.61           1.88           0.00           0.00         100.86          20.04          20.03          55.32           0.33
+RANDOM_DOUBT                 0.21           0.03           0.32           0.00           0.00          39.69           6.92           6.97          72.28           1.65
+TRUE_LAWS                    2.00           0.00           2.00           0.00           0.00           0.00           0.00           0.00          52.09           0.00
+DOUBT against (above 0 is better for DOUBT):
+  DOUBT_AFTER       noticed more       +0.46 [+0.28, +0.64]  sd 0.73  main
+  DOUBT_AFTER       sure wrong less    +0.51 [+0.33, +0.69]  sd 0.72
+  DOUBT_AFTER       steps saved        +3.00 [+2.00, +4.12]  sd 4.32  main
+  NO_DOUBT          noticed more       +1.45 [+1.33, +1.57]  sd 0.50
+  NO_DOUBT          sure wrong less    +1.46 [+1.32, +1.60]  sd 0.58
+  NO_DOUBT          steps saved        +4.82 [+2.96, +6.92]  sd 8.07
+  SYSTEMATIC_DOUBT  noticed more       +1.45 [+1.33, +1.57]  sd 0.50
+  SYSTEMATIC_DOUBT  sure wrong less    +0.12 [-0.10, +0.34]  sd 0.89
+  SYSTEMATIC_DOUBT  steps saved        +1.50 [+0.48, +2.67]  sd 4.47
+  RANDOM_DOUBT      noticed more       +1.24 [+1.07, +1.41]  sd 0.67
+  RANDOM_DOUBT      sure wrong less    -0.46 [-0.59, -0.32]  sd 0.54
+  RANDOM_DOUBT      steps saved       +18.46 [+15.46, +21.80]  sd 12.90
+  NOTHING           noticed more       +1.45 [+1.33, +1.57]  sd 0.50
+  NOTHING           sure wrong less    -0.49 [-0.62, -0.37]  sd 0.50
+  NOTHING           steps saved       +50.40 [+44.65, +56.71]  sd 24.07
+DOUBT_AFTER against NO_DOUBT, the same trials: steps saved +1.82 [+0.21, +3.69]
+
+Verdict, DOUBT against DOUBT_AFTER, yesterday 900 steps, 200 worlds
+  noticing:       DEPENDS ON THE KIND OF LAW   (DOUBT notices 65.0%, false alarms 0.0%)
+  steps of today: YES
+What can be said besides, over all the worlds:
+  less often sure of a wrong law than 0.10: yes
+  curiosity, and not only trying more kinds, saves steps: not shown

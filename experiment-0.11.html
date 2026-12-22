@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.11 · Does Aura notice that it does not know? · Aura</title>
+<meta name="description" content="Knowing that it does not know: two hidden laws out of four are outside those Aura can think of. 1,000 new worlds, rules fixed before the data. It notices 65% of them with no false alarm. Setup, results and known limits.">
+<meta property="og:title" content="Aura experiment 0.11: does Aura notice that it does not know?">
+<meta property="og:description" content="When the true law was not among those it can think of, Aura said “none of mine” 65% of the time, and was sure of a wrong law 32% of the time instead of 97%. Measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.11.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.11.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.11.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.11.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.11.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.11.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.11.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.11.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Does Aura notice that it does not know?</h1>
+      <p class="meta">Experiment 0.11 · run on 22 December 2026 · 1,000 new worlds · rules fixed before the data</p>
+      <p class="lede">Until now the right answer was always among those Aura could think of. Here, for two machines out of four, it is not. Will Aura
+      become sure of a wrong answer, or will it say “none of mine”?</p>
+    </div>
+    <figure class="hero-map" data-world="Yesterday's map of world 112001: 27 objects and five machines, A to E">
+      <script type="text/plain">
+# . . . # # . # . . . # . gt2 rc3
+gc3 . . . . . . . . # # . bt2 . #
+. . . . . . . rc2 # . . . . # .
+M0 . # . . # . rt3 . . . . . . .
+. . . # bs3 # . rt2 . . rc1 gc1 . . .
+. . . S . . # gc2 . . . bt3 . . .
+. . . . . # . . gs3 bt1 . # # . .
+. . . . # . . # # . . gs1 . . .
+. . gs2 . . # . . . bs2 . . . . #
+. . . # # # . # # . . . # # #
+# rt1 . # . gt3 # # . . . . . . .
+. M2 . . # . # . . . rs2 . . . .
+# . . # . . . . . bc2 . rs3 . . bc3
+. # . # # . M1 . . # . # bs1 . M3
+# . . . gt1 . rs1 . . . bc1 . . . M4
+      </script>
+      <figcaption>World 112001, the first of the experiment, yesterday. Two of the five machines follow a law that Aura has no way to write. Nobody tells
+      it which ones.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>You are guessing the rule of a locked box, and you have a list of rules in mind. One of them has worked every time, so you stop trying: you are
+        sure. But what if the real rule is not on your list? The old Aura fell into this trap almost every time. The new one keeps a doubt aside:
+        “maybe it is a rule I cannot even write”. The doubt makes it try objects it would have skipped, and when nothing on the list fits, it says so.
+        It now does it two times out of three, and in the main test it never said so of a rule that was on its list.</p>
+        <p class="words">Words on this page: <a href="glossary.html#machine">machine</a> · <a href="glossary.html#law">hidden law</a> · <a href="glossary.html#belief">belief</a> · <a href="glossary.html#unknown-law">unknown law</a> · <a href="glossary.html#false-alarm">false alarm</a> · <a href="glossary.html#chosen-experiment">curiosity as a question</a> · <a href="glossary.html#systematic">systematic trials</a> · <a href="glossary.html#interval">interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p>Aura noticed <strong>65% of the unknown laws</strong>, with no false alarm, and was sure of a wrong law on 32% of them, against 97% for 0.10.
+        Letting the doubt guide the trials, instead of adding it only at the end, saved <strong>2.8 steps</strong> of the next day's task. On noticing, though, it
+        depends on the kind of law: better with one kind, a little worse with the other. And trying everything in order was only 0.6 steps
+        behind, although it never noticed anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">65%</div><div class="lab">of the unknown laws noticed, with no false alarm on the 2,000 laws that were on its list</div><div class="say">That is: two times out of three it said “none of mine”, and when it said so it was right.</div></div>
+      <div><div class="num">32% <span class="vs">vs 97%</span></div><div class="lab">of the unknown laws on which it was sure of a wrong one: with the doubt vs Aura 0.10</div><div class="say">That is: it is still wrong and sure of it one time out of three, but before it was nearly always.</div></div>
+      <div><div class="num">+2.8</div><div class="lab">steps saved the next day when the doubt chooses the trials, instead of being added at the end</div><div class="say">That is: doubting while exploring is worth more than doubting afterwards, by about 3 steps out of 60.</div></div>
+      <div><div class="num">+0.6</div><div class="lab">steps saved against trying everything in order, with the same doubt</div><div class="say">That is: for the next day's task, patience was worth almost as much as curiosity.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">Laws that Aura cannot write</a></li>
+        <li><a href="#doubt">How the doubt works</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#kinds">Guiding the trials: it depends on the law</a></li>
+        <li><a href="#order">Patience is worth almost as much</a></li>
+        <li><a href="#length">With little time, the doubt costs</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#world">Laws that Aura cannot write</a></li>
+        <li><a href="#doubt">How the doubt works</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#kinds">Guiding the trials: it depends on the law</a></li>
+        <li><a href="#order">Patience is worth almost as much</a></li>
+        <li><a href="#length">With little time, the doubt costs</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>In <a href="experiment-0.10.html">0.10</a> Aura learned to choose its own experiments, but the true law was always one of the 234 it can think of. We
+  tried it with laws outside that list, and it became sure of a wrong one nearly every time. Once sure, it stops trying, so it never meets what would
+  prove it wrong.</p>
+  <ol>
+    <li><strong>If the true law is not on its list, does Aura notice, instead of becoming sure of a wrong one? And does noticing help with the task of
+    the next day?</strong></li>
+  </ol>
+  <p>Only noticing. Aura does not work out what the unknown law is: that would be another step.</p>
+  </section>
+
+  <section id="world">
+  <h2>Laws that Aura cannot write</h2>
+  <p>The world is that of 0.10: 27 kinds of object (colour, shape, size), four <a href="glossary.html#machine">machines</a> with a
+  <a href="glossary.html#law">hidden law</a> and one that answers at random. Aura can think of laws with one or two conditions joined by “and” or “or”, like “not blue and
+  large”. Now two of the four laws are of a kind it <a href="glossary.html#unknown-law">cannot write</a>. In half of the worlds they have three
+  conditions; in the other half they are “one or the other, but not both”.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i class="machine-i">A</i>machine</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span>objects: circle, square or triangle; red, green or blue; small, medium or large</span>
+  </div>
+  <div class="maps two">
+    <figure class="map" data-world="Yesterday's map of world 112001">
+      <script type="text/plain">
+# . . . # # . # . . . # . gt2 rc3
+gc3 . . . . . . . . # # . bt2 . #
+. . . . . . . rc2 # . . . . # .
+M0 . # . . # . rt3 . . . . . . .
+. . . # bs3 # . rt2 . . rc1 gc1 . . .
+. . . S . . # gc2 . . . bt3 . . .
+. . . . . # . . gs3 bt1 . # # . .
+. . . . # . . # # . . gs1 . . .
+. . gs2 . . # . . . bs2 . . . . #
+. . . # # # . # # . . . # # #
+# rt1 . # . gt3 # # . . . . . . .
+. M2 . . # . # . . . rs2 . . . .
+# . . # . . . . . bc2 . rs3 . . bc3
+. # . # # . M1 . . # . # bs1 . M3
+# . . . gt1 . rs1 . . . bc1 . . . M4
+      </script>
+      <figcaption><b>Yesterday</b> · no task, 900 steps, one object of each of the 27 kinds</figcaption>
+    </figure>
+    <figure class="map" data-world="The first of today's maps of world 112001">
+      <script type="text/plain">
+# . . # . . . # . . # . . . .
+. . . . # # . # # # . . . . #
+. . . gs2 gt3 . bs3 . . . M4 . . # .
+. . . . . . . . . bt2 . . # . .
+. . . . . . # . . . rc2 . . # .
+# . . # . . . . . . . # . . .
+# . . . . rs3 # # . # . . . . .
+# . . . # # M2 . bc2 . # . # . #
+# . . . . . . . . . . . . . .
+. . . . . . # . # S . # . # gs2
+# . . # . . . . . . # M0 # . M1
+. . . . . . . # . . . . M3 . .
+. . . . . # gc1 bt1 . . . . . . gc3
+. . . . . . . . . . # . bt3 . .
+. . . # # . . # # # # . . . .
+      </script>
+      <figcaption><b>Today</b> · a new map, 12 objects, the same machines: open the four that have a law</figcaption>
+    </figure>
+  </div>
+  <p class="small">Both maps are from world 112001. What Aura is not told: A and C open with “round or large, but not both”, which is outside its list (the draw gave them
+  the same law by chance); B answers at random; D opens with “not blue and large”, E with “not square and not small”. Today there are eight maps like
+  the second one, and the steps of a world are their average.</p>
+  </section>
+
+  <section id="doubt">
+  <h2>How the doubt works</h2>
+  <p>Take machine C. The closest law Aura can write is “round or large”. It is right with 24 kinds of object out of 27. Only the large circles give it away.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>If it tries…</th><th>“round or large” says</th><th>Machine C</th></tr></thead>
+    <tbody>
+      <tr><td>a small circle</td><td>opens</td><td>opens</td></tr>
+      <tr><td>a large square</td><td>opens</td><td>opens</td></tr>
+      <tr><td><strong>a large circle</strong></td><td>opens</td><td><strong>stays shut</strong></td></tr>
+      <tr><td>a small square</td><td>stays shut</td><td>stays shut</td></tr>
+    </tbody>
+  </table></div>
+  <p>For each machine Aura now shares its <a href="glossary.html#belief">belief</a> among three kinds of explanation. Every trial moves some of it from one to another.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Explanation</th><th class="num">At the start</th><th>What it expects</th></tr></thead>
+    <tbody>
+      <tr><td>one of the 234 laws on the list</td><td class="num">70%</td><td>the law is right 98 times out of 100</td></tr>
+      <tr><td>it answers at random</td><td class="num">20%</td><td>like a coin, even with the same object</td></tr>
+      <tr><td><strong>a law I cannot write (new)</strong></td><td class="num">10%</td><td>like a coin with an object never tried, then always the same answer, 98 times out of 100</td></tr>
+    </tbody>
+  </table></div>
+  <p>When the new explanation goes above 50%, Aura says “none of mine”. Curiosity is the same as in 0.10:</p>
+  <p class="formula prose">value of a trial = how much doubt it is expected to remove ÷ steps it costs</p>
+  <p>But now an object never tried always has something to teach, because it could be the one that proves the law wrong. So Aura keeps looking.</p>
+  </section>
+
+  <section id="who">
+  <h2>Who is compared</h2>
+  <p>The hardest rival is the old Aura itself: it chooses its trials without the doubt, and gets the doubt only at the end, to look back at the same
+  data. If it did as well, curiosity would have nothing to do with it: checking the notes would be enough.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Yesterday</th><th>Why it is here</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Curious with the doubt</strong></td><td>the new part</td></tr>
+      <tr><td><strong>Aura 0.10, doubt at the end</strong></td><td>main comparison</td></tr>
+      <tr><td>Aura 0.10, no doubt</td><td>reference: what happened before</td></tr>
+      <tr><td>In order, with the doubt</td><td>reference: always the pair of object and machine tried least, the nearest first</td></tr>
+      <tr><td>At random, with the doubt</td><td>reference</td></tr>
+      <tr><td>No memory</td><td>reference: it learns only today</td></tr>
+      <tr><td>True laws</td><td>reference: what knowing everything is worth</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>Checks, and rules fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>First, was there room to win?</strong>
+    The <a href="glossary.html#oracle-check">oracle check</a> told Aura from the start which machines were outside its list. On 400 worlds this saved 6.4 steps on 0.10, out
+    of about 61. At least 3 were asked, for each kind of law. Passed, but the room is small.</p></div>
+    <div class="tile"><p><strong>Two main measures:</strong>
+    unknown laws noticed, and steps of today, both with a 98.75% <a href="glossary.html#interval">interval</a>. It is a yes if the interval is all above zero. If the two kinds of
+    law say opposite things, the verdict is “it depends”, whatever the average says.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">A pilot on 200 other worlds chose how many were needed, and had already shown that the two kinds of law could disagree. Then 1,000 new worlds
+  (112001–113000), 7 ways of spending yesterday, 3 lengths of yesterday: <strong>21,000 runs</strong>. The main tests are those with 900 steps.
+  “Sure of a wrong law” means more than 90% convinced of it.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · It notices, two times out of three</h2>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">What each way of spending yesterday gave</div>
+    <div class="chart-sub">Averages over 1,000 worlds, with 900 steps yesterday. Each world has two unknown laws.</div>
+  </figure>
+  <ul>
+    <li><strong>It notices:</strong> 1.30 unknown laws out of 2. Both in 311 worlds of 1,000, one in 680, neither in 9. No false alarm.</li>
+    <li><strong>It is sure of the wrong thing far less often:</strong> 0.63 machines out of 2, against 1.94 for 0.10.</li>
+    <li><strong>The next day it is quicker:</strong> 56.8 steps, against 60.8 for 0.10. Of the 4.0 steps saved (from 3.4 to 4.7), about 1.3 come from
+    looking back at the same trials with the doubt, and 2.8 from choosing other trials because of it.</li>
+  </ul>
+  </section>
+
+  <section id="kinds">
+  <h2>Guiding the trials: it depends on the law</h2>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">How much better, when the doubt chooses the trials</div>
+    <div class="chart-sub">Curious with the doubt against Aura 0.10 with the doubt at the end. Average differences, with 98.75% intervals. Right of zero, the new one is better.</div>
+  </figure>
+  <ul>
+    <li><strong>Steps of today: yes.</strong> 2.8 saved (from 2.2 to 3.3), and about the same for both kinds of law.</li>
+    <li><strong>Noticing: it depends.</strong> With “one or the other, not both” it notices much more, +0.63 out of 2. With three conditions a little less, −0.12. The average, +0.25, would hide it.</li>
+  </ul>
+  <p>A likely reason: the curious Aura tries more kinds of object on those machines, 19 against 12, but repeats each one less. A law with three conditions is often
+  almost identical to one on the list, wrong with one or two kinds of object, and there repeating is what counts. “Not both” is further away, and there trying new
+  objects pays. This explanation fits the numbers, but we did not test it on its own.</p>
+  <p>World 112001 shows that it does not always work. A and C follow the same law, and Aura was becoming sure of the same wrong one for both. Then on C it tried a large circle again and again, always shut, and said “none of mine”. On A the steps ran out first, and it stayed sure of the wrong law. Here the doubt added at the end noticed both.</p>
+  </section>
+
+  <section id="order">
+  <h2>Patience is worth almost as much</h2>
+  <p>Trying everything in order, with the same doubt, took 57.4 steps today against 56.8: only 0.6 more (from 0.1 to 1.1). By the rule written before the data it counts as a yes for
+  curiosity, but it is 1%, and with three conditions alone the difference is not clear. With 900 steps there is time to try about 20 kinds of object out of 27 in each machine, and order does it well.</p>
+  <p>What order never gives is the answer “none of mine”. It hardly ever repeats an object, so it cannot tell an unknown law from a machine that answers at random. That is a technical reason, so
+  we do not count it as a victory of curiosity.</p>
+  </section>
+
+  <section id="length">
+  <h2>With little time, the doubt costs</h2>
+  <figure class="chart" id="chart-lengths">
+    <div class="chart-title">The same comparison, with a shorter yesterday</div>
+    <div class="chart-sub">Curious with the doubt against Aura 0.10 with the doubt at the end, over the same 1,000 worlds, with 98.75% intervals.</div>
+  </figure>
+  <p>With 300 steps, letting the doubt choose makes the next day 0.9 steps longer (from 0.1 to 1.7). Aura looks for what could prove it wrong before it has learned the
+  laws it could learn: 1.04 found out of 2, against 1.18. Doubting is an investment, and it needs time to pay back.</p>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <p><strong>Yes, two times out of three.</strong> Aura can now say “none of mine”, it is far less often sure of something wrong, and the next day this helps a little. Letting the doubt choose
+  the experiments helps more than adding it at the end, on the steps of the task; on noticing, only with one of the two kinds of law.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>It does not discover new laws.</strong> It says “none of mine” and remembers what happened with each object. It cannot say what the law is.</li>
+    <li><strong>It does not always notice.</strong> It misses 35% of the unknown laws, and is still sure of a wrong one on 32%. When a law differs from one on the list for a single kind of object,
+    that object looks like a mistake of the machine.</li>
+    <li><strong>This doubt was written, not learned.</strong> The new explanation, its 10% at the start and the 50% to say it come from us.</li>
+    <li><strong>The world was built for this question.</strong> Two unknown laws out of four, of two kinds that we chose, and 900 steps to explore: with other choices the numbers would change.</li>
+    <li><strong>The gain in steps is small.</strong> Even Aura with the true laws takes 53.9 steps: there were only about 7 to gain on 0.10, and it gained 4.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.11-unknown-law-runs.csv">the experiment, every run (21,000 rows)</a> ·
+    <a href="data/0.11-unknown-law-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.11-unknown-law-pilot-runs.csv">the pilot, every run</a> ·
+    <a href="data/0.11-unknown-law-pilot-summary.txt">its summary</a> ·
+    <a href="data/0.11-unknown-law-oracle-runs.csv">the oracle check, every run</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>The next version is not decided yet. This result leaves some open questions: once Aura knows that a law is not one of its own, could it build a new one? Could it learn
+  by itself how much to doubt? And would all this work in a world that was not built for it?</p>
+  <p><a href="experiment-0.10.html">← Experiment 0.10</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 22 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "./assets/charts.js";
+  import { renderWorlds } from "./assets/machine-world.js";
+  import { renderMain, renderMeans, renderLengths } from "./assets/charts-0.11.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderMain(document.getElementById("chart-main"));
+  renderMeans(document.getElementById("chart-means"));
+  renderLengths(document.getElementById("chart-lengths"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
