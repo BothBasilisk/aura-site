@@ -1,0 +1,118 @@
+{
+ "level": 98.75,
+ "summary": {
+  "met": {
+   "aura": {
+    "n": 1200,
+    "laws_right": 3.415,
+    "laws_wrong": 0.0,
+    "trials": 48.209167,
+    "steps_today": 64.033438
+   },
+   "in-order": {
+    "n": 1200,
+    "laws_right": 1.175833,
+    "laws_wrong": 0.000833,
+    "trials": 26.730833,
+    "steps_today": 65.473021
+   },
+   "full-trust": {
+    "n": 1200,
+    "laws_right": 3.555833,
+    "laws_wrong": 0.0025,
+    "trials": 49.62,
+    "steps_today": 61.894688
+   },
+   "likeness": {
+    "n": 1200,
+    "laws_right": 3.235,
+    "laws_wrong": 0.0025,
+    "trials": 47.343333,
+    "steps_today": 65.424375
+   },
+   "alone": {
+    "n": 1200,
+    "laws_right": 0.811667,
+    "laws_wrong": 0.0,
+    "trials": 46.3725,
+    "steps_today": 82.073958
+   },
+   "told": {
+    "n": 1200,
+    "laws_right": 3.715833,
+    "laws_wrong": 0.003333,
+    "trials": 50.135833,
+    "steps_today": 61.066146
+   }
+  },
+  "never-met": {
+   "aura": {
+    "n": 1200,
+    "laws_right": 3.0375,
+    "laws_wrong": 0.021667,
+    "trials": 46.799167,
+    "steps_today": 67.152083
+   },
+   "in-order": {
+    "n": 1200,
+    "laws_right": 0.845,
+    "laws_wrong": 0.0,
+    "trials": 26.7975,
+    "steps_today": 68.137083
+   },
+   "full-trust": {
+    "n": 1200,
+    "laws_right": 2.508333,
+    "laws_wrong": 0.098333,
+    "trials": 46.615,
+    "steps_today": 68.584167
+   },
+   "likeness": {
+    "n": 1200,
+    "laws_right": 3.1525,
+    "laws_wrong": 0.015833,
+    "trials": 46.954167,
+    "steps_today": 66.761771
+   },
+   "alone": {
+    "n": 1200,
+    "laws_right": 0.814167,
+    "laws_wrong": 0.0,
+    "trials": 46.245833,
+    "steps_today": 82.935
+   }
+  }
+ },
+ "main": {
+  "likeness": {
+   "laws": {
+    "mean": 0.18,
+    "lo": 0.115,
+    "hi": 0.249
+   },
+   "steps": {
+    "mean": 1.391,
+    "lo": 0.714,
+    "hi": 2.087
+   }
+  },
+  "in-order": {
+   "laws": {
+    "mean": 2.239,
+    "lo": 2.136,
+    "hi": 2.341
+   },
+   "steps": {
+    "mean": 1.44,
+    "lo": 0.51,
+    "hi": 2.412
+   }
+  }
+ },
+ "harm": {
+  "mean": 0.115,
+  "lo": 0.0442,
+  "hi": 0.1842,
+  "limit": 0.25
+ }
+}

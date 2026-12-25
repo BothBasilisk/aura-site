@@ -1,0 +1,57 @@
+Life 142001
+past world 1: true kind color and not size
+past world 2: true kind color and not size
+past world 3: true kind color and shape
+past world 4: true kind color and shape
+past world 5: true kind color and not size
+remembered, added up over the past worlds: color and not size 3.000, color and shape 1.998, not color and shape 0.001
+where it starts in the new world: color and not size 0.200, color and shape 0.150, not color and shape 0.050
+new world: true kind color and shape
+  trial 1: machine 3, small red square does not open; color and not size 0.196, color and shape 0.165, color and size 0.055
+  trial 2: machine 0, small red square does not open; color and not size 0.207, color and shape 0.194, color and size 0.065
+  trial 3: machine 0, small red square does not open; color and not size 0.208, color and shape 0.198, color and size 0.066
+  trial 4: machine 0, medium blue square does not open; color and shape 0.230, color and not size 0.200, color and size 0.077
+  trial 5: machine 3, medium blue square opens; color and not size 0.233, color and shape 0.154, color and not shape 0.058
+  trial 6: machine 3, medium blue square opens; color and not size 0.241, color and shape 0.140, color and not shape 0.060
+  trial 7: machine 3, medium blue square opens; color and not size 0.245, color and shape 0.135, color and not shape 0.061
+  trial 8: machine 3, medium blue square does not open; color and not size 0.212, color and shape 0.180, color and size 0.060
+  trial 9: machine 3, medium blue square opens; color and not size 0.220, color and shape 0.169, color and size 0.056
+  trial 10: machine 3, medium blue square does not open; color and shape 0.200, color and not size 0.198, color and size 0.067
+  trial 11: machine 1, medium blue square does not open; color and shape 0.228, color and not size 0.202, color and size 0.076
+  trial 12: machine 1, medium blue square does not open; color and shape 0.231, color and not size 0.203, color and size 0.077
+  trial 13: machine 1, large red round does not open; color and shape 0.273, color and not size 0.198, color and size 0.091
+  trial 14: machine 2, large red round does not open; color and shape 0.296, color and not size 0.192, color and size 0.099
+  trial 15: machine 2, large red round does not open; color and shape 0.299, color and not size 0.191, color and size 0.100
+  trial 16: machine 0, large red round does not open; color and shape 0.329, color and not size 0.196, color and size 0.110
+  trial 17: machine 2, medium blue square opens; color and not size 0.256, color and shape 0.227, color and size 0.076
+  trial 18: machine 2, medium blue square opens; color and not size 0.266, color and shape 0.211, color and size 0.070
+  trial 19: machine 2, medium blue square opens; color and not size 0.269, color and shape 0.206, color and size 0.069
+  trial 20: machine 2, small blue square opens; color and shape 0.344, color and not size 0.237, color and not shape 0.114
+  trial 21: machine 1, small blue square does not open; color and shape 0.379, color and not size 0.210, color and not shape 0.125
+  trial 22: machine 0, large blue round does not open; color and shape 0.405, color and not size 0.202, color and not shape 0.120
+  trial 23: machine 1, large blue round does not open; color and shape 0.396, color and not size 0.226, color and not shape 0.109
+  trial 24: machine 0, small green square does not open; color and shape 0.468, not color and shape 0.155, color and not size 0.121
+  trial 25: machine 1, small green square opens; color and shape 0.357, color and not size 0.250, not color and shape 0.169
+  trial 26: machine 1, small green square opens; color and shape 0.348, color and not size 0.265, not color and shape 0.170
+  trial 27: machine 0, small green square does not open; color and shape 0.356, color and not size 0.259, not color and shape 0.175
+  trial 28: machine 2, small green square does not open; color and shape 0.414, color and not size 0.302, color and not shape 0.146
+  trial 29: machine 4, small green square does not open; color and shape 0.444, color and not size 0.289, color and not shape 0.140
+  trial 30: machine 4, small green square does not open; color and shape 0.447, color and not size 0.288, color and not shape 0.140
+  trial 31: machine 4, small green square does not open; color and shape 0.449, color and not size 0.287, color and not shape 0.139
+  trial 32: machine 4, large blue round opens; color and not size 0.366, color and shape 0.289, color and not shape 0.178
+  trial 33: machine 4, large blue round opens; color and not size 0.377, color and shape 0.269, color and not shape 0.183
+  trial 34: machine 4, large blue round opens; color and not size 0.378, color and shape 0.265, color and not shape 0.184
+  trial 35: machine 4, medium blue square does not open; color and shape 0.370, color and not size 0.275, not color and shape 0.187
+  trial 36: machine 1, small red square does not open; color and shape 0.460, color and not size 0.344, color and not shape 0.167
+  trial 37: machine 4, small blue square does not open; color and shape 0.688, color and not shape 0.244, color and not size 0.025
+  trial 38: machine 4, small blue square does not open; color and shape 0.696, color and not shape 0.247, color and not size 0.013
+  trial 39: machine 0, medium green triangular does not open; color and shape 0.920, color and not shape 0.037, color and size 0.012
+  trial 40: machine 0, medium green triangular does not open; color and shape 0.931, color and not shape 0.028, color and size 0.012
+  trial 41: machine 0, large red triangular does not open; color and shape 0.932, color and not shape 0.027, color and size 0.018
+  trial 42: machine 0, large red triangular does not open; color and shape 0.933, color and not shape 0.026, color and size 0.018
+  trial 43: machine 0, large green round opens; color and shape 0.974, color and size 0.013, color and not shape 0.003
+  trial 44: machine 0, large green round opens; color and shape 0.976, color and size 0.013, color and not shape 0.002
+machine 0: true law green and round, declared green and round
+machine 1: true law green and square, declared green and square
+machine 2: true law blue and square, declared blue and square
+machine 4: true law blue and round, declared blue and round

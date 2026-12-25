@@ -1,0 +1,50 @@
+
+Kind MET, 1200 worlds
+                                   laws_right   laws_wrong       trials  steps_today
+ALONE                      0.00         0.812        0.000       46.373       82.074
+LIKENESS                   0.00         3.235        0.003       47.343       65.424
+MEMORY                     0.30         3.415        0.000       48.209       64.033
+MEMORY                     1.00         3.556        0.003       49.620       61.895
+MEMORY_IN_ORDER            0.30         0.828        0.001       26.479       67.024
+MEMORY_IN_ORDER            1.00         0.963        0.001       25.477       67.454
+MEMORY_IN_ORDER_STRONGER   0.30         1.176        0.001       26.731       65.473
+MEMORY_IN_ORDER_STRONGER   1.00         1.343        0.001       25.929       65.429
+TOLD                       0.00         3.716        0.003       50.136       61.066
+How much better Aura is (above 0 is better), and in how many worlds more / the same / less
+  against likeness only              laws_right    +0.180 [+0.115, +0.249]  sd  0.943  207 / 913 / 80  COUNTS
+  against likeness only              steps_today   +1.391 [+0.714, +2.087]  sd  9.591  448 / 414 / 338  COUNTS
+  against in order, stronger         laws_right    +2.239 [+2.136, +2.341]  sd  1.426  1024 / 159 / 17  COUNTS
+  against in order, stronger         steps_today   +1.440 [+0.510, +2.412]  sd 13.009  626 / 170 / 404  COUNTS
+  against in order, of the pilot     laws_right    +2.587 [+2.483, +2.684]  sd  1.377  1072 / 114 / 14
+  against in order, of the pilot     steps_today   +2.990 [+2.004, +4.025]  sd 14.083  700 / 131 / 369
+  against every machine on its own   laws_right    +2.603 [+2.513, +2.689]  sd  1.222  1102 / 88 / 10
+  against every machine on its own   steps_today  +18.041 [+16.753, +19.363]  sd 18.107  1138 / 5 / 57
+  against told the kinds             laws_right    -0.301 [-0.368, -0.238]  sd  0.923  39 / 919 / 242
+  against told the kinds             steps_today   -2.967 [-3.747, -2.243]  sd 10.374  304 / 377 / 519
+  against full trust                 laws_right    -0.141 [-0.210, -0.077]  sd  0.929  69 / 956 / 175
+  against full trust                 steps_today   -2.139 [-2.784, -1.509]  sd  8.895  313 / 378 / 509
+
+Kind NEVER_MET, 1200 worlds
+                                   laws_right   laws_wrong       trials  steps_today
+ALONE                      0.00         0.814        0.000       46.246       82.935
+LIKENESS                   0.00         3.152        0.016       46.954       66.762
+MEMORY                     0.30         3.038        0.022       46.799       67.152
+MEMORY                     1.00         2.508        0.098       46.615       68.584
+MEMORY_IN_ORDER            0.30         0.667        0.000       26.792       69.674
+MEMORY_IN_ORDER            1.00         0.533        0.013       26.833       73.786
+MEMORY_IN_ORDER_STRONGER   0.30         0.845        0.000       26.797       68.137
+MEMORY_IN_ORDER_STRONGER   1.00         0.618        0.018       26.803       72.486
+How much better Aura is (above 0 is better), and in how many worlds more / the same / less
+  against likeness only              laws_right    -0.115 [-0.184, -0.044]  sd  0.981  95 / 937 / 168
+  against likeness only              steps_today   -0.390 [-1.101, +0.332]  sd  9.998  328 / 506 / 366
+  against in order, stronger         laws_right    +2.192 [+2.081, +2.302]  sd  1.505  969 / 208 / 23
+  against in order, stronger         steps_today   +0.985 [-0.100, +2.076]  sd 15.156  632 / 133 / 435
+  against in order, of the pilot     laws_right    +2.370 [+2.260, +2.478]  sd  1.481  999 / 183 / 18
+  against in order, of the pilot     steps_today   +2.522 [+1.366, +3.666]  sd 15.962  689 / 104 / 407
+  against every machine on its own   laws_right    +2.223 [+2.125, +2.318]  sd  1.341  1023 / 150 / 27
+  against every machine on its own   steps_today  +15.783 [+14.494, +17.122]  sd 18.421  1095 / 9 / 96
+  against full trust                 laws_right    +0.529 [+0.429, +0.631]  sd  1.418  358 / 752 / 90
+  against full trust                 steps_today   +1.432 [+0.501, +2.419]  sd 13.380  530 / 251 / 419
+
+The harm: 0.1150 [0.0442, 0.1842] laws lost, the whole interval must be below 0.25
+Verdict: YES

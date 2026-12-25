@@ -99,7 +99,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="optimistic-start"><dt>Optimistic start</dt><dd>At the beginning, everything the agent has not tried yet is worth as much as the best it could ever get. Each try brings that value down to what is really there, so the agent is drawn to what it has not tried.</dd></div>
         <div id="zone"><dt>Zone</dt><dd>A kind of situation, like “standing next to a wall and moving towards it”. The learning progress is measured zone by zone. In 0.7 the zones are not given: they split by themselves where progress differs.</dd></div>
         <div id="chosen-experiment"><dt>Curiosity as a question</dt><dd>The curiosity of 0.10: no prize. Before moving, the agent works out how much doubt each possible experiment is expected to remove, divides it by the steps it costs, and does the best one. The technical name is information gain.</dd></div>
-        <div id="systematic"><dt>Systematic trials</dt><dd>The diligent rival of 0.10, and one of the two of 0.13: always try the pair of object and machine tried least so far, the nearest first. A stronger version also skips the trials whose answer it is already 80% sure of.</dd></div>
+        <div id="systematic"><dt>Systematic trials</dt><dd>The diligent rival of 0.10, and one of the two of 0.13 and of 0.14: always try the pair of object and machine tried least so far, the nearest first. A stronger version also skips the trials whose answer it is already 80% sure of. The one of 0.14 also leaves out the machines it believes to answer at random.</dd></div>
       </dl>
     </div>
   </section>
@@ -128,6 +128,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="invented-law"><dt>Invented law</dt><dd>In 0.12: a law the agent built and declared, but that is false. It is counted on the machines whose law is <em>too strange</em>: it opens with nine kinds of object drawn at random, so joining two laws cannot write it, and the right answer is “none of mine”.</dd></div>
         <div id="two-stories"><dt>Two stories</dt><dd>In 0.13: in the morning the agent keeps two explanations for each machine, “the law is yesterday's” (90% at the start) and “the law changed” (10%, starting from nothing). Every trial gives more weight to the one that expected what happened. When “it changed” goes above 50%, the agent has noticed a change.</dd></div>
         <div id="simple-rule"><dt>Simple rule</dt><dd>One of the two rivals of 0.13. It has no doubt: it checks each machine with objects that should open it, and at the first surprise it forgets that machine and studies it again from zero, out of curiosity.</dd></div>
+        <div id="kind-of-law"><dt>Kind of law</dt><dd>In 0.14: which two attributes a law looks at, whether it joins them with “and” or “or”, and which of them are negated, if any, without saying the values. “Green and round” and “blue and square” are both of the kind “colour and shape”. The kinds are 15, and the list is written by us.</dd></div>
+        <div id="likeness"><dt>Likeness</dt><dd>In 0.14: the idea that the machines of the same world have laws of the same kind. An agent that uses it studies them together, so that a trial on one machine also says something about the others. It needs no memory of past worlds.</dd></div>
+        <div id="trust"><dt>Trust in the memory</dt><dd>In 0.14: how much of the starting point in a new world comes from the kinds of law met in the past. Aura uses 30%; the rest is the same for every kind. More trust helps more when the new world is like the old ones, and does more harm when it is not.</dd></div>
         <div id="false-alarm"><dt>False alarm</dt><dd>In 0.11: saying “none of mine” of a law that was on the list. Someone who always doubts would notice every unknown law, but would raise false alarms all the time: this is why the two are always given together.</dd></div>
         <div id="scientist"><dt>Scientist</dt><dd>A part of Aura that watches the agent's steps and tries to write the rules of its world. In 0.6 the “symbolic” one reasons about “the direction I tried”.</dd></div>
         <div id="decision-tree"><dt>Decision tree</dt><dd>A widely used method for getting rules out of examples: a chain of yes-or-no questions, like “is there a wall to the north?”. In 0.6 it is what the scientist is compared with.</dd></div>
@@ -154,7 +157,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="chosen-fall"><dt>Chosen fall, random fall</dt><dd>A fall is chosen when the step into lava was at that moment one of the agent's best moves: what it knew had not yet turned it away. It is random when it came from the 10% of random moves, which no knowledge can prevent.</dd></div>
         <div id="baseline"><dt>Baseline</dt><dd>The simpler agent the new one is compared with, for example one with no curiosity or one that starts from zero.</dd></div>
         <div id="control"><dt>Control (ablation)</dt><dd>The same test with the new part switched off. If the effect stays without it, the new part was not what caused it.</dd></div>
-        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%; with four, as in 0.10, at 98.75%, also used from 0.11 to 0.13.</dd></div>
+        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%; with four, as in 0.10, at 98.75%, also used from 0.11 to 0.14.</dd></div>
         <div id="preregistered"><dt>Rules fixed before the data</dt><dd>How to measure, and what counts as success, is written down before the experiment runs and not changed after. That way nobody can pick, afterwards, the measure that looks best.</dd></div>
         <div id="post-hoc"><dt>Looked at afterwards</dt><dd>A test decided after seeing the results, to understand why. Useful, but worth less than one decided in advance: it may find by chance what it was looking for.</dd></div>
       </dl>
@@ -165,7 +168,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 22 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 25 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

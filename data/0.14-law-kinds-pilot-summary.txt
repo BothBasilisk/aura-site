@@ -1,0 +1,86 @@
+
+Kind MET, 600 lives
+                         laws_right   laws_wrong       trials  steps_today
+ALONE            0.00         0.843        0.000       46.297       82.062
+LIKENESS         0.00         3.158        0.010       47.178       65.571
+MEMORY           0.30         3.390        0.005       48.005       63.438
+MEMORY           0.50         3.395        0.005       48.657       62.684
+MEMORY           0.70         3.400        0.005       48.907       62.154
+MEMORY           1.00         3.518        0.005       49.140       61.537
+MEMORY_IN_ORDER  0.30         0.907        0.000       26.452       66.642
+MEMORY_IN_ORDER  0.50         0.918        0.000       26.188       66.781
+MEMORY_IN_ORDER  0.70         0.903        0.000       25.870       65.876
+MEMORY_IN_ORDER  1.00         0.985        0.000       25.503       66.674
+TOLD             0.00         3.632        0.005       49.488       61.596
+
+Kind NEVER_MET, 600 lives
+                         laws_right   laws_wrong       trials  steps_today
+ALONE            0.00         0.770        0.000       46.258       82.399
+LIKENESS         0.00         3.227        0.012       47.225       65.425
+MEMORY           0.30         3.082        0.000       46.952       65.568
+MEMORY           0.50         3.042        0.007       46.908       66.005
+MEMORY           0.70         2.932        0.018       47.052       66.038
+MEMORY           1.00         2.603        0.073       47.017       67.626
+MEMORY_IN_ORDER  0.30         0.680        0.000       26.923       69.985
+MEMORY_IN_ORDER  0.50         0.645        0.000       26.962       69.781
+MEMORY_IN_ORDER  0.70         0.657        0.002       26.962       70.541
+MEMORY_IN_ORDER  1.00         0.502        0.012       26.893       72.669
+
+Trust 30%: how much better Aura is
+  laws_right against likeness                   +0.232 [+0.123, +0.342]  sd 1.072
+                                               needs 306 lives
+  steps_today against likeness                  +2.134 [+0.980, +3.354]  sd 11.682
+                                               needs 428 lives
+  laws_right against in order                   +2.483 [+2.340, +2.623]  sd 1.397
+                                               needs 5 lives
+  steps_today against in order                  +3.204 [+1.741, +4.607]  sd 14.166
+                                               needs 279 lives
+  harm below the limit                          +0.105 [+0.005, +0.202]  sd 0.959
+                                               needs 1191 lives
+  never met, laws against likeness              -0.145 [-0.245, -0.048]  sd 0.959
+  never met, steps against likeness             -0.143 [-0.954, +0.662]  sd 8.163
+
+Trust 50%: how much better Aura is
+  laws_right against likeness                   +0.237 [+0.120, +0.348]  sd 1.115
+                                               needs 317 lives
+  steps_today against likeness                  +2.888 [+1.603, +4.325]  sd 13.162
+                                               needs 297 lives
+  laws_right against in order                   +2.477 [+2.327, +2.622]  sd 1.444
+                                               needs 5 lives
+  steps_today against in order                  +4.097 [+2.659, +5.583]  sd 14.644
+                                               needs 183 lives
+  harm below the limit                          +0.065 [-0.045, +0.168]  sd 1.055
+                                               needs 3763 lives
+  never met, laws against likeness              -0.185 [-0.295, -0.082]  sd 1.055
+  never met, steps against likeness             -0.580 [-1.605, +0.428]  sd 10.037
+
+Trust 70%: how much better Aura is
+  laws_right against likeness                   +0.242 [+0.137, +0.345]  sd 1.040
+                                               needs 265 lives
+  steps_today against likeness                  +3.418 [+2.192, +4.833]  sd 12.771
+                                               needs 200 lives
+  laws_right against in order                   +2.497 [+2.343, +2.645]  sd 1.474
+                                               needs 5 lives
+  steps_today against in order                  +3.722 [+2.299, +5.178]  sd 14.172
+                                               needs 207 lives
+  harm below the limit                          -0.045 [-0.168, +0.080]  sd 1.193
+                                               needs inf lives
+  never met, laws against likeness              -0.295 [-0.418, -0.170]  sd 1.193
+  never met, steps against likeness             -0.613 [-1.709, +0.473]  sd 10.829
+
+Trust 100%: how much better Aura is
+  laws_right against likeness                   +0.360 [+0.247, +0.477]  sd 1.113
+                                               needs 137 lives
+  steps_today against likeness                  +4.035 [+2.784, +5.427]  sd 12.770
+                                               needs 143 lives
+  laws_right against in order                   +2.533 [+2.388, +2.678]  sd 1.424
+                                               needs 5 lives
+  steps_today against in order                  +5.137 [+3.527, +6.923]  sd 16.544
+                                               needs 148 lives
+  harm below the limit                          -0.373 [-0.523, -0.232]  sd 1.414
+                                               needs inf lives
+  never met, laws against likeness              -0.623 [-0.773, -0.482]  sd 1.414
+  never met, steps against likeness             -2.201 [-3.513, -0.955]  sd 12.536
+
+The most lives needed by a comparison, for each trust: 30% 1191, 50% 3763, 70% inf, 100% inf
+Trust chosen: 30%. Lives of the experiment: 1200

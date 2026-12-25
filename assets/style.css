@@ -190,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 14; --fill: 89%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 15; --fill: 90%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -398,6 +398,7 @@ table.wrap-head { min-width: 0; }
 .forest .f-cell { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em; gap: .5rem; align-items: center; }
 .forest .f-track { position: relative; height: 18px; }
 .forest .f-zero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--text-2); }
+.forest .f-limit { width: 0; background: none; border-left: 2px dashed var(--text-2); }
 .forest .f-ci { position: absolute; top: 7px; height: 4px; border-radius: 2px; opacity: .45; }
 .forest .f-dot { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--bg); }
 .forest .better { background: var(--c-trained); }

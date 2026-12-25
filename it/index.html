@@ -6,7 +6,7 @@
 <title>Aura · un agente che esplora per curiosità</title>
 <meta name="description" content="Aura è un progetto di ricerca personale di Riccardo Farese: un piccolo agente che impara, non un modello linguistico, che esplora il suo mondo per curiosità. Risultati, dati e roadmap.">
 <meta property="og:title" content="Aura · un agente che esplora per curiosità">
-<meta property="og:description" content="Un progetto di ricerca personale sull'apprendimento guidato dalla curiosità. Ultimo risultato: quando di notte alcune leggi cambiano, Aura trova quali ricordi sono diventati falsi e li corregge, ma una regola molto più semplice fa quasi altrettanto.">
+<meta property="og:description" content="Un progetto di ricerca personale sull'apprendimento guidato dalla curiosità. Ultimo risultato: Aura ricorda che tipi di legge ha incontrato, e scopre qualche legge in più in un mondo di macchine nuove.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura è un progetto di ricerca personale: un piccolo programma che impara, vive in mondi semplici,
         prova le cose, ed è spinto non solo dalle ricompense ma dal desiderio di vedere qualcosa di nuovo.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-0.13.html">Leggi l'ultimo esperimento</a>
+          <a class="btn primary" href="experiment-0.14.html">Leggi l'ultimo esperimento</a>
           <a class="btn ghost" href="roadmap.html">Guarda la roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
+      <div><div class="num">3,42 <span class="vs">vs 3,24</span></div><div class="lab">leggi nascoste scoperte su 4 in un mondo di macchine nuove: ricordando che tipi di legge aveva incontrato vs senza ricordo (0.14)</div><div class="say">Cioè: ricordare come sono fatte le leggi aiuta con macchine mai viste, di poco.</div></div>
       <div><div class="num">83% <span class="vs">vs 2%</span></div><div class="lab">delle leggi cambiate nella notte, imparate di nuovo la mattina: dubitando un poco della memoria vs fidandosi del tutto (0.13)</div><div class="say">Cioè: Aura corregge un ricordo diventato falso, e tiene quelli veri.</div></div>
       <div><div class="num">40% <span class="vs">e</span> 71%</div><div class="lab">delle leggi che mancavano dal suo elenco, scritte giuste da Aura stessa: con tre condizioni, e “l'una o l'altra, ma non entrambe” (0.12)</div><div class="say">Cioè: non dice più soltanto “non lo so”. Propone una regola e la controlla su oggetti che non ha mai provato.</div></div>
-      <div><div class="num">65%</div><div class="lab">delle leggi a cui non poteva nemmeno pensare, riconosciute come “non è fra le mie”, senza falsi allarmi (0.11)</div><div class="say">Cioè: due volte su tre Aura sapeva di non sapere, invece di essere sicura di una risposta sbagliata.</div></div>
-      <div><div class="num">0.13</div><div class="lab">ultima versione con un esperimento, verso Aura 1.0</div><div class="say">Cioè: tredici versioni fatte. Quante ne mancano non è deciso: ogni risultato sceglie il passo successivo.</div></div>
+      <div><div class="num">0.14</div><div class="lab">ultima versione con un esperimento, verso Aura 1.0</div><div class="say">Cioè: quattordici versioni fatte. Quante ne mancano non è deciso: ogni risultato sceglie il passo successivo.</div></div>
     </div>
   </div></div>
 
@@ -129,7 +129,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <ol class="path">
         <li class="done"><p class="verb">Esplorare</p><p class="when"><a href="roadmap.html#v0-2">Dalla versione 0.2 · fatto</a></p><p class="muted">Scegliere cosa guardare dopo perché è nuovo, non perché lo dice una ricompensa; dalla 0.7, perché c'è qualcosa da imparare; dalla 0.10, scegliendo l'esperimento che insegna di più.</p></li>
         <li class="done"><p class="verb">Scoprire</p><p class="when"><a href="roadmap.html#v0-6">Dalla versione 0.6 · fatto</a></p><p class="muted">Trasformare l'esperienza in regole esplicite che si possono leggere e verificare, come “la chiave apre la porta”.</p></li>
-        <li class="done"><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-8">Dalla versione 0.8 · fatto</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo il giorno dopo, su una mappa mai vista.</p></li>
+        <li class="done"><p class="verb">Ricordare</p><p class="when"><a href="roadmap.html#v0-8">Dalla versione 0.8 · fatto</a></p><p class="muted">Conservare ciò che ha imparato tra una sessione e l'altra e usarlo il giorno dopo, su una mappa mai vista; dalla 0.14, anche con macchine mai viste.</p></li>
       </ol>
       <p class="note">Aura <strong>non</strong> è un modello linguistico, non è un chatbot e non è un prodotto. Un linguaggio semplice
       è un'idea per più avanti, e solo come qualcosa legato a ciò che l'agente ha davvero vissuto.</p>
@@ -140,16 +140,19 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Ultimo risultato: Aura corregge un ricordo diventato falso</h2>
-          <p class="meta">Esperimento 0.13 · dicembre 2026</p>
-          <p class="muted">Nella notte alcune leggi cambiano e nessuno lo dice. La mattina Aura dubita un poco di tutto ciò che sa, controlla per curiosità, e impara di nuovo solo ciò che è cambiato. Si è accorta del 95% dei
-          cambiamenti e non ha perso nessun ricordo vero. Batte nettamente chi controlla tutto in ordine. Ma una regola molto più semplice, “alla prima sorpresa, dimentica quella macchina”, fa quasi altrettanto: la risposta è “in parte”.</p>
-          <a class="more" href="experiment-0.13.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Ultimo risultato: Aura ricorda come sono fatte le leggi</h2>
+          <p class="meta">Esperimento 0.14 · dicembre 2026</p>
+          <p class="muted">In ognuno di cinque mondi passati le leggi si somigliavano: per esempio, tutte su colore e forma. In un mondo nuovo, con macchine mai viste, Aura parte da lì. Ha 3,42 leggi giuste su 4, contro 3,24 senza ricordo,
+          e risparmia 1,4 passi. Quando il tipo di legge non è mai stato incontrato, il ricordo costa qualcosa: 0,115 leggi. Gran parte del lavoro la fa accorgersi che le macchine del mondo nuovo si somigliano.</p>
+          <a class="more" href="experiment-0.14.html">Leggi l'esperimento, i dati e i suoi limiti<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Leggi giuste alla fine della mattina, con una legge cambiata e con due: memoria com'è, in ordine, regola semplice, Aura"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Leggi giuste nel mondo nuovo, con un tipo di legge già incontrato e con uno mai incontrato: ogni macchina da sola, in ordine, senza ricordo, Aura"></div>
       </div>
       <div class="earlier">
-        <p><strong>Prima, nell'esperimento 0.12:</strong> quando nessuna legge che conosceva era giusta, Aura ne ha scritta una nuova unendone due: giuste il 40% di quelle con tre condizioni,
+        <p><strong>Prima, nell'esperimento 0.13:</strong> nella notte alcune leggi cambiavano e nessuno lo diceva. Aura si è accorta del 95% dei cambiamenti e non ha perso nessun ricordo vero,
+        ma una regola molto più semplice, “alla prima sorpresa, dimentica quella macchina”, ha fatto quasi altrettanto.
+        <a class="more" href="experiment-0.13.html">Leggi l'esperimento 0.13<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Nell'esperimento 0.12:</strong> quando nessuna legge che conosceva era giusta, Aura ne ha scritta una nuova unendone due: giuste il 40% di quelle con tre condizioni,
         il 71% di quelle “l'una o l'altra, ma non entrambe”. Davanti a leggi troppo strane per essere costruite ha fatto peggio di prima.
         <a class="more" href="experiment-0.12.html">Leggi l'esperimento 0.12<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>Nell'esperimento 0.11:</strong> quando la legge vera non era tra quelle a cui sa pensare, Aura ha detto “non è fra le mie” due volte su tre,
@@ -193,7 +196,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>Come vengono riportati i risultati</h2>
         <p>Risultati piccoli, detti con precisione. Ogni esperimento di questo sito segue le stesse regole.</p>
         <dl class="rules">
-          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6, 60 per agente, curiosità e ciò che porta nel compito nella 0.7, 200 per modo di partire nella 0.8, 330 per modo di passare ieri nella 0.9, 500 per modo di scegliere gli esperimenti nella 0.10, 1.000 nella 0.11, 600 per tipo di legge nella 0.12, 500 per numero di cambiamenti nella 0.13), mai da una sola corsa fortunata.</dd></div>
+          <div><dt>Tante corse, non una</dt><dd>Una corsa è un agente che impara da zero. Ogni risultato è misurato su molte corse indipendenti (30 per agente nella 0.2, 200 nella 0.3 e nella 0.4, 600 per agente e quantità di pianificazione nella 0.5, 900 per modo di sognare nella 0.6, 60 per agente, curiosità e ciò che porta nel compito nella 0.7, 200 per modo di partire nella 0.8, 330 per modo di passare ieri nella 0.9, 500 per modo di scegliere gli esperimenti nella 0.10, 1.000 nella 0.11, 600 per tipo di legge nella 0.12, 500 per numero di cambiamenti nella 0.13, 1.200 con un tipo di legge già incontrato e 1.200 con uno mai incontrato nella 0.14), mai da una sola corsa fortunata.</dd></div>
           <div><dt>Un riferimento</dt><dd>Ogni agente viene confrontato con uno più semplice: un agente che esplora a caso, o uno che parte da zero.</dd></div>
           <div><dt>Un controllo</dt><dd>Spegnere la parte nuova, o tenerne solo un pezzo, deve togliere l'effetto. Se non lo toglie, l'effetto non era quello che sembrava.</dd></div>
           <div><dt>Limiti messi per iscritto</dt><dd>Ogni pagina di esperimento dice cosa il risultato <em>non</em> mostra.</dd></div>
@@ -213,7 +216,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 22 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 25 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
@@ -221,9 +224,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "../assets/charts.js";
-  import { renderHome013 } from "../assets/charts-0.13.js";
+  import { renderHome014 } from "../assets/charts-0.14.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome013(document.getElementById("home-chart"));
+  renderHome014(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

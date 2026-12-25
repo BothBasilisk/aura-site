@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.14 · Can Aura remember what laws are like? · Aura</title>
+<meta name="description" content="A memory of the kinds of law: Aura remembers what the laws of past worlds had in common, and starts a world of new machines from there. 2,400 new worlds, rules fixed before the data. Setup, results and known limits.">
+<meta property="og:title" content="Aura experiment 0.14: can it remember what laws are like?">
+<meta property="og:description" content="Aura remembers which kinds of law it has met, and discovers a few more laws in a world of new machines. A small advantage, with a small price. Measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.14.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.14.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.14.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.14.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.14.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.14.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.14.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.14.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Can Aura remember what laws are like?</h1>
+      <p class="meta">Experiment 0.14 · run on 25 December 2026 · 2,400 new worlds · rules fixed before the data</p>
+      <p class="lede">Until now Aura remembered the laws of the machines it had already seen. In front of new machines it started from nothing. But if the laws of past worlds were
+      alike, can it remember that, and understand a new world sooner?</p>
+    </div>
+    <figure class="hero-map" data-world="The map of the new world of life 142001: 27 objects and five machines, A to E">
+      <script type="text/plain">
+. . # rs2 . . # # . . . rt2 . bs3 .
+. . . . bt2 . gc1 . # . bc1 . . . .
+gc2 # . bt1 . . . . . . # # . . .
+# . . # . . . . rc1 . . . rs3 rt1 .
+bc2 . . bt3 # . # . # # . # . . .
+gt3 . . # . . . # . # . . . . .
+# . # . . # # . . # . . # . .
+. # . . . gt2 # . . . # . . . .
+M4 . . M3 . . . . . . . . . . .
+. . # . . . . . rs1 . . # . . .
+. . bs2 . # . # # . . . # . # gt1
+gs1 . bs1 M0 # . rc2 . . gs3 rt3 . . # .
+. bc3 . . # # # . gs2 . . . . . S
+. . rc3 M1 . # . . # . . . . . .
+. # . M2 # . . . gc3 . # # . . #
+      </script>
+      <figcaption>The first new world of the experiment. Aura has never seen these machines.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>You have lived in five houses, and in all of them the light switch was beside the door. In the sixth, where you have never been, you look beside the door first. You are not remembering that
+        switch: you are remembering what switches are like. If it is not there, you soon look elsewhere. Aura now does this with the laws of its machines. It works, but it adds little:
+        noticing that the machines of the new world are alike already does most of the job, with no memory.</p>
+        <p class="words">Words on this page: <a href="glossary.html#machine">machine</a> · <a href="glossary.html#law">hidden law</a> · <a href="glossary.html#kind-of-law">kind of law</a> · <a href="glossary.html#belief">belief</a> · <a href="glossary.html#likeness">likeness</a> · <a href="glossary.html#trust">trust in the memory</a> · <a href="glossary.html#systematic">systematic trials</a> · <a href="glossary.html#interval">interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p><strong>Yes, by a little.</strong> When the kind of law had already been met, Aura got <strong>3.42</strong> laws right out of 4. The same Aura with no memory got <strong>3.24</strong>, and took 1.4 steps more to finish the task.</p>
+        <p><strong>It has a price.</strong> When the kind of law had never been met, the memory misleads a little: 0.115 laws fewer out of 4. That is within the limit fixed before the data, 0.25.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">+0.18</div><div class="lab">more laws right, out of 4, than the same Aura with no memory of the past worlds</div><div class="say">That is: about one more law right every six worlds.</div></div>
+      <div><div class="num">3.42 <span class="vs">vs 1.18</span></div><div class="lab">laws right out of 4, with the same memory: choosing the trials out of curiosity vs trying in order</div><div class="say">That is: with the same memory, choosing what to try makes a big difference.</div></div>
+      <div><div class="num">0.115</div><div class="lab">laws lost, out of 4, when the kind of law had never been met</div><div class="say">That is: a small but real harm. Expecting the usual costs something when the world is unusual.</div></div>
+      <div><div class="num">0.81 → 3.24</div><div class="lab">laws right out of 4, with no memory: studying each machine on its own, then noticing that they are alike</div><div class="say">That is: most of the gain does not come from the memory.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#kinds">What a kind of law is</a></li>
+        <li><a href="#world">Five past worlds, then a new one</a></li>
+        <li><a href="#memory">How the memory of the kinds works</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#kinds">What a kind of law is</a></li>
+        <li><a href="#world">Five past worlds, then a new one</a></li>
+        <li><a href="#memory">How the memory of the kinds works</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">Rules fixed before the data</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>A memory of single machines is useless when the machines are new. A memory of what laws are like could still help.</p>
+  <ol>
+    <li><strong>If in past worlds the laws were alike, can Aura remember it and discover sooner the laws of a world with new machines?</strong></li>
+  </ol>
+  </section>
+
+  <section id="kinds">
+  <h2>What a kind of law is</h2>
+  <p>A <a href="glossary.html#kind-of-law">kind</a> says which two attributes a law looks at, whether it joins them with “and” or “or”, and which of them are negated, if any. It does not say the values.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Kind</th><th>Laws of this kind</th></tr></thead>
+    <tbody>
+      <tr><td><strong>colour and shape</strong></td><td>“green and round”, “blue and square”</td></tr>
+      <tr><td><strong>colour and not size</strong></td><td>“red and not small”, “green and not large”</td></tr>
+      <tr><td><strong>not shape and size</strong></td><td>“not round and small”, “not round and large”</td></tr>
+    </tbody>
+  </table></div>
+  <p>The possible kinds are 15, with 9 laws each. We wrote the list: Aura does not invent the kinds, it learns which of them are around.</p>
+  </section>
+
+  <section id="world">
+  <h2>Five past worlds, then a new one</h2>
+  <p>In every world four <a href="glossary.html#machine">machines</a> have a <a href="glossary.html#law">hidden law</a> and one answers at random. The four laws of a world are all of the same kind. Nobody tells Aura which.</p>
+  <ul>
+    <li><strong>The past:</strong> five worlds, 300 free steps in each. Only two of the 15 kinds are around.</li>
+    <li><strong>The new world:</strong> machines never seen, with laws drawn again, and 200 free steps to explore. The kind of its laws is one already met.</li>
+    <li><strong>Then the task,</strong> on 8 other maps: open the four machines that have a law in as few steps as possible.</li>
+    <li><strong>The test of the harm:</strong> the same past, but a new world whose kind of law is one never met.</li>
+  </ul>
+  <p>On this page a <strong>life</strong> is five past worlds and the new worlds that follow them.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);colour:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i class="machine-i">A</i>machine</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span>objects: circle, square or triangle; red, green or blue; small, medium or large</span>
+  </div>
+  <div class="maps">
+    <figure class="map" data-world="The map of the new world of life 142001">
+      <script type="text/plain">
+. . # rs2 . . # # . . . rt2 . bs3 .
+. . . . bt2 . gc1 . # . bc1 . . . .
+gc2 # . bt1 . . . . . . # # . . .
+# . . # . . . . rc1 . . . rs3 rt1 .
+bc2 . . bt3 # . # . # # . # . . .
+gt3 . . # . . . # . # . . . . .
+# . # . . # # . . # . . # . .
+. # . . . gt2 # . . . # . . . .
+M4 . . M3 . . . . . . . . . . .
+. . # . . . . . rs1 . . # . . .
+. . bs2 . # . # # . . . # . # gt1
+gs1 . bs1 M0 # . rc2 . . gs3 rt3 . . # .
+. bc3 . . # # # . gs2 . . . . . S
+. . rc3 M1 . # . . # . . . . . .
+. # . M2 # . . . gc3 . # # . . #
+      </script>
+      <figcaption><b>The new world</b> · life 142001, 200 free steps, 27 objects, all different</figcaption>
+    </figure>
+  </div>
+  <p>In this new world the laws are all “colour and shape”: A opens with “green and round”, B with “green and square”, C with “blue and square”, E with “blue and round”. D answers at random.</p>
+  </section>
+
+  <section id="memory">
+  <h2>How the memory of the kinds works</h2>
+  <p>After each world Aura writes down how much it <a href="glossary.html#belief">believed</a> in each kind. That becomes the starting point in the next one.</p>
+  <p class="formula prose">memory of a kind = (1/15 + how much it was believed in each past world, added up) ÷ (1 + number of past worlds)</p>
+  <p class="formula prose">where it starts = 30% × memory of the kind + 70% × the same for all the kinds</p>
+  <p>That 30% is its <a href="glossary.html#trust">trust in the memory</a>. A pilot, a smaller trial run on other worlds, chose it: with more trust the memory helps more, but it does too much harm when the kind is new.</p>
+  <p>Then the trials decide. The machines of the new world are studied <strong>together</strong>: what one of them shows changes what Aura expects from the others. Aura keeps 10% for the idea that they are not alike at all. The method is known (hierarchical Bayesian models);
+  what is new for Aura is using it with the curiosity that chooses the trials.</p>
+  <p>This is what really happened in life 142001. Three of the five past worlds were “colour and not size”, two “colour and shape”. The new one was “colour and shape”.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>In the new world</th><th class="num">“colour and not size”</th><th class="num">“colour and shape”</th></tr></thead>
+    <tbody>
+      <tr><td>before any trial (every kind never met: 5%)</td><td class="num">20%</td><td class="num">15%</td></tr>
+      <tr><td>trial 20 · small blue square, opens C</td><td class="num">24%</td><td class="num">34%</td></tr>
+      <tr><td>trial 32 · large blue circle, opens E</td><td class="num">37%</td><td class="num">29%</td></tr>
+      <tr><td>trial 39 · medium green triangle, does not open A</td><td class="num">under 2%</td><td class="num">92%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The kind it had met most often was not the right one here, and the trials corrected it. The first row holds if the machines are alike; the others also count the doubt that they are not. At the end Aura declared all four laws, and all four were right. This life was chosen before the data: the first one, whatever it showed.</p>
+  </section>
+
+  <section id="who">
+  <h2>Who is compared</h2>
+  <p>Two rivals decide the answer. The first has everything except the memory. The second has the same memory but not the curiosity.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>In the new world</th><th>Why it is here</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td>the new part: the memory of the kinds, trusted 30%, and curiosity choosing the trials</td></tr>
+      <tr><td><strong><a href="glossary.html#likeness">No memory</a></strong></td><td>main comparison: it also notices that the machines are alike, with the same curiosity, but every kind starts equal</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In order</a></strong></td><td>main comparison: the same memory, but it tries in order. It skips the trials whose answer it is already 80% sure of, and the machines it believes to answer at random</td></tr>
+      <tr><td>Each on its own</td><td>reference: it studies each machine as if the others had nothing to say, as Aura did until now</td></tr>
+      <tr><td>Full trust</td><td>reference: Aura with the memory trusted 100%</td></tr>
+      <tr><td>Told</td><td>reference: it is told which two kinds are around</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>Checks, and rules fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>First, was there room to win?</strong>
+    The <a href="glossary.html#oracle-check">oracle check</a>, on 600 other worlds: knowing the two kinds around gives 0.52 more laws right and saves 4.3 steps, against noticing the likeness only. Both had to be above zero. Passed. It is also the most a memory could hope for.</p></div>
+    <div class="tile"><p><strong>Two measures, two rivals:</strong>
+    laws right at the end of the free steps, and steps of the task. A “yes” needs all four comparisons, each with a 98.75% <a href="glossary.html#interval">interval</a> all above zero.</p></div>
+    <div class="tile"><p><strong>Too much harm means no:</strong>
+    with a kind of law never met, Aura may lose at most 0.25 laws out of 4 against the same Aura with no memory. The whole interval has to be below that. Otherwise the answer is “no”, whatever the rest.</p></div>
+    <div class="tile"><p><strong>A stronger rival:</strong>
+    in the pilot the rival that tries in order wasted about a quarter of its trials on the machine that answers at random. Before the data we replaced it with a version that leaves that machine out, and is harder to beat.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">Then 1,200 new lives (142001–143200). Each ends in two new worlds, one with a kind already met and one with a kind never met, explored in 9 and 8 ways: <strong>20,400 runs</strong>, all in the data. The table above shows the main ones.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · The memory helps, a little</h2>
+  <figure class="chart" id="chart-main">
+    <div class="chart-title">What Aura adds, against each rival</div>
+    <div class="chart-sub">The 1,200 worlds with a kind already met. Average differences, with 98.75% intervals. Right of zero, Aura is better.</div>
+  </figure>
+  <figure class="chart" id="chart-harm">
+    <div class="chart-title">The price, when the kind was never met</div>
+    <div class="chart-sub">The other 1,200 worlds. Laws lost because of the memory, with a 98.75% interval. The dashed line is the limit fixed before the data.</div>
+  </figure>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">Laws right at the end of the free steps, and steps of the task</div>
+    <div class="chart-sub">Averages over 1,200 worlds with a kind already met and 1,200 with one never met.</div>
+  </figure>
+  <ul>
+    <li><strong>Remembering the kinds pays, a little.</strong> Against no memory, 0.18 more laws right, from 0.115 to 0.249, and 1.4 steps saved, from 0.7 to 2.1, on a task of about 65.</li>
+    <li><strong>Curiosity pays a lot.</strong> With the same memory, trying in order gets 1.18 laws right out of 4, Aura 3.42. In the steps of the task the difference is small, 1.4, from 0.5 to 2.4.</li>
+    <li><strong>When the kind is new, the trials correct most of the memory.</strong> Aura loses 0.115 laws, from 0.044 to 0.184, out of the 3.15 it gets with no memory. On the steps no harm is shown.</li>
+    <li><strong>In most worlds the laws right are as many.</strong> Out of 1,200, against no memory, Aura has more laws right in 207, fewer in 80, as many in 913. It saves steps in 448, loses some in 338.</li>
+  </ul>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <p><strong>Yes.</strong> When the laws of the past worlds were alike, Aura remembers it, and discovers sooner the laws of a world with new machines. All four comparisons are won and the harm is within the limit. The advantage is small,
+  and most of what Aura can do here comes from noticing the likeness inside the new world, not from remembering.</p>
+  <p>It is still the first memory of Aura that is not about one machine, or one rule, but about what laws are like.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The likeness was put there by us.</strong> The 15 kinds, the 10% for “not alike at all” and the trust are ours. Aura uses a likeness that is there. It does not discover by itself that laws come in kinds.</li>
+    <li><strong>The harm is not zero.</strong> With a kind never met Aura is really a little worse than with no memory: the whole interval is above zero.</li>
+    <li><strong>30% is not the best trust, it is the prudent one.</strong> With full trust Aura would get 0.14 more laws right when the kind was met, and lose 0.53 more when it was not.</li>
+    <li><strong>It is not as good as being told.</strong> Knowing which two kinds are around gives 0.30 more laws right and 3.0 steps fewer.</li>
+    <li><strong>It depends on the world.</strong> Here there are five past worlds, two kinds around and 200 free steps. In the simulation used to design the experiment the advantage did not show with a single past world, nor from 400 free steps on, and it shrank with four kinds around.</li>
+    <li><strong>One new thing at a time.</strong> Building new laws (0.12) and noticing changes (0.13) were switched off here. How they work together was not tested.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.14-law-kinds-runs.csv">the experiment, every run (20,400 rows)</a> ·
+    <a href="data/0.14-law-kinds-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.14-law-kinds-example.txt">life 142001, trial by trial</a> ·
+    <a href="data/0.14-law-kinds-pilot-runs.csv">the pilot, every run</a> ·
+    <a href="data/0.14-law-kinds-pilot-summary.txt">its summary</a> ·
+    <a href="data/0.14-law-kinds-oracle-runs.csv">the oracle check, every run</a></p>
+    <p class="small">In the example the machines are numbered: 0 is A, 1 is B, up to 4, which is E.</p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>The next version is not decided yet. This result leaves some open questions: could Aura find the kinds by itself, without a list written by us? Could it learn how much to trust its memory? And do its abilities, building laws,
+  correcting them and remembering what they are like, work together in one world?</p>
+  <p><a href="experiment-0.13.html">← Experiment 0.13</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 25 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "./assets/charts.js";
+  import { renderWorlds } from "./assets/machine-world.js";
+  import { renderMain, renderHarm, renderMeans } from "./assets/charts-0.14.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderMain(document.getElementById("chart-main"));
+  renderHarm(document.getElementById("chart-harm"));
+  renderMeans(document.getElementById("chart-means"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
