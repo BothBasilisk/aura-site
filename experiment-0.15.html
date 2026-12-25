@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 0.15 · Do all of Aura's abilities work together? · Aura</title>
+<meta name="description" content="The dress rehearsal of Aura 1.0: curiosity, building laws, correcting and reusing a memory, all in one life. 3,600 lives, rules fixed before the data. Partly, one case out of four. Setup, results and known limits.">
+<meta property="og:title" content="Aura experiment 0.15: do all its abilities work together?">
+<meta property="og:description" content="With every ability in one life, Aura discovers more laws than every rival, but saves clearly enough steps in one case out of four. Measured with rules fixed before the data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-0.15.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-0.15.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-0.15.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-0.15.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-0.15.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-0.15.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-0.15.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-0.15.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Do all of Aura's abilities work together?</h1>
+      <p class="meta">Experiment 0.15 · run on 25 December 2026 · 3,600 lives · rules fixed before the data</p>
+      <p class="lede">Until now each ability was tested alone: choosing what to try, building laws, correcting a memory, remembering what laws are like. This is the dress rehearsal: all of them in one life, against rivals
+      that live the same life.</p>
+    </div>
+    <figure class="hero-map" data-world="The map of the last new world of life 154001: objects and five machines, A to E">
+      <script type="text/plain">
+. . rs3 # . . gt2 rs1 . . . bs2 . . .
+# . . rt2 . . . # # rc2 . . . # .
+# . . # . . . gc2 . . . . . M2 #
+. gt3 . # . . . . . . . . . . .
+. . # bs1 . # . . . # . . . # M0
+. # . # # rc3 bt2 # . . . rs2 . . .
+. # bc1 rc1 gt1 # bc2 # . . . # . . .
+. . # M3 . # . . . . . . . . .
+# . . . . . # . . . # . . . .
+# bt1 . . . . . . . gc1 rt1 . # . gs3
+. . gc3 . S . . . . # . rt3 M4 bs3 #
+. # . gs1 # . M1 bt3 . # . # . . .
+# bc3 . . . . . . . . # . . . .
+. # . . . . gs2 # # # . # . . .
+. . . . . # . . . # . # # . .
+      </script>
+      <figcaption>The last new world of the first life. Aura has never seen these machines.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>Someone who has practised scales, chords and rhythm on their own still has to play a whole piece. Aura played it, and made no mess of it: it understood more than anyone who lived the same life without
+        its curiosity or its memory. But understanding more made it only a little faster than someone who patiently tries everything in order. To open a machine you need one object that works, not the whole law.</p>
+        <p class="words">Words on this page: <a href="glossary.html#machine">machine</a> · <a href="glossary.html#law">hidden law</a> · <a href="glossary.html#kind-of-law">kind of law</a> · <a href="glossary.html#built-law">built law</a> · <a href="glossary.html#two-stories">two stories</a> · <a href="glossary.html#perfect-aura">perfect Aura</a> · <a href="glossary.html#systematic">systematic trials</a> · <a href="glossary.html#oracle-check">oracle check</a> · <a href="glossary.html#interval">interval</a> · <a href="glossary.html#preregistered">rules fixed before the data</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p><strong>Partly: one case out of four.</strong> Aura discovered more laws than every rival in all four cases. It also saved enough steps against all of them in only one: machines already known, in worlds where the laws are alike.</p>
+        <p><strong>We lowered the bar on the way.</strong> The first one could not be reached even by a perfect Aura in three cases out of four. We changed it before the pilot. With the first bar the answer would be “no”.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">1 <span class="vs">of 4</span></div><div class="lab">cases in which Aura beats every rival both on the laws and, clearly, on the steps</div><div class="say">That is: the abilities work together, but the goal of Aura 1.0 is not reached.</div></div>
+      <div><div class="num">3.94 <span class="vs">vs 2.06</span></div><div class="lab">laws right out of 4 in the case that succeeds: Aura vs trying in order</div><div class="say">That is: choosing what to try, Aura understands almost every machine.</div></div>
+      <div><div class="num">4–6%</div><div class="lab">steps saved against trying in order, in the four cases</div><div class="say">That is: understanding much more makes Aura only a little faster.</div></div>
+      <div><div class="num">0.55</div><div class="lab">wrong laws declared, out of 4, on machines already known in the mixed worlds</div><div class="say">That is: where the laws are of many kinds, Aura is sure too early.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#life">One life: five worlds, then two exams</a></li>
+        <li><a href="#reasoning">One way of reasoning</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">The bar and the rules</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#first-life">The first life, exam by exam</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#life">One life: five worlds, then two exams</a></li>
+        <li><a href="#reasoning">One way of reasoning</a></li>
+        <li><a href="#who">Who is compared</a></li>
+        <li><a href="#rules">The bar and the rules</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#first-life">The first life, exam by exam</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>This is the question of <a href="roadmap.html#v1-0">Aura 1.0</a>, asked for the first time in full.</p>
+  <ol>
+    <li><strong>In worlds never seen, with no task, does Aura discover hidden laws out of curiosity, remember them, correct them when they change, and then use them to finish a task in clearly fewer steps than its rivals?</strong></li>
+  </ol>
+  </section>
+
+  <section id="life">
+  <h2>One life: five worlds, then two exams</h2>
+  <p>In every world four <a href="glossary.html#machine">machines</a> have a <a href="glossary.html#law">hidden law</a> and one answers at random.</p>
+  <ul>
+    <li><strong>Five worlds,</strong> two days in each, with free steps and no task. Every day has a new map.</li>
+    <li><strong>Every night</strong> each law can change, with a chance of 10%, and nobody says so.</li>
+    <li><strong>First exam, the same machines:</strong> those of the last world, after one more night. The task comes at once.</li>
+    <li><strong>Second exam, new machines:</strong> never seen, with one day of free steps to study them. Then the task.</li>
+  </ul>
+  <p>The task is always the same: on 8 other maps, open the four machines that have a law in as few steps as possible. There are two sorts of life.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Worlds</th><th>Their laws</th><th class="num">Free steps a day</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alike</strong></td><td>all the laws of a world are of the same <a href="glossary.html#kind-of-law">kind</a>; only two kinds are around</td><td class="num">200</td></tr>
+      <tr><td><strong>Mixed</strong></td><td>on average half are of the kind of the world, 25% have three conditions, 15% are “one or the other, but not both”, 10% are too strange to be written</td><td class="num">300</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two exams in two sorts of world make <strong>four cases</strong>.</p>
+  <div class="legend-cells" aria-hidden="true">
+    <span><i style="background:var(--text);color:var(--bg);border-radius:50%;border:0">S</i>start</span>
+    <span><i class="machine-i">A</i>machine</span>
+    <span><i class="wall-i"></i>wall</span>
+    <span>objects: circle, square or triangle; red, green or blue; small, medium or large</span>
+  </div>
+  <div class="maps">
+    <figure class="map" data-world="The map of the last day before the first exam, life 154001">
+      <script type="text/plain">
+. . . . . gt1 # # . bc3 . . . # .
+rt3 . . # bt3 . bt2 rs3 . . # # . . #
+. . # . . . . . gt3 . . . . rt1 .
+. # . . bc1 . bc2 . . # gc2 M1 . . #
+. # # . . . . # . . # . gs3 rs2 .
+. . # rt2 . . . . # . # . . . #
+. . . . . # . . . . . . . . #
+. . . . . . . . M3 # . . # . .
+. . # gc3 # . . . . . . . . # #
+# . . . # . . . # gt2 . . bt1 . .
+. # . . . . # gs1 . . . . . . .
+S . . M2 . . # . rs1 # rc1 . . . #
+. # . . rc3 . . # bs2 . rc2 gs2 . . #
+M4 . . . . # . . bs3 # . # . # #
+. . # # . gc1 . . . . . . bs1 M0 .
+      </script>
+      <figcaption><b>The last world</b> · life 154001, mixed, second day</figcaption>
+    </figure>
+    <figure class="map" data-world="The map of the free steps before the second exam, life 154001">
+      <script type="text/plain">
+. . rs3 # . . gt2 rs1 . . . bs2 . . .
+# . . rt2 . . . # # rc2 . . . # .
+# . . # . . . gc2 . . . . . M2 #
+. gt3 . # . . . . . . . . . . .
+. . # bs1 . # . . . # . . . # M0
+. # . # # rc3 bt2 # . . . rs2 . . .
+. # bc1 rc1 gt1 # bc2 # . . . # . . .
+. . # M3 . # . . . . . . . . .
+# . . . . . # . . . # . . . .
+# bt1 . . . . . . . gc1 rt1 . # . gs3
+. . gc3 . S . . . . # . rt3 M4 bs3 #
+. # . gs1 # . M1 bt3 . # . # . . .
+# bc3 . . . . . . . . # . . . .
+. # . . . . gs2 # # # . # . . .
+. . . . . # . . . # . # # . .
+      </script>
+      <figcaption><b>The new machines</b> · life 154001, the day before the second exam</figcaption>
+    </figure>
+  </div>
+  <p>In the last world of this life A opens with “round and not medium”, B with “square and not small”, C and D with “square and not large”. E answers at random. In the night before the exam the law of B changes: now it opens with small objects, except the green triangle.</p>
+  </section>
+
+  <section id="reasoning">
+  <h2>One way of reasoning</h2>
+  <p>Until now the abilities did not speak to each other: the Aura that remembered the kinds of law could neither build new ones nor notice that one had changed. No ability is added here. What is new is what joins them: <strong>how much Aura believes in each kind of law</strong>.</p>
+  <p class="formula prose">belief in a law = belief in its kind × its share within the kind × how well it explains the trials</p>
+  <p class="small">Then everything is divided by the total, so that it adds up to 100%.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>When</th><th>What Aura does</th><th>From</th></tr></thead>
+    <tbody>
+      <tr><td>It enters a new world</td><td>expects the kinds already met a little more</td><td><a href="experiment-0.14.html">0.14</a></td></tr>
+      <tr><td>It makes a trial</td><td>chooses the one that removes most doubt for its steps, and learns something about the other machines too</td><td><a href="experiment-0.10.html">0.10</a>, <a href="experiment-0.14.html">0.14</a></td></tr>
+      <tr><td>No law it knows fits</td><td>says so, and builds a new one</td><td><a href="experiment-0.11.html">0.11</a>, <a href="experiment-0.12.html">0.12</a></td></tr>
+      <tr><td>The next morning</td><td>doubts each law a little: 10% that it changed</td><td><a href="experiment-0.13.html">0.13</a></td></tr>
+      <tr><td><strong>A law changed</strong></td><td><strong>looks for the new one starting from the kinds of this world, not from nothing</strong></td><td>new</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="who">
+  <h2>Who is compared</h2>
+  <p>All of them live the same life and reason in the same way on what they see. One thing changes at a time.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Who</th><th>Why it is here</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td>curious, with its memory</td></tr>
+      <tr><td><strong>At random</strong></td><td>rival: is choosing the trials useful?</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In order</a></strong></td><td>rival: is it curiosity, or only diligence? There are two versions, and the pilot chose the stronger one for each case</td></tr>
+      <tr><td><strong>No memory</strong></td><td>rival: just as curious, but it arrives at each exam knowing nothing</td></tr>
+      <tr><td><a href="glossary.html#perfect-aura">Perfect Aura</a></td><td>reference: it is told how the worlds are made, but not their laws, and never reasons wrongly</td></tr>
+      <tr><td>True laws</td><td>reference: it already knows every law of the exam</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="rules">
+  <h2>The bar we had to lower, and the rules fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>The first bar was out of reach:</strong>
+    “clearly fewer steps” meant at least a quarter of what someone who knows the true laws would save. The <a href="glossary.html#oracle-check">oracle check</a>, on 1,200 other lives, showed that in three cases of four not even a perfect Aura would get there.</p></div>
+    <div class="tile"><p><strong>The new bar:</strong>
+    at least a quarter of what a <strong>perfect Aura</strong> would save against that rival. It is lower, and it was chosen before the pilot. For this reason the answer with the first bar is always given beside.</p></div>
+    <div class="tile"><p><strong>A case succeeds</strong>
+    if against <strong>each</strong> of the three rivals Aura has surely more laws right and surely clears the bar on the steps. “Surely” means the whole 98.75% <a href="glossary.html#interval">interval</a>.</p></div>
+    <div class="tile"><p><strong>The answer:</strong>
+    four cases, yes; from one to three, partly, saying which; none, no. The pilot, on 800 other lives, had already suggested two at most.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">Then 1,800 new lives in mixed worlds (154001–155800) and 1,800 in alike ones (156001–157800), each lived by everyone: <strong>50,400 exams</strong>, all in the data.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · More laws always, enough steps once</h2>
+  <figure class="chart" id="chart-share">
+    <div class="chart-title">How much Aura saves, out of what a perfect Aura would save</div>
+    <div class="chart-sub">Steps of the task, with 98.75% intervals. The dashed line is the bar, 25%. A case needs all three intervals to its right.</div>
+  </figure>
+  <p>The three comparisons that fail are all on the steps. On the laws right Aura wins all twelve.</p>
+  <figure class="chart" id="chart-means">
+    <div class="chart-title">Laws right before the exam, and steps of the task</div>
+    <div class="chart-sub">Averages over 1,800 lives for each sort of world. Compare the bars within a panel: the two sorts of world have different free steps.</div>
+  </figure>
+  <ul>
+    <li><strong>Curiosity discovers much more than diligence, and saves little.</strong> Against trying in order Aura has from 0.81 to 2.35 more laws right, out of 4, but saves only 2.6 to 4.2 steps, on a task of about 65 to 70.</li>
+    <li><strong>Remembering the machines is worth a lot.</strong> 47 steps saved in the mixed worlds and 58 in the alike ones, against arriving with no memory.</li>
+    <li><strong>Remembering what laws are like is worth little.</strong> In front of new machines it saves 1.8 steps where the laws are alike, and nothing that can be told from zero where they are mixed.</li>
+    <li><strong>In the mixed worlds Aura is sure too early.</strong> It declares 0.55 wrong laws out of 4 on machines it knows and 0.37 on new ones. Trying in order declares 0.27 and 0.07. In the alike worlds almost nobody declares a wrong one.</li>
+  </ul>
+  </section>
+
+  <section id="first-life">
+  <h2>The first life, exam by exam</h2>
+  <p>Life 154001 was chosen before the data: the first one, whatever it showed.</p>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Who</th><th class="num">Same machines: laws right</th><th class="num">steps</th><th class="num">New machines: laws right</th><th class="num">steps</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td class="num">4</td><td class="num">93.8</td><td class="num">3</td><td class="num">53.4</td></tr>
+      <tr><td>At random</td><td class="num">0</td><td class="num">116.1</td><td class="num">0</td><td class="num">76.5</td></tr>
+      <tr><td>In order</td><td class="num">2</td><td class="num">99.1</td><td class="num">0</td><td class="num">58.1</td></tr>
+      <tr><td>No memory</td><td class="num">0</td><td class="num">179.4</td><td class="num">3</td><td class="num">48.9</td></tr>
+      <tr><td>True laws</td><td class="num"></td><td class="num">57.1</td><td class="num"></td><td class="num">50.8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Aura arrived at the first exam knowing all four laws of the day before, but one of them had changed in the night. In the second exam it was slower than with no memory, and that one was even faster than who knows the laws: on eight maps chance still counts. This is why the answer rests on 3,600 lives and not on one.</p>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <p><strong>Partly: one case out of four.</strong> It is the one with the same machines, in the worlds where the laws are alike. With the first bar, none. All the abilities work together in one life, and nobody else understands as many laws. But the steps saved are not
+  clearly enough, so <strong>Aura 1.0 is not reached</strong>.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The bar was lowered.</strong> For a good reason and before the pilot, but after seeing the oracle check.</li>
+    <li><strong>We built the worlds.</strong> Colours, shapes, the 15 kinds of law and the shares of the mixed worlds are ours. Other shares could give other numbers.</li>
+    <li><strong>We do not know yet why it declares wrong laws.</strong> A likely reason: Aura always gives 10% to “a law I cannot write”, while in the mixed worlds half of the laws are not on its list. It has not been tested.</li>
+    <li><strong>This memory lasts as long as the program.</strong> What Aura knows of the machines, with the joined reasoning, is not saved to a file yet. The goal of 1.0 asks for that.</li>
+    <li><strong>Some laws right are already old.</strong> The laws are read before the exam and compared with the last day lived. On the same machines 0.24 of Aura's 2.35 (mixed) and 0.39 of its 3.94 (alike) had changed in the last night, and nobody could know.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/0.15-dress-rehearsal-runs.csv">the experiment, every exam (50,400 rows)</a> ·
+    <a href="data/0.15-dress-rehearsal-summary.txt">its summary with every interval</a> ·
+    <a href="data/0.15-dress-rehearsal-pilot-runs.csv">the pilot, every exam</a> ·
+    <a href="data/0.15-dress-rehearsal-pilot-summary.txt">its summary</a> ·
+    <a href="data/0.15-dress-rehearsal-oracle-runs.csv">the oracle check, every exam</a> ·
+    <a href="data/0.15-dress-rehearsal-oracle-summary.txt">its summary</a></p>
+    <p class="small">The summary gives the steps saved beyond a quarter; the chart gives the same rule as a share, so that every rival fits on one scale. The verdict is the same.</p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>The next version is not decided yet. This result leaves some open questions: could Aura learn from its past worlds how often a law is outside its list, and so be less sure? In which problems does understanding the whole law
+  count more than finding one object that works?</p>
+  <p><a href="experiment-0.14.html">← Experiment 0.14</a> · <a href="versions.html">All versions</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 25 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "./assets/charts.js";
+  import { renderWorlds } from "./assets/machine-world.js";
+  import { renderShare, renderMeans } from "./assets/charts-0.15.js";
+  initToc(document.querySelector(".toc"));
+  renderWorlds(document.querySelector("main"));
+  renderShare(document.getElementById("chart-share"));
+  renderMeans(document.getElementById("chart-means"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

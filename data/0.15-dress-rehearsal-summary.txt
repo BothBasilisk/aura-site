@@ -1,0 +1,79 @@
+
+MIXED, SAME_MACHINES: 1800 lives
+                         right  outdated     wrong     steps
+  AURA                    2.35      0.24      0.55     70.65
+  RANDOM                  0.01      0.00      0.00     96.20
+  IN_ORDER                1.53      0.15      0.27     73.29
+  IN_ORDER_SKIPPING       1.12      0.12      0.20     74.21
+  NO_MEMORY               0.00      0.00      0.00    117.35
+  PERFECT_AURA                                         64.45
+  TRUE_LAWS                                            54.52
+  against RANDOM             laws right more        +2.33 [+2.26, +2.40]  met
+  against RANDOM             steps over a quarter  +17.61 [+16.41, +18.82]  met
+  against RANDOM             old yardstick         +15.13 [+13.88, +16.40]  met
+  against IN_ORDER           laws right more        +0.81 [+0.75, +0.87]  met
+  against IN_ORDER           steps over a quarter   +0.43 [-0.31, +1.15]  NOT met
+  against IN_ORDER           old yardstick          -2.06 [-2.83, -1.27]  NOT met
+  against NO_MEMORY          laws right more        +2.35 [+2.27, +2.42]  met
+  against NO_MEMORY          steps over a quarter  +33.47 [+31.94, +35.04]  met
+  against NO_MEMORY          old yardstick         +30.99 [+29.36, +32.63]  met
+
+MIXED, NEW_MACHINES: 1800 lives
+                         right  outdated     wrong     steps
+  AURA                    1.22      0.00      0.37     70.16
+  RANDOM                  0.00      0.00      0.00    100.78
+  IN_ORDER                0.85      0.00      0.10     75.17
+  IN_ORDER_SKIPPING       0.33      0.00      0.07     73.74
+  NO_MEMORY               1.13      0.00      0.37     70.67
+  PERFECT_AURA                                         62.95
+  TRUE_LAWS                                            54.58
+  against RANDOM             laws right more        +1.22 [+1.15, +1.30]  met
+  against RANDOM             steps over a quarter  +21.17 [+19.87, +22.47]  met
+  against RANDOM             old yardstick         +19.07 [+17.76, +20.39]  met
+  against IN_ORDER_SKIPPING  laws right more        +0.90 [+0.82, +0.97]  met
+  against IN_ORDER_SKIPPING  steps over a quarter   +0.89 [+0.09, +1.67]  met
+  against IN_ORDER_SKIPPING  old yardstick          -1.21 [-2.01, -0.41]  NOT met
+  against NO_MEMORY          laws right more        +0.09 [+0.05, +0.14]  met
+  against NO_MEMORY          steps over a quarter   -1.42 [-2.07, -0.79]  NOT met
+  against NO_MEMORY          old yardstick          -3.51 [-4.17, -2.87]  NOT met
+
+ALIKE, SAME_MACHINES: 1800 lives
+                         right  outdated     wrong     steps
+  AURA                    3.94      0.39      0.01     67.63
+  RANDOM                  0.00      0.00      0.00    107.27
+  IN_ORDER                2.70      0.27      0.03     74.85
+  IN_ORDER_SKIPPING       2.06      0.20      0.04     71.87
+  NO_MEMORY               0.00      0.00      0.00    126.06
+  PERFECT_AURA                                         66.11
+  TRUE_LAWS                                            56.23
+  against RANDOM             laws right more        +3.94 [+3.92, +3.96]  met
+  against RANDOM             steps over a quarter  +29.35 [+27.79, +30.96]  met
+  against RANDOM             old yardstick         +26.88 [+25.28, +28.52]  met
+  against IN_ORDER_SKIPPING  laws right more        +1.89 [+1.81, +1.97]  met
+  against IN_ORDER_SKIPPING  steps over a quarter   +2.80 [+2.17, +3.47]  met
+  against IN_ORDER_SKIPPING  old yardstick          +0.33 [-0.38, +1.07]  NOT met
+  against NO_MEMORY          laws right more        +3.94 [+3.93, +3.96]  met
+  against NO_MEMORY          steps over a quarter  +43.44 [+41.45, +45.40]  met
+  against NO_MEMORY          old yardstick         +40.97 [+38.93, +42.99]  met
+
+ALIKE, NEW_MACHINES: 1800 lives
+                         right  outdated     wrong     steps
+  AURA                    2.81      0.00      0.00     63.97
+  RANDOM                  0.00      0.00      0.00    109.03
+  IN_ORDER                1.31      0.00      0.00     74.41
+  IN_ORDER_SKIPPING       0.46      0.00      0.00     67.14
+  NO_MEMORY               2.44      0.00      0.00     65.73
+  PERFECT_AURA                                         60.33
+  TRUE_LAWS                                            56.66
+  against RANDOM             laws right more        +2.81 [+2.72, +2.90]  met
+  against RANDOM             steps over a quarter  +32.88 [+31.39, +34.37]  met
+  against RANDOM             old yardstick         +31.97 [+30.48, +33.46]  met
+  against IN_ORDER_SKIPPING  laws right more        +2.35 [+2.27, +2.44]  met
+  against IN_ORDER_SKIPPING  steps over a quarter   +1.47 [+0.81, +2.12]  met
+  against IN_ORDER_SKIPPING  old yardstick          +0.55 [-0.16, +1.23]  NOT met
+  against NO_MEMORY          laws right more        +0.37 [+0.30, +0.44]  met
+  against NO_MEMORY          steps over a quarter   +0.41 [-0.06, +0.89]  NOT met
+  against NO_MEMORY          old yardstick          -0.51 [-1.02, +0.02]  NOT met
+
+The verdict: PARTLY, 1 of 4: ALIKE SAME_MACHINES
+With the first yardstick it would be: NO, none of the four cases

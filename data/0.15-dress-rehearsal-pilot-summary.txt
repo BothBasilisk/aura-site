@@ -1,0 +1,87 @@
+
+MIXED, SAME_MACHINES: 400 lives
+                         right  outdated     wrong     steps
+  AURA                    2.35      0.21      0.59     68.71
+  RANDOM                  0.01      0.00      0.01     95.77
+  IN_ORDER                1.49      0.15      0.30     72.11
+  IN_ORDER_SKIPPING       1.09      0.10      0.25     72.21
+  NO_MEMORY               0.00      0.00      0.00    118.71
+  PERFECT_AURA                                         63.06
+  TRUE_LAWS                                            54.38
+  strongest in order: IN_ORDER
+  against RANDOM             laws right more        +2.34 [+2.19, +2.48]  lives needed 4
+  against RANDOM             steps over a quarter  +18.88 [+16.43, +21.43]  lives needed 17
+  against RANDOM             old yardstick         +16.71 [+14.12, +19.30]  lives needed 23
+  against IN_ORDER           laws right more        +0.87 [+0.74, +0.99]  lives needed 20
+  against IN_ORDER           steps over a quarter   +1.14 [-0.43, +2.65]  lives needed 1671
+  against IN_ORDER           old yardstick          -1.03 [-2.74, +0.60]  lives needed never enough
+  against NO_MEMORY          laws right more        +2.35 [+2.21, +2.50]  lives needed 4
+  against NO_MEMORY          steps over a quarter  +36.09 [+32.62, +39.62]  lives needed 9
+  against NO_MEMORY          old yardstick         +33.92 [+30.30, +37.61]  lives needed 11
+
+MIXED, NEW_MACHINES: 400 lives
+                         right  outdated     wrong     steps
+  AURA                    1.21      0.00      0.35     71.39
+  RANDOM                  0.00      0.00      0.00    103.27
+  IN_ORDER                0.81      0.00      0.08     77.46
+  IN_ORDER_SKIPPING       0.29      0.00      0.08     75.05
+  NO_MEMORY               1.07      0.00      0.36     72.49
+  PERFECT_AURA                                         63.29
+  TRUE_LAWS                                            54.89
+  strongest in order: IN_ORDER_SKIPPING
+  against RANDOM             laws right more        +1.21 [+1.05, +1.37]  lives needed 16
+  against RANDOM             steps over a quarter  +21.88 [+19.11, +24.86]  lives needed 16
+  against RANDOM             old yardstick         +19.78 [+16.88, +22.74]  lives needed 20
+  against IN_ORDER_SKIPPING  laws right more        +0.92 [+0.78, +1.05]  lives needed 21
+  against IN_ORDER_SKIPPING  steps over a quarter   +0.72 [-1.13, +2.51]  lives needed 5610
+  against IN_ORDER_SKIPPING  old yardstick          -1.38 [-3.27, +0.47]  lives needed never enough
+  against NO_MEMORY          laws right more        +0.13 [+0.04, +0.23]  lives needed 498
+  against NO_MEMORY          steps over a quarter   -1.20 [-2.68, +0.21]  lives needed never enough
+  against NO_MEMORY          old yardstick          -3.30 [-4.80, -1.91]  lives needed never enough
+
+ALIKE, SAME_MACHINES: 400 lives
+                         right  outdated     wrong     steps
+  AURA                    3.94      0.37      0.00     65.72
+  RANDOM                  0.00      0.00      0.00    104.29
+  IN_ORDER                2.79      0.25      0.04     72.77
+  IN_ORDER_SKIPPING       2.14      0.21      0.03     69.21
+  NO_MEMORY               0.00      0.00      0.00    123.20
+  PERFECT_AURA                                         64.48
+  TRUE_LAWS                                            55.77
+  strongest in order: IN_ORDER_SKIPPING
+  against RANDOM             laws right more        +3.94 [+3.90, +3.98]  lives needed 1
+  against RANDOM             steps over a quarter  +28.61 [+25.48, +31.75]  lives needed 12
+  against RANDOM             old yardstick         +26.43 [+23.27, +29.63]  lives needed 14
+  against IN_ORDER_SKIPPING  laws right more        +1.80 [+1.64, +1.97]  lives needed 8
+  against IN_ORDER_SKIPPING  steps over a quarter   +2.31 [+1.10, +3.55]  lives needed 261
+  against IN_ORDER_SKIPPING  old yardstick          +0.13 [-1.25, +1.56]  lives needed 111788
+  against NO_MEMORY          laws right more        +3.94 [+3.90, +3.98]  lives needed 1
+  against NO_MEMORY          steps over a quarter  +42.80 [+38.64, +47.06]  lives needed 9
+  against NO_MEMORY          old yardstick         +40.62 [+36.36, +44.92]  lives needed 11
+
+ALIKE, NEW_MACHINES: 400 lives
+                         right  outdated     wrong     steps
+  AURA                    2.71      0.00      0.00     65.12
+  RANDOM                  0.00      0.00      0.00    110.01
+  IN_ORDER                1.24      0.00      0.00     75.33
+  IN_ORDER_SKIPPING       0.43      0.00      0.00     68.42
+  NO_MEMORY               2.37      0.00      0.00     66.45
+  PERFECT_AURA                                         61.73
+  TRUE_LAWS                                            57.51
+  strongest in order: IN_ORDER_SKIPPING
+  against RANDOM             laws right more        +2.71 [+2.52, +2.90]  lives needed 5
+  against RANDOM             steps over a quarter  +32.82 [+29.63, +36.22]  lives needed 10
+  against RANDOM             old yardstick         +31.77 [+28.61, +35.11]  lives needed 10
+  against IN_ORDER_SKIPPING  laws right more        +2.27 [+2.09, +2.46]  lives needed 6
+  against IN_ORDER_SKIPPING  steps over a quarter   +1.63 [+0.01, +3.15]  lives needed 838
+  against IN_ORDER_SKIPPING  old yardstick          +0.58 [-1.12, +2.13]  lives needed 7143
+  against NO_MEMORY          laws right more        +0.34 [+0.20, +0.48]  lives needed 158
+  against NO_MEMORY          steps over a quarter   +0.15 [-1.03, +1.42]  lives needed 56334
+  against NO_MEMORY          old yardstick          -0.90 [-2.15, +0.40]  lives needed never enough
+
+The rules
+  not expected to succeed: MIXED NEW_MACHINES IN_ORDER_SKIPPING steps over a quarter
+  not expected to succeed: MIXED NEW_MACHINES NO_MEMORY steps over a quarter
+  not expected to succeed: ALIKE NEW_MACHINES NO_MEMORY steps over a quarter
+  cases with a chance: MIXED SAME_MACHINES; ALIKE SAME_MACHINES
+  lives of the experiment for each recipe: 1800

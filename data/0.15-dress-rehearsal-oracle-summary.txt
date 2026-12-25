@@ -1,0 +1,55 @@
+
+MIXED, SAME_MACHINES: 600 lives, mean steps
+  TRUE_LAWS            54.48
+  PERFECT_AURA         64.55
+  RANDOM               88.60
+  IN_ORDER             67.21
+  IN_ORDER_SKIPPING    67.84
+  NO_MEMORY           117.14
+  against            possible      a perfect Aura saves  share            over a quarter
+  RANDOM                34.12   +24.05 [+21.93, +26.37]    70%   +15.52 [+13.82, +17.36]  within reach
+  IN_ORDER              12.73      +2.67 [+1.85, +3.52]    21%      -0.52 [-1.34, +0.25]  OUT OF REACH
+  IN_ORDER_SKIPPING     13.36      +3.30 [+2.36, +4.35]    25%      -0.04 [-0.93, +0.87]  OUT OF REACH
+  NO_MEMORY             62.66   +52.59 [+49.29, +55.99]    84%   +36.93 [+34.30, +39.60]  within reach
+
+MIXED, NEW_MACHINES: 600 lives, mean steps
+  TRUE_LAWS            54.05
+  PERFECT_AURA         62.49
+  RANDOM               93.55
+  IN_ORDER             67.46
+  IN_ORDER_SKIPPING    64.80
+  NO_MEMORY            64.83
+  against            possible      a perfect Aura saves  share            over a quarter
+  RANDOM                39.51   +31.06 [+28.81, +33.23]    79%   +21.19 [+19.41, +22.88]  within reach
+  IN_ORDER              13.41      +4.97 [+3.78, +6.23]    37%      +1.62 [+0.55, +2.70]  within reach
+  IN_ORDER_SKIPPING     10.75      +2.31 [+1.29, +3.36]    21%      -0.38 [-1.33, +0.56]  OUT OF REACH
+  NO_MEMORY             10.78      +2.34 [+1.41, +3.32]    22%      -0.36 [-1.21, +0.50]  OUT OF REACH
+
+ALIKE, SAME_MACHINES: 600 lives, mean steps
+  TRUE_LAWS            56.90
+  PERFECT_AURA         67.59
+  RANDOM               95.55
+  IN_ORDER             71.74
+  IN_ORDER_SKIPPING    71.27
+  NO_MEMORY           132.81
+  against            possible      a perfect Aura saves  share            over a quarter
+  RANDOM                38.66   +27.96 [+24.72, +31.51]    72%   +18.30 [+15.78, +21.03]  within reach
+  IN_ORDER              14.85      +4.15 [+3.01, +5.35]    28%      +0.44 [-0.60, +1.50]  OUT OF REACH
+  IN_ORDER_SKIPPING     14.38      +3.68 [+2.33, +5.14]    26%      +0.09 [-1.10, +1.31]  OUT OF REACH
+  NO_MEMORY             75.91   +65.22 [+59.99, +70.77]    86%   +46.24 [+42.21, +50.41]  within reach
+
+ALIKE, NEW_MACHINES: 600 lives, mean steps
+  TRUE_LAWS            56.53
+  PERFECT_AURA         60.81
+  RANDOM              101.71
+  IN_ORDER             72.79
+  IN_ORDER_SKIPPING    66.04
+  NO_MEMORY            64.53
+  against            possible      a perfect Aura saves  share            over a quarter
+  RANDOM                45.17   +40.89 [+37.55, +44.36]    91%   +29.60 [+27.12, +32.13]  within reach
+  IN_ORDER              16.25   +11.97 [+10.27, +13.82]    74%      +7.91 [+6.61, +9.29]  within reach
+  IN_ORDER_SKIPPING      9.51      +5.23 [+3.67, +6.92]    55%      +2.85 [+1.67, +4.07]  within reach
+  NO_MEMORY              8.00      +3.71 [+2.58, +4.95]    46%      +1.71 [+0.78, +2.64]  within reach
+
+The rule: in every case, against every rival, a perfect Aura is surely over a quarter of the possible
+  NOT met: MIXED SAME_MACHINES IN_ORDER; MIXED SAME_MACHINES IN_ORDER_SKIPPING; MIXED NEW_MACHINES IN_ORDER_SKIPPING; MIXED NEW_MACHINES NO_MEMORY; ALIKE SAME_MACHINES IN_ORDER; ALIKE SAME_MACHINES IN_ORDER_SKIPPING
