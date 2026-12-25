@@ -84,7 +84,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <div class="short">
         <h2>In short, with the numbers</h2>
         <p><strong>Partly: one case out of four.</strong> Aura discovered more laws than every rival in all four cases. It also saved enough steps against all of them in only one: machines already known, in worlds where the laws are alike.</p>
-        <p><strong>We lowered the bar on the way.</strong> The first one could not be reached even by a perfect Aura in three cases out of four. We changed it before the pilot. With the first bar the answer would be “no”.</p>
+        <p><strong>We lowered the bar on the way.</strong> In three cases out of four not even a perfect Aura would surely have reached the first one. We changed it before the pilot, a smaller trial run on other lives. With the first bar the answer would be “no”.</p>
       </div>
     </div>
   </section>
@@ -92,9 +92,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">1 <span class="vs">of 4</span></div><div class="lab">cases in which Aura beats every rival both on the laws and, clearly, on the steps</div><div class="say">That is: the abilities work together, but the goal of Aura 1.0 is not reached.</div></div>
-      <div><div class="num">3.94 <span class="vs">vs 2.06</span></div><div class="lab">laws right out of 4 in the case that succeeds: Aura vs trying in order</div><div class="say">That is: choosing what to try, Aura understands almost every machine.</div></div>
+      <div><div class="num">3.94 <span class="vs">vs 2.70</span></div><div class="lab">laws right out of 4 in the case that succeeds: Aura vs the version of trying in order that gets more of them</div><div class="say">That is: choosing what to try, Aura understands almost every machine.</div></div>
       <div><div class="num">4–6%</div><div class="lab">steps saved against trying in order, in the four cases</div><div class="say">That is: understanding much more makes Aura only a little faster.</div></div>
-      <div><div class="num">0.55</div><div class="lab">wrong laws declared, out of 4, on machines already known in the mixed worlds</div><div class="say">That is: where the laws are of many kinds, Aura is sure too early.</div></div>
+      <div><div class="num">0.55</div><div class="lab">wrong laws declared, out of 4, on machines already known in the mixed worlds</div><div class="say">That is: where half of the laws are not on its list, Aura is sometimes sure of a wrong one.</div></div>
     </div>
   </div></div>
 
@@ -148,11 +148,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <li><strong>First exam, the same machines:</strong> those of the last world, after one more night. The task comes at once.</li>
     <li><strong>Second exam, new machines:</strong> never seen, with one day of free steps to study them. Then the task.</li>
   </ul>
-  <p>The task is always the same: on 8 other maps, open the four machines that have a law in as few steps as possible. There are two sorts of life.</p>
+  <p>The task is always the same: on 8 other maps, open the four machines that have a law in as few steps as possible. Everyone is told which four they are. There are two sorts of life, and in each only two <a href="glossary.html#kind-of-law">kinds of law</a> are around.</p>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Worlds</th><th>Their laws</th><th class="num">Free steps a day</th></tr></thead>
     <tbody>
-      <tr><td><strong>Alike</strong></td><td>all the laws of a world are of the same <a href="glossary.html#kind-of-law">kind</a>; only two kinds are around</td><td class="num">200</td></tr>
+      <tr><td><strong>Alike</strong></td><td>all the laws of a world are of the same kind</td><td class="num">200</td></tr>
       <tr><td><strong>Mixed</strong></td><td>on average half are of the kind of the world, 25% have three conditions, 15% are “one or the other, but not both”, 10% are too strange to be written</td><td class="num">300</td></tr>
     </tbody>
   </table></div>
@@ -163,7 +163,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <span><i class="wall-i"></i>wall</span>
     <span>objects: circle, square or triangle; red, green or blue; small, medium or large</span>
   </div>
-  <div class="maps">
+  <div class="maps two">
     <figure class="map" data-world="The map of the last day before the first exam, life 154001">
       <script type="text/plain">
 . . . . . gt1 # # . bc3 . . . # .
@@ -227,15 +227,15 @@ M4 . . . . # . . bs3 # . # . # #
 
   <section id="who">
   <h2>Who is compared</h2>
-  <p>All of them live the same life and reason in the same way on what they see. One thing changes at a time.</p>
+  <p>Aura and its three rivals live the same life and reason in the same way on what they see. One thing changes at a time. The two references only say how much could be saved.</p>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Who</th><th>Why it is here</th></tr></thead>
     <tbody>
       <tr><td><strong>Aura</strong></td><td>curious, with its memory</td></tr>
       <tr><td><strong>At random</strong></td><td>rival: is choosing the trials useful?</td></tr>
-      <tr><td><strong><a href="glossary.html#systematic">In order</a></strong></td><td>rival: is it curiosity, or only diligence? There are two versions, and the pilot chose the stronger one for each case</td></tr>
-      <tr><td><strong>No memory</strong></td><td>rival: just as curious, but it arrives at each exam knowing nothing</td></tr>
-      <tr><td><a href="glossary.html#perfect-aura">Perfect Aura</a></td><td>reference: it is told how the worlds are made, but not their laws, and never reasons wrongly</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In order</a></strong></td><td>rival: is it curiosity, or only diligence? There are two versions, and for each case the pilot chose the one that takes fewer steps</td></tr>
+      <tr><td><strong>No memory</strong></td><td>rival: just as curious, but it remembers nothing of the past worlds. It too gets the day of study on the new machines</td></tr>
+      <tr><td><a href="glossary.html#perfect-aura">Perfect Aura</a></td><td>reference: it is told how the worlds are made and which two kinds of law are around, but not the laws, and never reasons wrongly</td></tr>
       <tr><td>True laws</td><td>reference: it already knows every law of the exam</td></tr>
     </tbody>
   </table></div>
@@ -245,9 +245,9 @@ M4 . . . . # . . bs3 # . # . # #
   <h2>The bar we had to lower, and the rules fixed before the data</h2>
   <div class="cols-2">
     <div class="tile"><p><strong>The first bar was out of reach:</strong>
-    “clearly fewer steps” meant at least a quarter of what someone who knows the true laws would save. The <a href="glossary.html#oracle-check">oracle check</a>, on 1,200 other lives, showed that in three cases of four not even a perfect Aura would get there.</p></div>
+    “clearly fewer steps” meant at least a quarter of what someone who knows the true laws would save. The <a href="glossary.html#oracle-check">oracle check</a>, on 1,200 other lives, showed that in three cases of four not even a perfect Aura would surely get there.</p></div>
     <div class="tile"><p><strong>The new bar:</strong>
-    at least a quarter of what a <strong>perfect Aura</strong> would save against that rival. It is lower, and it was chosen before the pilot. For this reason the answer with the first bar is always given beside.</p></div>
+    at least a quarter of what a <strong>perfect Aura</strong> would save against that rival. It is lower, and it was chosen before the pilot. For this reason the answer with the first bar is always given alongside it.</p></div>
     <div class="tile"><p><strong>A case succeeds</strong>
     if against <strong>each</strong> of the three rivals Aura has surely more laws right and surely clears the bar on the steps. “Surely” means the whole 98.75% <a href="glossary.html#interval">interval</a>.</p></div>
     <div class="tile"><p><strong>The answer:</strong>
@@ -268,18 +268,18 @@ M4 . . . . # . . bs3 # . # . # #
     <div class="chart-sub">Averages over 1,800 lives for each sort of world. Compare the bars within a panel: the two sorts of world have different free steps.</div>
   </figure>
   <ul>
-    <li><strong>Curiosity discovers much more than diligence, and saves little.</strong> Against trying in order Aura has from 0.81 to 2.35 more laws right, out of 4, but saves only 2.6 to 4.2 steps, on a task of about 65 to 70.</li>
+    <li><strong>Curiosity discovers much more than diligence, and saves little.</strong> Against trying in order Aura has from 0.81 to 2.35 more laws right, out of 4, but saves only 2.6 to 4.2 steps, on a task of about 64 to 74. That rival is the version that takes fewer steps. In three cases the other version gets more laws right, 0.85, 2.70 and 1.31, and Aura is still ahead of it: across the four cases by 0.37 to 1.5.</li>
     <li><strong>Remembering the machines is worth a lot.</strong> 47 steps saved in the mixed worlds and 58 in the alike ones, against arriving with no memory.</li>
-    <li><strong>Remembering what laws are like is worth little.</strong> In front of new machines it saves 1.8 steps where the laws are alike, and nothing that can be told from zero where they are mixed.</li>
-    <li><strong>In the mixed worlds Aura is sure too early.</strong> It declares 0.55 wrong laws out of 4 on machines it knows and 0.37 on new ones. Trying in order declares 0.27 and 0.07. In the alike worlds almost nobody declares a wrong one.</li>
+    <li><strong>Remembering what laws are like is worth little.</strong> Faced with new machines it saves 1.8 steps where the laws are alike, and nothing distinguishable from zero where they are mixed.</li>
+    <li><strong>In the mixed worlds Aura declares more wrong laws.</strong> They are 0.55 out of 4 on machines it knows and 0.37 on new ones. Trying in order declares 0.27 and 0.07. In the alike worlds almost nobody declares a wrong one.</li>
   </ul>
   </section>
 
   <section id="first-life">
   <h2>The first life, exam by exam</h2>
-  <p>Life 154001 was chosen before the data: the first one, whatever it showed.</p>
+  <p>Life 154001 is simply the first of the 3,600. The laws are the right ones, out of 4. “In order” is here the version that takes fewer steps, the same as in the charts.</p>
   <div class="table-scroll"><table class="wrap-head">
-    <thead><tr><th>Who</th><th class="num">Same machines: laws right</th><th class="num">steps</th><th class="num">New machines: laws right</th><th class="num">steps</th></tr></thead>
+    <thead><tr><th>Who</th><th class="num">Exam 1: laws</th><th class="num">steps</th><th class="num">Exam 2: laws</th><th class="num">steps</th></tr></thead>
     <tbody>
       <tr><td><strong>Aura</strong></td><td class="num">4</td><td class="num">93.8</td><td class="num">3</td><td class="num">53.4</td></tr>
       <tr><td>At random</td><td class="num">0</td><td class="num">116.1</td><td class="num">0</td><td class="num">76.5</td></tr>
@@ -288,7 +288,7 @@ M4 . . . . # . . bs3 # . # . # #
       <tr><td>True laws</td><td class="num"></td><td class="num">57.1</td><td class="num"></td><td class="num">50.8</td></tr>
     </tbody>
   </table></div>
-  <p class="small">Aura arrived at the first exam knowing all four laws of the day before, but one of them had changed in the night. In the second exam it was slower than with no memory, and that one was even faster than who knows the laws: on eight maps chance still counts. This is why the answer rests on 3,600 lives and not on one.</p>
+  <p class="small">Aura arrived at the first exam knowing all four laws of the day before, but one of them had changed in the night. In the second exam it was slower than with no memory, and that one was even faster than someone who knows the laws: on eight maps chance still counts. This is why the answer rests on 3,600 lives and not on one.</p>
   </section>
 
   <section id="answer">
@@ -302,7 +302,7 @@ M4 . . . . # . . bs3 # . # . # #
   <ul>
     <li><strong>The bar was lowered.</strong> For a good reason and before the pilot, but after seeing the oracle check.</li>
     <li><strong>We built the worlds.</strong> Colours, shapes, the 15 kinds of law and the shares of the mixed worlds are ours. Other shares could give other numbers.</li>
-    <li><strong>We do not know yet why it declares wrong laws.</strong> A likely reason: Aura always gives 10% to “a law I cannot write”, while in the mixed worlds half of the laws are not on its list. It has not been tested.</li>
+    <li><strong>We do not know yet why it declares wrong laws.</strong> A likely reason: Aura always gives 10% to “a law that is not on my list”, while in the mixed worlds half of the laws are not on its list. It has not been tested.</li>
     <li><strong>This memory lasts as long as the program.</strong> What Aura knows of the machines, with the joined reasoning, is not saved to a file yet. The goal of 1.0 asks for that.</li>
     <li><strong>Some laws right are already old.</strong> The laws are read before the exam and compared with the last day lived. On the same machines 0.24 of Aura's 2.35 (mixed) and 0.39 of its 3.94 (alike) had changed in the last night, and nobody could know.</li>
   </ul>

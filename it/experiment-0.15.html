@@ -85,7 +85,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <div class="short">
         <h2>In breve, con i numeri</h2>
         <p><strong>In parte: un caso su quattro.</strong> Aura ha scoperto più leggi di ogni rivale in tutti e quattro i casi. Ha anche risparmiato abbastanza passi contro tutti in uno solo: macchine già conosciute, in mondi dove le leggi si somigliano.</p>
-        <p><strong>Strada facendo abbiamo abbassato la soglia.</strong> La prima non era raggiungibile nemmeno da un'Aura perfetta, in tre casi su quattro. L'abbiamo cambiata prima della prova pilota. Con la prima soglia la risposta sarebbe “no”.</p>
+        <p><strong>Strada facendo abbiamo abbassato la soglia.</strong> In tre casi su quattro nemmeno un'Aura perfetta avrebbe raggiunto con sicurezza la prima. L'abbiamo cambiata prima della prova pilota, una prova più piccola su altre vite. Con la prima soglia la risposta sarebbe “no”.</p>
       </div>
     </div>
   </section>
@@ -93,9 +93,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">1 <span class="vs">su 4</span></div><div class="lab">casi in cui Aura batte ogni rivale sia nelle leggi sia, chiaramente, nei passi</div><div class="say">Cioè: le capacità funzionano insieme, ma l'obiettivo di Aura 1.0 non è raggiunto.</div></div>
-      <div><div class="num">3,94 <span class="vs">vs 2,06</span></div><div class="lab">leggi giuste su 4 nel caso riuscito: Aura contro chi prova in ordine</div><div class="say">Cioè: scegliendo cosa provare, Aura capisce quasi tutte le macchine.</div></div>
+      <div><div class="num">3,94 <span class="vs">vs 2,70</span></div><div class="lab">leggi giuste su 4 nel caso riuscito: Aura contro la versione di chi prova in ordine che ne ha di più</div><div class="say">Cioè: scegliendo cosa provare, Aura capisce quasi tutte le macchine.</div></div>
       <div><div class="num">4-6%</div><div class="lab">passi risparmiati contro chi prova in ordine, nei quattro casi</div><div class="say">Cioè: capire molto di più rende Aura solo un po' più veloce.</div></div>
-      <div><div class="num">0,55</div><div class="lab">leggi sbagliate dichiarate, su 4, con macchine già conosciute nei mondi misti</div><div class="say">Cioè: dove le leggi sono di molti tipi, Aura si convince troppo presto.</div></div>
+      <div><div class="num">0,55</div><div class="lab">leggi sbagliate dichiarate, su 4, con macchine già conosciute nei mondi misti</div><div class="say">Cioè: dove metà delle leggi non è nel suo elenco, a volte Aura è sicura di una sbagliata.</div></div>
     </div>
   </div></div>
 
@@ -149,12 +149,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <li><strong>Primo esame, le stesse macchine:</strong> quelle dell'ultimo mondo, dopo un'altra notte. Il compito arriva subito.</li>
     <li><strong>Secondo esame, macchine nuove:</strong> mai viste, con un giorno di passi liberi per studiarle. Poi il compito.</li>
   </ul>
-  <p>Il compito è sempre lo stesso: su altre 8 mappe, aprire le quattro macchine che hanno una legge in meno passi possibile. Ci sono due specie di vita.</p>
+  <p>Il compito è sempre lo stesso: su altre 8 mappe, aprire le quattro macchine che hanno una legge in meno passi possibile. A tutti viene detto quali sono. Ci sono due specie di vita, e in ognuna girano solo due <a href="glossary.html#kind-of-law">tipi di legge</a>.</p>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Mondi</th><th>Le loro leggi</th><th class="num">Passi liberi al giorno</th></tr></thead>
     <tbody>
-      <tr><td><strong>Simili</strong></td><td>tutte le leggi di un mondo sono dello stesso <a href="glossary.html#kind-of-law">tipo</a>; in giro ci sono solo due tipi</td><td class="num">200</td></tr>
-      <tr><td><strong>Misti</strong></td><td>in media metà sono del tipo del mondo, il 25% ha tre condizioni, il 15% è “l'una o l'altra, ma non tutte e due”, il 10% è troppo strano per essere scritto</td><td class="num">300</td></tr>
+      <tr><td><strong>Simili</strong></td><td>tutte le leggi di un mondo sono dello stesso tipo</td><td class="num">200</td></tr>
+      <tr><td><strong>Misti</strong></td><td>in media metà sono del tipo del mondo, il 25% ha tre condizioni, il 15% è “l'una o l'altra, ma non entrambe”, il 10% è troppo strano per essere scritto</td><td class="num">300</td></tr>
     </tbody>
   </table></div>
   <p>Due esami in due specie di mondo fanno <strong>quattro casi</strong>.</p>
@@ -164,7 +164,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <span><i class="wall-i"></i>muro</span>
     <span>oggetti: cerchio, quadrato o triangolo; rosso, verde o blu; piccolo, medio o grande</span>
   </div>
-  <div class="maps">
+  <div class="maps two">
     <figure class="map" data-world="La mappa dell'ultimo giorno prima del primo esame, vita 154001">
       <script type="text/plain">
 . . . . . gt1 # # . bc3 . . . # .
@@ -228,15 +228,15 @@ M4 . . . . # . . bs3 # . # . # #
 
   <section id="who">
   <h2>Chi viene confrontato</h2>
-  <p>Tutti vivono la stessa vita e ragionano allo stesso modo su ciò che vedono. Cambia una cosa per volta.</p>
+  <p>Aura e i suoi tre rivali vivono la stessa vita e ragionano allo stesso modo su ciò che vedono. Cambia una cosa per volta. I due riferimenti dicono solo quanto si potrebbe risparmiare.</p>
   <div class="table-scroll"><table class="wrap-head">
     <thead><tr><th>Chi</th><th>Perché c'è</th></tr></thead>
     <tbody>
       <tr><td><strong>Aura</strong></td><td>curiosa, con il suo ricordo</td></tr>
       <tr><td><strong>A caso</strong></td><td>rivale: scegliere le prove serve?</td></tr>
-      <tr><td><strong><a href="glossary.html#systematic">In ordine</a></strong></td><td>rivale: è curiosità o solo diligenza? Ce ne sono due versioni, e la prova pilota ha scelto la più forte per ogni caso</td></tr>
-      <tr><td><strong>Senza ricordo</strong></td><td>rivale: altrettanto curiosa, ma arriva a ogni esame senza sapere niente</td></tr>
-      <tr><td><a href="glossary.html#perfect-aura">Aura perfetta</a></td><td>riferimento: le viene detto come sono fatti i mondi, ma non le loro leggi, e non sbaglia mai un ragionamento</td></tr>
+      <tr><td><strong><a href="glossary.html#systematic">In ordine</a></strong></td><td>rivale: è curiosità o solo diligenza? Ce ne sono due versioni, e per ogni caso la prova pilota ha scelto quella che fa meno passi</td></tr>
+      <tr><td><strong>Senza ricordo</strong></td><td>rivale: altrettanto curiosa, ma non ricorda niente dei mondi passati. Anche lei ha il giorno di studio con le macchine nuove</td></tr>
+      <tr><td><a href="glossary.html#perfect-aura">Aura perfetta</a></td><td>riferimento: le viene detto come sono fatti i mondi e quali due tipi di legge ci sono in giro, ma non le leggi, e non sbaglia mai un ragionamento</td></tr>
       <tr><td>Leggi vere</td><td>riferimento: conosce già ogni legge dell'esame</td></tr>
     </tbody>
   </table></div>
@@ -246,7 +246,7 @@ M4 . . . . # . . bs3 # . # . # #
   <h2>La soglia che abbiamo dovuto abbassare, e le regole fissate prima dei dati</h2>
   <div class="cols-2">
     <div class="tile"><p><strong>La prima soglia era fuori portata:</strong>
-    “chiaramente meno passi” voleva dire almeno un quarto di ciò che risparmierebbe chi conosce le leggi vere. La <a href="glossary.html#oracle-check">prova dell'oracolo</a>, su altre 1.200 vite, ha mostrato che in tre casi su quattro non ci arriverebbe nemmeno un'Aura perfetta.</p></div>
+    “chiaramente meno passi” voleva dire almeno un quarto di ciò che risparmierebbe chi conosce le leggi vere. La <a href="glossary.html#oracle-check">prova dell'oracolo</a>, su altre 1.200 vite, ha mostrato che in tre casi su quattro non ci arriverebbe con sicurezza nemmeno un'Aura perfetta.</p></div>
     <div class="tile"><p><strong>La nuova soglia:</strong>
     almeno un quarto di ciò che risparmierebbe un'<strong>Aura perfetta</strong> contro quel rivale. È più bassa, ed è stata scelta prima della prova pilota. Per questo la risposta con la prima soglia è sempre scritta accanto.</p></div>
     <div class="tile"><p><strong>Un caso riesce</strong>
@@ -269,18 +269,18 @@ M4 . . . . # . . bs3 # . # . # #
     <div class="chart-sub">Medie su 1.800 vite per ogni specie di mondo. Vanno confrontate le barre dentro un riquadro: le due specie di mondo hanno passi liberi diversi.</div>
   </figure>
   <ul>
-    <li><strong>La curiosità scopre molto più della diligenza, e fa risparmiare poco.</strong> Contro chi prova in ordine Aura ha da 0,81 a 2,35 leggi giuste in più, su 4, ma risparmia solo da 2,6 a 4,2 passi, su un compito di circa 65-70.</li>
+    <li><strong>La curiosità scopre molto più della diligenza, e fa risparmiare poco.</strong> Contro chi prova in ordine Aura ha da 0,81 a 2,35 leggi giuste in più, su 4, ma risparmia solo da 2,6 a 4,2 passi, su un compito di circa 64-74. Quel rivale è la versione che fa meno passi. In tre casi l'altra versione ha più leggi giuste, 0,85, 2,70 e 1,31, e Aura resta davanti anche a lei: nei quattro casi, da 0,37 a 1,5.</li>
     <li><strong>Ricordare le macchine vale molto.</strong> 47 passi risparmiati nei mondi misti e 58 in quelli simili, rispetto ad arrivare senza ricordi.</li>
     <li><strong>Ricordare come sono fatte le leggi vale poco.</strong> Davanti a macchine nuove fa risparmiare 1,8 passi dove le leggi si somigliano, e niente di distinguibile da zero dove sono miste.</li>
-    <li><strong>Nei mondi misti Aura si convince troppo presto.</strong> Dichiara 0,55 leggi sbagliate su 4 con macchine che conosce e 0,37 con macchine nuove. Chi prova in ordine 0,27 e 0,07. Nei mondi simili quasi nessuno ne dichiara di sbagliate.</li>
+    <li><strong>Nei mondi misti Aura dichiara più leggi sbagliate.</strong> Sono 0,55 su 4 con macchine che conosce e 0,37 con macchine nuove. Chi prova in ordine 0,27 e 0,07. Nei mondi simili quasi nessuno ne dichiara di sbagliate.</li>
   </ul>
   </section>
 
   <section id="first-life">
   <h2>La prima vita, esame per esame</h2>
-  <p>La vita 154001 è stata scelta prima dei dati: la prima, qualunque cosa mostrasse.</p>
+  <p>La vita 154001 è semplicemente la prima delle 3.600. Le leggi sono quelle giuste, su 4. “In ordine” qui è la versione che fa meno passi, la stessa dei grafici.</p>
   <div class="table-scroll"><table class="wrap-head">
-    <thead><tr><th>Chi</th><th class="num">Stesse macchine: leggi giuste</th><th class="num">passi</th><th class="num">Macchine nuove: leggi giuste</th><th class="num">passi</th></tr></thead>
+    <thead><tr><th>Chi</th><th class="num">Esame 1: leggi</th><th class="num">passi</th><th class="num">Esame 2: leggi</th><th class="num">passi</th></tr></thead>
     <tbody>
       <tr><td><strong>Aura</strong></td><td class="num">4</td><td class="num">93,8</td><td class="num">3</td><td class="num">53,4</td></tr>
       <tr><td>A caso</td><td class="num">0</td><td class="num">116,1</td><td class="num">0</td><td class="num">76,5</td></tr>
@@ -303,7 +303,7 @@ M4 . . . . # . . bs3 # . # . # #
   <ul>
     <li><strong>La soglia è stata abbassata.</strong> Per una buona ragione e prima della prova pilota, ma dopo aver visto la prova dell'oracolo.</li>
     <li><strong>I mondi li abbiamo costruiti noi.</strong> Colori, forme, i 15 tipi di legge e le quote dei mondi misti sono nostri. Altre quote potrebbero dare altri numeri.</li>
-    <li><strong>Non sappiamo ancora perché dichiara leggi sbagliate.</strong> Una ragione probabile: Aura dà sempre il 10% a “una legge che non so scrivere”, mentre nei mondi misti metà delle leggi non è nel suo elenco. Non è stato verificato.</li>
+    <li><strong>Non sappiamo ancora perché dichiara leggi sbagliate.</strong> Una ragione probabile: Aura dà sempre il 10% a “una legge che non è nel mio elenco”, mentre nei mondi misti metà delle leggi non è nel suo elenco. Non è stato verificato.</li>
     <li><strong>Questo ricordo dura quanto il programma.</strong> Ciò che Aura sa delle macchine, con il ragionamento unito, non si salva ancora su un file. L'obiettivo della 1.0 lo richiede.</li>
     <li><strong>Alcune leggi giuste sono già vecchie.</strong> Le leggi si leggono prima dell'esame e si confrontano con l'ultimo giorno vissuto. Con le stesse macchine 0,24 delle 2,35 di Aura (misti) e 0,39 delle 3,94 (simili) erano cambiate nell'ultima notte, e nessuno poteva saperlo.</li>
   </ul>
