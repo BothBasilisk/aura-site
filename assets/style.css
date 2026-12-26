@@ -190,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 18; --fill: 86.2%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 19; --fill: 86.8%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -647,3 +647,17 @@ table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10
 .game-ideas li { margin: 0; padding: .3rem 0; } .game-ideas div { display: flex; justify-content: space-between; gap: 1rem; } .game-ideas span { padding: 0; } .game-ideas span + span { flex: none; }
 .game-ideas i { display: block; height: 7px; min-width: 2px; margin-top: .2rem; border-radius: 0 4px 4px 0; background: var(--accent); }
 @media (max-width: 60rem) { .game { padding: .9rem; } .game-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Neural networks: the same box seen by two minds, one dot for each position of the knobs */
+.dots-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.dots-pair p { margin: 0 0 .35rem; font-size: .92rem; } .dots-pair p b { font-size: 1.15rem; margin-left: .25rem; }
+.dots-svg { display: block; width: 100%; height: auto; }
+.dots-svg .panel { fill: #2b323c; } .dots-svg text { fill: #dfe3e9; font-size: 15px; font-family: inherit; }
+.dots-svg .lit { fill: #ffd84a; } .dots-svg .off { fill: #8a94a1; } .dots-svg .read { fill: none; stroke: #ff7a3d; stroke-width: 2.4; } .dots-svg .chosen { fill: none; stroke: #fff; stroke-width: 2; }
+.game .dots-svg { cursor: pointer; } .game .dots-pair { max-width: 46rem; }
+.dots-slider { display: block; max-width: 26rem; margin-bottom: .8rem; font-weight: 600; } .dots-slider input { display: block; width: 100%; min-height: 32px; accent-color: var(--accent); }
+.dots-key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; list-style: none; margin: .7rem 0 0; padding: 0; font-size: .88rem; color: var(--text-2); }
+.dots-key li { margin: 0; padding: 0; display: flex; align-items: center; gap: .4rem; } .dots-key i { width: 18px; height: 18px; border-radius: 5px; background: #2b323c; position: relative; }
+.dots-key i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #ffd84a; } .dots-key i.off::after { inset: 6.5px; background: #8a94a1; } .dots-key i.read::after { inset: 3px; background: none; border: 2px solid #ff7a3d; }
+.hero-map .dots-pair { max-width: 34rem; margin-left: auto; } .hero-map.dots-figure figcaption { max-width: 34rem; }
+@media (max-width: 40rem) { .dots-pair { gap: .8rem; } .game .dots-pair { gap: .5rem; } .dots-pair p b { display: block; margin: 0; } }

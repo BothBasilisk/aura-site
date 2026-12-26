@@ -8,6 +8,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 
 - `index.html`: what Aura is and why
 - `versions.html`: every experiment and version, with what it showed and a link to its results
+- `experiment-neural-networks.html`: the neural networks, does practice on invented laws help Aura predict? With the same box seen by two minds (`assets/neural-networks.js`)
 - `experiment-closed-boxes.html`: the closed boxes, can Aura find a law by choosing what to measure? With recorded games (`assets/closed-boxes.js`)
 - `experiment-0.6.html`: experiment 0.6, can the agent discover a hidden rule, write it down and use it?
 - `experiment-0.7.html`: experiment 0.7, is the agent a better explorer when curious about what it is learning?

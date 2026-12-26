@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural networks · Does experience help Aura predict what it cannot explain? · Aura</title>
+<meta name="description" content="Five small neural networks that practised on invented laws, next to the laws Aura knows. 9,600 simulated boxes, rules fixed before the data. Yes, three criteria out of three, with a gain that is not everywhere.">
+<meta property="og:title" content="Aura and the neural networks: predicting from experience">
+<meta property="og:description" content="On boxes with laws it does not know Aura now predicts better, thanks to networks that practised on a million invented laws. Not on every kind, though. Compare the two minds on the same box.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/experiment-neural-networks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-neural-networks.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="versions.html">Experiments</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <nav class="lang" aria-label="Language">
+    <a href="experiment-neural-networks.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+    <a href="it/experiment-neural-networks.html" lang="it" hreflang="it" title="Italiano">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Does experience help Aura predict what it cannot explain?</h1>
+      <p class="meta">Neural networks · run on 26 December 2026 · 9,600 simulated boxes · rules fixed before the data</p>
+      <p class="lede">The box is the same: two knobs, a current, a hidden law. But when no law it knows is right, Aura now predicts with five small neural networks, that practised before on many laws invented by chance.</p>
+    </div>
+    <figure class="hero-map dots-figure" id="hero-dots">
+      <figcaption>The same strange box after 15 measurements. A dot is a position of the two knobs; it is lit when the prediction is right.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In plain words</h2>
+        <p>Someone who has repaired a thousand appliances makes better guesses about the next one, even if it is of a model never seen. Until now Aura had no such experience: every strange box was the first of its life. So we let five neural networks practise, each on a million boxes with laws invented by chance. Then we gave Aura strange boxes, made in ways the networks had never practised on. It guessed better than before. Not everywhere, though: experience helps where the new box looks at least a little like the old ones.</p>
+        <p class="words">Words on this page: <a href="glossary.html#neural-network">neural network</a> · <a href="glossary.html#invented-law">invented law</a> · <a href="glossary.html#closed-box">closed box</a> · <a href="glossary.html#strange-law">strange law</a> · <a href="glossary.html#surface">flexible surface</a> · <a href="glossary.html#fixed-list">prepared list</a> · <a href="glossary.html#interval">interval</a>. <a href="glossary.html">All the words</a></p>
+      </div>
+      <div class="short">
+        <h2>In short, with the numbers</h2>
+        <p><strong>Yes: three criteria out of three.</strong> On strange boxes, after 15 measurements, Aura with the networks was right 80.1% of the times, with the surface 75.9%. On the laws it knows nothing was lost.</p>
+        <p><strong>The gain is not everywhere.</strong> It is large on two kinds of strange law, zero on the third, and on the fourth the networks lose 1.4 points. With a more precise instrument it would have been a no.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">3 <span class="vs">of 3</span></div><div class="lab">criteria met, among those fixed before the data</div><div class="say">That is: practising before helps, and costs nothing on what Aura already knew.</div></div>
+      <div><div class="num">+4.1</div><div class="lab">points of right predictions on strange boxes after 15 measurements, networks minus surface: 80.1% against 75.9%</div><div class="say">That is: of the 441 positions, about 18 more are right.</div></div>
+      <div><div class="num">−1.4</div><div class="lab">points on the kind of strange law where the networks do worse, the difference of the knobs</div><div class="say">That is: nothing in their practice looked like it.</div></div>
+      <div><div class="num">5.6 <span class="vs">vs 5.7</span></div><div class="lab">measurements to get to 95% of right predictions on laws Aura knows: with the networks vs with the surface</div><div class="say">That is: practically the same. There the laws do the work.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#look">Same box, two minds</a></li>
+        <li><a href="#reasoning">How it reasons</a></li>
+        <li><a href="#practice">The practice</a></li>
+        <li><a href="#rules">The rules</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#kinds">Kind by kind</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#look">Same box, two minds</a></li>
+        <li><a href="#reasoning">How it reasons</a></li>
+        <li><a href="#practice">The practice</a></li>
+        <li><a href="#rules">The rules</a></li>
+        <li><a href="#result">The result</a></li>
+        <li><a href="#kinds">Kind by kind</a></li>
+        <li><a href="#answer">The answer</a></li>
+        <li><a href="#limits">Known limits</a></li>
+        <li><a href="#next">What comes next</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>The question</h2>
+  <p>In the <a href="experiment-closed-boxes.html">closed boxes</a> Aura had a weak point. When none of its 12 types of law was right, it predicted with a <a href="glossary.html#surface">flexible surface</a>: a sheet laid over the points measured. The sheet only knows that positions that are near have currents that are alike. It has never seen another box.</p>
+  <ol>
+    <li><strong>If in place of the surface there are neural networks that practised on many invented laws, does Aura predict strange boxes better?</strong></li>
+    <li><strong>And does it lose nothing on the laws it knows?</strong></li>
+  </ol>
+  </section>
+
+  <section id="look">
+  <h2>Same box, two minds</h2>
+  <p>Both reason in the same way and choose by themselves where to measure. Only what predicts when no law is right changes. Move the measurements, then touch a dot, or turn the knobs, to see what each expects there.</p>
+  <div class="game" id="minds"></div>
+  <p class="small">Four real boxes of the experiment, one for each kind of strange law: in each kind, the box whose two results after 15 measurements are nearest to the averages. One box alone goes up and down more than the averages do. A prediction is right within 0.15 milliamperes; with a dot just at the limit, two decimals may not show why.</p>
+  </section>
+
+  <section id="reasoning">
+  <h2>Laws that explain, networks that predict</h2>
+  <p>The 12 laws stay as they were, and so does the way trust moves between them and “none of these”. The surface keeps working too: it gives a first guess, and each of the five <a href="glossary.html#neural-network">networks</a> corrects it with its experience. For each position a network says two things: which current it expects, and how much it doubts it.</p>
+  <p class="formula prose">prediction = average of the five predictions</p>
+  <p class="formula prose">doubt² = average of the five doubts² + how much the five disagree</p>
+  <p>An example. If the five expect 1.0, 1.1, 0.9, 1.0 and 1.0 milliamperes, the prediction is 1.0 and the disagreement almost nothing. If they expect 0.2, 1.8, 1.0, 0.5 and 1.5, the prediction is still 1.0, but Aura knows it can trust it much less. As before, it measures where it expects to remove most doubt.</p>
+  </section>
+
+  <section id="practice">
+  <h2>How the networks practised</h2>
+  <p>Once, before meeting any box of the experiment. A network sees a few measurements of an <a href="glossary.html#invented-law">invented law</a>, says what it expects in all the 441 positions, is told the truth, and is corrected a little. Then another law, about a million times.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>What they practised on.</strong> Curves drawn by chance, joined in four ways: the lower of two, the higher of two, a curve of a mix of the knobs, a curve of the distance from a point.</p></div>
+    <div class="tile"><p><strong>What they never saw.</strong> Sums, products and differences: the ways the strange boxes of the exam are made with. Practising on those would have been like studying with the exam questions in hand.</p></div>
+  </div>
+  </section>
+
+  <section id="rules">
+  <h2>The rules, fixed before the data</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>1. It predicts better.</strong> On strange boxes, after 15 measurements, at least 2 points more right predictions than Aura with the surface.</p></div>
+    <div class="tile"><p><strong>2. It chooses well.</strong> There, at most 3 points below the best <a href="glossary.html#fixed-list">prepared list</a> followed with the same networks.</p></div>
+    <div class="tile"><p><strong>3. It loses nothing.</strong> On known laws at most 5% more measurements. It still recognises at least 80% of the strange boxes, with at most 5% of <a href="glossary.html#false-alarm">false alarms</a>.</p></div>
+    <div class="tile"><p><strong>The answer:</strong> all three, yes; the first but not all the others, partly; without the first, no. Each must hold over its whole 98.33% <a href="glossary.html#interval">interval</a>.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">The pilot, on 960 other boxes, gave 3.5 points on the first criterion and served to choose the list. Nothing was changed after seeing it. Then 4,800 new boxes with known laws and 4,800 with strange ones, measured once.</p>
+  </section>
+
+  <section id="result">
+  <h2>The result · Better on strange boxes, the same on the others</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Criterion</th><th>Limit</th><th>Result</th><th>98.33% interval</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>1. Right on strange boxes, networks minus surface</td><td>at least +2 points</td><td><strong>+4.1</strong></td><td>+3.8 to +4.4</td><td>met</td></tr>
+      <tr><td>2. The same, minus the list with the networks</td><td>at least −3 points</td><td><strong>0.0</strong></td><td>−0.3 to +0.3</td><td>met</td></tr>
+      <tr><td>3. Measurements on known laws, as a share of those with the surface</td><td>at most 105%</td><td><strong>99%</strong></td><td>98% to 100%</td><td rowspan="3">met</td></tr>
+      <tr><td>3. Strange boxes recognised</td><td>at least 80%</td><td><strong>98.8%</strong></td><td>98.4% to 99.1%</td></tr>
+      <tr><td>3. False alarms</td><td>at most 5%</td><td><strong>0%</strong></td><td>0% to 0.1%</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Right predictions after each measurement</div>
+    <div class="chart-sub">Average share of the 441 positions predicted within 0.15 milliamperes, on strange boxes. The dotted line marks the 15 measurements of the criteria.</div>
+  </figure>
+  <ul>
+    <li><strong>The point missed in the closed boxes is made up.</strong> There Aura was 3.1 points below the best list, which used the surface. Now it is 1.2 points above that same list, and on a par with it when the list has the networks too. The list keeps an advantage: it practised on the four strange kinds of the exam.</li>
+    <li><strong>Not box by box.</strong> Of 4,800 strange boxes, the networks predicted better in 3,301 and worse in 1,448.</li>
+    <li><strong>With more measurements the gain shrinks:</strong> 3.6 points after 20, 2.1 after 30.</li>
+  </ul>
+  </section>
+
+  <section id="kinds">
+  <h2>Where the networks win, and where they lose</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Right on strange laws, after 15 measurements</th><th class="num">Surface</th><th class="num">Networks</th><th class="num">Difference</th><th class="num">Networks that practised on every way</th></tr></thead>
+    <tbody>
+      <tr><td>Two currents that add up</td><td class="num">80.6%</td><td class="num">89.1%</td><td class="num"><strong>+8.5</strong></td><td class="num">90.2%</td></tr>
+      <tr><td>The knobs multiplied</td><td class="num">82.2%</td><td class="num">91.6%</td><td class="num"><strong>+9.4</strong></td><td class="num">92.1%</td></tr>
+      <tr><td>Only near one point</td><td class="num">57.7%</td><td class="num">57.7%</td><td class="num">−0.1</td><td class="num">59.1%</td></tr>
+      <tr><td>The difference of the knobs</td><td class="num">83.2%</td><td class="num">81.9%</td><td class="num"><strong>−1.4</strong></td><td class="num">92.1%</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>What a network has seen decides what it is good at.</strong> Nothing in the practice of these networks looked like a difference, and there they lose: a little, but surely. Five other networks practised on every way, differences included. There they are 9 points above the surface, and over all the strange boxes they get to 83.4%. They do not count for the answer, because they practised on relatives of the exam.</p>
+  <p>A current that passes only near one point stays hard for everybody, even with practice on every way.</p>
+  </section>
+
+  <section id="answer">
+  <h2>The answer</h2>
+  <p><strong>Yes: three criteria out of three.</strong> Aura uses in a new box what it learned from others, even if their laws were made in other ways. The networks stand next to the laws, and do not replace them: they predict, the laws explain.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>The boxes are simulated.</strong> Nothing here says that it works with real components. <a href="roadmap.html#v1-0">Aura 1.0</a> will come only with real boxes.</li>
+    <li><strong>With a more precise instrument it would be a no.</strong> On 960 boxes of each sort with half the error, the gain is only 1.5 points, below the limit of 2. With twice the error it is 6.5. These do not count for the answer. Experience is worth more when the readings are worse.</li>
+    <li><strong>We wrote the invented laws.</strong> If real boxes are very different, the networks could do worse than the surface. In an early trial, networks that had practised on only three strange kinds did up to 11.5 points worse on the fourth.</li>
+    <li><strong>It predicts but does not explain.</strong> In front of a strange box Aura still cannot write the new law.</li>
+    <li><strong>It is told how wrong the instrument is.</strong> With real measurements it will have to find out.</li>
+  </ul>
+  <details>
+    <summary>Data</summary>
+    <p class="small">Download: <a href="data/neural-networks-summary.txt">every number of the experiment, with the intervals</a> ·
+    <a href="data/neural-networks-pilot-summary.txt">those of the pilot</a> ·
+    <a href="data/neural-networks.json">the curves of the chart</a> ·
+    <a href="data/neural-networks-boxes.json">the four boxes</a></p>
+    <p class="small">The file with every single measurement has two million rows and is too large for this site.</p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>What comes next</h2>
+  <p>Real boxes, with real components and real measurements: the exam of <a href="roadmap.html#v1-0">Aura 1.0</a>. The networks will be those that practised on every way, because there the practice should be as varied as possible, and first we will have to find out how wrong the instrument is.</p>
+  <p><a href="experiment-closed-boxes.html">← Closed boxes</a> · <a href="versions.html">All experiments</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 26 December 2026.</p>
+    <p>Anonymous visit counts via GoatCounter, no cookies.</p>
+  </div>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "./assets/charts.js";
+  import { renderPair, renderMinds, renderNetworkCurves } from "./assets/neural-networks.js";
+  initToc(document.querySelector(".toc"));
+  renderPair(document.getElementById("hero-dots"));
+  renderMinds(document.getElementById("minds"));
+  renderNetworkCurves(document.getElementById("chart-curves"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

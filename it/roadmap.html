@@ -73,7 +73,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-14"><span class="dot" aria-hidden="true"></span><span class="v">0.14</span><span class="t">Come sono le leggi</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-15"><span class="dot" aria-hidden="true"></span><span class="v">0.15</span><span class="t">Tutto insieme</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#closed-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Scatole chiuse</span><span class="sr-only">, fatto</span></a></li>
-        <li class="now"><a href="#neural-networks"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Reti neurali</span><span class="sr-only">, prossimo</span></a></li>
+        <li class="done"><a href="#neural-networks"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Reti neurali</span><span class="sr-only">, fatto</span></a></li>
+        <li class="now"><a href="#real-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Scatole vere</span><span class="sr-only">, prossimo</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
       </ol>
       <p class="small track-key"><span><i class="k done"></i>Fatto</span><span><i class="k now"></i>Prossimo</span><span>▣ Un esperimento fuori dalla griglia, senza versione</span><span class="hint">Seleziona una tappa per leggerne i dettagli.</span></p>
@@ -331,12 +332,25 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-closed-boxes.html">Leggi i risultati e guarda le partite<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="neural-networks">
+      <article class="stop done" id="neural-networks">
+        <div>
+          <p class="st">✓ Esperimento del 26 dicembre 2026</p>
+          <h3>Reti neurali</h3>
+          <p class="ps">Prevedere per esperienza, senza una legge.</p>
+          <p>Con le scatole strane il punto debole era la superficie, che non ha mai visto un'altra scatola. Ora la correggono cinque piccole reti neurali: prima dell'esperimento si sono esercitate su tante leggi inventate a caso. Le reti prevedono, le leggi spiegano.</p>
+        </div>
+        <div>
+          <p class="closes">Chiuso quando Aura con le reti è stata confrontata con Aura con la superficie, con regole fissate prima dei dati.
+          <strong>Superato: tre criteri su tre.</strong> Con le scatole strane, dopo 15 misure, le previsioni giuste erano l'80,1% contro il 75,9%, e niente si è perso con le leggi che conosce. Con un genere di legge strana, però, le reti hanno perso 1,4 punti, e con uno strumento più preciso il guadagno sarebbe stato sotto il limite. Le scatole sono simulate.</p>
+          <a class="go" href="experiment-neural-networks.html">Leggi i risultati e confronta le due<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="stop" id="real-boxes">
         <div>
           <p class="st">Prossimo</p>
-          <h3>Reti neurali</h3>
-          <p class="ps">Prevedere senza una legge, per esperienza.</p>
-          <p>Con le scatole strane il punto debole era la superficie, che tratta tutte le posizioni allo stesso modo. Una rete neurale prende il suo posto, accanto alle leggi: dovrebbe imparare da molte scatole come si comportano le correnti. La rete prevede, le leggi spiegano.</p>
+          <h3>Scatole vere</h3>
+          <p class="ps">L'esame di Aura 1.0.</p>
+          <p>Scatole fatte di componenti veri, mai viste, con misure vere che Aura sceglie da sola. Dovrà anche scoprire quanto sbaglia lo strumento, che finora le abbiamo detto noi.</p>
         </div>
         <div>
           <p class="closes">Cosa deve mostrare sarà scritto prima del codice, e le regole prima dei dati.</p>
@@ -367,6 +381,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p>Senza numero, senza ordine e senza promesse. Un'idea diventa un esperimento quando un risultato la richiede.</p>
       <ul>
         <li><strong>Capire quando non costruire:</strong> davanti a una legge troppo strana, tornare a dire “non è fra le mie”.</li>
+        <li><strong>Scrivere la legge di una scatola strana:</strong> partendo da ciò che le reti hanno capito, invece di prevederla soltanto.</li>
         <li><strong>Trovare i tipi da sola:</strong> accorgersi di cosa hanno in comune le leggi senza un elenco di tipi scritto da noi.</li>
         <li><strong>Linguaggio ancorato:</strong> istruzioni semplici a parole, legate a ciò che l'agente ha vissuto, mai il nucleo di Aura.</li>
         <li><strong>Autonomia controllata:</strong> del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo umano.</li>

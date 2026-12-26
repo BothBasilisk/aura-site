@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reti neurali · L'esperienza aiuta Aura a prevedere ciò che non sa spiegare? · Aura</title>
+<meta name="description" content="Cinque piccole reti neurali che si sono esercitate su leggi inventate, accanto alle leggi che Aura conosce. 9.600 scatole simulate, regole fissate prima dei dati. Sì, tre criteri su tre, con un guadagno che non è dappertutto.">
+<meta property="og:title" content="Aura e le reti neurali: prevedere per esperienza">
+<meta property="og:description" content="Con le scatole di cui non conosce la legge ora Aura prevede meglio, grazie a reti che si sono esercitate su un milione di leggi inventate. Non con tutti i generi, però. Confronta le due menti sulla stessa scatola.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-neural-networks.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-neural-networks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-neural-networks.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-neural-networks.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-neural-networks.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Esperimenti</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-neural-networks.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-neural-networks.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>L'esperienza aiuta Aura a prevedere ciò che non sa spiegare?</h1>
+      <p class="meta">Reti neurali · eseguito il 26 dicembre 2026 · 9.600 scatole simulate · regole fissate prima dei dati</p>
+      <p class="lede">La scatola è la stessa: due manopole, una corrente, una legge nascosta. Ma quando nessuna legge che conosce è giusta, ora Aura prevede con cinque piccole reti neurali, che prima si sono esercitate su tante leggi inventate a caso.</p>
+    </div>
+    <figure class="hero-map dots-figure" id="hero-dots">
+      <figcaption>La stessa scatola strana dopo 15 misure. Un punto è una posizione delle due manopole; è acceso quando la previsione è giusta.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Chi ha riparato mille apparecchi indovina meglio come si comporta il prossimo, anche se è di un modello mai visto. Finora Aura non aveva questa esperienza: ogni scatola strana era la prima della sua vita. Così abbiamo fatto esercitare cinque reti neurali, ognuna su un milione di scatole con leggi inventate a caso. Poi abbiamo dato ad Aura scatole strane, fatte in modi su cui le reti non si erano mai esercitate. Ha indovinato meglio di prima. Non dappertutto, però: l'esperienza aiuta dove la scatola nuova somiglia almeno un po' a quelle vecchie.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#neural-network">rete neurale</a> · <a href="glossary.html#invented-law">legge inventata</a> · <a href="glossary.html#closed-box">scatola chiusa</a> · <a href="glossary.html#strange-law">legge strana</a> · <a href="glossary.html#surface">superficie flessibile</a> · <a href="glossary.html#fixed-list">lista preparata</a> · <a href="glossary.html#interval">intervallo</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p><strong>Sì: tre criteri su tre.</strong> Con le scatole strane, dopo 15 misure, Aura con le reti ha dato l'80,1% di previsioni giuste, con la superficie il 75,9%. Con le leggi che conosce non si è perso niente.</p>
+        <p><strong>Il guadagno non è dappertutto.</strong> È grande con due generi di legge strana, nullo con il terzo, e con il quarto le reti perdono 1,4 punti. Con uno strumento più preciso sarebbe stato un no.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">3 <span class="vs">su 3</span></div><div class="lab">criteri superati, fra quelli fissati prima dei dati</div><div class="say">Cioè: esercitarsi prima aiuta, e non costa niente su ciò che Aura sapeva già.</div></div>
+      <div><div class="num">+4,1</div><div class="lab">punti di previsioni giuste con scatole strane dopo 15 misure, reti meno superficie: 80,1% contro 75,9%</div><div class="say">Cioè: delle 441 posizioni, circa 18 in più sono giuste.</div></div>
+      <div><div class="num">−1,4</div><div class="lab">punti con il genere di legge strana dove le reti fanno peggio, la differenza fra le manopole</div><div class="say">Cioè: niente nel loro esercizio le somigliava.</div></div>
+      <div><div class="num">5,6 <span class="vs">vs 5,7</span></div><div class="lab">misure per arrivare al 95% di previsioni giuste con leggi che Aura conosce: con le reti vs con la superficie</div><div class="say">Cioè: praticamente uguale. Lì il lavoro lo fanno le leggi.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#look">Stessa scatola, due menti</a></li>
+        <li><a href="#reasoning">Come ragiona</a></li>
+        <li><a href="#practice">L'esercizio</a></li>
+        <li><a href="#rules">Le regole</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#kinds">Genere per genere</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#look">Stessa scatola, due menti</a></li>
+        <li><a href="#reasoning">Come ragiona</a></li>
+        <li><a href="#practice">L'esercizio</a></li>
+        <li><a href="#rules">Le regole</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#kinds">Genere per genere</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Nelle <a href="experiment-closed-boxes.html">scatole chiuse</a> Aura aveva un punto debole. Quando nessuno dei suoi 12 tipi di legge era giusto, prevedeva con una <a href="glossary.html#surface">superficie flessibile</a>: un telo steso sui punti misurati. Il telo sa solo che posizioni vicine danno correnti simili. Non ha mai visto un'altra scatola.</p>
+  <ol>
+    <li><strong>Se al posto della superficie ci sono reti neurali che si sono esercitate su tante leggi inventate, Aura prevede meglio le scatole strane?</strong></li>
+    <li><strong>E non perde niente con le leggi che conosce?</strong></li>
+  </ol>
+  </section>
+
+  <section id="look">
+  <h2>Stessa scatola, due menti</h2>
+  <p>Tutte e due ragionano allo stesso modo e scelgono da sole dove misurare. Cambia solo chi prevede quando nessuna legge è giusta. Sposta le misure, poi tocca un punto, o gira le manopole, per vedere cosa si aspetta ognuna lì.</p>
+  <div class="game" id="minds"></div>
+  <p class="small">Quattro scatole vere dell'esperimento, una per ogni genere di legge strana: per ogni genere, la scatola con i due risultati dopo 15 misure più vicini alle medie. Una scatola sola va su e giù più di quanto fanno le medie. Una previsione è giusta entro 0,15 milliampere; con un punto proprio al limite, due decimali possono non bastare a mostrare il perché.</p>
+  </section>
+
+  <section id="reasoning">
+  <h2>Leggi che spiegano, reti che prevedono</h2>
+  <p>Le 12 leggi restano com'erano, e così il modo in cui la fiducia si sposta fra loro e “nessuna di queste”. Continua a lavorare anche la superficie: dà una prima stima, e ognuna delle cinque <a href="glossary.html#neural-network">reti</a> la corregge con la sua esperienza. Per ogni posizione una rete dice due cose: che corrente si aspetta, e quanto ne dubita.</p>
+  <p class="formula prose">previsione = media delle cinque previsioni</p>
+  <p class="formula prose">dubbio² = media dei cinque dubbi² + quanto le cinque non sono d'accordo</p>
+  <p>Un esempio. Se le cinque si aspettano 1,0, 1,1, 0,9, 1,0 e 1,0 milliampere, la previsione è 1,0 e il disaccordo quasi niente. Se si aspettano 0,2, 1,8, 1,0, 0,5 e 1,5, la previsione è ancora 1,0, ma Aura sa di potersene fidare molto meno. Come prima, misura dove si aspetta di togliere più dubbio.</p>
+  </section>
+
+  <section id="practice">
+  <h2>Come si sono esercitate le reti</h2>
+  <p>Una volta sola, prima di incontrare le scatole dell'esperimento. Una rete vede poche misure di una <a href="glossary.html#invented-law">legge inventata</a>, dice cosa si aspetta in tutte le 441 posizioni, scopre la verità e viene corretta un poco. Poi un'altra legge, circa un milione di volte.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Su cosa si sono esercitate.</strong> Curve disegnate a caso, unite in quattro modi: la più bassa di due, la più alta di due, una curva di un misto delle manopole, una curva della distanza da un punto.</p></div>
+    <div class="tile"><p><strong>Cosa non hanno mai visto.</strong> Somme, prodotti e differenze: i modi con cui sono fatte le scatole strane dell'esame. Esercitarsi su quelli sarebbe stato come studiare con le domande dell'esame in mano.</p></div>
+  </div>
+  </section>
+
+  <section id="rules">
+  <h2>Le regole, fissate prima dei dati</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>1. Prevede meglio.</strong> Con le scatole strane, dopo 15 misure, almeno 2 punti di previsioni giuste in più di Aura con la superficie.</p></div>
+    <div class="tile"><p><strong>2. Sceglie bene.</strong> Lì, al massimo 3 punti sotto la migliore <a href="glossary.html#fixed-list">lista preparata</a> seguita con le stesse reti.</p></div>
+    <div class="tile"><p><strong>3. Non perde niente.</strong> Con le leggi conosciute al massimo il 5% di misure in più. Riconosce ancora almeno l'80% delle scatole strane, con al massimo il 5% di <a href="glossary.html#false-alarm">falsi allarmi</a>.</p></div>
+    <div class="tile"><p><strong>La risposta:</strong> tutti e tre, sì; il primo ma non tutti gli altri, in parte; senza il primo, no. Ognuno deve valere per tutto il suo <a href="glossary.html#interval">intervallo</a> al 98,33%.</p></div>
+  </div>
+  <p class="small" style="margin-top:1.2rem">La prova pilota, su altre 960 scatole, ha dato 3,5 punti sul primo criterio ed è servita a scegliere la lista. Dopo averla vista non abbiamo cambiato niente. Poi 4.800 scatole nuove con leggi conosciute e 4.800 con leggi strane, misurate una volta sola.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Meglio con le scatole strane, uguale con le altre</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Criterio</th><th>Limite</th><th>Risultato</th><th>Intervallo al 98,33%</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>1. Giuste con scatole strane, reti meno superficie</td><td>almeno +2 punti</td><td><strong>+4,1</strong></td><td>da +3,8 a +4,4</td><td>superato</td></tr>
+      <tr><td>2. Lo stesso, meno la lista con le reti</td><td>almeno −3 punti</td><td><strong>0,0</strong></td><td>da −0,3 a +0,3</td><td>superato</td></tr>
+      <tr><td>3. Misure con leggi conosciute, rispetto a quelle con la superficie</td><td>al massimo 105%</td><td><strong>99%</strong></td><td>da 98% a 100%</td><td rowspan="3">superato</td></tr>
+      <tr><td>3. Scatole strane riconosciute</td><td>almeno 80%</td><td><strong>98,8%</strong></td><td>da 98,4% a 99,1%</td></tr>
+      <tr><td>3. Falsi allarmi</td><td>al massimo 5%</td><td><strong>0%</strong></td><td>da 0% a 0,1%</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Previsioni giuste dopo ogni misura</div>
+    <div class="chart-sub">Quota media delle 441 posizioni previste entro 0,15 milliampere, con scatole strane. La linea punteggiata segna le 15 misure dei criteri.</div>
+  </figure>
+  <ul>
+    <li><strong>Il punto perso nelle scatole chiuse è recuperato.</strong> Lì Aura era 3,1 punti sotto la lista migliore, che usava la superficie. Ora è 1,2 punti sopra quella stessa lista, e pari quando anche la lista ha le reti. La lista conserva un vantaggio: si era esercitata sui quattro generi strani dell'esame.</li>
+    <li><strong>Non scatola per scatola.</strong> Su 4.800 scatole strane, le reti hanno previsto meglio in 3.301 e peggio in 1.448.</li>
+    <li><strong>Con più misure il guadagno cala:</strong> 3,6 punti dopo 20, 2,1 dopo 30.</li>
+  </ul>
+  </section>
+
+  <section id="kinds">
+  <h2>Dove le reti vincono, e dove perdono</h2>
+  <div class="table-scroll"><table class="wrap-head">
+    <thead><tr><th>Giuste con leggi strane, dopo 15 misure</th><th class="num">Superficie</th><th class="num">Reti</th><th class="num">Differenza</th><th class="num">Reti esercitate su tutti i modi</th></tr></thead>
+    <tbody>
+      <tr><td>Due correnti che si sommano</td><td class="num">80,6%</td><td class="num">89,1%</td><td class="num"><strong>+8,5</strong></td><td class="num">90,2%</td></tr>
+      <tr><td>Le manopole moltiplicate</td><td class="num">82,2%</td><td class="num">91,6%</td><td class="num"><strong>+9,4</strong></td><td class="num">92,1%</td></tr>
+      <tr><td>Solo vicino a un punto</td><td class="num">57,7%</td><td class="num">57,7%</td><td class="num">−0,1</td><td class="num">59,1%</td></tr>
+      <tr><td>La differenza fra le manopole</td><td class="num">83,2%</td><td class="num">81,9%</td><td class="num"><strong>−1,4</strong></td><td class="num">92,1%</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Ciò che una rete ha visto decide in cosa è brava.</strong> Niente nell'esercizio di queste reti somigliava a una differenza, e lì perdono: di poco, ma sicuramente. Altre cinque reti si sono esercitate su tutti i modi, differenze comprese. Lì sono 9 punti sopra la superficie, e su tutte le scatole strane arrivano all'83,4%. Non contano per la risposta, perché si sono esercitate su parenti dell'esame.</p>
+  <p>Una corrente che passa solo vicino a un punto resta difficile per tutti, anche con l'esercizio su tutti i modi.</p>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <p><strong>Sì: tre criteri su tre.</strong> Aura usa in una scatola nuova ciò che ha imparato da altre, anche se le loro leggi erano fatte in altri modi. Le reti affiancano le leggi, non le sostituiscono: loro prevedono, le leggi spiegano.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Le scatole sono simulate.</strong> Niente qui dice che funziona con componenti veri. <a href="roadmap.html#v1-0">Aura 1.0</a> arriverà solo con scatole vere.</li>
+    <li><strong>Con uno strumento più preciso sarebbe un no.</strong> Su 960 scatole per ogni specie con metà errore, il guadagno è solo 1,5 punti, sotto il limite di 2. Con il doppio dell'errore è 6,5. Non contano per la risposta. L'esperienza vale di più quando le letture sono peggiori.</li>
+    <li><strong>Le leggi inventate le abbiamo scritte noi.</strong> Se le scatole vere sono molto diverse, le reti potrebbero fare peggio della superficie. In una prova iniziale, reti che si erano esercitate solo su tre generi strani hanno fatto fino a 11,5 punti in meno sul quarto.</li>
+    <li><strong>Prevede ma non spiega.</strong> Davanti a una scatola strana Aura non sa ancora scrivere la legge nuova.</li>
+    <li><strong>Le diciamo quanto sbaglia lo strumento.</strong> Con misure vere dovrà scoprirlo.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/neural-networks-summary.txt">tutti i numeri dell'esperimento, con gli intervalli</a> ·
+    <a href="../data/neural-networks-pilot-summary.txt">quelli della prova pilota</a> ·
+    <a href="../data/neural-networks.json">le curve del grafico</a> ·
+    <a href="../data/neural-networks-boxes.json">le quattro scatole</a></p>
+    <p class="small">Il file con ogni singola misura ha due milioni di righe ed è troppo grande per questo sito.</p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>Scatole vere, con componenti veri e misure vere: l'esame di <a href="roadmap.html#v1-0">Aura 1.0</a>. Le reti saranno quelle che si sono esercitate su tutti i modi, perché lì l'esercizio deve essere il più vario possibile, e prima bisognerà scoprire quanto sbaglia lo strumento.</p>
+  <p><a href="experiment-closed-boxes.html">← Scatole chiuse</a> · <a href="versions.html">Tutti gli esperimenti</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "../assets/charts.js";
+  import { renderPair, renderMinds, renderNetworkCurves } from "../assets/neural-networks.js";
+  initToc(document.querySelector(".toc"));
+  renderPair(document.getElementById("hero-dots"));
+  renderMinds(document.getElementById("minds"));
+  renderNetworkCurves(document.getElementById("chart-curves"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -161,8 +161,6 @@ export async function renderGames(el) {
 }
 
 /* ---- charts ---- */
-let cache;
-const load = () => (cache ??= fetch(dataUrl("closed-boxes.json")).then(r => r.json()));
 const SERIES = [
   { k: "aura", label: "Aura", color: "var(--c-trained)" },
   { k: "list", label: tr("the best list", "la lista migliore"), color: "var(--c-tabular)" },
@@ -174,17 +172,17 @@ const PANELS = [
   { group: "known", title: tr("Laws Aura knows", "Leggi che Aura conosce"), low: 20 },
   { group: "strange", title: tr("Strange laws", "Leggi strane"), low: 20, mark: 15 },
 ];
-/** Right predictions after each measurement, small multiples on the same axes. */
-export async function renderCurves(el, { panels = PANELS, height = 250 } = {}) {
-  const d = await load();
-  el.insertAdjacentHTML("beforeend", `<div class="legend" aria-hidden="true">${SERIES.map(s => `<span><i class="line${s.dash ? " dash" : ""}" style="${s.dash ? `border-top-color:${s.color}` : `background:${s.color}`}"></i>${s.label}</span>`).join("")}</div>`);
+/** Right predictions after each measurement, small multiples on the same axes. Other experiments pass their own file, series and panels. */
+export async function renderCurves(el, { panels = PANELS, height = 250, series = SERIES, file = "closed-boxes.json" } = {}) {
+  const d = await fetch(dataUrl(file)).then(r => r.json());
+  el.insertAdjacentHTML("beforeend", `<div class="legend" aria-hidden="true">${series.map(s => `<span><i class="line${s.dash ? " dash" : ""}" style="${s.dash ? `border-top-color:${s.color}` : `background:${s.color}`}"></i>${s.label}</span>`).join("")}</div>`);
   const wrap = document.createElement("div");
   wrap.className = "panels" + (panels.length > 1 ? " survival" : " one");
   el.appendChild(wrap);
   const holders = panels.map(p => {
     const div = document.createElement("div");
     div.className = "line-chart";
-    div.innerHTML = `<div class="panel-title">${p.title} <small>${tr(`${num(d[p.group].aura.boxes)} boxes`, `${num(d[p.group].aura.boxes)} scatole`)}</small></div><div></div>`;
+    div.innerHTML = `<div class="panel-title">${p.title} <small>${tr(`${num(d[p.group][series[0].k].boxes)} boxes`, `${num(d[p.group][series[0].k].boxes)} scatole`)}</small></div><div></div>`;
     wrap.appendChild(div);
     return { p, box: div.lastChild };
   });
@@ -192,21 +190,21 @@ export async function renderCurves(el, { panels = PANELS, height = 250 } = {}) {
     for (const { p, box } of holders) {
       const W = Math.max(260, box.clientWidth), H = height, pad = { l: 40, r: 12, t: 10, b: 34 }, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
       const x = n => pad.l + ((n - 1) / (N - 1)) * iw, y = v => pad.t + ih - ((v - p.low) / (100 - p.low)) * ih, of = s => d[p.group][s.k].right;
-      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: ${tr("right predictions after 5, 15 and 30 measurements", "previsioni giuste dopo 5, 15 e 30 misure")}. ${SERIES.map(q => `${q.label}: ${[5, 15, 30].map(n => fx(of(q)[n - 1], 1) + "%").join(", ")}`).join("; ")}">`;
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.title}: ${tr("right predictions after 5, 15 and 30 measurements", "previsioni giuste dopo 5, 15 e 30 misure")}. ${series.map(q => `${q.label}: ${[5, 15, 30].map(n => fx(of(q)[n - 1], 1) + "%").join(", ")}`).join("; ")}">`;
       for (const t of [20, 40, 60, 80, 100]) s += `<line class="gridline" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(t)}" y2="${y(t)}"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
       if (p.mark) s += `<line class="ref" x1="${x(p.mark)}" x2="${x(p.mark)}" y1="${pad.t}" y2="${pad.t + ih}"/>`;
       for (const n of [1, 5, 10, 15, 20, 25, 30]) s += `<text x="${x(n)}" y="${H - 16}" text-anchor="middle">${n}</text>`;
       s += `<text x="${pad.l + iw / 2}" y="${H - 1}" text-anchor="middle">${tr("measurements", "misure")}</text>`;
-      for (const q of SERIES.slice().reverse()) s += `<path class="series${q.dash ? " dash" : ""}" d="M${of(q).map((v, i) => `${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" style="stroke:${q.color}"/>`;
-      s += `<g class="hover" style="display:none"><line class="cross" y1="${pad.t}" y2="${pad.t + ih}"/>${SERIES.map(q => `<circle class="dot" r="4" style="fill:${q.color}"/>`).join("")}</g><rect class="hit" x="${pad.l}" y="0" width="${iw}" height="${H}" fill="transparent"/></svg>`;
+      for (const q of series.slice().reverse()) s += `<path class="series${q.dash ? " dash" : ""}" d="M${of(q).map((v, i) => `${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" style="stroke:${q.color}"/>`;
+      s += `<g class="hover" style="display:none"><line class="cross" y1="${pad.t}" y2="${pad.t + ih}"/>${series.map(q => `<circle class="dot" r="4" style="fill:${q.color}"/>`).join("")}</g><rect class="hit" x="${pad.l}" y="0" width="${iw}" height="${H}" fill="transparent"/></svg>`;
       box.innerHTML = s;
       const svg = box.firstChild, g = svg.querySelector(".hover"), hit = svg.querySelector(".hit");
       hit.onpointermove = hit.onpointerdown = e => {
         const r = svg.getBoundingClientRect(), n = Math.min(N, Math.max(1, Math.round(((e.clientX - r.left) * W / r.width - pad.l) / iw * (N - 1)) + 1));
         g.style.display = "";
         g.querySelector("line").setAttribute("x1", x(n)); g.querySelector("line").setAttribute("x2", x(n));
-        g.querySelectorAll("circle").forEach((c, k) => { c.setAttribute("cx", x(n)); c.setAttribute("cy", y(of(SERIES[k])[n - 1])); });
-        showTip(`<b>${p.title}</b> · ${tr(n === 1 ? "after 1 measurement" : `after ${n} measurements`, n === 1 ? "dopo 1 misura" : `dopo ${n} misure`)}<br>` + SERIES.map(q => `${sw(q.color)}${q.label}: <b>${fx(of(q)[n - 1], 1)}%</b>`).join("<br>"), e.clientX, e.clientY);
+        g.querySelectorAll("circle").forEach((c, k) => { c.setAttribute("cx", x(n)); c.setAttribute("cy", y(of(series[k])[n - 1])); });
+        showTip(`<b>${p.title}</b> · ${tr(n === 1 ? "after 1 measurement" : `after ${n} measurements`, n === 1 ? "dopo 1 misura" : `dopo ${n} misure`)}<br>` + series.map(q => `${sw(q.color)}${q.label}: <b>${fx(of(q)[n - 1], 1)}%</b>`).join("<br>"), e.clientX, e.clientY);
       };
       hit.onpointerleave = () => { g.style.display = "none"; hideTip(); };
     }
