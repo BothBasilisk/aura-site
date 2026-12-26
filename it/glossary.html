@@ -31,7 +31,7 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html">Versioni</a>
+    <a href="versions.html">Esperimenti</a>
     <a href="roadmap.html">Roadmap</a>
     <a href="glossary.html" aria-current="page">Glossario</a>
   </nav>
@@ -55,13 +55,14 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <h2>Il mondo</h2>
       <dl class="glossary">
-        <div id="agent"><dt>Agente</dt><dd>Il programma che impara. Vive dentro un labirinto e si muove una casella alla volta. In queste pagine “Aura” e “l'agente” sono la stessa cosa.</dd></div>
+        <div id="agent"><dt>Agente</dt><dd>Il programma che impara. Vive dentro un labirinto e si muove una casella alla volta; nelle scatole chiuse gira due manopole e misura. In queste pagine “Aura” e “l'agente” sono la stessa cosa.</dd></div>
         <div id="maze"><dt>Labirinto, mappa</dt><dd>Una griglia di caselle con dei muri. Dalla 0.3 i labirinti li genera il computer a caso, così se ne possono avere quanti ne servono. Ognuno ha un numero, come la mappa 40001.</dd></div>
         <div id="cells"><dt>S, F, g, G</dt><dd>S è la partenza e F l'uscita: l'episodio finisce lì. g è un premio piccolo (+2 punti; +8 dalla 0.8), G il premio grande (+10, di più in alcune prove). Ogni premio si prende una volta per episodio.</dd></div>
         <div id="slippery-cell"><dt>Cella scivolosa (T)</dt><dd>Una casella dove la mossa scelta non conta: l'agente scivola su, giù, a sinistra o a destra, a caso. Serve a vedere come se la cava con qualcosa che non si può prevedere.</dd></div>
         <div id="conveyor"><dt>Nastro (^ v &lt; &gt;)</dt><dd>Dalla 0.7: una casella che spinge l'agente di una casella nella direzione della freccia, qualunque mossa scelga. A differenza della cella scivolosa fa sempre la stessa cosa, quindi la sua regola si può imparare.</dd></div>
         <div id="lava"><dt>Lava (L)</dt><dd>Dalla 0.8: una casella che chiude l'episodio con una penalità di 100 punti, come cadere da una scogliera. L'episodio successivo riparte da S. Serve a vedere se conoscere le regole risparmia all'agente errori che costano cari.</dd></div>
         <div id="machine"><dt>Oggetto, macchina</dt><dd>Dalla 0.10: un oggetto ha un colore, una forma e una grandezza. Una macchina si apre, o resta chiusa, a seconda dell'oggetto che ci si prova. Una macchina su cinque risponde a caso.</dd></div>
+        <div id="closed-box"><dt>Scatola chiusa</dt><dd>Il primo mondo fuori dalla griglia: una scatola con due manopole, da 0 a 5 volt, e una corrente che esce. Dentro c'è una legge nascosta. L'agente può solo girare le manopole e leggere la corrente, con un piccolo errore. Per ora le scatole sono simulate.</dd></div>
         <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
       </dl>
     </div>
@@ -121,7 +122,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <h2>Regole</h2>
       <dl class="glossary">
         <div id="rule"><dt>Regola</dt><dd>Una frase breve che vale ovunque, come “sulla cella scivolosa la mossa scelta non conta”. A differenza dei numeri che l'agente memorizza, una regola si può leggere e controllare.</dd></div>
-        <div id="law"><dt>Legge nascosta</dt><dd>Dalla 0.10: la regola che decide quali oggetti aprono una macchina, come “verde e non medio”. Unisce una o due condizioni con “e”, “o” e “non”. Due leggi che aprono la macchina esattamente con gli stessi oggetti contano come la stessa, comunque siano scritte.</dd></div>
+        <div id="law"><dt>Legge nascosta</dt><dd>Dalla 0.10: la regola che decide quali oggetti aprono una macchina, come “verde e non medio”. Unisce una o due condizioni con “e”, “o” e “non”. Due leggi che aprono la macchina esattamente con gli stessi oggetti contano come la stessa, comunque siano scritte. Nelle scatole chiuse: come la corrente dipende dalle due manopole.</dd></div>
         <div id="belief"><dt>Convinzione</dt><dd>Quanto l'agente ritiene probabile ogni legge possibile, da 0% a 100%. Ogni prova la cambia: le leggi che avevano previsto la risposta sbagliata perdono peso. Una legge conta come scoperta quando è da sola la più probabile, ed è quella giusta.</dd></div>
         <div id="unknown-law"><dt>Legge sconosciuta, “non è fra le mie”</dt><dd>Dalla 0.11: una legge nascosta che non è tra le 234 a cui l'agente sa pensare, per esempio perché ha tre condizioni o perché è “l'una o l'altra, ma non entrambe”. L'agente tiene “una legge che non so scrivere” tra le sue spiegazioni, e quando ci crede a più del 50% dice “non è fra le mie”.</dd></div>
         <div id="built-law"><dt>Legge costruita</dt><dd>Dalla 0.12: una legge che l'agente scrive unendo due leggi che ha già, con “e” oppure con “o”. È <em>confermata</em>, e può essere dichiarata, solo dopo aver previsto giusto cinque tipi di oggetto mai provati, di fila.</dd></div>
@@ -132,7 +133,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="likeness"><dt>Somiglianza</dt><dd>Dalla 0.14: l'idea che le macchine di uno stesso mondo abbiano leggi dello stesso tipo. Chi la usa le studia insieme, così una prova su una macchina dice qualcosa anche sulle altre. Non richiede ricordi di mondi passati.</dd></div>
         <div id="trust"><dt>Fiducia nel ricordo</dt><dd>Dalla 0.14: quanta parte del punto di partenza in un mondo nuovo viene dai tipi di legge incontrati in passato. Aura usa il 30%; il resto è uguale per tutti i tipi. Più fiducia aiuta di più quando il mondo nuovo somiglia ai vecchi, e fa più danno quando non somiglia.</dd></div>
         <div id="perfect-aura"><dt>Aura perfetta</dt><dd>Nella 0.15: un riferimento, non un rivale da battere. Le viene detto come sono fatti i mondi, per esempio quanto spesso una legge è fuori dall'elenco e quali due tipi di legge ci sono in giro, ma non le leggi, e non sbaglia mai un ragionamento. Mostra quanto risparmierebbe un agente curioso che ragiona perfettamente, e la soglia della 0.15 è un quarto di quello.</dd></div>
-        <div id="false-alarm"><dt>Falso allarme</dt><dd>Nella 0.11: dire “non è fra le mie” di una legge che nell'elenco c'era. Chi dubita sempre si accorgerebbe di ogni legge sconosciuta, ma darebbe falsi allarmi di continuo: per questo le due cose si riportano sempre insieme.</dd></div>
+        <div id="strange-law"><dt>Legge strana</dt><dd>Nelle scatole chiuse: una legge di un genere che non è fra i 12 tipi che Aura conosce, e che nessuno le ha detto che esiste. La cosa giusta da dire è “questa legge non la conosco”.</dd></div>
+        <div id="surface"><dt>Superficie flessibile</dt><dd>Nelle scatole chiuse: il modo in cui Aura prevede quando nessuna legge spiega ciò che legge. È come un telo steso sui punti misurati: vicino a quelli è abbastanza sicura, lontano no. Prevede, ma non spiega niente. Il nome tecnico è processo gaussiano.</dd></div>
+        <div id="false-alarm"><dt>Falso allarme</dt><dd>Dalla 0.11: dire “non è fra le mie” di una legge che invece l'agente conosce. Chi dubita sempre si accorgerebbe di ogni legge sconosciuta, ma darebbe falsi allarmi di continuo: per questo le due cose si riportano sempre insieme.</dd></div>
         <div id="scientist"><dt>Scienziato</dt><dd>Una parte di Aura che osserva i passi dell'agente e prova a scrivere le regole del suo mondo. Nella 0.6 quello “simbolico” ragiona su “la direzione che ho tentato”.</dd></div>
         <div id="decision-tree"><dt>Albero di decisione</dt><dd>Un metodo molto usato per ricavare regole dagli esempi: una catena di domande sì o no, come “a nord c'è un muro?”. Nella 0.6 è il termine di paragone dello scienziato.</dd></div>
         <div id="log-loss"><dt>Errore di previsione (log-loss)</dt><dd>Un voto a quanto sono sbagliate le previsioni: più basso è meglio. Sulla cella scivolosa chi tira a indovinare prende 1,61; chi conosce la regola vera 1,226, e nessuno può fare meglio perché la cella è casuale.</dd></div>
@@ -157,8 +160,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="falls-per-arrival"><dt>Cadute per arrivo</dt><dd>La misura principale della 0.8: quante volte l'agente è caduto nella lava, diviso per quante volte ci è arrivato accanto. Più basso è meglio. Dividere per gli arrivi fa sì che un agente che semplicemente sta lontano dalla lava non venga premiato.</dd></div>
         <div id="chosen-fall"><dt>Caduta scelta, caduta a caso</dt><dd>Una caduta è scelta quando il passo nella lava era in quel momento una delle mosse migliori dell'agente: ciò che sapeva non l'aveva ancora tenuto lontano. È a caso quando veniva dal 10% di mosse a caso, che nessuna conoscenza può evitare.</dd></div>
         <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
+        <div id="fixed-list"><dt>Lista preparata</dt><dd>Il rivale principale nelle scatole chiuse: 30 posizioni delle manopole decise prima, uguali per ogni scatola. Un computer le ha scelte su scatole di allenamento di cui vedeva le leggi, cercando le previsioni migliori. Chi la segue ragiona come Aura, ma non sceglie.</dd></div>
         <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
-        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%; con quattro, come nella 0.10, al 98,75%, usato anche dalla 0.11 alla 0.15.</dd></div>
+        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%; con quattro, come nella 0.10, al 98,75%, usato anche dalla 0.11 alla 0.15. I tre criteri delle scatole chiuse usano il 98,33%.</dd></div>
         <div id="preregistered"><dt>Regole fissate prima dei dati</dt><dd>Come si misura, e cosa conta come successo, viene scritto prima di lanciare l'esperimento e non si cambia dopo. Così nessuno può scegliere a posteriori la misura che fa più comodo.</dd></div>
         <div id="post-hoc"><dt>Visto a posteriori</dt><dd>Una prova decisa dopo aver visto i risultati, per capire il perché. Utile, ma vale meno di una decisa prima: potrebbe trovare per caso quello che cercava.</dd></div>
       </dl>
@@ -169,10 +173,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 25 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

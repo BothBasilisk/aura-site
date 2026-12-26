@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Versioni · Aura</title>
-<meta name="description" content="Ogni versione di Aura finora, con ciò che ha mostrato il suo esperimento e un link ai risultati completi.">
-<meta property="og:title" content="Versioni di Aura">
-<meta property="og:description" content="Ogni versione di Aura finora e ciò che ha mostrato.">
+<title>Esperimenti · Aura</title>
+<meta name="description" content="Ogni esperimento di Aura finora, con ciò che ha mostrato e un link ai risultati completi.">
+<meta property="og:title" content="Gli esperimenti di Aura">
+<meta property="og:description" content="Ogni esperimento di Aura finora e ciò che ha mostrato.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/versions.html">
@@ -31,7 +31,7 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="page">Versioni</a>
+    <a href="versions.html" aria-current="page">Esperimenti</a>
     <a href="roadmap.html">Roadmap</a>
     <a href="glossary.html">Glossario</a>
   </nav>
@@ -46,16 +46,23 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <main>
   <div class="hero"><div class="wrap">
     <div>
-      <h1>Versioni</h1>
+      <h1>Esperimenti</h1>
     </div>
-    <p class="lede" style="margin:0">Ogni versione di Aura finora e ciò che ha mostrato, dalla più recente, con una frase semplice su cosa riguarda. Ogni esperimento rimanda
-    ai suoi risultati completi: l'impostazione, i dati e i limiti.</p>
+    <p class="lede" style="margin:0">Tutto ciò che Aura ha provato finora e cosa ha mostrato, dal più recente, con una frase semplice su cosa riguarda. Fino alla 0.15 ogni esperimento era anche una versione. Ora un esperimento ha un nome, e una versione esce solo quando Aura
+    sa fare qualcosa di nuovo. Ognuno rimanda ai suoi risultati completi: l'impostazione, i dati e i limiti.</p>
   </div></div>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="sr-only">Tutte le versioni</h2>
+      <h2 class="sr-only">Tutti gli esperimenti</h2>
       <ol class="vlist" reversed>
+        <li>
+          <span class="v" aria-hidden="true">▣</span>
+          <div class="name"><h3>Scatole chiuse</h3><p class="ps">Il primo mondo fuori dalla griglia.</p><p class="d">Esperimento del 26 dicembre 2026</p></div>
+          <p class="sum">L'agente scopre la legge di una scatola con due manopole scegliendo dove misurare. Con le leggi che conosce gli sono bastate 5,7 misure contro le 10,7 della migliore lista preparata prima, e ha riconosciuto il 94,8% di quelle strane dopo 15 misure, senza falsi allarmi.
+          Su quelle ha previsto 3,1 punti peggio della lista, appena oltre il limite di 3. Due criteri superati su tre, con scatole simulate.</p>
+          <a class="go" href="experiment-closed-boxes.html">Risultati<span class="sr-only"> delle scatole chiuse</span><span aria-hidden="true"> →</span></a>
+        </li>
         <li>
           <span class="v">0.15</span>
           <div class="name"><h3>Tutte le capacità in una sola vita</h3><p class="ps">La prova generale di Aura 1.0.</p><p class="d">Rilasciata il 25 dicembre 2026</p></div>
@@ -181,10 +188,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 25 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

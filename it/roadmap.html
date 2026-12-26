@@ -31,7 +31,7 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Principale">
     <a href="./">Home</a>
-    <a href="versions.html">Versioni</a>
+    <a href="versions.html">Esperimenti</a>
     <a href="roadmap.html" aria-current="page">Roadmap</a>
     <a href="glossary.html">Glossario</a>
   </nav>
@@ -48,15 +48,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Un passo misurabile alla volta</h1>
     </div>
-    <p class="lede" style="margin:0">Ogni versione si chiude con un risultato che si può vedere e misurare: provato su molte <a href="glossary.html#run">corse</a>,
-    confrontato con un agente più semplice e con la parte nuova spenta, per essere sicuri che l'effetto venga da lì. Non ci sono scadenze: una versione è finita
-    quando il suo risultato c'è. Ogni risultato cambia ciò che vale la pena fare dopo, quindi si sceglie in anticipo solo la prossima versione.</p>
+    <p class="lede" style="margin:0">Ogni passo si chiude con un risultato che si può vedere e misurare: provato su molte <a href="glossary.html#run">corse</a>,
+    confrontato con un agente più semplice e con la parte nuova spenta, per essere sicuri che l'effetto venga da lì. Non ci sono scadenze: un passo è finito
+    quando il suo risultato c'è. Ogni risultato cambia ciò che vale la pena fare dopo, quindi si sceglie in anticipo solo il prossimo.</p>
   </div></div>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="sr-only">Versioni</h2>
-      <ol class="track" aria-label="Versioni, dalla prima ad Aura 1.0">
+      <h2 class="sr-only">Versioni ed esperimenti</h2>
+      <ol class="track" aria-label="Versioni ed esperimenti, dalla prima ad Aura 1.0">
         <li class="done"><a href="#v0-1"><span class="dot" aria-hidden="true"></span><span class="v">0.1</span><span class="t">Runtime minimo</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-2"><span class="dot" aria-hidden="true"></span><span class="v">0.2</span><span class="t">Prima curiosità</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-3"><span class="dot" aria-hidden="true"></span><span class="v">0.3</span><span class="t">Vedere</span><span class="sr-only">, rilasciata</span></a></li>
@@ -72,9 +72,11 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-13"><span class="dot" aria-hidden="true"></span><span class="v">0.13</span><span class="t">Correggere la memoria</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-14"><span class="dot" aria-hidden="true"></span><span class="v">0.14</span><span class="t">Come sono le leggi</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#v0-15"><span class="dot" aria-hidden="true"></span><span class="v">0.15</span><span class="t">Tutto insieme</span><span class="sr-only">, rilasciata</span></a></li>
+        <li class="done"><a href="#closed-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Scatole chiuse</span><span class="sr-only">, fatto</span></a></li>
+        <li class="now"><a href="#neural-networks"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Reti neurali</span><span class="sr-only">, prossimo</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Rilasciata</span><span>La prossima versione non è ancora decisa</span><span class="hint">Seleziona una versione per leggerne i dettagli.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Fatto</span><span><i class="k now"></i>Prossimo</span><span>▣ Un esperimento fuori dalla griglia, senza versione</span><span class="hint">Seleziona una tappa per leggerne i dettagli.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -316,6 +318,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.15.html">Leggi i risultati della 0.15<span aria-hidden="true"> →</span></a>
         </div>
       </article>
+      <article class="stop done" id="closed-boxes">
+        <div>
+          <p class="st">✓ Esperimento del 26 dicembre 2026</p>
+          <h3>Scatole chiuse</h3>
+          <p class="ps">Il primo mondo fuori dalla griglia.</p>
+          <p>Una scatola ha due manopole e una corrente che esce. Aura gira le manopole, legge un valore un po' sbagliato e cerca la legge nascosta. Quando nessuna di quelle che conosce va bene, lo dice e prevede con una superficie flessibile.</p>
+        </div>
+        <div>
+          <p class="closes">Chiuso quando scegliere cosa misurare è stato confrontato con una buona lista preparata prima, con regole fissate prima dei dati.
+          <strong>Superato in parte: due criteri su tre.</strong> Circa metà delle misure con le leggi che conosce, il 94,8% di quelle strane riconosciute dopo 15 misure senza falsi allarmi, ma su quelle le sue previsioni erano giuste 3,1 punti in meno di quelle della lista, e il limite era 3. Le scatole sono simulate.</p>
+          <a class="go" href="experiment-closed-boxes.html">Leggi i risultati e guarda le partite<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="stop" id="neural-networks">
+        <div>
+          <p class="st">Prossimo</p>
+          <h3>Reti neurali</h3>
+          <p class="ps">Prevedere senza una legge, per esperienza.</p>
+          <p>Con le scatole strane il punto debole era la superficie, che tratta tutte le posizioni allo stesso modo. Una rete neurale prende il suo posto, accanto alle leggi: dovrebbe imparare da molte scatole come si comportano le correnti. La rete prevede, le leggi spiegano.</p>
+        </div>
+        <div>
+          <p class="closes">Cosa deve mostrare sarà scritto prima del codice, e le regole prima dei dati.</p>
+        </div>
+      </article>
       <article class="stop goal" id="v1-0">
         <div>
           <p class="st">L'obiettivo</p>
@@ -332,19 +358,18 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="closes">Raggiunta quando, su mondi nuovi e su molte corse, a parità di passi, scopre più regole vere degli agenti senza curiosità, e con la sua memoria il compito successivo
           è chiaramente più corto che senza memoria e che con la memoria di quegli agenti. Deve battere sia un agente che prova a caso sia uno che prova tutto in ordine.
-          Quante versioni serviranno non è deciso. Il linguaggio non è richiesto.</p>
+          Questo era scritto per la griglia. <strong>Deciso il 25 dicembre 2026: la 1.0 arriva solo con scatole vere, mai viste,</strong> e cosa deve mostrare sarà riscritto per quelle. Il linguaggio non è richiesto.</p>
         </div>
       </article>
       </div>
 
       <h2 id="ideas" class="ideas-title">Idee</h2>
-      <p>Senza numero, senza ordine e senza promesse. Un'idea diventa una versione quando un risultato la richiede.</p>
+      <p>Senza numero, senza ordine e senza promesse. Un'idea diventa un esperimento quando un risultato la richiede.</p>
       <ul>
         <li><strong>Capire quando non costruire:</strong> davanti a una legge troppo strana, tornare a dire “non è fra le mie”.</li>
         <li><strong>Trovare i tipi da sola:</strong> accorgersi di cosa hanno in comune le leggi senza un elenco di tipi scritto da noi.</li>
         <li><strong>Linguaggio ancorato:</strong> istruzioni semplici a parole, legate a ciò che l'agente ha vissuto, mai il nucleo di Aura.</li>
         <li><strong>Autonomia controllata:</strong> del “tempo libero” in cui Aura sceglie cosa esplorare, con sicurezza e controllo umano.</li>
-        <li><strong>Reti neurali,</strong> solo dove le descrizioni semplici non bastano più.</li>
         <li><strong>Un guasto o un cambiamento?</strong> Distinguere una macchina che a volte sbaglia da una con la legge cambiata.</li>
         <li><strong>Quanto spesso cambiano le cose:</strong> impararlo in molte notti, e quindi quanto dubitare.</li>
         <li><strong>Quanto spesso una legge è fuori dal suo elenco:</strong> impararlo dai mondi passati, per non convincersi troppo presto.</li>
@@ -356,10 +381,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 25 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
-  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Versioni</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
 </div></footer>
 <script src="../assets/roadmap.js" defer></script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

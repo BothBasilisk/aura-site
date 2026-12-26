@@ -31,7 +31,7 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html">Versions</a>
+    <a href="versions.html">Experiments</a>
     <a href="roadmap.html" aria-current="page">Roadmap</a>
     <a href="glossary.html">Glossary</a>
   </nav>
@@ -48,15 +48,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>One measurable step at a time</h1>
     </div>
-    <p class="lede" style="margin:0">Each version closes on a result that can be seen and measured: tried over many <a href="glossary.html#run">runs</a>,
-    compared with a simpler agent and with the new part switched off, to be sure the effect comes from it. There are no deadlines: a version is finished
-    when its result is there. Each result changes what is worth doing next, so only the next version is chosen in advance.</p>
+    <p class="lede" style="margin:0">Each step closes on a result that can be seen and measured: tried over many <a href="glossary.html#run">runs</a>,
+    compared with a simpler agent and with the new part switched off, to be sure the effect comes from it. There are no deadlines: a step is finished
+    when its result is there. Each result changes what is worth doing next, so only the next one is chosen in advance.</p>
   </div></div>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="sr-only">Versions</h2>
-      <ol class="track" aria-label="Versions, from the first to Aura 1.0">
+      <h2 class="sr-only">Versions and experiments</h2>
+      <ol class="track" aria-label="Versions and experiments, from the first to Aura 1.0">
         <li class="done"><a href="#v0-1"><span class="dot" aria-hidden="true"></span><span class="v">0.1</span><span class="t">Minimal runtime</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-2"><span class="dot" aria-hidden="true"></span><span class="v">0.2</span><span class="t">First curiosity</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-3"><span class="dot" aria-hidden="true"></span><span class="v">0.3</span><span class="t">Seeing</span><span class="sr-only">, released</span></a></li>
@@ -66,15 +66,17 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-7"><span class="dot" aria-hidden="true"></span><span class="v">0.7</span><span class="t">Curiosity about learning</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-8"><span class="dot" aria-hidden="true"></span><span class="v">0.8</span><span class="t">Memory of the rules</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-9"><span class="dot" aria-hidden="true"></span><span class="v">0.9</span><span class="t">Curious memory</span><span class="sr-only">, released</span></a></li>
-        <li class="done"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">The experimenter</span><span class="sr-only">, released</span></a></li>
+        <li class="done"><a href="#v0-10"><span class="dot" aria-hidden="true"></span><span class="v">0.10</span><span class="t">The experi&shy;menter</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-11"><span class="dot" aria-hidden="true"></span><span class="v">0.11</span><span class="t">Knowing it does not know</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-12"><span class="dot" aria-hidden="true"></span><span class="v">0.12</span><span class="t">Writing new laws</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-13"><span class="dot" aria-hidden="true"></span><span class="v">0.13</span><span class="t">Correcting its memory</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-14"><span class="dot" aria-hidden="true"></span><span class="v">0.14</span><span class="t">What laws are like</span><span class="sr-only">, released</span></a></li>
         <li class="done"><a href="#v0-15"><span class="dot" aria-hidden="true"></span><span class="v">0.15</span><span class="t">All together</span><span class="sr-only">, released</span></a></li>
+        <li class="done"><a href="#closed-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Closed boxes</span><span class="sr-only">, done</span></a></li>
+        <li class="now"><a href="#neural-networks"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Neural networks</span><span class="sr-only">, next</span></a></li>
         <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, the goal</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Released</span><span>The next version is not decided yet</span><span class="hint">Select a version to read about it.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Done</span><span><i class="k now"></i>Next</span><span>▣ An experiment outside the grid, with no version</span><span class="hint">Select a stop to read about it.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -314,6 +316,30 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-0.15.html">Read the results of 0.15<span aria-hidden="true"> →</span></a>
         </div>
       </article>
+      <article class="stop done" id="closed-boxes">
+        <div>
+          <p class="st">✓ Experiment of 26 December 2026</p>
+          <h3>Closed boxes</h3>
+          <p class="ps">The first world outside the grid.</p>
+          <p>A box has two knobs and a current that comes out. Aura turns the knobs, reads a value that is a little wrong, and looks for the hidden law. When it knows none that fits, it says so and predicts with a flexible surface.</p>
+        </div>
+        <div>
+          <p class="closes">Closed when choosing what to measure was compared with a good list prepared before, with rules fixed before the data.
+          <strong>Partly met: two criteria out of three.</strong> About half the measurements on laws it knows, 94.8% of the strange ones recognised after 15 measurements with no false alarm, but on those its predictions were right 3.1 points less often than those of the list, and the limit was 3. The boxes are simulated.</p>
+          <a class="go" href="experiment-closed-boxes.html">Read the results and watch the games<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="stop" id="neural-networks">
+        <div>
+          <p class="st">Next</p>
+          <h3>Neural networks</h3>
+          <p class="ps">Predicting without a law, from experience.</p>
+          <p>On strange boxes the weak point was the surface, which treats every position alike. A neural network takes its place, next to the laws: it should learn from many boxes how currents behave. The network predicts, the laws explain.</p>
+        </div>
+        <div>
+          <p class="closes">What it must show will be written before any code, and the rules before the data.</p>
+        </div>
+      </article>
       <article class="stop goal" id="v1-0">
         <div>
           <p class="st">The goal</p>
@@ -330,19 +356,18 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div>
           <p class="closes">Reached when, on new worlds and over many runs, it discovers more true rules than agents without curiosity, given the same number of steps, and its memory
           makes the later task clearly shorter than no memory does, and than theirs do. It must beat both an agent that tries at random and one that tries everything in order.
-          How many versions it takes is not decided. Language is not required.</p>
+          This was written for the grid. <strong>Decided on 25 December 2026: 1.0 comes only with real boxes never seen,</strong> and what it must show will be written again for them. Language is not required.</p>
         </div>
       </article>
       </div>
 
       <h2 id="ideas" class="ideas-title">Ideas</h2>
-      <p>With no number, no order and no promise. An idea becomes a version when a result calls for it.</p>
+      <p>With no number, no order and no promise. An idea becomes an experiment when a result calls for it.</p>
       <ul>
         <li><strong>Knowing when not to build:</strong> in front of a law too strange, going back to saying “none of mine”.</li>
         <li><strong>Finding the kinds by itself:</strong> noticing what laws have in common without a list of kinds written by us.</li>
         <li><strong>Grounded language:</strong> simple instructions in words, tied to what the agent has experienced, never the core of Aura.</li>
         <li><strong>Controlled autonomy:</strong> “free time” in which Aura chooses what to explore, with safety and human control in place.</li>
-        <li><strong>Neural networks,</strong> only where simple descriptions are no longer enough.</li>
         <li><strong>A fault or a change?</strong> Telling a machine that sometimes fails from one whose law changed.</li>
         <li><strong>How often things change:</strong> learning it over many nights, and so how much to doubt.</li>
         <li><strong>How often a law is off its list:</strong> learning it from past worlds, so as not to be sure too early.</li>
@@ -354,10 +379,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 25 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 26 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 <script src="assets/roadmap.js" defer></script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

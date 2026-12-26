@@ -190,7 +190,7 @@ th { font-weight: 600; color: var(--text-2); font-size: .85rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Roadmap page: a track with one station per version, details below */
-ol.track { --n: 16; --fill: 90.6%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
+ol.track { --n: 18; --fill: 86.2%; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: .5rem 0 1rem; padding: 0 1.4rem 0 0; list-style: none; }
 ol.track::before, ol.track::after { content: ""; position: absolute; top: 20px; height: 4px; border-radius: 2px; }
 ol.track::before { left: 5%; right: 1.1rem; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px); }
 ol.track::after { left: 5%; width: calc(var(--fill) - 5%); background: var(--accent); }
@@ -620,3 +620,30 @@ table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10
   .cond-bars .bars .lab { white-space: normal; }
   .plain .words a { white-space: normal; }
 }
+
+/* Closed boxes: the drawing and the recorded games */
+.box-svg { display: block; width: 100%; height: auto; }
+.box-svg text { font-family: inherit; }
+.hero-map .box-svg { max-width: 30rem; margin-left: auto; }
+.hero-map.box-figure figcaption { max-width: 30rem; }
+.game { border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem; margin: 1.5rem 0; }
+.game-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: start; }
+.game-pick { display: block; font-size: .88rem; color: var(--text-2); margin-bottom: 1rem; }
+.game select { display: block; width: 100%; max-width: 26rem; margin-top: .2rem; }
+.game select, .game button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; min-height: 44px; padding: .35rem .8rem; }
+.game button { cursor: pointer; line-height: 1.2; }
+.game button.main { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.game button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.game :is(button, select, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game-bar { display: flex; gap: .5rem; margin-top: .7rem; }
+.game-bar button { flex: 1; } .game-bar button[data-k="back"] { flex: none; min-width: 44px; }
+.game-says { background: var(--surface); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; min-height: 7.4rem; }
+.game-says p { margin: .15rem 0 0; } .game-says .ok { color: color-mix(in srgb, var(--c-bias) 60%, var(--text)); } .game-says .ko { color: color-mix(in srgb, var(--c-tabular) 65%, var(--text)); }
+.game-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .6rem; font-size: .88rem; color: var(--text-2); }
+.game-turn input { display: block; width: 100%; min-height: 32px; accent-color: var(--accent); }
+.game [hidden] { display: none; }
+.game-h { font-weight: 650; margin: 1.1rem 0 .4rem; }
+.game-ideas { list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+.game-ideas li { margin: 0; padding: .3rem 0; } .game-ideas div { display: flex; justify-content: space-between; gap: 1rem; } .game-ideas span { padding: 0; } .game-ideas span + span { flex: none; }
+.game-ideas i { display: block; height: 7px; min-width: 2px; margin-top: .2rem; border-radius: 0 4px 4px 0; background: var(--accent); }
+@media (max-width: 60rem) { .game { padding: .9rem; } .game-grid { grid-template-columns: minmax(0, 1fr); } }

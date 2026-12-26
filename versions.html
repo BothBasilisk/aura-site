@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Versions · Aura</title>
-<meta name="description" content="Every version of Aura so far, with what its experiment showed and a link to the full results.">
-<meta property="og:title" content="Aura versions">
-<meta property="og:description" content="Every version of Aura so far and what it showed.">
+<title>Experiments · Aura</title>
+<meta name="description" content="Every experiment of Aura so far, with what it showed and a link to the full results.">
+<meta property="og:title" content="Aura experiments">
+<meta property="og:description" content="Every experiment of Aura so far and what it showed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/versions.html">
@@ -31,7 +31,7 @@
   <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
   <nav class="main" aria-label="Main">
     <a href="./">Home</a>
-    <a href="versions.html" aria-current="page">Versions</a>
+    <a href="versions.html" aria-current="page">Experiments</a>
     <a href="roadmap.html">Roadmap</a>
     <a href="glossary.html">Glossary</a>
   </nav>
@@ -46,16 +46,23 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <main>
   <div class="hero"><div class="wrap">
     <div>
-      <h1>Versions</h1>
+      <h1>Experiments</h1>
     </div>
-    <p class="lede" style="margin:0">Every version of Aura so far and what it showed, newest first, with one plain sentence on what each one is about. Each experiment links
-    to its full results: the setup, the data and the limits.</p>
+    <p class="lede" style="margin:0">Everything Aura has tried so far and what it showed, newest first, with one plain sentence on what each one is about. Until 0.15 every experiment was also a version. Now an experiment has a name, and a version comes out only when Aura
+    can do something new. Each one links to its full results: the setup, the data and the limits.</p>
   </div></div>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="sr-only">All versions</h2>
+      <h2 class="sr-only">All experiments</h2>
       <ol class="vlist" reversed>
+        <li>
+          <span class="v" aria-hidden="true">▣</span>
+          <div class="name"><h3>Closed boxes</h3><p class="ps">The first world outside the grid.</p><p class="d">Experiment of 26 December 2026</p></div>
+          <p class="sum">The agent finds the law of a box with two knobs by choosing where to measure. On laws it knows it needed 5.7 measurements against 10.7 for the best list prepared before, and it recognised 94.8% of the strange ones after 15 measurements, with no false alarm.
+          On those it predicted 3.1 points worse than the list, just beyond the limit of 3. Two criteria met out of three, on simulated boxes.</p>
+          <a class="go" href="experiment-closed-boxes.html">Results<span class="sr-only"> of the closed boxes</span><span aria-hidden="true"> →</span></a>
+        </li>
         <li>
           <span class="v">0.15</span>
           <div class="name"><h3>Every ability in one life</h3><p class="ps">The dress rehearsal of Aura 1.0.</p><p class="d">Released 25 December 2026</p></div>
@@ -179,10 +186,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 25 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 26 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Versions</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
 </div></footer>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
