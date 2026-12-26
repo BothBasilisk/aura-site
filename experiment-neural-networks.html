@@ -48,10 +48,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Does experience help Aura predict what it cannot explain?</h1>
       <p class="meta">Neural networks · run on 26 December 2026 · 9,600 simulated boxes · rules fixed before the data</p>
-      <p class="lede">The box is the same: two knobs, a current, a hidden law. But when no law it knows is right, Aura now predicts with five small neural networks, that practised before on many laws invented by chance.</p>
+      <p class="lede">The box is the same: two knobs, a current, a hidden law. But when no law it knows is right, Aura now predicts with five small neural networks, which practised before on many laws invented at random.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-dots">
-      <figcaption>The same strange box after 15 measurements. A dot is a position of the two knobs; it is lit when the prediction is right.</figcaption>
+      <figcaption>The same strange box after 15 measurements. A dot is a position of the two knobs; it is lit when the prediction is right. A ring is a measurement.</figcaption>
     </figure>
   </div></div>
 
@@ -59,12 +59,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In plain words</h2>
-        <p>Someone who has repaired a thousand appliances makes better guesses about the next one, even if it is of a model never seen. Until now Aura had no such experience: every strange box was the first of its life. So we let five neural networks practise, each on a million boxes with laws invented by chance. Then we gave Aura strange boxes, made in ways the networks had never practised on. It guessed better than before. Not everywhere, though: experience helps where the new box looks at least a little like the old ones.</p>
-        <p class="words">Words on this page: <a href="glossary.html#neural-network">neural network</a> · <a href="glossary.html#invented-law">invented law</a> · <a href="glossary.html#closed-box">closed box</a> · <a href="glossary.html#strange-law">strange law</a> · <a href="glossary.html#surface">flexible surface</a> · <a href="glossary.html#fixed-list">prepared list</a> · <a href="glossary.html#interval">interval</a>. <a href="glossary.html">All the words</a></p>
+        <p>Someone who has repaired a thousand appliances makes better guesses about the next one, even if it is of a model never seen. Until now Aura had no such experience: every strange box was the first of its life. So we let five neural networks practise, each on a million boxes with laws invented at random. Then we gave Aura strange boxes, made in ways the networks had never practised on. It guessed better than before. Not everywhere, though: experience helps where the new box looks at least a little like the old ones.</p>
+        <p class="words">Words on this page: <a href="glossary.html#neural-network">neural network</a> · <a href="glossary.html#practice-law">invented law</a> · <a href="glossary.html#closed-box">closed box</a> · <a href="glossary.html#strange-law">strange law</a> · <a href="glossary.html#surface">flexible surface</a> · <a href="glossary.html#fixed-list">prepared list</a> · <a href="glossary.html#interval">interval</a>. <a href="glossary.html">All the words</a></p>
       </div>
       <div class="short">
         <h2>In short, with the numbers</h2>
-        <p><strong>Yes: three criteria out of three.</strong> On strange boxes, after 15 measurements, Aura with the networks was right 80.1% of the times, with the surface 75.9%. On the laws it knows nothing was lost.</p>
+        <p><strong>Yes: three criteria out of three.</strong> On strange boxes, after 15 measurements, Aura with the networks was right 80.1% of the time, with the surface 75.9%. On the laws it knows nothing was lost.</p>
         <p><strong>The gain is not everywhere.</strong> It is large on two kinds of strange law, zero on the third, and on the fourth the networks lose 1.4 points. With a more precise instrument it would have been a no.</p>
       </div>
     </div>
@@ -125,7 +125,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Same box, two minds</h2>
   <p>Both reason in the same way and choose by themselves where to measure. Only what predicts when no law is right changes. Move the measurements, then touch a dot, or turn the knobs, to see what each expects there.</p>
   <div class="game" id="minds"></div>
-  <p class="small">Four real boxes of the experiment, one for each kind of strange law: in each kind, the box whose two results after 15 measurements are nearest to the averages. One box alone goes up and down more than the averages do. A prediction is right within 0.15 milliamperes; with a dot just at the limit, two decimals may not show why.</p>
+  <p class="small">Four of the 4,800 strange boxes of the experiment, one for each kind of law: in each kind, the box whose two results after 15 measurements are nearest to the averages. The predictions are those of Aura as a whole, laws included. One box alone goes up and down more than the averages do. A prediction is right within 0.15 milliamperes; with a dot just at the limit, two decimals may not show why.</p>
   </section>
 
   <section id="reasoning">
@@ -138,10 +138,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="practice">
   <h2>How the networks practised</h2>
-  <p>Once, before meeting any box of the experiment. A network sees a few measurements of an <a href="glossary.html#invented-law">invented law</a>, says what it expects in all the 441 positions, is told the truth, and is corrected a little. Then another law, about a million times.</p>
+  <p>Once, before meeting any box of the experiment. A network sees a few measurements of an <a href="glossary.html#practice-law">invented law</a>, says what it expects in all the 441 positions, and is told the truth. Every 256 laws it is corrected a little. In all it sees about a million.</p>
   <div class="cols-2">
-    <div class="tile"><p><strong>What they practised on.</strong> Curves drawn by chance, joined in four ways: the lower of two, the higher of two, a curve of a mix of the knobs, a curve of the distance from a point.</p></div>
-    <div class="tile"><p><strong>What they never saw.</strong> Sums, products and differences: the ways the strange boxes of the exam are made with. Practising on those would have been like studying with the exam questions in hand.</p></div>
+    <div class="tile"><p><strong>What they practised on.</strong> Curves drawn at random, joined in four ways: the lower of two, the higher of two, a curve of a mix of the knobs, a curve of the distance from a point.</p></div>
+    <div class="tile"><p><strong>What they never saw.</strong> Sums, products and differences: the ways in which the four kinds of strange boxes of the exam are made. Practising on those would have been like studying with the exam questions in hand.</p></div>
   </div>
   </section>
 
@@ -173,10 +173,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="chart-sub">Average share of the 441 positions predicted within 0.15 milliamperes, on strange boxes. The dotted line marks the 15 measurements of the criteria.</div>
   </figure>
   <ul>
-    <li><strong>The point missed in the closed boxes is made up.</strong> There Aura was 3.1 points below the best list, which used the surface. Now it is 1.2 points above that same list, and on a par with it when the list has the networks too. The list keeps an advantage: it practised on the four strange kinds of the exam.</li>
+    <li><strong>The criterion missed in the closed boxes is made up for.</strong> There Aura was 3.1 points below the best list, which used the surface. Now it is 1.2 points above that same list, and on a par with it when the list has the networks too. The list keeps an advantage: it practised on the four strange kinds of the exam.</li>
     <li><strong>Not box by box.</strong> Of 4,800 strange boxes, the networks predicted better in 3,301 and worse in 1,448.</li>
     <li><strong>With more measurements the gain shrinks:</strong> 3.6 points after 20, 2.1 after 30.</li>
+    <li><strong>Five networks do better than one:</strong> 1.2 points more. Small, but sure.</li>
   </ul>
+  <p class="small">The differences are calculated before rounding, so they can look off by 0.1.</p>
   </section>
 
   <section id="kinds">
@@ -186,12 +188,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <tbody>
       <tr><td>Two currents that add up</td><td class="num">80.6%</td><td class="num">89.1%</td><td class="num"><strong>+8.5</strong></td><td class="num">90.2%</td></tr>
       <tr><td>The knobs multiplied</td><td class="num">82.2%</td><td class="num">91.6%</td><td class="num"><strong>+9.4</strong></td><td class="num">92.1%</td></tr>
-      <tr><td>Only near one point</td><td class="num">57.7%</td><td class="num">57.7%</td><td class="num">−0.1</td><td class="num">59.1%</td></tr>
+      <tr><td>Only with a knob near one value</td><td class="num">57.7%</td><td class="num">57.7%</td><td class="num">−0.1</td><td class="num">59.1%</td></tr>
       <tr><td>The difference of the knobs</td><td class="num">83.2%</td><td class="num">81.9%</td><td class="num"><strong>−1.4</strong></td><td class="num">92.1%</td></tr>
     </tbody>
   </table></div>
   <p><strong>What a network has seen decides what it is good at.</strong> Nothing in the practice of these networks looked like a difference, and there they lose: a little, but surely. Five other networks practised on every way, differences included. There they are 9 points above the surface, and over all the strange boxes they get to 83.4%. They do not count for the answer, because they practised on relatives of the exam.</p>
-  <p>A current that passes only near one point stays hard for everybody, even with practice on every way.</p>
+  <p>A current that passes only with a knob near one value stays hard for everybody, even with practice on every way.</p>
   </section>
 
   <section id="answer">
@@ -203,8 +205,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Known limits</h2>
   <ul>
     <li><strong>The boxes are simulated.</strong> Nothing here says that it works with real components. <a href="roadmap.html#v1-0">Aura 1.0</a> will come only with real boxes.</li>
-    <li><strong>With a more precise instrument it would be a no.</strong> On 960 boxes of each sort with half the error, the gain is only 1.5 points, below the limit of 2. With twice the error it is 6.5. These do not count for the answer. Experience is worth more when the readings are worse.</li>
-    <li><strong>We wrote the invented laws.</strong> If real boxes are very different, the networks could do worse than the surface. In an early trial, networks that had practised on only three strange kinds did up to 11.5 points worse on the fourth.</li>
+    <li><strong>With a more precise instrument it would be a no.</strong> On 960 boxes of each sort with half the error, the gain is only 1.5 points, below the limit of 2, and on differences the networks lose 4.2. With twice the error it is 6.5. These do not count for the answer. Experience is worth more when the readings are worse.</li>
+    <li><strong>We wrote the invented laws.</strong> Some look a little like those of the exam, even if they are not made the same way. And if real boxes are very different, the networks could do worse than the surface. In an early trial, networks that had practised on only three strange kinds did up to 11.5 points worse on the fourth.</li>
     <li><strong>It predicts but does not explain.</strong> In front of a strange box Aura still cannot write the new law.</li>
     <li><strong>It is told how wrong the instrument is.</strong> With real measurements it will have to find out.</li>
   </ul>
@@ -214,7 +216,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <a href="data/neural-networks-pilot-summary.txt">those of the pilot</a> ·
     <a href="data/neural-networks.json">the curves of the chart</a> ·
     <a href="data/neural-networks-boxes.json">the four boxes</a></p>
-    <p class="small">The file with every single measurement has two million rows and is too large for this site.</p>
+    <p class="small">The file with every single measurement has about 2.4 million rows and is too large for this site.</p>
   </details>
   </section>
 

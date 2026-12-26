@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <p class="lede">La scatola è la stessa: due manopole, una corrente, una legge nascosta. Ma quando nessuna legge che conosce è giusta, ora Aura prevede con cinque piccole reti neurali, che prima si sono esercitate su tante leggi inventate a caso.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-dots">
-      <figcaption>La stessa scatola strana dopo 15 misure. Un punto è una posizione delle due manopole; è acceso quando la previsione è giusta.</figcaption>
+      <figcaption>La stessa scatola strana dopo 15 misure. Un punto è una posizione delle due manopole; è acceso quando la previsione è giusta. Un anello è una misura.</figcaption>
     </figure>
   </div></div>
 
@@ -60,7 +60,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <div class="plain">
         <h2>In parole semplici</h2>
         <p>Chi ha riparato mille apparecchi indovina meglio come si comporta il prossimo, anche se è di un modello mai visto. Finora Aura non aveva questa esperienza: ogni scatola strana era la prima della sua vita. Così abbiamo fatto esercitare cinque reti neurali, ognuna su un milione di scatole con leggi inventate a caso. Poi abbiamo dato ad Aura scatole strane, fatte in modi su cui le reti non si erano mai esercitate. Ha indovinato meglio di prima. Non dappertutto, però: l'esperienza aiuta dove la scatola nuova somiglia almeno un po' a quelle vecchie.</p>
-        <p class="words">Parole in questa pagina: <a href="glossary.html#neural-network">rete neurale</a> · <a href="glossary.html#invented-law">legge inventata</a> · <a href="glossary.html#closed-box">scatola chiusa</a> · <a href="glossary.html#strange-law">legge strana</a> · <a href="glossary.html#surface">superficie flessibile</a> · <a href="glossary.html#fixed-list">lista preparata</a> · <a href="glossary.html#interval">intervallo</a>. <a href="glossary.html">Tutte le parole</a></p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#neural-network">rete neurale</a> · <a href="glossary.html#practice-law">legge inventata</a> · <a href="glossary.html#closed-box">scatola chiusa</a> · <a href="glossary.html#strange-law">legge strana</a> · <a href="glossary.html#surface">superficie flessibile</a> · <a href="glossary.html#fixed-list">lista preparata</a> · <a href="glossary.html#interval">intervallo</a>. <a href="glossary.html">Tutte le parole</a></p>
       </div>
       <div class="short">
         <h2>In breve, con i numeri</h2>
@@ -125,7 +125,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Stessa scatola, due menti</h2>
   <p>Tutte e due ragionano allo stesso modo e scelgono da sole dove misurare. Cambia solo chi prevede quando nessuna legge è giusta. Sposta le misure, poi tocca un punto, o gira le manopole, per vedere cosa si aspetta ognuna lì.</p>
   <div class="game" id="minds"></div>
-  <p class="small">Quattro scatole vere dell'esperimento, una per ogni genere di legge strana: per ogni genere, la scatola con i due risultati dopo 15 misure più vicini alle medie. Una scatola sola va su e giù più di quanto fanno le medie. Una previsione è giusta entro 0,15 milliampere; con un punto proprio al limite, due decimali possono non bastare a mostrare il perché.</p>
+  <p class="small">Quattro delle 4.800 scatole strane dell'esperimento, una per ogni genere di legge: per ogni genere, la scatola con i due risultati dopo 15 misure più vicini alle medie. Le previsioni sono quelle di Aura tutta intera, leggi comprese. Una scatola sola va su e giù più di quanto fanno le medie. Una previsione è giusta entro 0,15 milliampere; con un punto proprio al limite, due decimali possono non bastare a mostrare il perché.</p>
   </section>
 
   <section id="reasoning">
@@ -138,10 +138,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="practice">
   <h2>Come si sono esercitate le reti</h2>
-  <p>Una volta sola, prima di incontrare le scatole dell'esperimento. Una rete vede poche misure di una <a href="glossary.html#invented-law">legge inventata</a>, dice cosa si aspetta in tutte le 441 posizioni, scopre la verità e viene corretta un poco. Poi un'altra legge, circa un milione di volte.</p>
+  <p>Una volta sola, prima di incontrare le scatole dell'esperimento. Una rete vede poche misure di una <a href="glossary.html#practice-law">legge inventata</a>, dice cosa si aspetta in tutte le 441 posizioni, e scopre la verità. Ogni 256 leggi viene corretta un poco. In tutto ne vede circa un milione.</p>
   <div class="cols-2">
     <div class="tile"><p><strong>Su cosa si sono esercitate.</strong> Curve disegnate a caso, unite in quattro modi: la più bassa di due, la più alta di due, una curva di un misto delle manopole, una curva della distanza da un punto.</p></div>
-    <div class="tile"><p><strong>Cosa non hanno mai visto.</strong> Somme, prodotti e differenze: i modi con cui sono fatte le scatole strane dell'esame. Esercitarsi su quelli sarebbe stato come studiare con le domande dell'esame in mano.</p></div>
+    <div class="tile"><p><strong>Cosa non hanno mai visto.</strong> Somme, prodotti e differenze: i modi con cui sono fatti i quattro generi di scatole strane dell'esame. Esercitarsi su quelli sarebbe stato come studiare con le domande dell'esame in mano.</p></div>
   </div>
   </section>
 
@@ -173,10 +173,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="chart-sub">Quota media delle 441 posizioni previste entro 0,15 milliampere, con scatole strane. La linea punteggiata segna le 15 misure dei criteri.</div>
   </figure>
   <ul>
-    <li><strong>Il punto perso nelle scatole chiuse è recuperato.</strong> Lì Aura era 3,1 punti sotto la lista migliore, che usava la superficie. Ora è 1,2 punti sopra quella stessa lista, e pari quando anche la lista ha le reti. La lista conserva un vantaggio: si era esercitata sui quattro generi strani dell'esame.</li>
+    <li><strong>Il criterio mancato nelle scatole chiuse è recuperato.</strong> Lì Aura era 3,1 punti sotto la lista migliore, che usava la superficie. Ora è 1,2 punti sopra quella stessa lista, e pari quando anche la lista ha le reti. La lista conserva un vantaggio: si era esercitata sui quattro generi strani dell'esame.</li>
     <li><strong>Non scatola per scatola.</strong> Su 4.800 scatole strane, le reti hanno previsto meglio in 3.301 e peggio in 1.448.</li>
     <li><strong>Con più misure il guadagno cala:</strong> 3,6 punti dopo 20, 2,1 dopo 30.</li>
+    <li><strong>Cinque reti fanno meglio di una:</strong> 1,2 punti in più. Poco, ma sicuro.</li>
   </ul>
+  <p class="small">Le differenze sono calcolate prima di arrotondare, quindi possono sembrare sbagliate di 0,1.</p>
   </section>
 
   <section id="kinds">
@@ -186,12 +188,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <tbody>
       <tr><td>Due correnti che si sommano</td><td class="num">80,6%</td><td class="num">89,1%</td><td class="num"><strong>+8,5</strong></td><td class="num">90,2%</td></tr>
       <tr><td>Le manopole moltiplicate</td><td class="num">82,2%</td><td class="num">91,6%</td><td class="num"><strong>+9,4</strong></td><td class="num">92,1%</td></tr>
-      <tr><td>Solo vicino a un punto</td><td class="num">57,7%</td><td class="num">57,7%</td><td class="num">−0,1</td><td class="num">59,1%</td></tr>
+      <tr><td>Solo con una manopola vicina a un valore</td><td class="num">57,7%</td><td class="num">57,7%</td><td class="num">−0,1</td><td class="num">59,1%</td></tr>
       <tr><td>La differenza fra le manopole</td><td class="num">83,2%</td><td class="num">81,9%</td><td class="num"><strong>−1,4</strong></td><td class="num">92,1%</td></tr>
     </tbody>
   </table></div>
   <p><strong>Ciò che una rete ha visto decide in cosa è brava.</strong> Niente nell'esercizio di queste reti somigliava a una differenza, e lì perdono: di poco, ma sicuramente. Altre cinque reti si sono esercitate su tutti i modi, differenze comprese. Lì sono 9 punti sopra la superficie, e su tutte le scatole strane arrivano all'83,4%. Non contano per la risposta, perché si sono esercitate su parenti dell'esame.</p>
-  <p>Una corrente che passa solo vicino a un punto resta difficile per tutti, anche con l'esercizio su tutti i modi.</p>
+  <p>Una corrente che passa solo con una manopola vicina a un valore resta difficile per tutti, anche con l'esercizio su tutti i modi.</p>
   </section>
 
   <section id="answer">
@@ -203,8 +205,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Limiti noti</h2>
   <ul>
     <li><strong>Le scatole sono simulate.</strong> Niente qui dice che funziona con componenti veri. <a href="roadmap.html#v1-0">Aura 1.0</a> arriverà solo con scatole vere.</li>
-    <li><strong>Con uno strumento più preciso sarebbe un no.</strong> Su 960 scatole per ogni specie con metà errore, il guadagno è solo 1,5 punti, sotto il limite di 2. Con il doppio dell'errore è 6,5. Non contano per la risposta. L'esperienza vale di più quando le letture sono peggiori.</li>
-    <li><strong>Le leggi inventate le abbiamo scritte noi.</strong> Se le scatole vere sono molto diverse, le reti potrebbero fare peggio della superficie. In una prova iniziale, reti che si erano esercitate solo su tre generi strani hanno fatto fino a 11,5 punti in meno sul quarto.</li>
+    <li><strong>Con uno strumento più preciso sarebbe un no.</strong> Su 960 scatole per ogni specie con metà errore, il guadagno è solo 1,5 punti, sotto il limite di 2, e con le differenze le reti ne perdono 4,2. Con il doppio dell'errore è 6,5. Non contano per la risposta. L'esperienza vale di più quando le letture sono peggiori.</li>
+    <li><strong>Le leggi inventate le abbiamo scritte noi.</strong> Alcune somigliano un po' a quelle dell'esame, anche se non sono fatte allo stesso modo. E se le scatole vere sono molto diverse, le reti potrebbero fare peggio della superficie. In una prova iniziale, reti che si erano esercitate solo su tre generi strani hanno fatto fino a 11,5 punti in meno sul quarto.</li>
     <li><strong>Prevede ma non spiega.</strong> Davanti a una scatola strana Aura non sa ancora scrivere la legge nuova.</li>
     <li><strong>Le diciamo quanto sbaglia lo strumento.</strong> Con misure vere dovrà scoprirlo.</li>
   </ul>
@@ -214,7 +216,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <a href="../data/neural-networks-pilot-summary.txt">quelli della prova pilota</a> ·
     <a href="../data/neural-networks.json">le curve del grafico</a> ·
     <a href="../data/neural-networks-boxes.json">le quattro scatole</a></p>
-    <p class="small">Il file con ogni singola misura ha due milioni di righe ed è troppo grande per questo sito.</p>
+    <p class="small">Il file con ogni singola misura ha circa 2,4 milioni di righe ed è troppo grande per questo sito.</p>
   </details>
   </section>
 

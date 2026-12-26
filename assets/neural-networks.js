@@ -11,7 +11,7 @@ const MINDS = [
 const KINDS = {
   SUM: tr("Two currents that add up", "Due correnti che si sommano"),
   PRODUCT: tr("The knobs multiplied", "Le manopole moltiplicate"),
-  WINDOW: tr("Only near one point", "Solo vicino a un punto"),
+  WINDOW: tr("Only with a knob near one value", "Solo con una manopola vicina a un valore"),
   DIFFERENCE: tr("The difference of the knobs", "La differenza fra le manopole"),
 };
 let cache;
@@ -28,7 +28,7 @@ function dots(box, mind, n, chosen) {
   for (let i = 0; i < box.truth.length; i++) s += isRight(box, mind.k, n, i) ? `<circle class="lit" cx="${x(i)}" cy="${y(i)}" r="5"/>` : `<circle class="off" cx="${x(i)}" cy="${y(i)}" r="2.6"/>`;
   for (const i of new Set(box[mind.k].at.slice(0, n))) s += `<circle class="read" cx="${x(i)}" cy="${y(i)}" r="6.2"/>`;
   if (chosen !== undefined) s += `<rect class="chosen" x="${x(chosen) - 9}" y="${y(chosen) - 9}" width="18" height="18" rx="4"/>`;
-  return `<svg class="dots-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${mind.name}: ${tr(`right in ${percent(share(box, mind.k, n))} of the positions after ${n} measurements`, `giuste nel ${percent(share(box, mind.k, n))} delle posizioni dopo ${n} misure`)}">
+  return `<svg class="dots-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${mind.name}: ${tr(`right in ${percent(share(box, mind.k, n))} of the positions after ${n} ${n === 1 ? "measurement" : "measurements"}`, `giuste nel ${percent(share(box, mind.k, n))} delle posizioni dopo ${n} ${n === 1 ? "misura" : "misure"}`)}">
     <rect class="panel" width="${WIDTH}" height="${HEIGHT}" rx="12"/>${s}<text x="${LEFT + 10 * GAP}" y="${HEIGHT - 8}" text-anchor="middle">A →</text><text x="17" y="${TOP + 10 * GAP}" text-anchor="middle" transform="rotate(-90 17 ${TOP + 10 * GAP})">B →</text></svg>`;
 }
 
