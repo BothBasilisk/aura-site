@@ -18,7 +18,7 @@ const root = document.documentElement.lang === "it" ? "../" : "";
 let cache;
 const load = () => (cache ??= fetch(dataUrl("real-boxes-measured.json")).then(r => r.json()));
 const isRight = (box, i) => Math.abs(box.expected[i] - box.truth[i]) <= LIMIT;
-const percent = box => fx(100 * box.right / box.truth.length, 0) + "%";
+const percent = box => box.right === box.truth.length ? "100%" : fx(100 * box.right / box.truth.length, 1) + "%";
 const volts = i => num(i / 5);
 const mA = v => fx(Math.abs(v) < 0.005 ? 0 : v, 2).replace("-", "−");
 
@@ -63,11 +63,11 @@ export async function renderHeroBox(el) {
 export async function renderExam(el) {
   const boxes = await load(), group = known => boxes.filter(b => b.known === known).map(b => `<option value="${b.box - 1}">${b.box}. ${kind(b)}</option>`).join("");
   el.innerHTML = `<label class="game-pick">${tr("Box", "Scatola")} <select data-k="pick"><optgroup label="${tr("Near to a law Aura knows", "Vicine a una legge che Aura conosce")}">${group(true)}</optgroup><optgroup label="${tr("Strange laws", "Leggi strane")}">${group(false)}</optgroup></select></label>
-    <img class="circuit" data-k="circuit" width="918" height="448" alt="">
+    <div class="circuit-scroll"><img class="circuit" data-k="circuit" width="918" height="448" alt=""></div>
     <label class="dots-slider"><span data-k="count" aria-hidden="true"></span><input type="range" data-k="n" min="1" max="15" value="15" aria-label="${tr("Measurements made", "Misure fatte")}"></label>
     <div class="game-says exam-says" aria-live="polite"><b data-k="read"></b><p data-k="thought"></p></div>
     <div class="dots-pair"><div><p>${REAL}</p><div data-k="real"></div></div><div><p>${PREDICTED} <b data-k="share"></b></p><div data-k="marks"></div></div></div>
-    <ul class="dots-key"><li><i class="read"></i>${tr("measured by Aura", "misurata da Aura")}</li><li><i class="lit"></i>${tr("on the left, current: the larger, the more. On the right, a right prediction", "a sinistra, corrente: più è grande, più ne esce. A destra, una previsione giusta")}</li><li><i class="off"></i>${tr("no current, or a wrong prediction", "niente corrente, o una previsione sbagliata")}</li></ul>
+    <ul class="dots-key"><li><i class="read"></i>${tr("measured by Aura", "misurata da Aura")}</li><li><i class="lit"></i>${tr("on the left, current: the larger, the more. On the right, a right prediction", "a sinistra, corrente: più è grande, più ne esce. A destra, una previsione giusta")}</li><li><i class="off"></i>${tr("almost no current, or a wrong prediction", "quasi niente corrente, o una previsione sbagliata")}</li></ul>
     <div class="game-turn"><label>${tr("Knob", "Manopola")} A <input type="range" data-k="a" min="0" max="20" value="12"></label><label>${tr("Knob", "Manopola")} B <input type="range" data-k="b" min="0" max="20" value="12"></label></div>
     <div class="game-says exam-says" aria-live="polite"><b data-k="where"></b><p data-k="says"></p></div>`;
   const $ = Object.fromEntries([...el.querySelectorAll("[data-k]")].map(e => [e.dataset.k, e]));

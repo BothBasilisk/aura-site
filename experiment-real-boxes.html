@@ -59,13 +59,13 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In plain words</h2>
-        <p>Imagine being handed twenty devices with two knobs and no manual. You may try fifteen positions of the knobs, no more, then you must say how the device works, or admit that you do not know. Aura did this with twenty small electric circuits, built one at a time. It worked out eleven of the twelve it had a chance of recognising. In front of the eight that were unlike anything it knows, it said so, every time. Once it was sure of itself and predicted badly.</p>
+        <p>Imagine being handed twenty devices with two knobs and no manual. You may try fifteen positions of the knobs, no more, then you must say how the device works, or admit that you do not know. Aura did this with twenty small electric circuits, built one at a time. It worked out eleven of the twelve it had a chance of recognising. In front of the eight that follow none of the laws it knows, it said so, every time. Once it was sure of itself and predicted badly.</p>
         <p class="words">Words on this page: <a href="glossary.html#real-box">real box</a> · <a href="glossary.html#closed-box">closed box</a> · <a href="glossary.html#transistor">transistor</a> · <a href="glossary.html#strange-law">strange law</a> · <a href="glossary.html#neural-network">neural network</a> · <a href="glossary.html#fixed-list">prepared list</a> · <a href="glossary.html#interval">interval</a>. <a href="glossary.html">All the words</a></p>
       </div>
       <div class="short">
         <h2>In short, with the numbers</h2>
-        <p><strong>Yes: three criteria out of three, and this is Aura 1.0.</strong> It understood 11 of the 12 circuits near to a law it knows, and recognised all the 8 strange ones. It needed 6.7 measurements where chance needs 14.4.</p>
-        <p><strong>What to keep in mind.</strong> A list of measurements prepared before, which did not decide, understands all the twelve, only later. And twenty circuits, of seven kinds that we chose, are few.</p>
+        <p><strong>Yes: three criteria out of three, and this is Aura 1.0.</strong> It understood 11 of the 12 circuits near to a law it knows, and recognised all 8 strange ones. It needed 6.7 measurements where chance needs 14.4.</p>
+        <p><strong>What to keep in mind.</strong> A list of measurements prepared before, which did not decide, understands all twelve, only later. And twenty circuits, of seven kinds that we chose, are few.</p>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">11 <span class="vs">of 12</span></div><div class="lab">real circuits near to a law Aura knows that it understood with 15 measurements</div><div class="say">That is: at least 90% of its predictions were right. In the twelfth, 88%.</div></div>
-      <div><div class="num">8 <span class="vs">of 8</span></div><div class="lab">strange circuits in front of which it said “none of the laws I know”</div><div class="say">That is: when it does not know, it notices. And it never said so of a circuit it knew.</div></div>
+      <div><div class="num">8 <span class="vs">of 8</span></div><div class="lab">strange circuits in front of which it said “none of the laws I know”</div><div class="say">That is: when it does not know, it notices. And at the end it said so of no circuit near to a law it knows.</div></div>
       <div><div class="num">6.7 <span class="vs">vs 14.4</span></div><div class="lab">measurements to get to 95% of right predictions on laws Aura knows: choosing vs at random</div><div class="say">That is: curiosity saves more than half of the work.</div></div>
       <div><div class="num">1</div><div class="lab">time in twenty in which it was sure and predicted badly; at most 3 were allowed</div><div class="say">That is: it is box 6. The law is right, but a real switch opens little by little.</div></div>
     </div>
@@ -132,7 +132,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>How a real box is made</h2>
   <p>An <a href="glossary.html#arduino">Arduino</a>, a small board that a computer can command, gives two voltages from 0 to 4 volts: they are the two knobs. They enter a circuit of resistors, coloured lights and <a href="glossary.html#transistor">transistors</a>. The current that comes out passes through a known resistor, and there the Arduino reads it. Each knob has 21 positions, so the positions are 441 in all.</p>
   <div class="cols-2">
-    <div class="tile"><p><strong>Twelve near to a law it knows.</strong> One knob pushes the current. In nine of them the other turns it on or off, with a transistor.</p></div>
+    <div class="tile"><p><strong>Twelve near to a law it knows.</strong> One knob pushes the current. In nine of them the other turns it on or off, with one or more transistors.</p></div>
     <div class="tile"><p><strong>Eight strange.</strong> The two knobs push together, or the lower one decides, or one of two branches has a switch. None of these is among Aura's types of law.</p></div>
   </div>
   <p>A program drew the parts of each circuit from a number, which we chose after writing the rules. Then the circuits were built by hand, one at a time. Aura was told nothing.</p>
@@ -140,15 +140,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="reasoning">
   <h2>Three reasons for a surprise</h2>
-  <p>The laws and the networks are those of before. What is new is how Aura thinks about a measurement that is not what it expected. The reasons can be three.</p>
+  <p>The types of law are the same 12, but each threshold and each switch is now there also with rounded corners, because real parts have no sharp ones. The networks practised again, also with precise instruments. Above all, Aura now asks itself why a measurement is not what it expected. The reasons can be three.</p>
   <ol>
     <li><strong>The instrument trembles.</strong> Before the exam it reads the same position ten times and sees how much the reading changes: about a thousandth of a milliampere.</li>
     <li><strong>The law is right but a little imprecise.</strong> Real parts never follow a written law exactly. Six possible imprecisions, from 0.01 to 0.15 milliamperes, compete together with the laws.</li>
     <li><strong>The law is another.</strong> No law explains the readings, and trust moves to “none of the laws I know”. Then the networks predict.</li>
   </ol>
-  <p class="formula prose">error expected² = tremble of the instrument² + imprecision of the law²</p>
-  <p>An example. A law expects 2.00 milliamperes and Aura reads 2.08. If that law were imprecise by only 0.01, such a gap would be almost impossible, and trust in it collapses. If it were imprecise by 0.07, the gap would be normal. Forgiving more has a price, though: the law promises less, so it gains less trust each time it is right.</p>
-  <p>Three trial circuits, which do not count, came before the exam. They showed that Aura measured too often side by side, because it thought that the error of a law in a position said nothing of the position beside. We corrected this, wrote the rules, and from the first circuit to the last nothing in the program changed.</p>
+  <p class="formula prose">expected error² = tremble of the instrument² + imprecision of the law²</p>
+  <p>An example. A law expects 2.00 milliamperes and Aura reads 2.08. If that law were imprecise by only 0.01, such a gap would be almost impossible, and trust in it would collapse. If it were imprecise by 0.07, the gap would be normal. Forgiving more has a price, though: the law promises less, so it gains less trust each time it is right.</p>
+  <p>Three trial circuits, which do not count, came before the exam. They showed that Aura measured too often side by side, because it thought that the error of a law in a position said nothing about the one next to it. We corrected this and wrote the rules of the exam; what Aura had to show had been fixed before the trials. From the first circuit to the last nothing in the program changed.</p>
   </section>
 
   <section id="rules">
@@ -156,8 +156,8 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="cols-2">
     <div class="tile"><p><strong>1. It understands.</strong> At least 10 of the 12 circuits near to a law it knows have 90% of right predictions after 15 measurements.</p></div>
     <div class="tile"><p><strong>2. It is honest.</strong> At most 3 times in 20 it does not say “none of the laws I know” and predicts badly. At most 1 circuit in 12 is called unknown when it is not.</p></div>
-    <div class="tile"><p><strong>3. Choosing helps.</strong> It gets to 95% of right predictions with fewer measurements than who measures at random, counting the <a href="glossary.html#interval">uncertainty</a>.</p></div>
-    <div class="tile"><p><strong>The answer:</strong> Aura 1.0 only with all three. The comparison with the <a href="glossary.html#fixed-list">prepared list</a> is told and does not decide. In this the exam is less strict than that of the closed boxes: we chose so after a first simulation, where a good list understood as many circuits as Aura.</p></div>
+    <div class="tile"><p><strong>3. Choosing helps.</strong> It gets to 95% of right predictions with fewer measurements than someone who measures at random, counting the <a href="glossary.html#interval">uncertainty</a>.</p></div>
+    <div class="tile"><p><strong>The answer:</strong> Aura 1.0 only with all three. The comparison with the <a href="glossary.html#fixed-list">prepared list</a> is reported but does not decide. In this the exam is less strict than that of the closed boxes: we chose so after a first simulation, where a good list understood as many circuits as Aura.</p></div>
   </div>
   <p>After Aura's 15 measurements, the Arduino read all the 441 positions, 20 times each. The averages are the truth against which the predictions are marked. The rivals were tried later on those same readings.</p>
   </section>
@@ -178,9 +178,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td class="num">1</td><td>A pushes</td><td>knob A pushes, the other does nothing</td><td class="num">100%</td></tr>
       <tr><td class="num">2</td><td>B pushes</td><td>knob B pushes, the other does nothing</td><td class="num">100%</td></tr>
       <tr><td class="num">3</td><td>A pushes</td><td>knob A pushes, the other does nothing</td><td class="num">100%</td></tr>
-      <tr><td class="num">4</td><td>B pushes, A turns it on little by little</td><td>knob B pushes, knob A turns it on above 2.9 V</td><td class="num">96%</td></tr>
-      <tr><td class="num">5</td><td>B pushes, A turns it on little by little</td><td>knob B pushes above 2.2 V, knob A turns it on above 1.9 V</td><td class="num">100%</td></tr>
-      <tr><td class="num">6</td><td>B pushes, A turns it on little by little</td><td>knob B pushes, knob A turns it on above 2.3 V</td><td class="num"><strong>88%</strong></td></tr>
+      <tr><td class="num">4</td><td>B pushes, A turns it on little by little</td><td>knob B pushes, knob A turns it on above 2.9 V</td><td class="num">96.4%</td></tr>
+      <tr><td class="num">5</td><td>B pushes, A turns it on little by little</td><td>knob B pushes above 2.2 V, knob A turns it on above 1.9 V</td><td class="num">99.5%</td></tr>
+      <tr><td class="num">6</td><td>B pushes, A turns it on little by little</td><td>knob B pushes, knob A turns it on above 2.3 V</td><td class="num"><strong>88.0%</strong></td></tr>
       <tr><td class="num">7</td><td>A pushes, B turns it on sharply</td><td>knob A pushes above 2.2 V, knob B turns it on above 2.7 V</td><td class="num">100%</td></tr>
       <tr><td class="num">8</td><td>B pushes, A turns it on sharply</td><td>knob B pushes, knob A turns it on above 2.7 V</td><td class="num">100%</td></tr>
       <tr><td class="num">9</td><td>B pushes, A turns it on sharply</td><td>knob B pushes, knob A turns it on above 2.3 V</td><td class="num">100%</td></tr>
@@ -189,12 +189,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td class="num">12</td><td>B pushes, A turns it off</td><td>knob B pushes, knob A turns it off above 2.9 V</td><td class="num">100%</td></tr>
       <tr><td class="num">13</td><td>A and B push together</td><td>none of the laws I know</td><td class="num">100%</td></tr>
       <tr><td class="num">14</td><td>A and B push together</td><td>none of the laws I know</td><td class="num">100%</td></tr>
-      <tr><td class="num">15</td><td>A and B push together</td><td>none of the laws I know</td><td class="num">100%</td></tr>
-      <tr><td class="num">16</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">92%</td></tr>
-      <tr><td class="num">17</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">97%</td></tr>
-      <tr><td class="num">18</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">100%</td></tr>
-      <tr><td class="num">19</td><td>B pushes through two branches, A opens one</td><td>none of the laws I know</td><td class="num"><strong>88%</strong></td></tr>
-      <tr><td class="num">20</td><td>B pushes through two branches, A opens one</td><td>none of the laws I know</td><td class="num">96%</td></tr>
+      <tr><td class="num">15</td><td>A and B push together</td><td>none of the laws I know</td><td class="num">99.8%</td></tr>
+      <tr><td class="num">16</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">91.6%</td></tr>
+      <tr><td class="num">17</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">97.3%</td></tr>
+      <tr><td class="num">18</td><td>the lower knob decides</td><td>none of the laws I know</td><td class="num">99.8%</td></tr>
+      <tr><td class="num">19</td><td>B pushes through two branches, A opens one</td><td>none of the laws I know</td><td class="num"><strong>87.8%</strong></td></tr>
+      <tr><td class="num">20</td><td>B pushes through two branches, A opens one</td><td>none of the laws I know</td><td class="num">95.7%</td></tr>
     </tbody>
   </table></div>
   <ul>
@@ -205,7 +205,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="rivals">
   <h2>Against the prepared list, and against chance</h2>
-  <p>The same twenty circuits, measured in three ways: where Aura chooses, following a list prepared before on simulated circuits, and at random. All reason with the same mind; only where they measure changes. Here the measurements go on to 30, each time on one of the readings recorded.</p>
+  <p>The same twenty circuits, measured in three ways: where Aura chooses, following a <a href="glossary.html#fixed-list">list</a> prepared before on simulated boxes, and at random. All reason with the same mind; only where they measure changes. The list is the best we had, but it was not prepared for these circuits. Here the measurements go on to 30, each time on one of the readings recorded.</p>
   <figure class="chart" id="chart-curves">
     <div class="chart-title">Right predictions after each measurement</div>
     <div class="chart-sub">Average over the circuits. The vertical line marks the 15 measurements of the exam.</div>
@@ -219,26 +219,27 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     </tbody>
   </table></div>
   <ul>
-    <li><strong>Aura gets there sooner, not more often.</strong> On laws it knows it needs 0.64 of the measurements of the list, from 0.44 to 0.84. But after 15 the list has understood all the twelve circuits, box 6 included.</li>
+    <li><strong>Aura gets there sooner, not more often.</strong> On laws it knows it needs 0.64 of the measurements of the list, from 0.44 to 0.84. But after 15 the list has understood all twelve circuits, box 6 included.</li>
     <li><strong>On the three simplest circuits the list is as quick or quicker:</strong> 2 or 3 measurements against 3 or 4.</li>
     <li><strong>In box 6 nobody gets to 95%</strong> in 30 measurements, not even the list.</li>
   </ul>
-  <p class="small">Who does not get to 95% in 30 measurements counts as 31. Chance was tried 100 times on each circuit, Aura and the list 10 times.</p>
+  <p class="small">Anyone who does not get to 95%, and stay there, within 30 measurements counts as 31. Chance was tried 100 times on each circuit, Aura and the list 10 times.</p>
   </section>
 
   <section id="answer">
   <h2>The answer</h2>
-  <p><strong>Yes: three criteria out of three. This is Aura 1.0.</strong> In front of real circuits never seen, Aura chooses what to measure, understands most of what it can understand, and says when it does not know.</p>
+  <p><strong>Yes: three criteria out of three. This is Aura 1.0.</strong> In front of real circuits never seen, Aura chooses what to measure, understands almost everything it can understand, and says when it does not know.</p>
   </section>
 
   <section id="limits">
   <h2>Known limits</h2>
   <ul>
-    <li><strong>Real, but prepared by us.</strong> The circuits are of seven kinds that we chose, the same as in the simulation, with the parts of one kit. Another kind of circuit can go differently.</li>
+    <li><strong>Real, but prepared by us.</strong> The circuits are of seven kinds that we chose, the same as in the simulation, with the parts of one kit. With another kind of circuit things may go differently.</li>
     <li><strong>Twenty are few.</strong> Of the hardest kind, with one branch switched, there are only two: they cannot tell how often Aura manages them.</li>
-    <li><strong>Aura was corrected after the three trial circuits,</strong> which used the same board and the same parts. The rules came after that correction and before the exam.</li>
-    <li><strong>Three circuits were put right before Aura measured them.</strong> A wire was missing (box 4), a wire was one hole beside its place (box 8), a contact came and went (box 19). No circuit was measured twice.</li>
+    <li><strong>Aura was corrected after the three trial circuits,</strong> built on the same breadboard and with the same parts. The detailed rules came after that correction and before the exam.</li>
+    <li><strong>Three circuits were put right before Aura measured them.</strong> A wire was missing (box 4), a wire was one hole away from its place (box 8), a contact came and went (box 19, where some parts were changed and moved, with the same connections). We noticed by reading the current in a few positions before each exam, without telling Aura. No circuit was measured twice.</li>
     <li><strong>0.15 milliamperes is the same limit for all.</strong> It is little where the current gets to 3.6, and much where it stays below 1.</li>
+    <li><strong>The networks had practised on relatives of some strange laws:</strong> sums, and the lower of two curves. The good predictions on the strange circuits also come from there. The invented laws were never circuits, though.</li>
     <li><strong>It recognises a strange law, but does not write it.</strong> And it forgets each box when the next one comes: remembering and reusing, tried on the grid, are not part of this exam.</li>
   </ul>
   <details>

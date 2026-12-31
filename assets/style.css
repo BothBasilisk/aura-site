@@ -238,6 +238,7 @@ html:not(.js-roadmap) .track-key .hint { display: none; }
 .stop.goal, .stop.goal h3 { color: var(--hero-text); }
 .stop.goal p, .stop.goal li { color: #e6edf6; }
 .stop.goal .st, .stop.goal h3 .ver { color: var(--hero-2); }
+.stop.goal .go { color: #fff; } .stop.goal .go:focus-visible { outline-color: #fff; }
 .stop.goal .closes { color: var(--hero-2); border-left-color: color-mix(in srgb, var(--hero-2) 40%, transparent); }
 
 @media (max-width: 72rem) {
@@ -651,7 +652,7 @@ table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10
 
 /* Neural networks: the same box seen by two minds, one dot for each position of the knobs */
 .dots-pair { display: grid; align-items: end; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
-.dots-pair p { margin: 0 0 .35rem; font-size: .92rem; } .dots-pair p b { font-size: 1.15rem; margin-left: .25rem; }
+.dots-pair p { margin: 0 0 .35rem; font-size: .92rem; } .dots-pair p b { line-height: 1; font-size: 1.15rem; margin-left: .25rem; }
 .dots-svg { display: block; width: 100%; height: auto; }
 .dots-svg .panel { fill: #2b323c; } .dots-svg text { fill: #dfe3e9; font-size: 15px; font-family: inherit; }
 .dots-svg .lit { fill: #ffd84a; } .dots-svg .off { fill: #8a94a1; } .dots-svg .read { fill: none; stroke: #ff7a3d; stroke-width: 2.4; } .dots-svg .chosen { fill: none; stroke: #fff; stroke-width: 2; }
@@ -664,7 +665,9 @@ table.first-wide th:first-child, table.first-wide td:first-child { min-width: 10
 @media (max-width: 40rem) { .dots-pair { gap: .8rem; } .game .dots-pair { gap: .5rem; } .dots-pair p b { display: block; margin: 0; } }
 
 /* Real boxes: the drawing of the circuit in the recorded exam */
-.circuit { display: block; width: 100%; max-width: 46rem; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 12px; margin: 0 0 1.1rem; }
+.circuit { display: block; width: 100%; min-width: 38rem; height: auto; background: #fff; border-radius: 12px; }
+.circuit-scroll { overflow-x: auto; max-width: 46rem; border: 1px solid var(--rule); border-radius: 12px; margin: 0 0 1.1rem; }
+#exam .game-turn { max-width: 46rem; }
 .exam-says { min-height: 5.2rem; max-width: 46rem; margin: 0 0 1rem; }
 .cols-2 + p { margin-top: 1.4rem; }
 table.wrap-heads th.num { white-space: normal; }

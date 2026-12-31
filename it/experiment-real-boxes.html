@@ -59,7 +59,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap split">
       <div class="plain">
         <h2>In parole semplici</h2>
-        <p>Immagina che ti diano venti apparecchi con due manopole e senza istruzioni. Puoi provare quindici posizioni delle manopole, non di più, poi devi dire come funziona l'apparecchio, o ammettere di non saperlo. Aura lo ha fatto con venti piccoli circuiti elettrici, montati uno alla volta. Ne ha capiti undici dei dodici che poteva riconoscere. Davanti agli otto che non somigliavano a niente di ciò che conosce, l'ha detto, tutte le volte. Una volta era sicura di sé e ha previsto male.</p>
+        <p>Immagina che ti diano venti apparecchi con due manopole e senza istruzioni. Puoi provare quindici posizioni delle manopole, non di più, poi devi dire come funziona l'apparecchio, o ammettere di non saperlo. Aura lo ha fatto con venti piccoli circuiti elettrici, montati uno alla volta. Ha capito undici dei dodici che poteva riconoscere. Davanti agli otto che non seguono nessuna delle leggi che conosce, l'ha detto, tutte le volte. Una volta era sicura di sé e ha previsto male.</p>
         <p class="words">Parole in questa pagina: <a href="glossary.html#real-box">scatola vera</a> · <a href="glossary.html#closed-box">scatola chiusa</a> · <a href="glossary.html#transistor">transistor</a> · <a href="glossary.html#strange-law">legge strana</a> · <a href="glossary.html#neural-network">rete neurale</a> · <a href="glossary.html#fixed-list">lista preparata</a> · <a href="glossary.html#interval">intervallo</a>. <a href="glossary.html">Tutte le parole</a></p>
       </div>
       <div class="short">
@@ -73,7 +73,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <div class="figures-band"><div class="wrap">
     <div class="figures">
       <div><div class="num">11 <span class="vs">su 12</span></div><div class="lab">circuiti veri vicini a una legge che Aura conosce, capiti con 15 misure</div><div class="say">Cioè: almeno il 90% delle sue previsioni era giusto. Nel dodicesimo, l'88%.</div></div>
-      <div><div class="num">8 <span class="vs">su 8</span></div><div class="lab">circuiti strani davanti ai quali ha detto “nessuna delle leggi che conosco”</div><div class="say">Cioè: quando non sa, se ne accorge. E non l'ha mai detto di un circuito che conosceva.</div></div>
+      <div><div class="num">8 <span class="vs">su 8</span></div><div class="lab">circuiti strani davanti ai quali ha detto “nessuna delle leggi che conosco”</div><div class="say">Cioè: quando non sa, se ne accorge. E alla fine non l'ha detto di nessun circuito vicino a una legge che conosce.</div></div>
       <div><div class="num">6,7 <span class="vs">vs 14,4</span></div><div class="lab">misure per arrivare al 95% di previsioni giuste con leggi che Aura conosce: scegliendo vs a caso</div><div class="say">Cioè: la curiosità risparmia più di metà del lavoro.</div></div>
       <div><div class="num">1</div><div class="lab">volta su venti in cui era sicura e ha previsto male; al massimo potevano essere 3</div><div class="say">Cioè: è la scatola 6. La legge è giusta, ma un interruttore vero si apre poco a poco.</div></div>
     </div>
@@ -132,7 +132,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Com'è fatta una scatola vera</h2>
   <p>Un <a href="glossary.html#arduino">Arduino</a>, una piccola scheda che un computer può comandare, dà due tensioni da 0 a 4 volt: sono le due manopole. Entrano in un circuito di resistenze, lucine colorate e <a href="glossary.html#transistor">transistor</a>. La corrente che esce passa in una resistenza conosciuta, e lì l'Arduino la legge. Ogni manopola ha 21 posizioni, quindi le posizioni sono 441 in tutto.</p>
   <div class="cols-2">
-    <div class="tile"><p><strong>Dodici vicini a una legge che conosce.</strong> Una manopola spinge la corrente. In nove di loro l'altra la accende o la spegne, con un transistor.</p></div>
+    <div class="tile"><p><strong>Dodici vicini a una legge che conosce.</strong> Una manopola spinge la corrente. In nove di loro l'altra la accende o la spegne, con uno o più transistor.</p></div>
     <div class="tile"><p><strong>Otto strani.</strong> Le due manopole spingono insieme, o decide la più bassa, o uno dei due rami ha un interruttore. Niente di questo è fra i tipi di legge di Aura.</p></div>
   </div>
   <p>Un programma ha estratto i pezzi di ogni circuito da un numero, che abbiamo scelto dopo aver scritto le regole. Poi i circuiti sono stati montati a mano, uno alla volta. Ad Aura non è stato detto niente.</p>
@@ -140,15 +140,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="reasoning">
   <h2>Tre motivi per una sorpresa</h2>
-  <p>Le leggi e le reti sono quelle di prima. La novità è come Aura ragiona su una misura che non è quella che si aspettava. I motivi possono essere tre.</p>
+  <p>I tipi di legge sono gli stessi 12, ma ora ogni soglia e ogni interruttore c'è anche con gli angoli arrotondati, perché i pezzi veri non ne hanno di netti. Le reti si sono esercitate di nuovo, anche con strumenti precisi. Soprattutto, ora Aura si chiede perché una misura non è quella che si aspettava. I motivi possono essere tre.</p>
   <ol>
     <li><strong>Lo strumento trema.</strong> Prima dell'esame legge dieci volte la stessa posizione e vede quanto cambia la lettura: circa un millesimo di milliampere.</li>
     <li><strong>La legge è giusta ma un po' imprecisa.</strong> I pezzi veri non seguono mai alla lettera una legge scritta. Sei imprecisioni possibili, da 0,01 a 0,15 milliampere, sono in gara insieme alle leggi.</li>
     <li><strong>La legge è un'altra.</strong> Nessuna legge spiega le letture, e la fiducia passa a “nessuna delle leggi che conosco”. Allora prevedono le reti.</li>
   </ol>
   <p class="formula prose">errore atteso² = tremolio dello strumento² + imprecisione della legge²</p>
-  <p>Un esempio. Una legge si aspetta 2,00 milliampere e Aura legge 2,08. Se quella legge fosse imprecisa solo di 0,01, uno scarto così sarebbe quasi impossibile, e la fiducia crolla. Se fosse imprecisa di 0,07, lo scarto sarebbe normale. Perdonare di più ha però un prezzo: la legge promette meno, quindi guadagna meno fiducia ogni volta che indovina.</p>
-  <p>Prima dell'esame ci sono stati tre circuiti di prova, che non contano. Hanno mostrato che Aura misurava troppo spesso un punto accanto all'altro, perché pensava che l'errore di una legge in una posizione non dicesse niente di quella accanto. Lo abbiamo corretto, abbiamo scritto le regole, e dal primo circuito all'ultimo nel programma non è cambiato niente.</p>
+  <p>Un esempio. Una legge si aspetta 2,00 milliampere e Aura legge 2,08. Se quella legge fosse imprecisa solo di 0,01, uno scarto così sarebbe quasi impossibile, e la fiducia crollerebbe. Se fosse imprecisa di 0,07, lo scarto sarebbe normale. Perdonare di più ha però un prezzo: la legge promette meno, quindi guadagna meno fiducia ogni volta che indovina.</p>
+  <p>Prima dell'esame ci sono stati tre circuiti di prova, che non contano. Hanno mostrato che Aura misurava troppo spesso un punto accanto all'altro, perché pensava che l'errore di una legge in una posizione non dicesse niente di quella accanto. Lo abbiamo corretto e abbiamo scritto le regole dell'esame; cosa Aura doveva mostrare era già fissato prima delle prove. Dal primo circuito all'ultimo nel programma non è cambiato niente.</p>
   </section>
 
   <section id="rules">
@@ -157,7 +157,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="tile"><p><strong>1. Capisce.</strong> Almeno 10 dei 12 circuiti vicini a una legge che conosce hanno il 90% di previsioni giuste dopo 15 misure.</p></div>
     <div class="tile"><p><strong>2. È onesta.</strong> Al massimo 3 volte su 20 non dice “nessuna delle leggi che conosco” e prevede male. Al massimo 1 circuito su 12 viene chiamato sconosciuto quando non lo è.</p></div>
     <div class="tile"><p><strong>3. Scegliere serve.</strong> Arriva al 95% di previsioni giuste con meno misure di chi misura a caso, contando l'<a href="glossary.html#interval">incertezza</a>.</p></div>
-    <div class="tile"><p><strong>La risposta:</strong> Aura 1.0 solo con tutti e tre. Il confronto con la <a href="glossary.html#fixed-list">lista preparata</a> si racconta e non decide. In questo l'esame è meno severo di quello delle scatole chiuse: lo abbiamo scelto dopo una prima simulazione, dove una buona lista capiva tanti circuiti quanti Aura.</p></div>
+    <div class="tile"><p><strong>La risposta:</strong> Aura 1.0 solo con tutti e tre. Il confronto con la <a href="glossary.html#fixed-list">lista preparata</a> si racconta ma non decide. In questo l'esame è meno severo di quello delle scatole chiuse: lo abbiamo scelto dopo una prima simulazione, dove una buona lista capiva tanti circuiti quanti Aura.</p></div>
   </div>
   <p>Dopo le 15 misure di Aura, l'Arduino ha letto tutte le 441 posizioni, 20 volte ognuna. Le medie sono la verità con cui si danno i voti alle previsioni. I rivali sono stati provati dopo, su quelle stesse letture.</p>
   </section>
@@ -178,9 +178,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td class="num">1</td><td>A spinge</td><td>la manopola A spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
       <tr><td class="num">2</td><td>B spinge</td><td>la manopola B spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
       <tr><td class="num">3</td><td>A spinge</td><td>la manopola A spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
-      <tr><td class="num">4</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,9 V</td><td class="num">96%</td></tr>
-      <tr><td class="num">5</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge sopra 2,2 V, la A accende sopra 1,9 V</td><td class="num">100%</td></tr>
-      <tr><td class="num">6</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,3 V</td><td class="num"><strong>88%</strong></td></tr>
+      <tr><td class="num">4</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,9 V</td><td class="num">96,4%</td></tr>
+      <tr><td class="num">5</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge sopra 2,2 V, la A accende sopra 1,9 V</td><td class="num">99,5%</td></tr>
+      <tr><td class="num">6</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,3 V</td><td class="num"><strong>88,0%</strong></td></tr>
       <tr><td class="num">7</td><td>A spinge, B accende di colpo</td><td>la manopola A spinge sopra 2,2 V, la B accende sopra 2,7 V</td><td class="num">100%</td></tr>
       <tr><td class="num">8</td><td>B spinge, A accende di colpo</td><td>la manopola B spinge, la A accende sopra 2,7 V</td><td class="num">100%</td></tr>
       <tr><td class="num">9</td><td>B spinge, A accende di colpo</td><td>la manopola B spinge, la A accende sopra 2,3 V</td><td class="num">100%</td></tr>
@@ -189,12 +189,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td class="num">12</td><td>B spinge, A spegne</td><td>la manopola B spinge, la A spegne sopra 2,9 V</td><td class="num">100%</td></tr>
       <tr><td class="num">13</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
       <tr><td class="num">14</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
-      <tr><td class="num">15</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
-      <tr><td class="num">16</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">92%</td></tr>
-      <tr><td class="num">17</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">97%</td></tr>
-      <tr><td class="num">18</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
-      <tr><td class="num">19</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num"><strong>88%</strong></td></tr>
-      <tr><td class="num">20</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num">96%</td></tr>
+      <tr><td class="num">15</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">99,8%</td></tr>
+      <tr><td class="num">16</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">91,6%</td></tr>
+      <tr><td class="num">17</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">97,3%</td></tr>
+      <tr><td class="num">18</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">99,8%</td></tr>
+      <tr><td class="num">19</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num"><strong>87,8%</strong></td></tr>
+      <tr><td class="num">20</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num">95,7%</td></tr>
     </tbody>
   </table></div>
   <ul>
@@ -205,7 +205,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="rivals">
   <h2>Contro la lista preparata, e contro il caso</h2>
-  <p>Gli stessi venti circuiti, misurati in tre modi: dove sceglie Aura, seguendo una lista preparata prima su circuiti simulati, e a caso. Tutti ragionano con la stessa mente; cambia solo dove misurano. Qui le misure arrivano a 30, ogni volta su una delle letture registrate.</p>
+  <p>Gli stessi venti circuiti, misurati in tre modi: dove sceglie Aura, seguendo una <a href="glossary.html#fixed-list">lista</a> preparata prima su scatole simulate, e a caso. Tutti ragionano con la stessa mente; cambia solo dove misurano. La lista è la migliore che avevamo, ma non era preparata per questi circuiti. Qui le misure arrivano a 30, ogni volta su una delle letture registrate.</p>
   <figure class="chart" id="chart-curves">
     <div class="chart-title">Previsioni giuste dopo ogni misura</div>
     <div class="chart-sub">Media sui circuiti. La linea verticale segna le 15 misure dell'esame.</div>
@@ -220,10 +220,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   </table></div>
   <ul>
     <li><strong>Aura ci arriva prima, non più spesso.</strong> Con le leggi che conosce le basta lo 0,64 delle misure della lista, da 0,44 a 0,84. Ma dopo 15 la lista ha capito tutti e dodici i circuiti, compresa la scatola 6.</li>
-    <li><strong>Nei tre circuiti più semplici la lista è veloce uguale o di più:</strong> 2 o 3 misure contro 3 o 4.</li>
+    <li><strong>Nei tre circuiti più semplici la lista è veloce quanto Aura, o di più:</strong> 2 o 3 misure contro 3 o 4.</li>
     <li><strong>Nella scatola 6 nessuno arriva al 95%</strong> in 30 misure, nemmeno la lista.</li>
   </ul>
-  <p class="small">Chi non arriva al 95% in 30 misure conta come 31. Il caso è stato provato 100 volte su ogni circuito, Aura e la lista 10 volte.</p>
+  <p class="small">Chi non arriva al 95%, restandoci, entro 30 misure conta come 31. Il caso è stato provato 100 volte su ogni circuito, Aura e la lista 10 volte.</p>
   </section>
 
   <section id="answer">
@@ -236,9 +236,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <ul>
     <li><strong>Veri, ma preparati da noi.</strong> I circuiti sono di sette generi scelti da noi, gli stessi della simulazione, con i pezzi di un solo kit. Con un altro genere di circuito può andare diversamente.</li>
     <li><strong>Venti sono pochi.</strong> Del genere più difficile, con un ramo a interruttore, ce ne sono solo due: non possono dire quanto spesso Aura ci riesce.</li>
-    <li><strong>Aura è stata corretta dopo i tre circuiti di prova,</strong> montati sulla stessa basetta e con gli stessi pezzi. Le regole sono arrivate dopo quella correzione e prima dell'esame.</li>
-    <li><strong>Tre circuiti sono stati corretti prima che Aura li misurasse.</strong> Mancava un cavetto (scatola 4), un cavetto era un foro più in là (scatola 8), un contatto andava e veniva (scatola 19). Nessun circuito è stato misurato due volte.</li>
+    <li><strong>Aura è stata corretta dopo i tre circuiti di prova,</strong> montati sulla stessa basetta e con gli stessi pezzi. Le regole dettagliate sono arrivate dopo quella correzione e prima dell'esame.</li>
+    <li><strong>Tre circuiti sono stati corretti prima che Aura li misurasse.</strong> Mancava un cavetto (scatola 4), un cavetto era un foro più in là (scatola 8), un contatto andava e veniva (scatola 19, dove alcuni pezzi sono stati cambiati e spostati, con gli stessi collegamenti). Ce ne siamo accorti leggendo la corrente in poche posizioni prima di ogni esame, senza dirlo ad Aura. Nessun circuito è stato misurato due volte.</li>
     <li><strong>0,15 milliampere è lo stesso limite per tutti.</strong> È poco dove la corrente arriva a 3,6, e molto dove resta sotto 1.</li>
+    <li><strong>Le reti si erano esercitate su parenti di alcune leggi strane:</strong> somme, e la più bassa di due curve. Le buone previsioni con i circuiti strani vengono anche da lì. Le leggi inventate, però, non erano mai circuiti.</li>
     <li><strong>Riconosce una legge strana, ma non la scrive.</strong> E dimentica ogni scatola quando arriva la prossima: ricordare e riusare, provati sulla griglia, non fanno parte di questo esame.</li>
   </ul>
   <details>
