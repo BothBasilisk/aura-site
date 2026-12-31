@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: with small neural networks that practised on invented laws, Aura predicts better the boxes whose law it does not know. For now the boxes are simulated.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result, Aura 1.0: in front of twenty real electric circuits never seen, Aura chose what to measure, understood 11 of the 12 it could recognise and said when it did not know.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-neural-networks.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-real-boxes.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">80.1% <span class="vs">vs 75.9%</span></div><div class="lab">right predictions on closed boxes with a law Aura does not know, after 15 measurements: with neural networks that practised before vs without</div><div class="say">That is: experience with invented boxes helps with new ones, though not with every kind.</div></div>
-      <div><div class="num">5.7 <span class="vs">vs 10.7</span></div><div class="lab">measurements to understand a closed box whose type of law it knows: choosing what to measure vs the best list prepared before</div><div class="say">That is: outside the grid too, choosing almost halves the work.</div></div>
-      <div><div class="num">1 <span class="vs">of 4</span></div><div class="lab">cases in which, with all its abilities together, Aura beats every rival both on the laws discovered and, clearly, on the steps (0.15)</div><div class="say">That is: the abilities work together, but the goal of Aura 1.0 is not reached.</div></div>
-      <div><div class="num">0.15</div><div class="lab">latest version; so far, all on the grid</div><div class="say">That is: fifteen versions done. Now each experiment has a name, and the next version is 1.0, on real boxes.</div></div>
+      <div><div class="num">1.0</div><div class="lab">the version reached on 31 December 2026, with an exam on real electric circuits</div><div class="say">That is: for the first time Aura understood something that is not simulated.</div></div>
+      <div><div class="num">11 <span class="vs">of 12</span></div><div class="lab">real circuits near to a law it knows that Aura understood with 15 measurements chosen by itself</div><div class="say">That is: at least 90% of its predictions were right. In the twelfth, 88%.</div></div>
+      <div><div class="num">8 <span class="vs">of 8</span></div><div class="lab">strange circuits in front of which it said “none of the laws I know”</div><div class="say">That is: when it does not know, it notices, instead of being sure of something wrong.</div></div>
+      <div><div class="num">6.7 <span class="vs">vs 14.4</span></div><div class="lab">measurements to get to 95% of right predictions on real circuits near to a law it knows: choosing vs at random</div><div class="say">That is: curiosity saves more than half of the work.</div></div>
     </div>
   </div></div>
 
@@ -96,7 +96,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         experiment. It learns <strong>by doing</strong>: it is dropped into a world, it moves, it sees what
         happens, and slowly it figures out what is worth doing.</p>
         <p>For now its worlds are very small: mazes drawn on a grid, with a start, an exit and a few prizes, now
-        generated at random so the agent can be tested on mazes it has never seen, and, since 0.10, small rooms with objects and machines to understand. The latest world is outside the grid: a closed box with two knobs. They are all small on purpose. In a small
+        generated at random so the agent can be tested on mazes it has never seen, and, since 0.10, small rooms with objects and machines to understand. The latest world is outside the grid, and it is real: electric circuits built by hand, with two knobs and a current to measure. They are all small on purpose. In a small
         world every result can be measured, repeated and checked.</p>
       </div>
       <div>
@@ -140,15 +140,18 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: Aura and the neural networks</h2>
-          <p class="meta">Second experiment outside the grid · December 2026</p>
-          <p class="muted">When no law it knows is right, Aura now predicts with five small neural networks, which practised before on many invented laws. On strange boxes, after 15 measurements, it is right 80.1% of the time, against 75.9% without them, and on the laws it knows nothing is lost.
-          Three criteria met out of three, on simulated boxes. The gain is not everywhere: on one kind of strange law the networks do a little worse. You can compare the two on the same box.</p>
-          <a class="more" href="experiment-neural-networks.html">Compare them and read the results<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: Aura 1.0, on real boxes</h2>
+          <p class="meta">Version 1.0 · December 2026</p>
+          <p class="muted">Twenty electric circuits, built by hand and never seen. For each Aura chose 15 measurements, then said what it had understood. It got right 11 of the 12 near to a law it knows, and in front of the 8 strange ones it said that it did not know.
+          Three criteria met out of three. A list of measurements prepared before understands all the twelve, but later: 10.4 measurements against 6.7. You can go through what Aura measured and thought, circuit by circuit.</p>
+          <a class="more" href="experiment-real-boxes.html">See the twenty circuits and the results<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Right predictions after each measurement on boxes with strange laws: Aura with the networks and with the surface"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Right predictions after each measurement on real circuits near to a law Aura knows: Aura, the prepared list and at random"></div>
       </div>
       <div class="earlier">
+        <p><strong>Before, with the neural networks:</strong> when no law it knows is right, Aura predicts with five small networks that practised on invented laws. On strange simulated boxes, after 15 measurements,
+        80.1% of its predictions were right, against 75.9% without. On one kind of strange law they did a little worse.
+        <a class="more" href="experiment-neural-networks.html">Compare the two on the same box<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>Before that, in the closed boxes:</strong> choosing by itself where to measure a box with two knobs, Aura understood the laws it knows with about half the measurements of the best list prepared before,
         and after 15 measurements noticed 94.8% of those it does not know. There, though, it predicted a little worse than the list.
         <a class="more" href="experiment-closed-boxes.html">Watch the games of the closed boxes<span class="arr" aria-hidden="true">→</span></a></p>
@@ -225,7 +228,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 26 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 31 December 2026.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
@@ -233,9 +236,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHomeNetworks } from "./assets/neural-networks.js";
+  import { renderHomeReal } from "./assets/real-boxes.js";
   renderMaps(document.querySelector(".hero"));
-  renderHomeNetworks(document.getElementById("home-chart"));
+  renderHomeReal(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

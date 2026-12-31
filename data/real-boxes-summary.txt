@@ -1,0 +1,30 @@
+box-01 plain             right 100.0%  error 0.006 mA  knob A pushes, the other does nothing
+box-02 plain             right 100.0%  error 0.006 mA  knob B pushes, the other does nothing
+box-03 plain             right 100.0%  error 0.006 mA  knob A pushes, the other does nothing
+box-04 on-above-gradual  right  96.4%  error 0.018 mA  knob B pushes, knob A turns it on above 2.9 V
+box-05 on-above-gradual  right  99.5%  error 0.006 mA  knob B pushes above 2.2 V, knob A turns it on above 1.9 V
+box-06 on-above-gradual  right  88.0%  error 0.060 mA  knob B pushes, knob A turns it on above 2.3 V
+box-07 on-above-sharp    right 100.0%  error 0.001 mA  knob A pushes above 2.2 V, knob B turns it on above 2.7 V
+box-08 on-above-sharp    right 100.0%  error 0.001 mA  knob B pushes, knob A turns it on above 2.7 V
+box-09 on-above-sharp    right 100.0%  error 0.002 mA  knob B pushes, knob A turns it on above 2.3 V
+box-10 on-below          right 100.0%  error 0.004 mA  knob A pushes above 1.7 V, knob B turns it off above 2.5 V
+box-11 on-below          right 100.0%  error 0.004 mA  knob B pushes, knob A turns it off above 2.9 V
+box-12 on-below          right 100.0%  error 0.004 mA  knob B pushes, knob A turns it off above 2.9 V
+box-13 two-pushes        right 100.0%  error 0.037 mA  none of the laws I know
+box-14 two-pushes        right 100.0%  error 0.026 mA  none of the laws I know
+box-15 two-pushes        right  99.8%  error 0.040 mA  none of the laws I know
+box-16 lower-decides     right  91.6%  error 0.063 mA  none of the laws I know
+box-17 lower-decides     right  97.3%  error 0.037 mA  none of the laws I know
+box-18 lower-decides     right  99.8%  error 0.030 mA  none of the laws I know
+box-19 half-switched     right  87.8%  error 0.073 mA  none of the laws I know
+box-20 half-switched     right  95.7%  error 0.044 mA  none of the laws I know
+replay, known: AURA         6.7 measurements, right after 15  98.5%
+replay, strange: AURA        12.6 measurements, right after 15  96.6%
+replay, known: LIST_ERROR  10.4 measurements, right after 15  98.5%
+replay, strange: LIST_ERROR  17.3 measurements, right after 15  93.4%
+replay, known: RANDOM      14.4 measurements, right after 15  95.1%
+replay, strange: RANDOM      25.2 measurements, right after 15  86.3%
+YES 1. understands: 11 known boxes of 12, at least 10
+YES 2. is honest: wrongly sure 1 times, at most 3; known called unknown 0, at most 1
+YES 3. choosing helps: 0.46 of the measurements of chance [0.31, 0.67], below 1
+1.0 REACHED

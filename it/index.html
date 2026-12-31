@@ -6,7 +6,7 @@
 <title>Aura · un agente che esplora per curiosità</title>
 <meta name="description" content="Aura è un progetto di ricerca personale di Riccardo Farese: un piccolo agente che impara, non un modello linguistico, che esplora il suo mondo per curiosità. Risultati, dati e roadmap.">
 <meta property="og:title" content="Aura · un agente che esplora per curiosità">
-<meta property="og:description" content="Un progetto di ricerca personale sull'apprendimento guidato dalla curiosità. Ultimo risultato: con piccole reti neurali che si sono esercitate su leggi inventate, Aura prevede meglio le scatole di cui non conosce la legge. Per ora le scatole sono simulate.">
+<meta property="og:description" content="Un progetto di ricerca personale sull'apprendimento guidato dalla curiosità. Ultimo risultato, Aura 1.0: davanti a venti circuiti elettrici veri mai visti, Aura ha scelto cosa misurare, ha capito 11 dei 12 che poteva riconoscere e ha detto quando non sapeva.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura è un progetto di ricerca personale: un piccolo programma che impara, vive in mondi semplici,
         prova le cose, ed è spinto non solo dalle ricompense ma dal desiderio di vedere qualcosa di nuovo.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-neural-networks.html">Leggi l'ultimo esperimento</a>
+          <a class="btn primary" href="experiment-real-boxes.html">Leggi l'ultimo esperimento</a>
           <a class="btn ghost" href="roadmap.html">Guarda la roadmap</a>
         </div>
       </div>
@@ -81,10 +81,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">80,1% <span class="vs">vs 75,9%</span></div><div class="lab">previsioni giuste con scatole chiuse di cui Aura non conosce la legge, dopo 15 misure: con reti neurali che si sono esercitate prima vs senza</div><div class="say">Cioè: l'esperienza con scatole inventate aiuta con quelle nuove, anche se non con tutti i generi.</div></div>
-      <div><div class="num">5,7 <span class="vs">vs 10,7</span></div><div class="lab">misure per capire una scatola chiusa di cui conosce il tipo di legge: scegliendo cosa misurare vs la migliore lista preparata prima</div><div class="say">Cioè: anche fuori dalla griglia scegliere quasi dimezza il lavoro.</div></div>
-      <div><div class="num">1 <span class="vs">su 4</span></div><div class="lab">casi in cui, con tutte le capacità insieme, Aura batte ogni rivale sia nelle leggi scoperte sia, chiaramente, nei passi (0.15)</div><div class="say">Cioè: le capacità funzionano insieme, ma l'obiettivo di Aura 1.0 non è raggiunto.</div></div>
-      <div><div class="num">0.15</div><div class="lab">ultima versione; finora tutte sulla griglia</div><div class="say">Cioè: quindici versioni fatte. Ora ogni esperimento ha un nome, e la prossima versione è la 1.0, con scatole vere.</div></div>
+      <div><div class="num">1.0</div><div class="lab">la versione raggiunta il 31 dicembre 2026, con un esame su circuiti elettrici veri</div><div class="say">Cioè: per la prima volta Aura ha capito qualcosa che non è simulato.</div></div>
+      <div><div class="num">11 <span class="vs">su 12</span></div><div class="lab">circuiti veri vicini a una legge che conosce, capiti da Aura con 15 misure scelte da sola</div><div class="say">Cioè: almeno il 90% delle sue previsioni era giusto. Nel dodicesimo, l'88%.</div></div>
+      <div><div class="num">8 <span class="vs">su 8</span></div><div class="lab">circuiti strani davanti ai quali ha detto “nessuna delle leggi che conosco”</div><div class="say">Cioè: quando non sa se ne accorge, invece di essere sicura di qualcosa di sbagliato.</div></div>
+      <div><div class="num">6,7 <span class="vs">vs 14,4</span></div><div class="lab">misure per arrivare al 95% di previsioni giuste con circuiti veri vicini a una legge che conosce: scegliendo vs a caso</div><div class="say">Cioè: la curiosità risparmia più di metà del lavoro.</div></div>
     </div>
   </div></div>
 
@@ -96,7 +96,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         tipo diverso. Impara <strong>facendo</strong>: viene messa in un mondo, si muove, vede cosa
         succede, e piano piano capisce cosa vale la pena fare.</p>
         <p>Per ora i suoi mondi sono molto piccoli: labirinti disegnati su una griglia, con una partenza, un'uscita e qualche premio, ora
-        generati a caso così l'agente può essere messo alla prova su labirinti che non ha mai visto e, dalla 0.10, piccole stanze con oggetti e macchine da capire. L'ultimo mondo è fuori dalla griglia: una scatola chiusa con due manopole. Sono tutti piccoli, ed è voluto. In un mondo
+        generati a caso così l'agente può essere messo alla prova su labirinti che non ha mai visto e, dalla 0.10, piccole stanze con oggetti e macchine da capire. L'ultimo mondo è fuori dalla griglia, ed è vero: circuiti elettrici montati a mano, con due manopole e una corrente da misurare. Sono tutti piccoli, ed è voluto. In un mondo
         piccolo ogni risultato si può misurare, ripetere e verificare.</p>
       </div>
       <div>
@@ -140,15 +140,18 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Ultimo risultato: Aura e le reti neurali</h2>
-          <p class="meta">Secondo esperimento fuori dalla griglia · dicembre 2026</p>
-          <p class="muted">Quando nessuna legge che conosce è giusta, ora Aura prevede con cinque piccole reti neurali, che prima si sono esercitate su tante leggi inventate. Con le scatole strane, dopo 15 misure, dà l'80,1% di previsioni giuste, contro il 75,9% senza, e con le leggi che conosce non si perde niente.
-          Tre criteri superati su tre, con scatole simulate. Il guadagno non è dappertutto: con un genere di legge strana le reti fanno un po' peggio. Puoi confrontare le due sulla stessa scatola.</p>
-          <a class="more" href="experiment-neural-networks.html">Confrontale e leggi i risultati<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Ultimo risultato: Aura 1.0, con scatole vere</h2>
+          <p class="meta">Versione 1.0 · dicembre 2026</p>
+          <p class="muted">Venti circuiti elettrici, montati a mano e mai visti. Per ognuno Aura ha scelto 15 misure, poi ha detto che cosa aveva capito. Ne ha capiti 11 dei 12 vicini a una legge che conosce, e davanti agli 8 strani ha detto di non sapere.
+          Tre criteri superati su tre. Una lista di misure preparata prima li capisce tutti e dodici, ma più tardi: 10,4 misure contro 6,7. Puoi scorrere ciò che Aura ha misurato e pensato, circuito per circuito.</p>
+          <a class="more" href="experiment-real-boxes.html">Guarda i venti circuiti e i risultati<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Previsioni giuste dopo ogni misura con scatole dalle leggi strane: Aura con le reti e con la superficie"></div>
+        <div id="home-chart" class="chart-inline" aria-label="Previsioni giuste dopo ogni misura con circuiti veri vicini a una legge che Aura conosce: Aura, la lista preparata e a caso"></div>
       </div>
       <div class="earlier">
+        <p><strong>Prima, con le reti neurali:</strong> quando nessuna legge che conosce è giusta, Aura prevede con cinque piccole reti che si sono esercitate su leggi inventate. Con scatole strane simulate, dopo 15 misure,
+        era giusto l'80,1% delle sue previsioni, contro il 75,9% senza. Con un genere di legge strana hanno fatto un po' peggio.
+        <a class="more" href="experiment-neural-networks.html">Confronta le due sulla stessa scatola<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>Prima, nelle scatole chiuse:</strong> scegliendo da sola dove misurare una scatola con due manopole, Aura ha capito le leggi che conosce con circa metà delle misure della migliore lista preparata prima,
         e dopo 15 misure si è accorta del 94,8% di quelle che non conosce. Lì, però, ha previsto un po' peggio della lista.
         <a class="more" href="experiment-closed-boxes.html">Guarda le partite delle scatole chiuse<span class="arr" aria-hidden="true">→</span></a></p>
@@ -225,7 +228,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 31 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
@@ -233,9 +236,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "../assets/charts.js";
-  import { renderHomeNetworks } from "../assets/neural-networks.js";
+  import { renderHomeReal } from "../assets/real-boxes.js";
   renderMaps(document.querySelector(".hero"));
-  renderHomeNetworks(document.getElementById("home-chart"));
+  renderHomeReal(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

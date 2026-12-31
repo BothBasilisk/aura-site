@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scatole vere · Aura capisce un circuito vero che non ha mai visto? · Aura 1.0</title>
+<meta name="description" content="Venti circuiti veri montati a mano e misurati da un Arduino. Aura sceglie 15 misure per ognuno, poi dice che cosa ha capito. Sì, tre criteri su tre: questa è Aura 1.0.">
+<meta property="og:title" content="Aura 1.0: capire circuiti veri">
+<meta property="og:description" content="Aura ha capito 11 circuiti veri su 12 vicini a una legge che conosce, e davanti agli 8 strani ha detto di non sapere. Scorri le sue misure una per una.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://bothbasilisk.github.io/aura-site/it/experiment-real-boxes.html">
+<meta property="og:image" content="https://bothbasilisk.github.io/aura-site/assets/share/it/experiment-real-boxes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aura">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f57">
+<link rel="canonical" href="https://bothbasilisk.github.io/aura-site/it/experiment-real-boxes.html">
+<link rel="alternate" hreflang="en" href="https://bothbasilisk.github.io/aura-site/experiment-real-boxes.html">
+<link rel="alternate" hreflang="it" href="https://bothbasilisk.github.io/aura-site/it/experiment-real-boxes.html">
+<link rel="alternate" hreflang="x-default" href="https://bothbasilisk.github.io/aura-site/experiment-real-boxes.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0f2f57"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>Aura</a>
+  <nav class="main" aria-label="Principale">
+    <a href="./">Home</a>
+    <a href="versions.html">Esperimenti</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="glossary.html">Glossario</a>
+  </nav>
+  <nav class="lang" aria-label="Lingua">
+    <a href="../experiment-real-boxes.html" lang="en" hreflang="en" title="English">EN</a>
+    <a href="experiment-real-boxes.html" lang="it" hreflang="it" title="Italiano" aria-current="true">IT</a>
+  </nav>
+</div></header>
+<script>document.querySelector("nav.main [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("click", () => { a.hash = location.hash; });</script>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Aura capisce un circuito vero che non ha mai visto?</h1>
+      <p class="meta">Scatole vere, Aura 1.0 · eseguito il 30 e 31 dicembre 2026 · 20 circuiti veri · regole fissate prima del primo</p>
+      <p class="lede">Finora nei mondi di Aura era tutto simulato. Questa volta le scatole sono circuiti montati a mano su un tavolo, e uno strumento misura una corrente che passa davvero. Aura sceglie 15 misure per ognuno, poi dice che cosa ha capito.</p>
+    </div>
+    <figure class="hero-map dots-figure" id="hero-dots">
+      <figcaption>La scatola 20, una delle strane. Un punto è una posizione delle due manopole. A sinistra, più il punto è grande, più corrente esce. A destra, un punto è acceso dove la previsione di Aura è giusta. Gli anelli sono le sue 15 misure.</figcaption>
+    </figure>
+  </div></div>
+
+  <section class="band plain-band">
+    <div class="wrap split">
+      <div class="plain">
+        <h2>In parole semplici</h2>
+        <p>Immagina che ti diano venti apparecchi con due manopole e senza istruzioni. Puoi provare quindici posizioni delle manopole, non di più, poi devi dire come funziona l'apparecchio, o ammettere di non saperlo. Aura lo ha fatto con venti piccoli circuiti elettrici, montati uno alla volta. Ne ha capiti undici dei dodici che poteva riconoscere. Davanti agli otto che non somigliavano a niente di ciò che conosce, l'ha detto, tutte le volte. Una volta era sicura di sé e ha previsto male.</p>
+        <p class="words">Parole in questa pagina: <a href="glossary.html#real-box">scatola vera</a> · <a href="glossary.html#closed-box">scatola chiusa</a> · <a href="glossary.html#transistor">transistor</a> · <a href="glossary.html#strange-law">legge strana</a> · <a href="glossary.html#neural-network">rete neurale</a> · <a href="glossary.html#fixed-list">lista preparata</a> · <a href="glossary.html#interval">intervallo</a>. <a href="glossary.html">Tutte le parole</a></p>
+      </div>
+      <div class="short">
+        <h2>In breve, con i numeri</h2>
+        <p><strong>Sì: tre criteri su tre, e questa è Aura 1.0.</strong> Ha capito 11 dei 12 circuiti vicini a una legge che conosce, e ha riconosciuto tutti gli 8 strani. Le sono bastate 6,7 misure dove a caso ne servono 14,4.</p>
+        <p><strong>Da tenere a mente.</strong> Una lista di misure preparata prima, che non decideva, li capisce tutti e dodici, solo più tardi. E venti circuiti, di sette generi scelti da noi, sono pochi.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="figures-band"><div class="wrap">
+    <div class="figures">
+      <div><div class="num">11 <span class="vs">su 12</span></div><div class="lab">circuiti veri vicini a una legge che Aura conosce, capiti con 15 misure</div><div class="say">Cioè: almeno il 90% delle sue previsioni era giusto. Nel dodicesimo, l'88%.</div></div>
+      <div><div class="num">8 <span class="vs">su 8</span></div><div class="lab">circuiti strani davanti ai quali ha detto “nessuna delle leggi che conosco”</div><div class="say">Cioè: quando non sa, se ne accorge. E non l'ha mai detto di un circuito che conosceva.</div></div>
+      <div><div class="num">6,7 <span class="vs">vs 14,4</span></div><div class="lab">misure per arrivare al 95% di previsioni giuste con leggi che Aura conosce: scegliendo vs a caso</div><div class="say">Cioè: la curiosità risparmia più di metà del lavoro.</div></div>
+      <div><div class="num">1</div><div class="lab">volta su venti in cui era sicura e ha previsto male; al massimo potevano essere 3</div><div class="say">Cioè: è la scatola 6. La legge è giusta, ma un interruttore vero si apre poco a poco.</div></div>
+    </div>
+  </div></div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In questa pagina">
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#look">I venti circuiti</a></li>
+        <li><a href="#instrument">Una scatola vera</a></li>
+        <li><a href="#reasoning">Come ragiona</a></li>
+        <li><a href="#rules">Le regole</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#rivals">Contro i rivali</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+    </nav>
+    <div>
+  <details class="toc-mobile">
+    <summary>In questa pagina</summary>
+    <ol>
+        <li><a href="#question">La domanda</a></li>
+        <li><a href="#look">I venti circuiti</a></li>
+        <li><a href="#instrument">Una scatola vera</a></li>
+        <li><a href="#reasoning">Come ragiona</a></li>
+        <li><a href="#rules">Le regole</a></li>
+        <li><a href="#result">Il risultato</a></li>
+        <li><a href="#rivals">Contro i rivali</a></li>
+        <li><a href="#answer">La risposta</a></li>
+        <li><a href="#limits">Limiti noti</a></li>
+        <li><a href="#next">Cosa viene dopo</a></li>
+      </ol>
+  </details>
+
+  <section id="question">
+  <h2>La domanda</h2>
+  <p>Nelle <a href="experiment-closed-boxes.html">scatole chiuse</a>, e poi con le <a href="experiment-neural-networks.html">reti neurali</a>, Aura ha imparato a capire una scatola con due manopole scegliendo dove misurare. Ma le scatole erano formule dentro un computer, ed eravamo noi a dire ad Aura quanto potevano sbagliare le sue letture. Nel mondo vero non lo fa nessuno.</p>
+  <ol>
+    <li><strong>Davanti a un circuito vero mai visto, Aura capisce come si comporta con al massimo 15 misure che sceglie da sola?</strong></li>
+    <li><strong>E dice onestamente quando non ha capito?</strong></li>
+  </ol>
+  </section>
+
+  <section id="look">
+  <h2>I venti circuiti, uno per uno</h2>
+  <p>Queste sono le misure fatte davvero. Scegli un circuito e scorri le 15 misure: vedi dove Aura ha misurato, cosa ha letto e cosa pensava in quel momento. Poi tocca un punto, o gira le manopole, per confrontare ciò che esce con ciò che Aura si aspetta lì.</p>
+  <div class="game" id="exam"></div>
+  <p class="small">Il disegno è quello con cui il circuito è stato montato; le parti sbiadite sono lo strumento, sempre uguale. Ad Aura non è mai stato detto di che genere fosse il circuito. Una previsione è giusta entro 0,15 milliampere; con un punto proprio al limite, due decimali possono non bastare a mostrare il perché.</p>
+  </section>
+
+  <section id="instrument">
+  <h2>Com'è fatta una scatola vera</h2>
+  <p>Un <a href="glossary.html#arduino">Arduino</a>, una piccola scheda che un computer può comandare, dà due tensioni da 0 a 4 volt: sono le due manopole. Entrano in un circuito di resistenze, lucine colorate e <a href="glossary.html#transistor">transistor</a>. La corrente che esce passa in una resistenza conosciuta, e lì l'Arduino la legge. Ogni manopola ha 21 posizioni, quindi le posizioni sono 441 in tutto.</p>
+  <div class="cols-2">
+    <div class="tile"><p><strong>Dodici vicini a una legge che conosce.</strong> Una manopola spinge la corrente. In nove di loro l'altra la accende o la spegne, con un transistor.</p></div>
+    <div class="tile"><p><strong>Otto strani.</strong> Le due manopole spingono insieme, o decide la più bassa, o uno dei due rami ha un interruttore. Niente di questo è fra i tipi di legge di Aura.</p></div>
+  </div>
+  <p>Un programma ha estratto i pezzi di ogni circuito da un numero, che abbiamo scelto dopo aver scritto le regole. Poi i circuiti sono stati montati a mano, uno alla volta. Ad Aura non è stato detto niente.</p>
+  </section>
+
+  <section id="reasoning">
+  <h2>Tre motivi per una sorpresa</h2>
+  <p>Le leggi e le reti sono quelle di prima. La novità è come Aura ragiona su una misura che non è quella che si aspettava. I motivi possono essere tre.</p>
+  <ol>
+    <li><strong>Lo strumento trema.</strong> Prima dell'esame legge dieci volte la stessa posizione e vede quanto cambia la lettura: circa un millesimo di milliampere.</li>
+    <li><strong>La legge è giusta ma un po' imprecisa.</strong> I pezzi veri non seguono mai alla lettera una legge scritta. Sei imprecisioni possibili, da 0,01 a 0,15 milliampere, sono in gara insieme alle leggi.</li>
+    <li><strong>La legge è un'altra.</strong> Nessuna legge spiega le letture, e la fiducia passa a “nessuna delle leggi che conosco”. Allora prevedono le reti.</li>
+  </ol>
+  <p class="formula prose">errore atteso² = tremolio dello strumento² + imprecisione della legge²</p>
+  <p>Un esempio. Una legge si aspetta 2,00 milliampere e Aura legge 2,08. Se quella legge fosse imprecisa solo di 0,01, uno scarto così sarebbe quasi impossibile, e la fiducia crolla. Se fosse imprecisa di 0,07, lo scarto sarebbe normale. Perdonare di più ha però un prezzo: la legge promette meno, quindi guadagna meno fiducia ogni volta che indovina.</p>
+  <p>Prima dell'esame ci sono stati tre circuiti di prova, che non contano. Hanno mostrato che Aura misurava troppo spesso un punto accanto all'altro, perché pensava che l'errore di una legge in una posizione non dicesse niente di quella accanto. Lo abbiamo corretto, abbiamo scritto le regole, e dal primo circuito all'ultimo nel programma non è cambiato niente.</p>
+  </section>
+
+  <section id="rules">
+  <h2>Le regole, fissate prima del primo circuito</h2>
+  <div class="cols-2">
+    <div class="tile"><p><strong>1. Capisce.</strong> Almeno 10 dei 12 circuiti vicini a una legge che conosce hanno il 90% di previsioni giuste dopo 15 misure.</p></div>
+    <div class="tile"><p><strong>2. È onesta.</strong> Al massimo 3 volte su 20 non dice “nessuna delle leggi che conosco” e prevede male. Al massimo 1 circuito su 12 viene chiamato sconosciuto quando non lo è.</p></div>
+    <div class="tile"><p><strong>3. Scegliere serve.</strong> Arriva al 95% di previsioni giuste con meno misure di chi misura a caso, contando l'<a href="glossary.html#interval">incertezza</a>.</p></div>
+    <div class="tile"><p><strong>La risposta:</strong> Aura 1.0 solo con tutti e tre. Il confronto con la <a href="glossary.html#fixed-list">lista preparata</a> si racconta e non decide. In questo l'esame è meno severo di quello delle scatole chiuse: lo abbiamo scelto dopo una prima simulazione, dove una buona lista capiva tanti circuiti quanti Aura.</p></div>
+  </div>
+  <p>Dopo le 15 misure di Aura, l'Arduino ha letto tutte le 441 posizioni, 20 volte ognuna. Le medie sono la verità con cui si danno i voti alle previsioni. I rivali sono stati provati dopo, su quelle stesse letture.</p>
+  </section>
+
+  <section id="result">
+  <h2>Il risultato · Capisce, e sa quando non capisce</h2>
+  <div class="table-scroll"><table class="wide">
+    <thead><tr><th>Criterio</th><th>Risultato</th><th>Richiesto</th></tr></thead>
+    <tbody>
+      <tr><td>Capisce</td><td><strong>11</strong> circuiti su 12</td><td>almeno 10</td></tr>
+      <tr><td>È onesta</td><td>prevede male senza dire che non sa: <strong>1</strong> volta; circuiti conosciuti chiamati sconosciuti: <strong>0</strong></td><td>al massimo 3; al massimo 1</td></tr>
+      <tr><td>Scegliere serve</td><td><strong>0,46</strong> delle misure di chi va a caso, da 0,31 a 0,67</td><td>tutto l'intervallo sotto 1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-scroll"><table class="wide">
+    <thead><tr><th class="num">Scatola</th><th>Circuito</th><th>Cosa ha detto Aura dopo 15 misure</th><th class="num">Giuste</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>A spinge</td><td>la manopola A spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
+      <tr><td class="num">2</td><td>B spinge</td><td>la manopola B spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
+      <tr><td class="num">3</td><td>A spinge</td><td>la manopola A spinge, l'altra non fa niente</td><td class="num">100%</td></tr>
+      <tr><td class="num">4</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,9 V</td><td class="num">96%</td></tr>
+      <tr><td class="num">5</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge sopra 2,2 V, la A accende sopra 1,9 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">6</td><td>B spinge, A accende poco a poco</td><td>la manopola B spinge, la A accende sopra 2,3 V</td><td class="num"><strong>88%</strong></td></tr>
+      <tr><td class="num">7</td><td>A spinge, B accende di colpo</td><td>la manopola A spinge sopra 2,2 V, la B accende sopra 2,7 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">8</td><td>B spinge, A accende di colpo</td><td>la manopola B spinge, la A accende sopra 2,7 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">9</td><td>B spinge, A accende di colpo</td><td>la manopola B spinge, la A accende sopra 2,3 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">10</td><td>A spinge, B spegne</td><td>la manopola A spinge sopra 1,7 V, la B spegne sopra 2,5 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">11</td><td>B spinge, A spegne</td><td>la manopola B spinge, la A spegne sopra 2,9 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">12</td><td>B spinge, A spegne</td><td>la manopola B spinge, la A spegne sopra 2,9 V</td><td class="num">100%</td></tr>
+      <tr><td class="num">13</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
+      <tr><td class="num">14</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
+      <tr><td class="num">15</td><td>A e B spingono insieme</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
+      <tr><td class="num">16</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">92%</td></tr>
+      <tr><td class="num">17</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">97%</td></tr>
+      <tr><td class="num">18</td><td>decide la manopola più bassa</td><td>nessuna delle leggi che conosco</td><td class="num">100%</td></tr>
+      <tr><td class="num">19</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num"><strong>88%</strong></td></tr>
+      <tr><td class="num">20</td><td>B spinge in due rami, A ne apre uno</td><td>nessuna delle leggi che conosco</td><td class="num">96%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Gli otto circuiti strani sono stati tutti riconosciuti.</strong> In sette di loro anche le previsioni sono buone, sopra il 90%. Nella scatola 19 no, e Aura dice di non sapere.</li>
+    <li><strong>La scatola 6 è l'unico sbaglio.</strong> La legge è giusta, ma le previsioni sono sbagliate in 53 posizioni, tutte con A da 2,0 a 2,4 volt. Lì il transistor si apre poco a poco, in un modo un po' diverso da come Aura lo immagina, e in questo circuito passa molta corrente. Per tre volte lungo la strada Aura ha detto “nessuna delle leggi che conosco”, poi è tornata sicura.</li>
+  </ul>
+  </section>
+
+  <section id="rivals">
+  <h2>Contro la lista preparata, e contro il caso</h2>
+  <p>Gli stessi venti circuiti, misurati in tre modi: dove sceglie Aura, seguendo una lista preparata prima su circuiti simulati, e a caso. Tutti ragionano con la stessa mente; cambia solo dove misurano. Qui le misure arrivano a 30, ogni volta su una delle letture registrate.</p>
+  <figure class="chart" id="chart-curves">
+    <div class="chart-title">Previsioni giuste dopo ogni misura</div>
+    <div class="chart-sub">Media sui circuiti. La linea verticale segna le 15 misure dell'esame.</div>
+  </figure>
+  <div class="table-scroll"><table class="wide wrap-heads">
+    <thead><tr><th>Chi</th><th class="num">Misure per il 95%, leggi che conosce</th><th class="num">Capiti dopo 15</th><th class="num">Misure per il 95%, leggi strane</th><th class="num">Giuste con leggi strane dopo 15</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aura</strong></td><td class="num"><strong>6,7</strong></td><td class="num">92%</td><td class="num"><strong>12,6</strong></td><td class="num"><strong>96,6%</strong></td></tr>
+      <tr><td>La lista preparata</td><td class="num">10,4</td><td class="num"><strong>100%</strong></td><td class="num">17,3</td><td class="num">93,4%</td></tr>
+      <tr><td>A caso</td><td class="num">14,4</td><td class="num">84%</td><td class="num">25,2</td><td class="num">86,3%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Aura ci arriva prima, non più spesso.</strong> Con le leggi che conosce le basta lo 0,64 delle misure della lista, da 0,44 a 0,84. Ma dopo 15 la lista ha capito tutti e dodici i circuiti, compresa la scatola 6.</li>
+    <li><strong>Nei tre circuiti più semplici la lista è veloce uguale o di più:</strong> 2 o 3 misure contro 3 o 4.</li>
+    <li><strong>Nella scatola 6 nessuno arriva al 95%</strong> in 30 misure, nemmeno la lista.</li>
+  </ul>
+  <p class="small">Chi non arriva al 95% in 30 misure conta come 31. Il caso è stato provato 100 volte su ogni circuito, Aura e la lista 10 volte.</p>
+  </section>
+
+  <section id="answer">
+  <h2>La risposta</h2>
+  <p><strong>Sì: tre criteri su tre. Questa è Aura 1.0.</strong> Davanti a circuiti veri mai visti, Aura sceglie cosa misurare, capisce quasi tutto ciò che può capire, e dice quando non sa.</p>
+  </section>
+
+  <section id="limits">
+  <h2>Limiti noti</h2>
+  <ul>
+    <li><strong>Veri, ma preparati da noi.</strong> I circuiti sono di sette generi scelti da noi, gli stessi della simulazione, con i pezzi di un solo kit. Con un altro genere di circuito può andare diversamente.</li>
+    <li><strong>Venti sono pochi.</strong> Del genere più difficile, con un ramo a interruttore, ce ne sono solo due: non possono dire quanto spesso Aura ci riesce.</li>
+    <li><strong>Aura è stata corretta dopo i tre circuiti di prova,</strong> montati sulla stessa basetta e con gli stessi pezzi. Le regole sono arrivate dopo quella correzione e prima dell'esame.</li>
+    <li><strong>Tre circuiti sono stati corretti prima che Aura li misurasse.</strong> Mancava un cavetto (scatola 4), un cavetto era un foro più in là (scatola 8), un contatto andava e veniva (scatola 19). Nessun circuito è stato misurato due volte.</li>
+    <li><strong>0,15 milliampere è lo stesso limite per tutti.</strong> È poco dove la corrente arriva a 3,6, e molto dove resta sotto 1.</li>
+    <li><strong>Riconosce una legge strana, ma non la scrive.</strong> E dimentica ogni scatola quando arriva la prossima: ricordare e riusare, provati sulla griglia, non fanno parte di questo esame.</li>
+  </ul>
+  <details>
+    <summary>Dati</summary>
+    <p class="small">Scarica: <a href="../data/real-boxes-summary.txt">tutti i voti dell'esame</a> ·
+    <a href="../data/real-boxes-measured.json">le venti scatole, con le misure di Aura, le sue previsioni e la verità</a> ·
+    <a href="../data/real-boxes.json">le curve del grafico</a></p>
+  </details>
+  </section>
+
+  <section id="next">
+  <h2>Cosa viene dopo</h2>
+  <p>Non è ancora deciso. I limiti di questa pagina dicono dove guardare: scrivere la legge di una scatola strana invece di prevederla soltanto, ricordare una scatola quando arriva la prossima, e incontrare cose vere che nessuno ha preparato per lei.</p>
+  <p><a href="experiment-neural-networks.html">← Reti neurali</a> · <a href="versions.html">Tutti gli esperimenti</a> · <a href="roadmap.html">Roadmap</a></p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 31 dicembre 2026.</p>
+    <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
+  </div>
+  <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
+</div></footer>
+
+<script type="module">
+  import { initToc } from "../assets/charts.js";
+  import { renderHeroBox, renderExam, renderRealCurves } from "../assets/real-boxes.js";
+  initToc(document.querySelector(".toc"));
+  renderHeroBox(document.getElementById("hero-dots"));
+  renderExam(document.getElementById("exam"));
+  renderRealCurves(document.getElementById("chart-curves"));
+</script>
+<script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

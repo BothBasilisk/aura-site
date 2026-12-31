@@ -74,10 +74,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><a href="#v0-15"><span class="dot" aria-hidden="true"></span><span class="v">0.15</span><span class="t">Tutto insieme</span><span class="sr-only">, rilasciata</span></a></li>
         <li class="done"><a href="#closed-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Scatole chiuse</span><span class="sr-only">, fatto</span></a></li>
         <li class="done"><a href="#neural-networks"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Reti neurali</span><span class="sr-only">, fatto</span></a></li>
-        <li class="now"><a href="#real-boxes"><span class="dot" aria-hidden="true"></span><span class="v" aria-hidden="true">▣</span><span class="t">Scatole vere</span><span class="sr-only">, prossimo</span></a></li>
-        <li class="goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Aura 1.0</span><span class="sr-only">, l'obiettivo</span></a></li>
+        <li class="done goal"><a href="#v1-0"><span class="dot" aria-hidden="true"></span><span class="v">1.0</span><span class="t">Scatole vere</span><span class="sr-only">, rilasciata</span></a></li>
       </ol>
-      <p class="small track-key"><span><i class="k done"></i>Fatto</span><span><i class="k now"></i>Prossimo</span><span>▣ Un esperimento fuori dalla griglia, senza versione</span><span class="hint">Seleziona una tappa per leggerne i dettagli.</span></p>
+      <p class="small track-key"><span><i class="k done"></i>Fatto</span><span>▣ Un esperimento fuori dalla griglia, senza versione</span><span class="hint">Seleziona una tappa per leggerne i dettagli.</span></p>
 
       <div class="stops">
       <article class="stop done" id="v0-1">
@@ -345,34 +344,18 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
           <a class="go" href="experiment-neural-networks.html">Leggi i risultati e confronta le due<span aria-hidden="true"> →</span></a>
         </div>
       </article>
-      <article class="stop" id="real-boxes">
+      <article class="stop done goal" id="v1-0">
         <div>
-          <p class="st">Prossimo</p>
-          <h3>Scatole vere</h3>
-          <p class="ps">L'esame di Aura 1.0.</p>
-          <p>Scatole fatte di componenti veri, mai viste, con misure vere che Aura sceglie da sola. Dovrà anche scoprire quanto sbaglia lo strumento, che finora le abbiamo detto noi.</p>
+          <p class="st">✓ Rilasciata il 31 dicembre 2026</p>
+          <h3><span class="ver">1.0</span> Scatole vere</h3>
+          <p class="ps">Aura capisce circuiti veri mai visti.</p>
+          <p>Venti circuiti di componenti veri, montati a mano e misurati da un Arduino. Aura ha scelto 15 misure per ognuno, da sola. Ha dovuto anche scoprire quanto trema lo strumento, e distinguere una legge un po' imprecisa da una sbagliata.</p>
         </div>
         <div>
-          <p class="closes">Cosa deve mostrare sarà scritto prima del codice, e le regole prima dei dati.</p>
-        </div>
-      </article>
-      <article class="stop goal" id="v1-0">
-        <div>
-          <p class="st">L'obiettivo</p>
-          <h3><span class="ver">1.0</span> Aura 1.0</h3>
-          <p class="ps">Un agente che, in un mondo nuovo, da solo esplora, scopre, ricorda e riusa.</p>
-          <p>Messo in <strong>mondi nuovi mai visti, senza alcun compito assegnato</strong>, l'agente:</p>
-          <ol>
-            <li>sceglie da solo cosa provare, per curiosità;</li>
-            <li>scopre almeno una regola nascosta e la scrive in parole che si possono leggere e verificare;</li>
-            <li>ricorda la regola da una sessione all'altra;</li>
-            <li>la riusa per finire un compito successivo, in un altro mondo dello stesso tipo, in chiaramente meno passi.</li>
-          </ol>
-        </div>
-        <div>
-          <p class="closes">Raggiunta quando, su mondi nuovi e su molte corse, a parità di passi, scopre più regole vere degli agenti senza curiosità, e con la sua memoria il compito successivo
-          è chiaramente più corto che senza memoria e che con la memoria di quegli agenti. Deve battere sia un agente che prova a caso sia uno che prova tutto in ordine.
-          Questo era scritto per la griglia. <strong>Deciso il 25 dicembre 2026: la 1.0 arriva solo con scatole vere, mai viste,</strong> e cosa deve mostrare sarà riscritto per quelle. Il linguaggio non è richiesto.</p>
+          <p class="closes">Chiusa quando l'esame, con regole fissate prima del primo circuito, ha dato un voto a tre cose: capire, essere onesta, e se scegliere serve.
+          <strong>Superato: tre criteri su tre.</strong> 11 circuiti capiti su 12, tutti gli 8 strani riconosciuti, 6,7 misure contro 14,4 a caso. Una volta era sicura e ha previsto male.</p>
+          <p class="closes">Nel primo piano, scritto per la griglia, 1.0 voleva dire anche ricordare una regola e riusarla in un altro mondo. Il 25 dicembre 2026 abbiamo deciso che la 1.0 sarebbe arrivata solo con scatole vere: memoria e riuso, provati sulla griglia, non facevano parte di questo esame.</p>
+          <a class="go" href="experiment-real-boxes.html">Guarda i venti circuiti e i risultati<span aria-hidden="true"> →</span></a>
         </div>
       </article>
       </div>
@@ -380,6 +363,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <h2 id="ideas" class="ideas-title">Idee</h2>
       <p>Senza numero, senza ordine e senza promesse. Un'idea diventa un esperimento quando un risultato la richiede.</p>
       <ul>
+        <li><strong>Ricordare le scatole:</strong> riconoscere in un circuito nuovo qualcosa di uno già incontrato, invece di ripartire ogni volta da capo.</li>
         <li><strong>Capire quando non costruire:</strong> davanti a una legge troppo strana, tornare a dire “non è fra le mie”.</li>
         <li><strong>Scrivere la legge di una scatola strana:</strong> partendo da ciò che le reti hanno capito, invece di prevederla soltanto.</li>
         <li><strong>Trovare i tipi da sola:</strong> accorgersi di cosa hanno in comune le leggi senza un elenco di tipi scritto da noi.</li>
@@ -396,7 +380,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 26 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 31 dicembre 2026.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>
