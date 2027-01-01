@@ -48,7 +48,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Una sola mente piccola può studiare qualsiasi argomento?</h1>
       <p class="meta">Una mente per ogni argomento · eseguito il 1° gennaio 2027 · 800 argomenti veri e 600 formule · regole fissate prima dei dati</p>
-      <p class="lede">Finora Aura conosceva solo scatole con due manopole. Qui riceve misure che degli scienziati hanno fatto per il loro lavoro, dalla densità di un liquido alla velocità del suono che lo attraversa, e deve prevedere quelle che non ha visto.</p>
+      <p class="lede">Finora le reti di Aura conoscevano solo scatole con due manopole. Qui Aura riceve misure che degli scienziati hanno fatto per il loro lavoro, dalla densità di un liquido alla velocità del suono che lo attraversa, e deve prevedere quelle che non ha visto.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-gain">
       <figcaption>Quanti punti di previsioni giuste in più del rivale ha Aura con argomenti veri, a parità di misure. Dopo 10 ne avevamo chiesti 5.</figcaption>
@@ -64,7 +64,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       </div>
       <div class="short">
         <h2>In breve, con i numeri</h2>
-        <p><strong>No: due criteri su cinque.</strong> Dopo 10 misure, con argomenti veri, Aura dà 3,7 punti di previsioni giuste in più del rivale, e ne avevamo chiesti 5. Sono mancati anche altri due criteri, uno dei quali per 0,2 punti.</p>
+        <p><strong>No: due criteri su cinque.</strong> Dopo 10 misure, con argomenti veri, Aura è 3,7 punti sopra il rivale, cioè 3,7 previsioni giuste in più ogni 100. Ne avevamo chiesti 5. Sono mancati anche altri due criteri, uno dei quali per 0,2 punti.</p>
         <p><strong>Il vantaggio però c'è.</strong> È di 13,7 punti dopo 5 misure, e scegliere dove misurare ne aggiunge 5,7 dopo 10. Viene dall'essersi esercitata anche su misure vere: con i soli argomenti inventati Aura era pari al rivale.</p>
       </div>
     </div>
@@ -124,14 +124,14 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   </div>
   <p style="margin-top:1.2rem">Per decidere a quale credere, Aura si nasconde a turno alcune misure e chiede a tutte e due di indovinarle.</p>
   <p class="formula prose">fiducia in una rete = quanto riteneva probabili le misure nascoste, moltiplicato per tutte</p>
-  <p>Un esempio. La misura nascosta è 10. La rete libera aveva detto 9,8, con un dubbio di 0,5; la prudente 8, con un dubbio di 1. La libera ci era andata più vicina, quindi Aura le crede al 93%. In un punto nuovo la libera dice 6 e la prudente 4: Aura risponde 0,93 × 6 + 0,07 × 4, circa 5,9.</p>
+  <p>Un esempio. La misura nascosta è 10. La rete libera aveva detto 9,8, con un dubbio di 0,5; la prudente 8, con un dubbio di 1. La libera ci era andata più vicina, quindi Aura le crede al 91%. In un punto nuovo la libera dice 6 e la prudente 4: Aura risponde 0,91 × 6 + 0,09 × 4, circa 5,8.</p>
   <p>Quando può scegliere, misura dove si aspetta di togliere più dubbio in tutti gli altri punti, come nelle scatole.</p>
   </section>
 
   <section id="practice">
   <h2>Su cosa si è esercitata</h2>
   <div class="cols-2">
-    <div class="tile"><p><strong>Argomenti inventati,</strong> disegnati a caso da un computer, sempre diversi.</p></div>
+    <div class="tile"><p><strong>Argomenti inventati,</strong> creati a caso da un computer, sempre diversi.</p></div>
     <div class="tile"><p><strong>Misure vere,</strong> pubblicate da altri su riviste scientifiche e raccolte nell'<a href="https://doi.org/10.18434/mds2-2422">archivio ThermoML</a> del NIST, l'istituto americano degli standard.</p></div>
   </div>
   <p style="margin-top:1.2rem">Dall'archivio abbiamo preso 9.369 argomenti e diviso gli articoli in due metà. Una è servita per esercitarsi e per fare prove. L'altra è rimasta chiusa fino all'esame.</p>
@@ -150,12 +150,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="tile"><p><strong>5. Non perde niente.</strong> Con scatole simulate di cui conosce la legge, al massimo il 5% di misure in più di prima.</p></div>
     <div class="tile"><p><strong>La risposta:</strong> tutti e cinque, sì; il primo ma non tutti gli altri, in parte; senza il primo, no. Ognuno deve valere per tutto il suo <a href="glossary.html#interval">intervallo</a> al 95%.</p></div>
   </div>
-  <p class="small" style="margin-top:1.2rem">La prova pilota, su altri 700 argomenti, avrebbe superato solo il quarto criterio. Lo sapevamo prima dell'esame, e abbiamo lasciato i criteri com'erano. L'esame è stato fatto una volta sola: 800 argomenti veri, ognuno di un articolo diverso, 600 formule e 336 scatole simulate.</p>
+  <p class="small" style="margin-top:1.2rem">La prova pilota, su altri 700 argomenti, avrebbe superato solo il quarto criterio. Lo sapevamo prima dell'esame, e abbiamo lasciato i criteri com'erano. L'esame è stato fatto una volta sola: 800 argomenti veri di 778 articoli, 600 formule e 336 scatole simulate.</p>
   </section>
 
   <section id="result">
   <h2>Il risultato · Meglio del rivale, ma meno di quanto chiesto</h2>
-  <div class="table-scroll"><table class="wrap-head">
+  <div class="table-scroll"><table class="wrap-head criteria">
     <thead><tr><th>Criterio</th><th>Limite</th><th>Risultato</th><th>Intervallo al 95%</th><th></th></tr></thead>
     <tbody>
       <tr><td>1. Argomenti veri dopo 10 misure, Aura meno rivale</td><td>almeno +5 punti</td><td><strong>+3,7</strong></td><td>da +2,9 a +4,6</td><td>non superato</td></tr>
@@ -167,13 +167,13 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td>5. Misure con scatole conosciute, rispetto a quelle di prima</td><td>al massimo 105%</td><td><strong>99,8%</strong></td><td>da 94,9% a 104,1%</td><td>superato</td></tr>
     </tbody>
   </table></div>
-  <p class="small">Questi sono con misure a caso. Con quelle scelte da Aura l'onestà sta dentro il limite: 2,1% con argomenti veri, 3,7% con le formule.</p>
+  <p class="small">Un criterio è superato solo se tutto il suo intervallo sta dentro il limite: +2,6 è sopra 2, ma l'intervallo parte da +0,9. Le due righe dell'onestà sono con misure a caso; con quelle scelte da Aura stanno dentro il limite, 2,1% con argomenti veri e 3,7% con le formule.</p>
   <figure class="chart" id="chart-marks">
     <div class="chart-title">Previsioni giuste sugli 800 argomenti veri</div>
     <div class="chart-sub">Quota media di previsioni giuste dopo 5, 10, 20 e 40 misure. Il rivale e la linea più bassa di Aura ricevono le stesse misure, prese a caso.</div>
   </figure>
   <ul>
-    <li><strong>Meno sono le misure, più conta l'esperienza:</strong> 13,7 punti dopo 5, 3,7 dopo 10, 1,4 dopo 20, 0,3 dopo 40.</li>
+    <li><strong>Meno sono le misure, più conta l'esperienza:</strong> 13,7 punti dopo 5, 3,7 dopo 10, 1,4 dopo 20. Gli 0,3 dopo 40 possono anche essere un caso.</li>
     <li><strong>Dopo 10 misure, scegliere vale più della mente stessa:</strong> 5,7 punti contro 3,7. Il rivale però non sceglieva: non abbiamo provato che cosa farebbe se scegliesse.</li>
     <li><strong>La seconda rete aggiunge poco:</strong> con argomenti veri, dopo 10 misure, quella prudente da sola fa bene quanto le due insieme. Due servono solo con 5 misure, per un punto.</li>
   </ul>
@@ -188,8 +188,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Limiti noti</h2>
   <ul>
     <li><strong>Altri articoli, stesso genere di cose.</strong> Gli argomenti veri dell'esame vengono da articoli mai visti, ma le grandezze sono quelle dell'esercizio: densità, viscosità, velocità del suono e così via. Come andrebbe con una scienza che non è nell'archivio, non lo sappiamo.</li>
+    <li><strong>Argomenti veri con poche manopole.</strong> In tutto l'archivio quasi tutti hanno 2 o 3 manopole, 8 ne hanno 4 e nessuno 5. E con le formule a 5 manopole, dopo 10 misure, Aura non è davanti al rivale.</li>
     <li><strong>Può scegliere solo fra misure già fatte.</strong> Con gli argomenti veri nessuno va in laboratorio per Aura: sceglie la prossima fra quelle pubblicate.</li>
-    <li><strong>Un po' peggio con le scatole strane.</strong> Lì dice “nessuna delle leggi che conosco” il 70,8% delle volte, contro il 91,7% delle reti fatte per le scatole. Quindi con le scatole Aura continua a usare quelle.</li>
+    <li><strong>Peggio con le scatole strane.</strong> Lì dice “nessuna delle leggi che conosco” il 70,8% delle volte, contro il 91,7% delle reti fatte per le scatole, e dopo 15 misure dà l'87,7% di previsioni giuste, contro il 91,4%. Quindi con le scatole Aura continua a usare quelle.</li>
     <li><strong>Non ricorda niente da un argomento all'altro.</strong> Tutta la sua esperienza viene dall'esercizio, che è finito. Ciò che capisce di un argomento nell'esame si perde con il successivo.</li>
   </ul>
   <details>

@@ -374,6 +374,7 @@ td.agent { white-space: nowrap; }
 .line-chart .ref-t { font-size: 11px; }
 table.wrap-head th.num { white-space: normal; }
 table.wrap-head { min-width: 0; }
+@media (max-width: 40rem) { table.criteria { font-size: .78rem; } table.criteria th, table.criteria td { padding: .5rem .25rem; } }
 .line-chart text.end { fill: var(--text); font-size: 11px; }
 .panels.one { grid-template-columns: minmax(0, 1fr); }
 .view-pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }

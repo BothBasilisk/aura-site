@@ -48,10 +48,10 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Can one small mind study any topic?</h1>
       <p class="meta">One mind for every topic · run on 1 January 2027 · 800 real topics and 600 formulas · rules fixed before the data</p>
-      <p class="lede">Until now Aura knew only boxes with two knobs. Here it is given measurements that scientists made for their own work, from the density of a liquid to the speed of sound in it, and has to predict the ones it has not seen.</p>
+      <p class="lede">Until now Aura's networks knew only boxes with two knobs. Here Aura is given measurements that scientists made for their own work, from the density of a liquid to the speed of sound in it, and has to predict the ones it has not seen.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-gain">
-      <figcaption>How many points more right predictions than the rival Aura has on real topics, with the same measurements. After 10 we had asked for 5.</figcaption>
+      <figcaption>How far Aura is ahead of the rival on real topics, in points of right predictions, with the same measurements. After 10 we had asked for 5.</figcaption>
     </figure>
   </div></div>
 
@@ -64,7 +64,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       </div>
       <div class="short">
         <h2>In short, with the numbers</h2>
-        <p><strong>No: two criteria out of five.</strong> After 10 measurements Aura is right 3.7 points more often than the rival on real topics, and we had asked for 5. Two other criteria were missed too, one of them by 0.2 points.</p>
+        <p><strong>No: two criteria out of five.</strong> After 10 measurements on real topics Aura is 3.7 points ahead of the rival, that is 3.7 more right predictions in every 100. We had asked for 5. Two other criteria were missed too, one of them by 0.2 points.</p>
         <p><strong>Still, the advantage is there.</strong> It is 13.7 points after 5 measurements, and choosing where to measure adds 5.7 after 10. It comes from practising on real measurements too: with invented topics only, Aura was even with the rival.</p>
       </div>
     </div>
@@ -124,14 +124,14 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   </div>
   <p style="margin-top:1.2rem">To decide which to believe, Aura hides some of its measurements in turn and asks both to guess them.</p>
   <p class="formula prose">trust in a network = how likely it thought the hidden measurements, multiplied over all of them</p>
-  <p>An example. The hidden measurement is 10. The free network had said 9.8, with a doubt of 0.5; the careful one 8, with a doubt of 1. The free one was nearer, so Aura trusts it at 93%. At a new point the free one says 6 and the careful one 4: Aura answers 0.93 × 6 + 0.07 × 4, about 5.9.</p>
+  <p>An example. The hidden measurement is 10. The free network had said 9.8, with a doubt of 0.5; the careful one 8, with a doubt of 1. The free one was nearer, so Aura trusts it at 91%. At a new point the free one says 6 and the careful one 4: Aura answers 0.91 × 6 + 0.09 × 4, about 5.8.</p>
   <p>When it can choose, it measures where it expects to remove most doubt everywhere else, as in the boxes.</p>
   </section>
 
   <section id="practice">
   <h2>What it practised on</h2>
   <div class="cols-2">
-    <div class="tile"><p><strong>Invented topics,</strong> drawn at random by a computer, different every time.</p></div>
+    <div class="tile"><p><strong>Invented topics,</strong> made at random by a computer, different every time.</p></div>
     <div class="tile"><p><strong>Real measurements,</strong> published by others in scientific journals and collected in the <a href="https://doi.org/10.18434/mds2-2422">ThermoML archive</a> of NIST, the American institute of standards.</p></div>
   </div>
   <p style="margin-top:1.2rem">From the archive we took 9,369 topics and split the articles in two halves. One half served to practise and to try things out. The other stayed closed until the exam.</p>
@@ -150,12 +150,12 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="tile"><p><strong>5. It loses nothing.</strong> On simulated boxes with laws it knows, at most 5% more measurements than before.</p></div>
     <div class="tile"><p><strong>The answer:</strong> all five, yes; the first but not all the others, partly; without the first, no. Each must hold over its whole 95% <a href="glossary.html#interval">interval</a>.</p></div>
   </div>
-  <p class="small" style="margin-top:1.2rem">The pilot, on 700 other topics, would have met only the fourth criterion. We knew it before the exam, and left the criteria as they were. The exam was made once: 800 real topics, each from a different article, 600 formulas and 336 simulated boxes.</p>
+  <p class="small" style="margin-top:1.2rem">The pilot, on 700 other topics, would have met only the fourth criterion. We knew it before the exam, and left the criteria as they were. The exam was run once: 800 real topics from 778 articles, 600 formulas and 336 simulated boxes.</p>
   </section>
 
   <section id="result">
   <h2>The result · Better than the rival, by less than we asked</h2>
-  <div class="table-scroll"><table class="wrap-head">
+  <div class="table-scroll"><table class="wrap-head criteria">
     <thead><tr><th>Criterion</th><th>Limit</th><th>Result</th><th>95% interval</th><th></th></tr></thead>
     <tbody>
       <tr><td>1. Real topics after 10 measurements, Aura minus rival</td><td>at least +5 points</td><td><strong>+3.7</strong></td><td>+2.9 to +4.6</td><td>not met</td></tr>
@@ -167,15 +167,15 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td>5. Measurements on known boxes, as a share of those before</td><td>at most 105%</td><td><strong>99.8%</strong></td><td>94.9% to 104.1%</td><td>met</td></tr>
     </tbody>
   </table></div>
-  <p class="small">These are with measurements at random. With those chosen by Aura honesty is inside the limit: 2.1% on real topics, 3.7% on formulas.</p>
+  <p class="small">A criterion is met only if its whole interval is within the limit: +2.6 is above 2, but the interval starts at +0.9. The two rows of honesty are with measurements at random; with those chosen by Aura they are within the limit, 2.1% on real topics and 3.7% on formulas.</p>
   <figure class="chart" id="chart-marks">
     <div class="chart-title">Right predictions on the 800 real topics</div>
     <div class="chart-sub">Average share of right predictions after 5, 10, 20 and 40 measurements. The rival and the lower line of Aura get the same measurements, taken at random.</div>
   </figure>
   <ul>
-    <li><strong>The fewer the measurements, the more experience counts:</strong> 13.7 points after 5, 3.7 after 10, 1.4 after 20, 0.3 after 40.</li>
+    <li><strong>The fewer the measurements, the more experience counts:</strong> 13.7 points after 5, 3.7 after 10, 1.4 after 20. The 0.3 after 40 could also be chance.</li>
     <li><strong>After 10 measurements, choosing is worth more than the mind itself:</strong> 5.7 points against 3.7. The rival did not choose, though: we have not tried what it would do if it did.</li>
-    <li><strong>The second network adds little:</strong> on real topics, after 10 measurements, the careful one alone does as well as the two together. Two serve only with 5 measurements, for one point.</li>
+    <li><strong>The second network adds little:</strong> on real topics, after 10 measurements, the careful one alone does as well as the two together. Having two helps only with 5 measurements, by one point.</li>
   </ul>
   </section>
 
@@ -188,8 +188,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <h2>Known limits</h2>
   <ul>
     <li><strong>Other articles, same kinds of thing.</strong> The real topics of the exam come from articles never seen, but the quantities are those of the practice: density, viscosity, speed of sound and so on. How Aura would do on a science that is not in the archive, we do not know.</li>
+    <li><strong>Real topics with few knobs.</strong> In the whole archive almost all have 2 or 3 knobs, 8 have 4 and none 5. And on formulas with 5 knobs Aura is not ahead of the rival after 10 measurements.</li>
     <li><strong>It can only choose among measurements already made.</strong> On real topics nobody goes to the laboratory for Aura: it picks the next one among those that were published.</li>
-    <li><strong>A little worse on strange boxes.</strong> There it says “none of the laws I know” 70.8% of the time, against 91.7% of the networks made for boxes. So on boxes Aura keeps using those.</li>
+    <li><strong>Worse on strange boxes.</strong> There it says “none of the laws I know” 70.8% of the time, against 91.7% for the networks made for boxes, and after 15 measurements it is right 87.7% of the time, against 91.4%. So on boxes Aura keeps using those.</li>
     <li><strong>It remembers nothing from one topic to the next.</strong> All its experience comes from the practice, which is over. What it understands of a topic in the exam is lost with the next.</li>
   </ul>
   <details>

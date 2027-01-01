@@ -41,8 +41,8 @@ export async function renderMarks(el, { height = 300 } = {}) {
     s += `<text x="${pad.l + iw / 2}" y="${H - 2}" text-anchor="middle">${tr("measurements", "misure")}</text>`;
     for (const q of SERIES.slice().reverse()) s += `<path class="series${q.dash ? " dash" : ""}" d="M${d[q.k].map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" style="stroke:${q.color}"/>${d[q.k].map((v, i) => `<circle class="dot" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" style="fill:${q.color}"/>`).join("")}`;
     // Numbers where the lines are far enough apart to be read: after 5 and after 10.
-    for (const i of [0, 1]) s += `<text class="end" x="${x(i)}" y="${y(d.chosen[i]) - 9}" text-anchor="middle">${fx(d.chosen[i], 1)}</text><text class="end" x="${x(i)}" y="${y(d.rival[i]) + 18}" text-anchor="middle">${fx(d.rival[i], 1)}</text>`;
-    s += `<text class="end" x="${x(0) + 8}" y="${y(d.random[0]) + 15}">${fx(d.random[0], 1)}</text></svg>`;
+    for (const i of [0, 1]) s += `<text class="end" x="${x(i)}" y="${y(d.chosen[i]) - 9}" text-anchor="middle">${fx(d.chosen[i], 1)}</text><text class="end" x="${x(i) + (i ? 9 : 0)}" y="${y(d.rival[i]) + (i ? 14 : 18)}" text-anchor="${i ? "start" : "middle"}">${fx(d.rival[i], 1)}</text>`;
+    if (W > 420) s += `<text class="end" x="${x(0) + 8}" y="${y(d.random[0]) + 15}">${fx(d.random[0], 1)}</text></svg>`;
     box.innerHTML = s;
   }
   draw();
