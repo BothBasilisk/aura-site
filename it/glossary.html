@@ -64,6 +64,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="machine"><dt>Oggetto, macchina</dt><dd>Dalla 0.10: un oggetto ha un colore, una forma e una grandezza. Una macchina si apre, o resta chiusa, a seconda dell'oggetto che ci si prova. Una macchina su cinque risponde a caso.</dd></div>
         <div id="closed-box"><dt>Scatola chiusa</dt><dd>Il primo mondo fuori dalla griglia: una scatola con due manopole, da 0 a 5 volt, e una corrente che esce. Dentro c'è una legge nascosta. L'agente può solo girare le manopole e leggere la corrente, con un piccolo errore. Queste scatole sono simulate.</dd></div>
         <div id="real-box"><dt>Scatola vera</dt><dd>Dalla 1.0: una scatola chiusa che esiste. È un circuito elettrico montato a mano, e le due manopole sono due tensioni da 0 a 4 volt. La corrente è misurata, non calcolata.</dd></div>
+        <div id="topic"><dt>Argomento</dt><dd>In una mente per ogni argomento: qualunque cosa si possa misurare mentre si muovono da 1 a 5 manopole. Può essere vero, come la densità di un liquido a varie temperature e pressioni, o una formula fatta da un computer. Qui “manopola” è tutto ciò che cambia da una misura all'altra.</dd></div>
         <div id="arduino"><dt>Arduino</dt><dd>Una piccola scheda elettronica che un computer può comandare. Qui gira le due manopole delle scatole vere e legge la corrente che esce: è lo strumento di Aura.</dd></div>
         <div id="transistor"><dt>Transistor</dt><dd>Un interruttore comandato da una tensione. Quello vero non scatta: intorno a una certa tensione si apre poco a poco.</dd></div>
         <div id="unseen-map"><dt>Mappa mai vista</dt><dd>Un labirinto che l'agente non ha incontrato durante l'addestramento. È la prova vera: sapere a memoria un labirinto non aiuta in uno nuovo.</dd></div>
@@ -167,7 +168,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="baseline"><dt>Riferimento</dt><dd>L'agente più semplice con cui si confronta quello nuovo, per esempio uno senza curiosità o uno che parte da zero.</dd></div>
         <div id="fixed-list"><dt>Lista preparata</dt><dd>Il rivale principale nelle scatole chiuse: 30 posizioni delle manopole decise prima, uguali per ogni scatola. Un computer le ha scelte su scatole di allenamento di cui vedeva le leggi, cercando le previsioni migliori. Chi la segue ragiona come Aura, ma non sceglie.</dd></div>
         <div id="control"><dt>Controllo (ablazione)</dt><dd>La stessa prova con la parte nuova spenta. Se l'effetto resta anche senza, non era la parte nuova a causarlo.</dd></div>
-        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%; con quattro, come nella 0.10, al 98,75%, usato anche dalla 0.11 alla 0.15. I tre criteri delle scatole chiuse, e i tre delle reti neurali, usano il 98,33%; le scatole vere il 95%.</dd></div>
+        <div id="interval"><dt>Margine di incertezza (intervallo al 95%)</dt><dd>La forbice dentro cui, quasi certamente, sta la vera differenza tra due agenti. Se la forbice comprende lo zero, non si può dire che uno sia meglio dell'altro. Con due confronti principali, come nella 0.9, si usa un intervallo più largo e severo, al 97,5%; con quattro, come nella 0.10, al 98,75%, usato anche dalla 0.11 alla 0.15. I tre criteri delle scatole chiuse, e i tre delle reti neurali, usano il 98,33%; le scatole vere, e i cinque di una mente per ogni argomento, il 95%.</dd></div>
         <div id="preregistered"><dt>Regole fissate prima dei dati</dt><dd>Come si misura, e cosa conta come successo, viene scritto prima di lanciare l'esperimento e non si cambia dopo. Così nessuno può scegliere a posteriori la misura che fa più comodo.</dd></div>
         <div id="post-hoc"><dt>Visto a posteriori</dt><dd>Una prova decisa dopo aver visto i risultati, per capire il perché. Utile, ma vale meno di una decisa prima: potrebbe trovare per caso quello che cercava.</dd></div>
       </dl>
@@ -178,7 +179,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura è un progetto di ricerca personale di <strong>Riccardo Farese</strong>.</p>
-    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 31 dicembre 2026.</p>
+    <p>Per ora il codice è privato; i dati degli esperimenti sono pubblicati su questo sito. Ultimo aggiornamento 1° gennaio 2027.</p>
     <p>Conteggio anonimo delle visite con GoatCounter, senza cookie.</p>
   </div>
   <nav aria-label="Piè di pagina"><a href="./">Home</a><a href="versions.html">Esperimenti</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossario</a></nav>

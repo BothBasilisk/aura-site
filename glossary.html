@@ -64,6 +64,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="machine"><dt>Object, machine</dt><dd>From 0.10: an object has a colour, a shape and a size. A machine opens, or stays shut, depending on the object tried in it. One machine in five answers at random.</dd></div>
         <div id="closed-box"><dt>Closed box</dt><dd>The first world outside the grid: a box with two knobs, from 0 to 5 volts, and a current that comes out. Inside there is a hidden law. The agent can only turn the knobs and read the current, with a small error. These boxes are simulated.</dd></div>
         <div id="real-box"><dt>Real box</dt><dd>From 1.0: a closed box that exists. It is an electric circuit built by hand, and the two knobs are two voltages from 0 to 4 volts. The current is measured, not calculated.</dd></div>
+        <div id="topic"><dt>Topic</dt><dd>In one mind for every topic: anything that can be measured while from 1 to 5 knobs move. It can be real, like the density of a liquid at different temperatures and pressures, or a formula made by a computer. Here a “knob” is whatever changes from one measurement to the next.</dd></div>
         <div id="arduino"><dt>Arduino</dt><dd>A small electronic board that a computer can command. Here it turns the two knobs of the real boxes and reads the current that comes out: it is Aura's instrument.</dd></div>
         <div id="transistor"><dt>Transistor</dt><dd>A switch commanded by a voltage. A real one does not click: around a certain voltage it opens little by little.</dd></div>
         <div id="unseen-map"><dt>Map never seen</dt><dd>A maze the agent did not meet while it was training. It is the real test: knowing one maze by heart does not help in a new one.</dd></div>
@@ -167,7 +168,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <div id="baseline"><dt>Baseline</dt><dd>The simpler agent the new one is compared with, for example one with no curiosity or one that starts from zero.</dd></div>
         <div id="fixed-list"><dt>Prepared list</dt><dd>The main rival in the closed boxes: 30 positions of the knobs decided before, the same for every box. A computer chose them on practice boxes whose laws it could see, looking for the best predictions. Whoever follows it reasons like Aura, but does not choose.</dd></div>
         <div id="control"><dt>Control (ablation)</dt><dd>The same test with the new part switched off. If the effect stays without it, the new part was not what caused it.</dd></div>
-        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%; with four, as in 0.10, at 98.75%, also used from 0.11 to 0.15. The three criteria of the closed boxes, and the three of the neural networks, use 98.33%; the real boxes 95%.</dd></div>
+        <div id="interval"><dt>Margin of uncertainty (95% interval)</dt><dd>The range in which the true difference between two agents almost certainly lies. If the range includes zero, we cannot say that one is better than the other. With two main comparisons, as in 0.9, a wider and stricter interval is used, at 97.5%; with four, as in 0.10, at 98.75%, also used from 0.11 to 0.15. The three criteria of the closed boxes, and the three of the neural networks, use 98.33%; the real boxes, and the five of one mind for every topic, 95%.</dd></div>
         <div id="preregistered"><dt>Rules fixed before the data</dt><dd>How to measure, and what counts as success, is written down before the experiment runs and not changed after. That way nobody can pick, afterwards, the measure that looks best.</dd></div>
         <div id="post-hoc"><dt>Looked at afterwards</dt><dd>A test decided after seeing the results, to understand why. Useful, but worth less than one decided in advance: it may find by chance what it was looking for.</dd></div>
       </dl>
@@ -178,7 +179,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 31 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 1 January 2027.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

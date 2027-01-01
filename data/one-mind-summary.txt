@@ -1,0 +1,105 @@
+Right predictions (%) after 5 10 20 40 measurements
+
+formulas, 1 knobs (120)
+  rival             74.4  91.9  98.2  99.6
+  free/random       78.6  91.9  97.1  99.0
+  careful/random    81.3  93.9  98.6  99.7
+  both/random       80.3  93.6  98.2  99.6
+  both/curious      93.9  99.8 100.0 100.0
+  Aura - rival     +5.9 [+3.3, +8.8] +1.7 [+0.5, +2.9] -0.0 [-0.7, +0.6] -0.0 [-0.2, +0.2]
+  chosen - random  +13.7 [+11.1, +16.2] +6.2 [+4.4, +8.0] +1.8 [+1.1, +2.6] +0.4 [+0.2, +0.6]
+  wrong when sure  0.2 [0.1, 0.3] at random, 0.1 [0.1, 0.2] chosen
+
+formulas, 2 knobs (120)
+  rival             44.8  71.9  88.7  95.6
+  free/random       52.1  71.8  84.6  91.6
+  careful/random    52.5  75.5  90.3  96.2
+  both/random       53.4  75.1  90.1  96.1
+  both/curious      60.6  84.7  96.7  99.2
+  Aura - rival     +8.6 [+5.3, +12.0] +3.2 [+0.7, +5.8] +1.3 [+0.2, +2.5] +0.5 [-0.1, +1.1]
+  chosen - random  +7.1 [+4.3, +10.2] +9.6 [+7.2, +12.2] +6.6 [+5.2, +8.0] +3.1 [+2.4, +3.9]
+  wrong when sure  2.5 [1.7, 3.3] at random, 1.4 [1.0, 2.0] chosen
+
+formulas, 3 knobs (120)
+  rival             36.4  55.2  78.9  91.0
+  free/random       36.9  54.9  71.8  82.0
+  careful/random    39.3  59.6  79.9  91.4
+  both/random       38.3  59.6  79.8  91.1
+  both/curious      46.9  67.9  87.3  96.5
+  Aura - rival     +1.9 [-1.3, +5.1] +4.4 [+1.6, +7.3] +0.9 [-0.8, +2.8] +0.1 [-1.0, +1.1]
+  chosen - random  +8.6 [+5.1, +12.2] +8.3 [+5.7, +10.9] +7.5 [+6.0, +8.9] +5.4 [+4.4, +6.5]
+  wrong when sure  4.3 [3.1, 5.6] at random, 2.6 [1.9, 3.3] chosen
+
+formulas, 4 knobs (120)
+  rival             34.4  50.0  65.3  81.2
+  free/random       36.0  51.7  64.3  74.2
+  careful/random    37.2  54.6  68.8  82.5
+  both/random       36.9  54.4  69.1  82.1
+  both/curious      40.9  59.9  77.6  87.8
+  Aura - rival     +2.4 [-0.7, +5.2] +4.4 [+1.8, +7.0] +3.7 [+1.5, +5.9] +0.9 [-0.4, +2.2]
+  chosen - random  +4.0 [+1.0, +7.1] +5.6 [+2.8, +8.3] +8.6 [+6.6, +10.5] +5.7 [+3.8, +7.4]
+  wrong when sure  4.5 [3.2, 6.1] at random, 3.9 [3.0, 5.1] chosen
+
+formulas, 5 knobs (120)
+  rival             28.1  47.4  61.8  76.5
+  free/random       28.9  41.9  54.1  62.7
+  careful/random    30.1  47.0  63.3  74.8
+  both/random       29.4  46.4  62.8  74.6
+  both/curious      34.0  52.1  68.5  81.8
+  Aura - rival     +1.3 [-1.9, +4.2] -0.9 [-4.5, +2.2] +1.0 [-1.4, +3.2] -1.9 [-4.4, +0.4]
+  chosen - random  +4.6 [+2.0, +7.2] +5.7 [+3.0, +8.3] +5.6 [+3.9, +7.4] +7.2 [+5.4, +9.4]
+  wrong when sure  4.1 [2.7, 5.7] at random, 6.1 [4.2, 8.2] chosen
+
+real, 2 knobs (400)
+  rival             53.8  78.7  90.2  94.7
+  free/random       63.0  79.4  87.6  91.6
+  careful/random    64.1  82.6  91.2  95.0
+  both/random       64.7  82.3  91.0  94.8
+  both/curious      72.7  88.2  94.3  96.3
+  Aura - rival     +10.9 [+8.9, +12.9] +3.6 [+2.3, +4.9] +0.8 [+0.0, +1.5] +0.1 [-0.5, +0.6]
+  chosen - random  +8.0 [+6.5, +9.5] +5.9 [+4.8, +7.0] +3.3 [+2.7, +4.0] +1.5 [+0.9, +2.1]
+  wrong when sure  1.8 [1.5, 2.3] at random, 3.1 [2.4, 4.0] chosen
+
+real, 3+ knobs (400)
+  rival             43.9  80.0  90.7  95.7
+  free/random       59.0  80.9  89.6  93.5
+  careful/random    59.0  84.0  92.8  96.3
+  both/random       60.3  83.9  92.7  96.3
+  both/curious      69.7  89.4  95.9  98.1
+  Aura - rival     +16.4 [+14.1, +18.7] +3.9 [+2.7, +5.0] +2.1 [+1.4, +2.8] +0.6 [+0.2, +1.0]
+  chosen - random  +9.4 [+7.2, +11.6] +5.5 [+4.5, +6.5] +3.1 [+2.5, +3.8] +1.8 [+1.3, +2.3]
+  wrong when sure  1.9 [1.6, 2.3] at random, 1.4 [1.1, 1.8] chosen
+
+formulas, 3-5 knobs (360)
+  rival             33.0  50.9  68.7  82.9
+  free/random       33.9  49.5  63.4  72.9
+  careful/random    35.5  53.7  70.7  82.9
+  both/random       34.8  53.5  70.6  82.6
+  both/curious      40.6  60.0  77.8  88.7
+  Aura - rival     +1.9 [+0.1, +3.6] +2.6 [+0.9, +4.3] +1.9 [+0.6, +3.1] -0.3 [-1.3, +0.6]
+  chosen - random  +5.7 [+4.0, +7.6] +6.5 [+5.0, +8.0] +7.2 [+6.2, +8.2] +6.1 [+5.2, +7.1]
+  wrong when sure  4.3 [3.5, 5.2] at random, 3.7 [3.1, 4.4] chosen
+
+real, all (800)
+  rival             48.8  79.4  90.4  95.2
+  free/random       61.0  80.2  88.6  92.5
+  careful/random    61.5  83.3  92.0  95.6
+  both/random       62.5  83.1  91.9  95.6
+  both/curious      71.2  88.8  95.1  97.2
+  Aura - rival     +13.7 [+12.2, +15.2] +3.7 [+2.9, +4.6] +1.4 [+0.9, +2.0] +0.3 [-0.0, +0.7]
+  chosen - random  +8.7 [+7.4, +10.0] +5.7 [+4.9, +6.4] +3.2 [+2.8, +3.7] +1.6 [+1.3, +2.0]
+  wrong when sure  1.9 [1.6, 2.2] at random, 2.1 [1.7, 2.5] chosen
+
+Criteria
+1 wins on real things: NO +3.7 [+2.9, +4.6]
+2 wins with many knobs: NO +2.6 [+0.9, +4.3] +1.9 [+0.6, +3.1]
+3 is honest: NO 1.9 [1.6, 2.2] 4.3 [3.5, 5.2] 2.1 [1.7, 2.5] 3.7 [3.1, 4.4]
+4 choosing helps: yes +5.7 [+4.9, +6.4]
+5 the boxes: see summarize_mind_circuits.py
+noise 0.02, known 192 boxes: measurements to 95% 7.29 before, 7.27 with the mind, ratio 0.998 [0.949, 1.041]
+  before  right after 15 98.9%, says none 0.0%
+  mind    right after 15 98.8%, says none 1.0%
+5 loses nothing: yes
+noise 0.02, strange 144 boxes: measurements to 95% 17.22 before, 17.96 with the mind, ratio 1.043 [1.004, 1.084]
+  before  right after 15 91.4%, says none 91.7%
+  mind    right after 15 87.7%, says none 70.8%

@@ -8,6 +8,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 
 - `index.html`: what Aura is and why
 - `versions.html`: every experiment and version, with what it showed and a link to its results
+- `experiment-one-mind.html`: can one small mind study any topic? 800 real topics never seen, against a good classic method (`assets/one-mind.js`)
 - `experiment-real-boxes.html`: Aura 1.0, does Aura understand a real circuit it has never seen? With the twenty circuits and Aura's measurements one by one (`assets/real-boxes.js`)
 - `experiment-neural-networks.html`: the neural networks, does practice on invented laws help Aura predict? With the same box seen by two minds (`assets/neural-networks.js`)
 - `experiment-closed-boxes.html`: the closed boxes, can Aura find a law by choosing what to measure? With recorded games (`assets/closed-boxes.js`)
@@ -25,7 +26,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 - `experiment-0.4.html`: experiment 0.4, is surprise a better curiosity than counting visits, and does noise capture it?
 - `experiment-0.3.html`: experiment 0.3, does the agent generalize to mazes it has never seen?
 - `experiment-0.2.html`: experiment 0.2, does curiosity help find a hidden reward?
-- `roadmap.html`: versions and experiments up to 1.0 on a track; selecting one shows its details (`assets/roadmap.js`)
+- `roadmap.html`: versions and experiments on a track; selecting one shows its details (`assets/roadmap.js`)
 - `data/`: experiment data exported by the experiment runs
 - `it/`: the same pages in Italian, one file per English page, with the same name
 

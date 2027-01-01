@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result, Aura 1.0: in front of twenty real electric circuits never seen, Aura chose what to measure, understood 11 of the 12 it could recognise and said when it did not know.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: one small mind studied 800 real topics never seen. It beat a good classic method, by less than we had asked.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-real-boxes.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-one-mind.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -96,7 +96,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         experiment. It learns <strong>by doing</strong>: it is dropped into a world, it moves, it sees what
         happens, and slowly it figures out what is worth doing.</p>
         <p>For now its worlds are very small: mazes drawn on a grid, with a start, an exit and a few prizes, now
-        generated at random so the agent can be tested on mazes it has never seen, and, since 0.10, small rooms with objects and machines to understand. The latest world is outside the grid, and it is real: electric circuits built by hand, with two knobs and a current to measure. They are all small on purpose. In a small
+        generated at random so the agent can be tested on mazes it has never seen, and, since 0.10, small rooms with objects and machines to understand. The latest world is outside the grid, and it is real: electric circuits built by hand, with two knobs and a current to measure, and then measurements published by scientists. They are all small on purpose. In a small
         world every result can be measured, repeated and checked.</p>
       </div>
       <div>
@@ -140,19 +140,22 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: Aura 1.0, on real boxes</h2>
-          <p class="meta">Version 1.0 · December 2026</p>
-          <p class="muted">Twenty electric circuits, built by hand and never seen. For each Aura chose 15 measurements, then said what it had understood. It understood 11 of the 12 near to a law it knows, and in front of the 8 strange ones it said that it did not know.
-          Three criteria met out of three. A list of measurements prepared before understands all twelve, but later: 10.4 measurements against 6.7. You can go through what Aura measured and thought, circuit by circuit.</p>
-          <a class="more" href="experiment-real-boxes.html">See the twenty circuits and the results<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: one mind for every topic</h2>
+          <p class="meta">Experiment of 1 January 2027</p>
+          <p class="muted">A small mind that can read any set of measurements, judged on 800 real topics never seen, like the density of a liquid. It beats a good classic method by 13.7 points after 5 measurements and by 3.7 after 10.
+          We had asked for 5 after 10, so the answer is no: two criteria met out of five. Choosing where to measure, though, adds 5.7 points.</p>
+          <a class="more" href="experiment-one-mind.html">See the results<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div id="home-chart" class="chart-inline" aria-label="Right predictions after each measurement on real circuits near to a law Aura knows: Aura, the prepared list and at random"></div>
+        <div id="home-chart" class="chart-inline"></div>
       </div>
       <div class="earlier">
-        <p><strong>Before, with the neural networks:</strong> when no law it knows is right, Aura predicts with five small networks that practised on invented laws. On strange simulated boxes, after 15 measurements,
+        <p><strong>In Aura 1.0, with real boxes:</strong> in front of twenty electric circuits built by hand and never seen, Aura understood 11 of the 12 near to a law it knows, and of the 8 strange ones it said that it did not know them.
+        A list of measurements prepared before understands all twelve, but later: 10.4 measurements against 6.7.
+        <a class="more" href="experiment-real-boxes.html">Go through the twenty circuits<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>Before that, with the neural networks:</strong> when no law it knows is right, Aura predicts with five small networks that practised on invented laws. On strange simulated boxes, after 15 measurements,
         80.1% of its predictions were right, against 75.9% without. On one kind of strange law they did a little worse.
         <a class="more" href="experiment-neural-networks.html">Compare the two on the same box<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>Before that, in the closed boxes:</strong> choosing by itself where to measure a box with two knobs, Aura understood the laws it knows with about half the measurements of the best list prepared before,
+        <p><strong>And before, in the closed boxes:</strong> choosing by itself where to measure a box with two knobs, Aura understood the laws it knows with about half the measurements of the best list prepared before,
         and after 15 measurements noticed 94.8% of those it does not know. There, though, it predicted a little worse than the list.
         <a class="more" href="experiment-closed-boxes.html">Watch the games of the closed boxes<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In experiment 0.15:</strong> with all its abilities in one life, Aura discovered more laws than every rival, but was only 4% to 6% faster than trying in order.
@@ -208,7 +211,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8, 330 per way of spending yesterday in 0.9, 500 per way of choosing the experiments in 0.10, 1,000 in 0.11, 600 per kind of law in 0.12, 500 per number of changes in 0.13, 1,200 with a kind of law already met and 1,200 with one never met in 0.14, 1,800 lives per sort of world in 0.15, 4,800 boxes with laws Aura knows and 4,800 with strange ones in the closed boxes, as many new ones with the neural networks, and in 1.0 twenty real circuits, each measured once by Aura), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8, 330 per way of spending yesterday in 0.9, 500 per way of choosing the experiments in 0.10, 1,000 in 0.11, 600 per kind of law in 0.12, 500 per number of changes in 0.13, 1,200 with a kind of law already met and 1,200 with one never met in 0.14, 1,800 lives per sort of world in 0.15, 4,800 boxes with laws Aura knows and 4,800 with strange ones in the closed boxes, as many new ones with the neural networks, and in 1.0 twenty real circuits, each measured once by Aura; then 800 real topics and 600 formulas for the mind of every topic), never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -228,7 +231,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 31 December 2026.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 1 January 2027.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
@@ -236,9 +239,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHomeReal } from "./assets/real-boxes.js";
+  import { renderHomeMarks } from "./assets/one-mind.js";
   renderMaps(document.querySelector(".hero"));
-  renderHomeReal(document.getElementById("home-chart"));
+  renderHomeMarks(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
