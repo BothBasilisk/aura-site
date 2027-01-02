@@ -44,7 +44,7 @@ async function renderLines(el, series, { height = 280 } = {}) {
     s += `<text x="${pad.l + iw / 2}" y="${H - 2}" text-anchor="middle">${tr("measurements", "misure")}</text>`;
     for (const q of series.slice().reverse()) s += `<path class="series" d="M${d[q.k].map((v, i) => `${x(d.after[i]).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" style="stroke:${q.color}"/>${d[q.k].map((v, i) => `<circle class="dot" cx="${x(d.after[i]).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" style="fill:${q.color}"/>`).join("")}`;
     // Numbers after 3 and after 5: above the upper line, below the lower one.
-    for (const i of [0, 2]) s += `<text class="end" x="${x(d.after[i])}" y="${y(d[series[0].k][i]) - 9}" text-anchor="middle">${fx(d[series[0].k][i], 1)}</text><text class="end" x="${x(d.after[i])}" y="${y(d[series[1].k][i]) + 19}" text-anchor="middle">${fx(d[series[1].k][i], 1)}</text>`;
+    for (const i of [0, 2]) s += `<text class="end" x="${x(d.after[i]) + (i ? 0 : 3)}" y="${y(d[series[0].k][i]) - (i ? 9 : 10)}" text-anchor="${i ? "middle" : "end"}">${fx(d[series[0].k][i], 1)}</text><text class="end" x="${x(d.after[i])}" y="${y(d[series[1].k][i]) + 19}" text-anchor="middle">${fx(d[series[1].k][i], 1)}</text>`;
     box.innerHTML = s + "</svg>";
   }
   draw();

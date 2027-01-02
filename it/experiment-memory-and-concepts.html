@@ -48,7 +48,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Ciò che ha studiato aiuta Aura con qualcosa di nuovo?</h1>
       <p class="meta">Ricordi e concetti · eseguito il 2 gennaio 2027 · 300 cose vere mai viste · regole fissate prima dei dati</p>
-      <p class="lede">Finora Aura ripartiva da zero davanti a ogni cosa nuova. Qui prima studia dieci cose della stessa famiglia, per esempio la densità di dieci liquidi, e cerca che cosa hanno in comune. Poi incontra l'undicesima.</p>
+      <p class="lede">Con le misure vere, finora Aura ripartiva da zero davanti a ogni cosa nuova. Qui prima studia dieci cose della stessa famiglia, per esempio la densità di dieci liquidi, e cerca che cosa hanno in comune. Poi incontra l'undicesima.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-gain">
       <figcaption>Quanti punti di previsioni giuste aggiungono ricordi e concetti, quando Aura sceglie dove misurare. Le linee tratteggiate sono ciò che avevamo chiesto.</figcaption>
@@ -74,7 +74,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="figures">
       <div><div class="num">+4,7</div><div class="lab">punti di previsioni giuste dopo 3 misure, con ricordi e concetti: 64,8% contro 60,1%</div><div class="say">Cioè: aiuta, e di sicuro, ma ne avevamo chiesti 5.</div></div>
       <div><div class="num">+0,9</div><div class="lab">punti dopo 5 misure: 83,2% contro 82,3%</div><div class="say">Cioè: così poco che può essere un caso. Ne avevamo chiesti 3.</div></div>
-      <div><div class="num">+7,0</div><div class="lab">punti che vale il concetto dopo 3 misure, contro gli stessi ricordi senza</div><div class="say">Cioè: conta capire che cosa hanno in comune le cose, non ricordarle.</div></div>
+      <div><div class="num">+7,0</div><div class="lab">punti che vale il concetto dopo 3 misure, contro gli stessi ricordi senza</div><div class="say">Cioè: conta capire che genere di cosa è, ricordare e basta no.</div></div>
       <div><div class="num">+14,3</div><div class="lab">punti dopo 3 misure prese a caso: 59,5% contro 45,3%</div><div class="say">Cioè: il ricordo vale molto di più per chi non può scegliere dove guardare. L'abbiamo visto dopo.</div></div>
     </div>
   </div></div>
@@ -116,9 +116,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="concept">
   <h2>Il concetto: una manopola che nessuno ha scritto</h2>
   <p>Due liquidi alla stessa temperatura e pressione hanno densità diverse. Quindi c'è qualcosa, oltre alle manopole, che li rende diversi, e nelle misure non c'è. Aura lo inventa: due <strong>manopole nascoste</strong>, con due valori propri per ogni cosa. Le regola in modo che cose che si comportano in modo simile abbiano valori vicini.</p>
-  <p class="formula prose">somiglianza di due cose = e<sup>−distanza² / 2</sup>, dove la distanza è fra le loro manopole nascoste</p>
+  <p class="formula prose">somiglianza di due cose = e<sup style="white-space:nowrap">−distanza² / 2</sup>, dove la distanza è fra le loro manopole nascoste</p>
   <p>Un esempio. Due liquidi con le manopole nascoste a distanza 0,5 si somigliano all'88%: ciò che Aura sa di uno dice molto dell'altro. A distanza 2 si somigliano al 14%, e uno non dice quasi niente dell'altro.</p>
-  <p>Davanti a una cosa nuova, le prime misure servono a scoprire le sue manopole nascoste, cioè che genere di cosa è. Poi le cose vicine a lei aiutano a prevedere il resto. Aura tiene quattro spiegazioni così insieme, e crede di più a quelle che prevedono ciò che misura.</p>
+  <p>Davanti a una cosa nuova, le prime misure servono a scoprire le sue manopole nascoste, cioè che genere di cosa è. Poi le cose vicine a lei aiutano a prevedere il resto. Aura tiene insieme quattro spiegazioni così, una con una manopola nascosta sola, e crede di più a quelle che prevedono ciò che misura.</p>
   <p>Può anche pensare “non ho mai visto niente di simile”. Più ci crede, più risponde come se non ricordasse niente: è la difesa contro i ricordi che con la cosa nuova non c'entrano.</p>
   </section>
 
@@ -140,7 +140,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="result">
   <h2>Il risultato · Un aiuto vero, più piccolo di quanto chiesto</h2>
   <div class="table-scroll"><table class="wrap-head criteria">
-    <thead><tr><th>Criterio</th><th>Limite</th><th>Risultato</th><th>Intervallo al 95%</th><th></th></tr></thead>
+    <thead><tr><th>Criterio</th><th>Limite</th><th>Risultato</th><th>Intervallo al 95%</th><th><span class="sr-only">Esito</span></th></tr></thead>
     <tbody>
       <tr><td>1. Ricordi e concetti meno senza ricordi, dopo 3</td><td>almeno +5 punti</td><td><strong>+4,7</strong></td><td>da +1,7 a +7,6</td><td rowspan="2">non superato</td></tr>
       <tr><td>1. Lo stesso dopo 5</td><td>almeno +3 punti</td><td><strong>+0,9</strong></td><td>da −0,7 a +2,4</td></tr>
@@ -151,7 +151,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
       <tr><td>5. Sbaglia quando è sicura, dopo 4, 5, 7 e 10</td><td>al massimo 5%</td><td><strong>0,8%, 1,1%, 1,0%, 0,8%</strong></td><td>mai sopra 1,7%</td><td>superato</td></tr>
     </tbody>
   </table></div>
-  <p class="small">Nei criteri 1, 2 e 4 Aura sceglie dove misurare, nel 3 tutti hanno le stesse misure a caso.</p>
+  <p class="small">Nei criteri 1, 2, 4 e 5 Aura sceglie dove misurare, nel 3 tutti hanno le stesse misure a caso.</p>
   <figure class="chart" id="chart-choosing">
     <div class="chart-title">Quando Aura sceglie dove misurare</div>
     <div class="chart-sub">Quota media di previsioni giuste sulle 300 cose. È questo l'esame.</div>
@@ -161,9 +161,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="chart-sub">Le stesse cose e gli stessi ricordi.</div>
   </figure>
   <ul>
-    <li><strong>Scegliere bene dà già quasi tutto ciò che darebbe il ricordo.</strong> Con misure a caso, ricordi e concetti valgono 14,3 punti dopo 3 e 4,2 dopo 5. Quando Aura sceglie, ne resta un terzo o meno. L'abbiamo <a href="glossary.html#post-hoc">guardato dopo</a>.</li>
+    <li><strong>Scegliere bene dà già gran parte di ciò che darebbe il ricordo.</strong> Con misure a caso, ricordi e concetti valgono 14,3 punti dopo 3 e 4,2 dopo 5. Quando Aura sceglie, ne resta un terzo o meno. L'abbiamo <a href="glossary.html#post-hoc">guardato dopo</a>.</li>
     <li><strong>Ricordare non basta.</strong> Gli stessi ricordi senza manopole nascoste danno il 57,9% dopo 3 misure, non meglio che non ricordare niente.</li>
-    <li><strong>All'inizio i ricordi sbagliati fanno danno.</strong> Costano 8,5 punti dopo 3 misure e 5,0 dopo 4. Poi Aura smette quasi di crederci.</li>
+    <li><strong>All'inizio i ricordi sbagliati fanno danno.</strong> Costano 8,5 punti dopo 3 misure e 5,0 dopo 4. Dopo 5 costano ancora un punto e mezzo.</li>
   </ul>
   </section>
 
@@ -197,7 +197,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="next">
   <h2>Cosa viene dopo</h2>
-  <p>Non è ancora deciso. Questo risultato dice che scegliere conta più di ricordare, e anche la prossima domanda di questo capitolo della <a href="roadmap.html#many-topics">roadmap</a> riguarda lo scegliere: con poco tempo e tanti argomenti, che cosa vale la pena studiare?</p>
+  <p>Non è ancora deciso. Questo risultato dice che scegliere bene dà già gran parte di ciò che darebbe il ricordo. Anche la prossima domanda di questo capitolo della <a href="roadmap.html#many-topics">roadmap</a> riguarda lo scegliere: con poco tempo e tanti argomenti, che cosa vale la pena studiare?</p>
   <p><a href="experiment-one-mind.html">← Una mente per ogni argomento</a> · <a href="versions.html">Tutti gli esperimenti</a> · <a href="roadmap.html">Roadmap</a></p>
   </section>
     </div>

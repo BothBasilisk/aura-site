@@ -48,7 +48,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Does what it studied help Aura with something new?</h1>
       <p class="meta">Memories and concepts · run on 2 January 2027 · 300 real things never seen · rules fixed before the data</p>
-      <p class="lede">Until now Aura started from nothing in front of every new thing. Here it first studies ten things of the same family, for example the density of ten liquids, and looks for what they have in common. Then it meets the eleventh.</p>
+      <p class="lede">With real measurements, until now Aura started from nothing in front of every new thing. Here it first studies ten things of the same family, for example the density of ten liquids, and looks for what they have in common. Then it meets the eleventh.</p>
     </div>
     <figure class="hero-map dots-figure" id="hero-gain">
       <figcaption>How many points of right predictions memories and concepts add, when Aura chooses where to measure. The dashed lines are what we had asked.</figcaption>
@@ -72,9 +72,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <div class="figures-band"><div class="wrap">
     <div class="figures">
-      <div><div class="num">+4.7</div><div class="lab">points of right predictions after 3 measurements, with memories and concepts: 64.8% against 60.1%</div><div class="say">That is: it helps, and surely so, but we had asked for 5.</div></div>
+      <div><div class="num">+4.7</div><div class="lab">points of right predictions after 3 measurements, with memories and concepts: 64.8% against 60.1%</div><div class="say">That is: it certainly helps, but we had asked for 5.</div></div>
       <div><div class="num">+0.9</div><div class="lab">points after 5 measurements: 83.2% against 82.3%</div><div class="say">That is: so little that it could be chance. We had asked for 3.</div></div>
-      <div><div class="num">+7.0</div><div class="lab">points the concept is worth after 3 measurements, against the same memories without it</div><div class="say">That is: understanding what things have in common counts, remembering them does not.</div></div>
+      <div><div class="num">+7.0</div><div class="lab">points the concept is worth after 3 measurements, against the same memories without it</div><div class="say">That is: understanding what kind of thing it is counts, remembering alone does not.</div></div>
       <div><div class="num">+14.3</div><div class="lab">points after 3 measurements taken at random: 59.5% against 45.3%</div><div class="say">That is: memory is worth much more to someone who cannot choose where to look. We saw it afterwards.</div></div>
     </div>
   </div></div>
@@ -116,9 +116,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <section id="concept">
   <h2>The concept: a knob nobody wrote down</h2>
   <p>Two liquids at the same temperature and pressure have different densities. So something beside the knobs makes them differ, and it is not in the measurements. Aura invents it: two <strong>hidden knobs</strong>, with their own two values for each thing. It sets them so that things that behave alike have values close to each other.</p>
-  <p class="formula prose">likeness of two things = e<sup>−distance² / 2</sup>, where the distance is between their hidden knobs</p>
+  <p class="formula prose">likeness of two things = e<sup style="white-space:nowrap">−distance² / 2</sup>, where the distance is between their hidden knobs</p>
   <p>An example. Two liquids with hidden knobs 0.5 apart are 88% alike: what Aura knows of one says a lot about the other. At a distance of 2 they are 14% alike, and one says almost nothing about the other.</p>
-  <p>In front of a new thing, the first measurements serve to find out its hidden knobs, that is what kind of thing it is. Then the things near to it help to predict the rest. Aura keeps four such explanations at once, and trusts more those that foretell what it measures.</p>
+  <p>In front of a new thing, the first measurements serve to find out its hidden knobs, that is what kind of thing it is. Then the things near to it help to predict the rest. Aura keeps four such explanations at once, one of them with a single hidden knob, and trusts more those that predict what it measures.</p>
   <p>It can also think “I have never seen anything like this”. The more it believes it, the more it answers as if it remembered nothing: it is the defence against memories that have nothing to do with the new thing.</p>
   </section>
 
@@ -134,24 +134,24 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="tile"><p><strong>The answer:</strong> all five, yes; the first two but not all the others, partly; without the first or the second, no. Each must hold over its whole 95% <a href="glossary.html#interval">interval</a>.</p></div>
   </div>
   <p style="margin-top:1.2rem"><strong>We chose the limits looking at numbers that were too good.</strong> The first trials, which seemed to add 14.7 points, used by mistake an older and weaker version of Aura's networks. With the right ones the same idea was worth 5.9. We found out afterwards, and left the limits where they were.</p>
-  <p><strong>There was one new attempt,</strong> the only one the rules allowed. In the first pilot the hidden knobs hardly helped. So we let them speak also of how high and how wide the values of a thing are, and had Aura keep four explanations instead of one. Then nothing changed any more, and the exam was run once.</p>
+  <p><strong>There was one new attempt,</strong> the only one the rules allowed. In the first pilot the hidden knobs hardly helped. So we let them also describe how high the values of a thing are and how much they vary, and had Aura keep four explanations instead of one. Then nothing changed any more, and the exam was run once.</p>
   </section>
 
   <section id="result">
   <h2>The result · A real help, smaller than we asked</h2>
   <div class="table-scroll"><table class="wrap-head criteria">
-    <thead><tr><th>Criterion</th><th>Limit</th><th>Result</th><th>95% interval</th><th></th></tr></thead>
+    <thead><tr><th>Criterion</th><th>Limit</th><th>Result</th><th>95% interval</th><th><span class="sr-only">Outcome</span></th></tr></thead>
     <tbody>
       <tr><td>1. Memories and concepts minus no memories, after 3</td><td>at least +5 points</td><td><strong>+4.7</strong></td><td>+1.7 to +7.6</td><td rowspan="2">not met</td></tr>
       <tr><td>1. The same after 5</td><td>at least +3 points</td><td><strong>+0.9</strong></td><td>−0.7 to +2.4</td></tr>
       <tr><td>2. With the concept minus the same memories without it, after 3</td><td>more than 0</td><td><strong>+7.0</strong></td><td>+4.9 to +9.1</td><td>met</td></tr>
-      <tr><td>3. Aura minus who copies, after 5</td><td>at least +2 points</td><td><strong>+21.8</strong></td><td>+19.2 to +24.5</td><td rowspan="2">met</td></tr>
+      <tr><td>3. Aura minus simple copying, after 5</td><td>at least +2 points</td><td><strong>+21.8</strong></td><td>+19.2 to +24.5</td><td rowspan="2">met</td></tr>
       <tr><td>3. Aura minus the network with the same memories, after 5</td><td>at least +2 points</td><td><strong>+6.1</strong></td><td>+4.2 to +8.0</td></tr>
       <tr><td>4. Wrong memories minus no memories, after 5</td><td>at most 3 points lost</td><td><strong>−1.5</strong></td><td>−2.8 to −0.3</td><td>met</td></tr>
       <tr><td>5. Wrong when sure, after 4, 5, 7 and 10</td><td>at most 5%</td><td><strong>0.8%, 1.1%, 1.0%, 0.8%</strong></td><td>never above 1.7%</td><td>met</td></tr>
     </tbody>
   </table></div>
-  <p class="small">In criteria 1, 2 and 4 Aura chooses where to measure, in 3 all have the same measurements at random.</p>
+  <p class="small">In criteria 1, 2, 4 and 5 Aura chooses where to measure, in 3 all have the same measurements at random.</p>
   <figure class="chart" id="chart-choosing">
     <div class="chart-title">When Aura chooses where to measure</div>
     <div class="chart-sub">Average share of right predictions on the 300 things. This is the exam.</div>
@@ -163,7 +163,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
   <ul>
     <li><strong>Choosing well already gives most of what memory would.</strong> With measurements at random, memories and concepts are worth 14.3 points after 3 and 4.2 after 5. When Aura chooses, a third or less of that is left. We <a href="glossary.html#post-hoc">looked at this afterwards</a>.</li>
     <li><strong>Remembering is not enough.</strong> The same memories without hidden knobs get 57.9% after 3 measurements, no better than remembering nothing.</li>
-    <li><strong>Wrong memories do harm at first.</strong> They cost 8.5 points after 3 measurements and 5.0 after 4. Then Aura stops believing them.</li>
+    <li><strong>Wrong memories do harm at first.</strong> They cost 8.5 points after 3 measurements and 5.0 after 4. After 5 they still cost a point and a half.</li>
   </ul>
   </section>
 
@@ -197,7 +197,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
   <section id="next">
   <h2>What comes next</h2>
-  <p>It is not decided yet. This result says that choosing counts more than remembering, and the next question in this chapter of the <a href="roadmap.html#many-topics">roadmap</a> is about choosing too: with little time and many topics, what is worth studying?</p>
+  <p>It is not decided yet. This result says that choosing well already gives most of what memory would. The next question in this chapter of the <a href="roadmap.html#many-topics">roadmap</a> is about choosing again: with little time and many topics, what is worth studying?</p>
   <p><a href="experiment-one-mind.html">← One mind for every topic</a> · <a href="versions.html">All experiments</a> · <a href="roadmap.html">Roadmap</a></p>
   </section>
     </div>

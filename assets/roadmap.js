@@ -48,6 +48,11 @@
 
   const initial = location.hash.slice(1);
   show(initial);
-  if (initial && panel.contains(document.getElementById(initial))) requestAnimationFrame(() => track.scrollIntoView({ block: "start" }));
+  if (initial && panel.contains(document.getElementById(initial))) requestAnimationFrame(() => {
+    // On a narrow screen the track is vertical and long: go straight to the experiment asked for.
+    const marked = panel.querySelector(".from-link");
+    if (marked && matchMedia("(max-width: 72rem)").matches) marked.scrollIntoView({ block: "center" });
+    else track.scrollIntoView({ block: "start" });
+  });
   addEventListener("hashchange", () => show(location.hash.slice(1)));
 })();

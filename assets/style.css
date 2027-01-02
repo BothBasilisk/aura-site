@@ -200,7 +200,7 @@ ol.track > li:last-child::before { content: ""; position: absolute; top: 14px; r
 ol.track a { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: .6rem .2rem .6rem; border-radius: 10px; text-align: center; text-decoration: none; color: var(--text); -webkit-tap-highlight-color: transparent; transition: background-color .15s ease-out, transform .1s ease-out; }
 ol.track a:hover .t { color: var(--text); }
 ol.track a:active { transform: scale(.97); }
-ol.track .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 3px solid var(--rule); flex: none; transition: transform .15s ease-out; }
+ol.track .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 3px solid color-mix(in srgb, var(--text-2) 45%, var(--bg)); flex: none; transition: transform .15s ease-out; }
 ol.track a:hover .dot { transform: scale(1.08); }
 ol.track .done .dot { background: var(--accent); border-color: var(--accent); }
 ol.track .now .dot { border-color: var(--accent); background: radial-gradient(var(--accent) 0 34%, var(--bg) 38%); }
@@ -256,6 +256,7 @@ html:not(.js-roadmap) .track-key .hint { display: none; }
 @media (max-width: 48rem) {
   .stop { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.2rem; gap: .4rem; }
   .stop h3 { font-size: 1.2rem; }
+  .stop .tries { margin-top: 1rem; }
 }
 
 /* Maps */
