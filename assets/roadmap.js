@@ -1,5 +1,6 @@
-// Roadmap: selecting a station on the track shows that version below it.
-// Without JavaScript every version stays visible and the stations are plain anchor links.
+// Roadmap: selecting a station on the track shows that chapter below it.
+// An address can also name an experiment (#v0-6, #one-mind): its chapter opens, with that experiment marked.
+// Without JavaScript every chapter stays visible and the stations are plain anchor links.
 (() => {
   const track = document.querySelector(".track");
   const stops = [...document.querySelectorAll(".stops .stop")];
@@ -9,8 +10,11 @@
   document.documentElement.classList.add("js-roadmap");
 
   function show(id, { scroll = false } = {}) {
-    const stop = stops.find((s) => s.id === id) || stops.find((s) => s.classList.contains("now")) || stops.findLast((s) => s.classList.contains("done")) || stops[0];
+    const named = id ? document.getElementById(id) : null;
+    const stop = stops.find((s) => named && s.contains(named)) || stops.find((s) => s.classList.contains("now")) || stops.findLast((s) => s.classList.contains("done")) || stops[0];
     stops.forEach((s) => s.classList.toggle("on", s === stop));
+    panel.querySelectorAll(".from-link").forEach((li) => li.classList.remove("from-link"));
+    if (named?.matches(".tries li")) named.classList.add("from-link");
     links.forEach((a) => {
       const on = a.hash === "#" + stop.id;
       a.parentElement.classList.toggle("sel", on);
@@ -44,6 +48,6 @@
 
   const initial = location.hash.slice(1);
   show(initial);
-  if (initial && stops.some((s) => s.id === initial)) requestAnimationFrame(() => track.scrollIntoView({ block: "start" }));
+  if (initial && panel.contains(document.getElementById(initial))) requestAnimationFrame(() => track.scrollIntoView({ block: "start" }));
   addEventListener("hashchange", () => show(location.hash.slice(1)));
 })();

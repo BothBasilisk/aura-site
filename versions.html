@@ -48,158 +48,147 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div>
       <h1>Experiments</h1>
     </div>
-    <p class="lede" style="margin:0">Everything Aura has tried so far and what it showed, newest first, with one plain sentence on what each one is about. Until 0.15 every experiment was also a version. Now an experiment has a name, and a version comes out only when Aura
-    can do something new. Each one links to its full results: the setup, the data and the limits.</p>
+    <p class="lede" style="margin:0">Everything Aura has tried so far and what it showed, newest first, in the same chapters as the <a href="roadmap.html">roadmap</a>. A number like 0.6 marks a released version: since 1.0 one comes out only when Aura can do something new.</p>
   </div></div>
 
   <section class="band">
     <div class="wrap">
-      <h2 class="sr-only">All experiments</h2>
-      <ol class="vlist" reversed>
-        <li>
-          <span class="v" aria-hidden="true">▣</span>
-          <div class="name"><h3>One mind for every topic</h3><p class="ps">One small mind that reads any set of measurements.</p><p class="d">Experiment of 1 January 2027</p></div>
-          <p class="sum">On 800 real topics never seen the agent beat a good classic method by 13.7 points of right predictions after 5 measurements and by 3.7 after 10, where at least 5 were asked. Choosing where to measure added 5.7 points after 10.
-          Two criteria met out of five. The advantage comes from practising on real measurements too: in the trials before the exam, with invented topics only, the two were even.</p>
-          <a class="go" href="experiment-one-mind.html">Results<span class="sr-only"> of one mind for every topic</span><span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">1.0</span>
-          <div class="name"><h3>Real boxes</h3><p class="ps">Real electric circuits, never seen.</p><p class="d">Released 31 December 2026</p></div>
-          <p class="sum">The agent chose 15 measurements for each of twenty circuits built by hand. It understood 11 of the 12 near to a law it knows and recognised all 8 strange ones; it needed 6.7 measurements where chance needs 14.4.
-          Three criteria met out of three. Once it was sure and predicted badly, and a list prepared before, which did not decide, understands all twelve, only later.</p>
-          <a class="go" href="experiment-real-boxes.html">Results<span class="sr-only"> of 1.0, real boxes</span><span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v" aria-hidden="true">▣</span>
-          <div class="name"><h3>Neural networks</h3><p class="ps">Predicting from experience, without a law.</p><p class="d">Experiment of 26 December 2026</p></div>
-          <p class="sum">When no law it knows is right, the agent predicts with five small networks that practised on invented laws. On strange boxes it was right 80.1% of the time after 15 measurements, against 75.9% without them, with nothing lost on known laws.
-          Three criteria met out of three, on simulated boxes. On one kind of strange law the networks lost 1.4 points, and with a more precise instrument the gain would have been too small.</p>
-          <a class="go" href="experiment-neural-networks.html">Results<span class="sr-only"> of the neural networks</span><span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v" aria-hidden="true">▣</span>
-          <div class="name"><h3>Closed boxes</h3><p class="ps">The first world outside the grid.</p><p class="d">Experiment of 26 December 2026</p></div>
-          <p class="sum">The agent finds the law of a box with two knobs by choosing where to measure. On laws it knows it needed 5.7 measurements against 10.7 for the best list prepared before, and it recognised 94.8% of the strange ones after 15 measurements, with no false alarm.
-          On those it predicted 3.1 points worse than the list, just beyond the limit of 3. Two criteria met out of three, on simulated boxes.</p>
-          <a class="go" href="experiment-closed-boxes.html">Results<span class="sr-only"> of the closed boxes</span><span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.15</span>
-          <div class="name"><h3>Every ability in one life</h3><p class="ps">The dress rehearsal of Aura 1.0.</p><p class="d">Released 25 December 2026</p></div>
-          <p class="sum">The agent lives in five worlds whose laws can change overnight, then takes two exams, on machines it knows and on new ones. It discovered more laws than every rival, but saved clearly enough steps against
-          all of them in one case out of four. The bar was lowered before the pilot, because in three cases not even a perfect agent would surely have reached the first one; with that one, no case succeeds.</p>
-          <a class="go" href="experiment-0.15.html">Results of 0.15<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.14</span>
-          <div class="name"><h3>Remembering what laws are like</h3><p class="ps">Using the past even when every machine is new.</p><p class="d">Released 25 December 2026</p></div>
-          <p class="sum">After five worlds whose laws were alike, the agent remembers which of 15 kinds of law it met, and starts a world of new machines from there. It got 3.42 laws right out of 4, against 3.24 with no memory and
-          1.18 trying in order with the same memory, and saved 1.4 steps against both. With a kind never met it lost 0.115 laws, within the limit fixed before the data.</p>
-          <a class="go" href="experiment-0.14.html">Results of 0.14<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.13</span>
-          <div class="name"><h3>A memory that corrects itself</h3><p class="ps">Noticing that something it knew is no longer true.</p><p class="d">Released 22 December 2026</p></div>
-          <p class="sum">Overnight 0, 1 or 2 laws out of 4 change and nobody says so. The agent keeps two stories about each machine, “as yesterday” and “it changed”, and curiosity decides what to check. It noticed 95%
-          of the changes, learned 83% of the new laws and lost no true memory. It clearly beat checking in order; against a simple rule that forgets a machine at the first surprise, it had only
-          0.045 more laws right out of 4 and saved no steps.</p>
-          <a class="go" href="experiment-0.13.html">Results of 0.13<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.12</span>
-          <div class="name"><h3>Writing new laws</h3><p class="ps">Proposing a rule of its own, and testing it before believing it.</p><p class="d">Released 22 December 2026</p></div>
-          <p class="sum">When no law it knows is right, the agent joins two by two those that came closest, and declares the result after five right predictions in a row on objects never tried. It wrote right
-          40% of the laws with three conditions and 71% of “one or the other, but not both”, against 25% and 49% when building only at the end. In front of laws too strange to be built
-          it did worse than 0.11: it said “none of mine” on 51% of the machines instead of 91%.</p>
-          <a class="go" href="experiment-0.12.html">Results of 0.12<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.11</span>
-          <div class="name"><h3>Knowing that it does not know</h3><p class="ps">Saying “none of mine” instead of being sure of a wrong answer.</p><p class="d">Released 22 December 2026</p></div>
-          <p class="sum">Two hidden laws out of four were outside those the agent can think of. Keeping a doubt aside, it noticed 65% of them with no false alarm, and was sure
-          of a wrong law on 32% of them instead of 97%. The next day it saved about 4 steps out of 61. Trying everything in order was almost as quick,
-          though it never noticed. The agent does not work out what the unknown law is.</p>
-          <a class="go" href="experiment-0.11.html">Results of 0.11<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.10</span>
-          <div class="name"><h3>The experimenter</h3><p class="ps">Being curious by asking the right question, not by wandering.</p><p class="d">Released 22 December 2026</p></div>
-          <p class="sum">In front of machines with a hidden law, the agent chose the experiments that should teach the most for every step. It discovered 2.26
-          laws out of 4, against 1.19 trying everything in order and none trying at random, and the next day it finished its task in fewer steps.
-          Diligence that skips what is already known came close. The true law was always among those the agent could think of.</p>
-          <a class="go" href="experiment-0.10.html">Results of 0.10<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.9</span>
-          <div class="name"><h3>Curious memory</h3><p class="ps">Exploring out of curiosity today, using what it found tomorrow.</p><p class="d">Released 21 December 2026</p></div>
-          <p class="sum">Exploring a map with no task, the curious agent saw almost twice as much as one walking at random and found the lava about
-          twice as often. The next day, on a new map, its memory spared some falls but did not clearly raise the score of the task.
-          Memories of such a short exploration, curious or not, did worse than no memory.</p>
-          <a class="go" href="experiment-0.9.html">Results of 0.9<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.8</span>
-          <div class="name"><h3>Memory of the rules</h3><p class="ps">Remembering tomorrow what it understood today.</p><p class="d">Released 21 December 2026</p></div>
-          <p class="sum">Loading the rules it had learned the day before on another map, the agent fell into lava a little less
-          each time it came near it than an agent starting from nothing (about 7% less), and chose a deadly step less than
-          half as often. The effect is small because most falls are random steps, which no memory can prevent.</p>
-          <a class="go" href="experiment-0.8.html">Results of 0.8<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.7</span>
-          <div class="name"><h3>Curiosity about learning</h3><p class="ps">Being curious where it is learning, not where it is surprised.</p><p class="d">Released 20 December 2026</p></div>
-          <p class="sum">Curious about where its rules were improving, the agent was held far less by a room of pure noise than
-          with curiosity as surprise, and knew the rules of mazes never seen better. It did no better than an agent with no
-          curiosity, and the rules it found gave no clear help in a later task, where even the true rules did not.</p>
-          <a class="go" href="experiment-0.7.html">Results of 0.7<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.6</span>
-          <div class="name"><h3>Discovering rules</h3><p class="ps">Working out a rule of the world on its own and writing it in words.</p><p class="d">Released 19 December 2026</p></div>
-          <p class="sum">Watching its own steps, the agent wrote the hidden rule of the slippery cell in words, and on maps
-          never seen the rule predicts as well as the true one. Using the rule to learn faster did not help, at least
-          the way the test was set up, not even with the true rule.</p>
-          <a class="go" href="experiment-0.6.html">Results of 0.6<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.5</span>
-          <div class="name"><h3>Planning with the model</h3><p class="ps">Learning by imagining too, not only by trying.</p><p class="d">Released 18 December 2026</p></div>
-          <p class="sum">Practising a few moves in its head after each real step, the agent needed about five times less experience:
-          half of the runs learned the best road within 1,300 real steps instead of 6,900. The gain was largest on the biggest mazes.</p>
-          <a class="go" href="experiment-0.5.html">Results of 0.5<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.4</span>
-          <div class="name"><h3>A model of the world, and curiosity as surprise</h3><p class="ps">Learning to predict what happens, and being curious about what surprises.</p><p class="d">Released 18 December 2026</p></div>
-          <p class="sum">Curiosity as surprise explored no better than counting visits, and one slippery cell captured it:
-          with strong surprise almost a third of all moves were spent there. Curiosity for visits was never captured.
-          Patch 0.4.1 (18 December) fixed the map generator and corrected the results of 0.3 and 0.4.</p>
-          <a class="go" href="experiment-0.4.html">Results of 0.4<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.3</span>
-          <div class="name"><h3>Seeing, not memorising</h3><p class="ps">Instead of learning one maze by heart, learning to look around.</p><p class="d">Released 15 December 2026</p></div>
-          <p class="sum">Practice on other mazes made the agent learn a new one faster: 79 steps to the exit against 103
-          for a fresh agent. On its very first look it did worse than a random agent.</p>
-          <a class="go" href="experiment-0.3.html">Results of 0.3<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.2</span>
-          <div class="name"><h3>First curiosity</h3><p class="ps">Giving the agent the urge to go where it has never been.</p><p class="d">Released 14 December 2026</p></div>
-          <p class="sum">The right amount of curiosity found a hidden prize about seven times sooner on the largest maze,
-          and too much curiosity made it slower.</p>
-          <a class="go" href="experiment-0.2.html">Results of 0.2<span aria-hidden="true"> →</span></a>
-        </li>
-        <li>
-          <span class="v">0.1</span>
-          <div class="name"><h3>Minimal runtime</h3><p class="ps">Building the lab: the program that starts the experiments and checks that everything works.</p><p class="d">Released 8 December 2026</p></div>
-          <p class="sum">The groundwork: the program that runs a training as a task, with automatic tests on every change.
-          No experiment, so no results page.</p>
-          <a class="go" href="roadmap.html#v0-1">On the roadmap<span aria-hidden="true"> →</span></a>
-        </li>
-      </ol>
-      <p class="note">What comes next, and how each version will be judged, is on the <a href="roadmap.html">roadmap</a>.</p>
+      <nav class="jump" aria-label="Chapters">
+        <a href="#many-topics">One mind, many topics</a>
+        <a href="#real-world">Out of the grid</a>
+        <a href="#machines">Doing experiments</a>
+        <a href="#rules">Understanding the rules</a>
+        <a href="#maze">Learning a maze</a>
+      </nav>
+      <section class="chapter" id="many-topics">
+        <h2>One mind, many topics</h2>
+        <p class="ps">Studying anything that can be measured, and using what it already studied.</p>
+        <ol class="vlist" reversed>
+          <li>
+            <div class="name"><h3>Memories and concepts</h3><p class="d">2 January 2027</p><p class="ps">Understanding a new thing from those already studied.</p></div>
+            <p class="sum"><strong>Not met: four criteria out of five, but not the decisive one.</strong> On 300 real things never seen, memories and concepts added 4.7 points after 3 measurements and 0.9 after 5, where at least 5 and 3 were asked. The concept works: without it, the same memories do not help.</p>
+            <a class="go" href="experiment-memory-and-concepts.html">Results<span class="sr-only">: Memories and concepts</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>One mind for every topic</h3><p class="d">1 January 2027</p><p class="ps">One small mind that reads any set of measurements.</p></div>
+            <p class="sum"><strong>Not met: two criteria out of five.</strong> On 800 real topics never seen it beat a good classic method by 13.7 points after 5 measurements and by 3.7 after 10, where at least 5 were asked. Choosing where to measure added 5.7 after 10.</p>
+            <a class="go" href="experiment-one-mind.html">Results<span class="sr-only">: One mind for every topic</span><span aria-hidden="true"> →</span></a>
+          </li>
+        </ol>
+      </section>
+      <section class="chapter" id="real-world">
+        <h2>Out of the grid</h2>
+        <p class="ps">Electric circuits: first simulated, then real.</p>
+        <ol class="vlist" reversed>
+          <li>
+            <div class="name"><h3>Real boxes</h3><p class="d">1.0 · 31 December 2026</p><p class="ps">Twenty real electric circuits, built by hand and never seen.</p></div>
+            <p class="sum"><strong>Met: three criteria out of three.</strong> It understood 11 of the 12 circuits near to a law it knows and recognised all 8 strange ones, with 6.7 measurements where chance needs 14.4. Once it was sure and predicted badly.</p>
+            <a class="go" href="experiment-real-boxes.html">Results<span class="sr-only">: Real boxes</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Neural networks</h3><p class="d">26 December 2026</p><p class="ps">Predicting from experience, without a law.</p></div>
+            <p class="sum"><strong>Met: three criteria out of three.</strong> On strange simulated boxes it was right 80.1% of the time after 15 measurements, against 75.9% without the networks. On one kind of strange law they lost 1.4 points.</p>
+            <a class="go" href="experiment-neural-networks.html">Results<span class="sr-only">: Neural networks</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Closed boxes</h3><p class="d">26 December 2026</p><p class="ps">The first world outside the grid, simulated.</p></div>
+            <p class="sum"><strong>Partly met: two criteria out of three.</strong> On laws it knows it needed 5.7 measurements against 10.7 for the best list prepared before. On strange boxes it predicted 3.1 points worse than the list, and the limit was 3.</p>
+            <a class="go" href="experiment-closed-boxes.html">Results<span class="sr-only">: Closed boxes</span><span aria-hidden="true"> →</span></a>
+          </li>
+        </ol>
+      </section>
+      <section class="chapter" id="machines">
+        <h2>Doing experiments</h2>
+        <p class="ps">Being curious by asking the right question, not by wandering.</p>
+        <ol class="vlist" reversed>
+          <li>
+            <div class="name"><h3>Every ability in one life</h3><p class="d">0.15 · 25 December 2026</p><p class="ps">The dress rehearsal of Aura 1.0.</p></div>
+            <p class="sum"><strong>Partly met: one case out of four.</strong> It discovered more laws than every rival, but saved clearly enough steps in one case only. The bar had been lowered before the pilot; with the first one, no case succeeds.</p>
+            <a class="go" href="experiment-0.15.html">Results<span class="sr-only">: Every ability in one life</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Remembering what laws are like</h3><p class="d">0.14 · 25 December 2026</p><p class="ps">Using the past even when every machine is new.</p></div>
+            <p class="sum"><strong>Met, by a little.</strong> With the memory of the kinds of law already met it got 3.42 laws right out of 4, against 3.24 without. With a kind never met it lost a little.</p>
+            <a class="go" href="experiment-0.14.html">Results<span class="sr-only">: Remembering what laws are like</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>A memory that corrects itself</h3><p class="d">0.13 · 22 December 2026</p><p class="ps">Noticing that something it knew is no longer true.</p></div>
+            <p class="sum"><strong>Partly met.</strong> It noticed 95% of the laws that changed overnight and lost no true memory. A simple rule, “at the first surprise, forget that machine”, did almost as well.</p>
+            <a class="go" href="experiment-0.13.html">Results<span class="sr-only">: A memory that corrects itself</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Writing new laws</h3><p class="d">0.12 · 22 December 2026</p><p class="ps">Proposing a rule of its own, and testing it before believing it.</p></div>
+            <p class="sum"><strong>Met.</strong> It wrote right 40% of the laws with three conditions and 71% of “one or the other, but not both”. In front of laws too strange to be built, it admitted less often than before that it did not know.</p>
+            <a class="go" href="experiment-0.12.html">Results<span class="sr-only">: Writing new laws</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Knowing that it does not know</h3><p class="d">0.11 · 22 December 2026</p><p class="ps">Saying “none of mine” instead of being sure of a wrong answer.</p></div>
+            <p class="sum"><strong>Met for the steps; for noticing, it depends on the kind of law.</strong> It noticed 65% of the laws it could not think of, with no false alarm, and was sure of a wrong law on 32% of them instead of 97%.</p>
+            <a class="go" href="experiment-0.11.html">Results<span class="sr-only">: Knowing that it does not know</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>The experimenter</h3><p class="d">0.10 · 22 December 2026</p><p class="ps">Choosing the experiment that should teach the most.</p></div>
+            <p class="sum"><strong>Met, in a world built for this question.</strong> It discovered 2.26 laws out of 4, against 1.19 trying everything in order and none at random. Diligence that skips what is already known came close.</p>
+            <a class="go" href="experiment-0.10.html">Results<span class="sr-only">: The experimenter</span><span aria-hidden="true"> →</span></a>
+          </li>
+        </ol>
+      </section>
+      <section class="chapter" id="rules">
+        <h2>Understanding the rules</h2>
+        <p class="ps">Writing the rules of its world in words, and keeping them for tomorrow.</p>
+        <ol class="vlist" reversed>
+          <li>
+            <div class="name"><h3>Curious memory</h3><p class="d">0.9 · 21 December 2026</p><p class="ps">Exploring out of curiosity today, using what it found tomorrow.</p></div>
+            <p class="sum"><strong>Measured: no clear help.</strong> Curious, it saw almost twice as much as walking at random. The next day its memory spared some falls, but did not clearly raise the score of the task.</p>
+            <a class="go" href="experiment-0.9.html">Results<span class="sr-only">: Curious memory</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Memory of the rules</h3><p class="d">0.8 · 21 December 2026</p><p class="ps">Remembering tomorrow what it understood today.</p></div>
+            <p class="sum"><strong>Met, with a small effect.</strong> With the rules learned the day before it fell into lava about 7% less each time it came near it, on maps never seen.</p>
+            <a class="go" href="experiment-0.8.html">Results<span class="sr-only">: Memory of the rules</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Curiosity about learning</h3><p class="d">0.7 · 20 December 2026</p><p class="ps">Being curious where it is learning, not where it is surprised.</p></div>
+            <p class="sum"><strong>Better than surprise, not better than no curiosity.</strong> A room of pure noise held it far less than with curiosity as surprise, and it knew the rules of new mazes better. The rules gave no clear help in a later task.</p>
+            <a class="go" href="experiment-0.7.html">Results<span class="sr-only">: Curiosity about learning</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Discovering rules</h3><p class="d">0.6 · 19 December 2026</p><p class="ps">Working out a rule of the world on its own and writing it in words.</p></div>
+            <p class="sum"><strong>Met for the rule, not for its use.</strong> It wrote the hidden rule of the slippery cell, which on maps never seen predicts as well as the true one. Using it to learn faster did not help, the way the test was set up.</p>
+            <a class="go" href="experiment-0.6.html">Results<span class="sr-only">: Discovering rules</span><span aria-hidden="true"> →</span></a>
+          </li>
+        </ol>
+      </section>
+      <section class="chapter" id="maze">
+        <h2>Learning a maze</h2>
+        <p class="ps">Going where it has never been, looking around, imagining.</p>
+        <ol class="vlist" reversed>
+          <li>
+            <div class="name"><h3>Planning with the model</h3><p class="d">0.5 · 18 December 2026</p><p class="ps">Learning by imagining too, not only by trying.</p></div>
+            <p class="sum"><strong>Met.</strong> Practising a few moves in its head after each real step, half of the runs learned the best road within 1,300 real steps instead of 6,900.</p>
+            <a class="go" href="experiment-0.5.html">Results<span class="sr-only">: Planning with the model</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Curiosity as surprise</h3><p class="d">0.4 · 18 December 2026</p><p class="ps">Learning to predict what happens, and being curious about what surprises.</p></div>
+            <p class="sum"><strong>Measured: no better.</strong> It explored no better than counting visits, and one slippery cell captured it: with strong surprise almost a third of all moves were spent there. Patch 0.4.1, of the same day, corrected the results of 0.3 and 0.4.</p>
+            <a class="go" href="experiment-0.4.html">Results<span class="sr-only">: Curiosity as surprise</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>Seeing, not memorising</h3><p class="d">0.3 · 15 December 2026</p><p class="ps">Instead of learning one maze by heart, learning to look around.</p></div>
+            <p class="sum"><strong>Partly met.</strong> Practice on other mazes made it learn a new one faster: 79 steps to the exit against 103. On its very first look it did worse than a random agent.</p>
+            <a class="go" href="experiment-0.3.html">Results<span class="sr-only">: Seeing, not memorising</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li>
+            <div class="name"><h3>First curiosity</h3><p class="d">0.2 · 14 December 2026</p><p class="ps">Giving the agent the urge to go where it has never been.</p></div>
+            <p class="sum"><strong>Met.</strong> The right amount of curiosity found a hidden prize about seven times sooner on the largest maze. Too much made the agent slower.</p>
+            <a class="go" href="experiment-0.2.html">Results<span class="sr-only">: First curiosity</span><span aria-hidden="true"> →</span></a>
+          </li>
+          <li id="v0-1">
+            <div class="name"><h3>Minimal runtime</h3><p class="d">0.1 · 8 December 2026</p><p class="ps">Building the lab: the program that starts the experiments and checks that everything works.</p></div>
+            <p class="sum"><strong>Groundwork.</strong> The program that runs a training as a task, with automatic tests on every change. No experiment, so no results page.</p>
+          </li>
+        </ol>
+      </section>
     </div>
   </section>
 </main>
@@ -207,7 +196,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 1 January 2027.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 2 January 2027.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>

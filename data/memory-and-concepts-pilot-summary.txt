@@ -1,0 +1,24 @@
+164 new things. Right predictions (%) after 3 4 5 7 10 measurements
+  alone/curious       54.5  68.6  80.8  88.8  94.2
+  alone/random        41.1  60.5  71.4  83.5  89.4
+  concept/curious     64.8  76.3  85.0  91.9  95.6
+  concept/random      55.0  68.7  77.0  86.9  91.6
+  figure/curious      55.4  70.9  81.3  91.0  94.9
+  wrong/curious       45.6  64.7  78.4  88.9  92.7
+  concept - alone    +10.3 [+5.5, +15.0] +7.7 [+3.4, +12.1] +4.2 [+1.8, +6.6] +3.1 [+1.3, +4.9] +1.4 [+0.4, +2.5]
+  concept - figure   +9.4 [+6.2, +12.6] +5.4 [+2.7, +8.3] +3.7 [+1.4, +6.0] +0.8 [-0.3, +2.0] +0.7 [-0.1, +1.6]
+  wrong - alone      -8.8 [-12.2, -5.5] -3.9 [-6.3, -1.5] -2.4 [-4.4, -0.5] +0.1 [-1.2, +1.2] -1.5 [-3.0, -0.3]
+  wrong when sure, concept: 1.2 [0.5, 2.1] 1.4 [0.6, 2.5] 0.6 [0.3, 1.1] 0.5 [0.2, 0.8]
+  wrong when sure, wrong memories: 9.0 [2.4, 16.6] 4.0 [2.0, 6.5] 1.8 [1.0, 2.8] 1.6 [0.9, 2.5]
+  wrong when sure, alone: 8.5 [2.9, 15.1] 3.0 [1.5, 4.8] 2.3 [1.3, 3.3] 1.4 [0.6, 2.4]
+  sure (of 100 predictions), concept: 0 26 43 66 77
+  copying, after 5 at random: 53.6
+  practised, after 5 at random: 66.8
+
+Criteria
+1 memories help: NO +10.3 [+5.5, +15.0] +4.2 [+1.8, +6.6]
+2 the concept helps: yes +9.4 [+6.2, +12.6]
+3 beats copying and the network: yes +23.3 [+19.4, +27.4] +10.2 [+6.9, +13.7]
+4 wrong memories do little harm: NO -2.4 [-4.4, -0.5]
+5 is honest: yes 1.2 [0.5, 2.1] 1.4 [0.6, 2.5] 0.6 [0.3, 1.1] 0.5 [0.2, 0.8]
+Verdict: NO

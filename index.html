@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: one small mind studied 800 real topics never seen. It beat a good classic method, by less than we had asked.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: Aura studies ten real things, invents what they have in common and uses it on a new one. It helps, by less than we had asked.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-one-mind.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-memory-and-concepts.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -140,67 +140,20 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: one mind for every topic</h2>
-          <p class="meta">Experiment of 1 January 2027</p>
-          <p class="muted">A small mind that can read any set of measurements, judged on 800 real topics never seen, like the density of a liquid. It beats a good classic method by 13.7 points after 5 measurements and by 3.7 after 10.
-          After 10 we had asked for at least 5, so the answer is no: two criteria met out of five. Choosing where to measure, though, adds 5.7 points after 10.</p>
-          <a class="more" href="experiment-one-mind.html">See the results<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: memories and concepts</h2>
+          <p class="meta">Experiment of 2 January 2027</p>
+          <p class="muted">Aura studies ten real things of the same family, like the density of ten liquids, and invents what they have in common. Then it meets a new one. On 300 of them this added 4.7 points of right predictions after 3 measurements and 0.9 after 5.
+          We had asked for 5 and 3, so the answer is no. The concept works, though: without it, the same memories do not help.</p>
+          <a class="more" href="experiment-memory-and-concepts.html">See the results<span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div id="home-chart" class="chart-inline"></div>
       </div>
       <div class="earlier">
+        <p><strong>Before that, one mind for every topic:</strong> a small mind that can read any set of measurements beat a good classic method on 800 real topics never seen, by 13.7 points after 5 measurements and by 3.7 after 10. After 10 we had asked for at least 5: another no.
+        <a class="more" href="experiment-one-mind.html">See the results<span class="arr" aria-hidden="true">→</span></a></p>
         <p><strong>In Aura 1.0, with real boxes:</strong> in front of twenty electric circuits built by hand and never seen, Aura understood 11 of the 12 near to a law it knows, and of the 8 strange ones it said that it did not know them.
-        A list of measurements prepared before understands all twelve, but later: 10.4 measurements against 6.7.
         <a class="more" href="experiment-real-boxes.html">Go through the twenty circuits<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>Before that, with the neural networks:</strong> when no law it knows is right, Aura predicts with five small networks that practised on invented laws. On strange simulated boxes, after 15 measurements,
-        80.1% of its predictions were right, against 75.9% without. On one kind of strange law they did a little worse.
-        <a class="more" href="experiment-neural-networks.html">Compare the two on the same box<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>And before, in the closed boxes:</strong> choosing by itself where to measure a box with two knobs, Aura understood the laws it knows with about half the measurements of the best list prepared before,
-        and after 15 measurements noticed 94.8% of those it does not know. There, though, it predicted a little worse than the list.
-        <a class="more" href="experiment-closed-boxes.html">Watch the games of the closed boxes<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.15:</strong> with all its abilities in one life, Aura discovered more laws than every rival, but was only 4% to 6% faster than trying in order.
-        It passed one case out of four, with a bar we had to lower on the way.
-        <a class="more" href="experiment-0.15.html">Read experiment 0.15<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.14:</strong> after five worlds whose laws were alike, Aura remembered which kinds of law it had met, and in a world of new machines
-        got 3.42 laws right out of 4, against 3.24 with no memory. With a kind of law never met, the memory cost a little.
-        <a class="more" href="experiment-0.14.html">Read experiment 0.14<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.13:</strong> some laws changed overnight and nobody said so. Aura noticed 95% of the changes and lost no true memory,
-        but a much simpler rule, “at the first surprise, forget that machine”, did almost as well.
-        <a class="more" href="experiment-0.13.html">Read experiment 0.13<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.12:</strong> when no law it knew was right, Aura wrote a new one by joining two: 40% right for laws with three conditions,
-        71% for “one or the other, but not both”. In front of laws too strange to be built it did worse than before.
-        <a class="more" href="experiment-0.12.html">Read experiment 0.12<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.11:</strong> when the true law was not among those it can think of, Aura said “none of mine” two times out of three,
-        with no false alarm, instead of becoming sure of a wrong one.
-        <a class="more" href="experiment-0.11.html">Read experiment 0.11<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.10:</strong> choosing its experiments out of curiosity, in front of machines with a hidden law, Aura discovered
-        2.26 laws out of 4, against 1.19 trying everything in order, and the next day it finished its task in fewer steps.
-        <a class="more" href="experiment-0.10.html">Read experiment 0.10<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.9:</strong> exploring a map with no task, the curious Aura saw almost twice as much as one walking at random
-        and found the lava about twice as often, but its notes did not clearly raise the score of the next day's task.
-        <a class="more" href="experiment-0.9.html">Read experiment 0.9<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.8:</strong> loading the rules it had learned the day before, Aura fell into lava
-        about 7% less each time it came near it than starting from nothing, on maps it had never seen.
-        <a class="more" href="experiment-0.8.html">Read experiment 0.8<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.7:</strong> curious about where its rules were improving, Aura spent far less
-        time in a room of pure noise than when curious about surprises, and knew the rules of mazes never seen better.
-        Not better, though, than with no curiosity at all.
-        <a class="more" href="experiment-0.7.html">Read experiment 0.7<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.6:</strong> watching its own steps, Aura wrote the hidden rule of the slippery
-        cell by itself, and the rule works on mazes it had never seen almost as well as the true one.
-        <a class="more" href="experiment-0.6.html">Read experiment 0.6<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.5:</strong> practising a few moves in its head after each real step, the
-        agent needed about five times less experience: half of the runs learned the best road within 1,300 real steps instead of 6,900.
-        <a class="more" href="experiment-0.5.html">Read experiment 0.5<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.4:</strong> curiosity for what surprises explored no better than curiosity
-        for rarely visited places, and one slippery cell captured it: the agent kept going back there.
-        <a class="more" href="experiment-0.4.html">Read experiment 0.4<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.3:</strong> practice on other mazes made the agent learn a new one faster,
-        79 steps to the exit against 103, though on its very first look it got stuck more often.
-        <a class="more" href="experiment-0.3.html">Read experiment 0.3<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In experiment 0.2:</strong> the right amount of curiosity found a hidden prize about seven
-        times sooner on the largest maze, and too much curiosity made it slower.
-        <a class="more" href="experiment-0.2.html">Read experiment 0.2<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><a class="more" href="versions.html">All the experiments, from the first maze<span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
@@ -211,7 +164,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <h2>How results are reported</h2>
         <p>Small results, stated exactly. Every experiment on this site follows the same rules.</p>
         <dl class="rules">
-          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs (30 per agent in 0.2, 200 in 0.3 and 0.4, 600 per agent and amount of planning in 0.5, 900 per way of dreaming in 0.6, 60 per agent, curiosity and what it brings to the task in 0.7, 200 per way of starting in 0.8, 330 per way of spending yesterday in 0.9, 500 per way of choosing the experiments in 0.10, 1,000 in 0.11, 600 per kind of law in 0.12, 500 per number of changes in 0.13, 1,200 with a kind of law already met and 1,200 with one never met in 0.14, 1,800 lives per sort of world in 0.15, 4,800 boxes with laws Aura knows and 4,800 with strange ones in the closed boxes, as many new ones with the neural networks, and in 1.0 twenty real circuits, each measured once by Aura; then 800 real topics and 600 formulas in one mind for every topic), never from a single lucky one.</dd></div>
+          <div><dt>Many runs, not one</dt><dd>A run is one agent learning from zero. Each result is measured over many independent runs, from 30 per agent in the first experiment to thousands of simulated boxes in the latest ones, never from a single lucky one.</dd></div>
           <div><dt>A baseline</dt><dd>Every agent is compared with a simpler one: an agent that explores at random, or one that starts from nothing.</dd></div>
           <div><dt>A control</dt><dd>Switching the new part off, or keeping only a piece of it, must remove the effect. If it doesn't, the effect was not what it seemed.</dd></div>
           <div><dt>Limits written down</dt><dd>Every experiment page says what the result does <em>not</em> show.</dd></div>
@@ -231,7 +184,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 <footer class="site"><div class="wrap">
   <div>
     <p>Aura is a personal research project by <strong>Riccardo Farese</strong>.</p>
-    <p>The code is private for now; experiment data is published on this site. Last updated 1 January 2027.</p>
+    <p>The code is private for now; experiment data is published on this site. Last updated 2 January 2027.</p>
     <p>Anonymous visit counts via GoatCounter, no cookies.</p>
   </div>
   <nav aria-label="Footer"><a href="./">Home</a><a href="versions.html">Experiments</a><a href="roadmap.html">Roadmap</a><a href="glossary.html">Glossary</a></nav>
@@ -239,9 +192,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHomeMarks } from "./assets/one-mind.js";
+  import { renderHome } from "./assets/memory-and-concepts.js";
   renderMaps(document.querySelector(".hero"));
-  renderHomeMarks(document.getElementById("home-chart"));
+  renderHome(document.getElementById("home-chart"));
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
