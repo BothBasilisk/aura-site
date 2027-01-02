@@ -1,0 +1,46 @@
+Memories answer and do not choose
+  vapour, right after 3, 4, 5:
+    no memories   52.5  66.8  76.3
+    before        50.5  69.6  75.9
+    now           55.9  68.8  79.4
+    now - before       +5.4 [+1.7, +9.1] -0.8 [-4.0, +2.1] +3.5 [+0.4, +6.8]
+    now - no memories  +3.5 [-1.1, +8.0] +2.0 [-1.9, +5.7] +3.2 [+0.8, +5.6]
+  other and practised, right after 3, 4, 5:
+    no memories   54.9  69.7  79.6
+    before        62.1  74.0  81.8
+    now           60.8  74.2  83.5
+    now - before       -1.3 [-4.6, +2.0] +0.1 [-2.8, +3.1] +1.7 [-0.7, +4.0]
+    now - no memories  +5.9 [+2.0, +10.0] +4.4 [+1.0, +7.8] +4.0 [+2.0, +6.0]
+  1 vapour pressure: yes +5.4 [+1.7, +9.1] +3.5 [-1.1, +8.0]
+  2 other quantities: yes -1.3 [-4.6, +2.0] +5.9 [+2.0, +10.0]
+  3 honest: yes 0.9% 1.7% 1.2% 2.6%
+One mind for the boxes too
+  strange boxes, right after 5, 10, 15:
+    before   70.0  87.1  91.7
+    now      71.3  88.2  92.0
+    now - before +1.3 [-0.6, +3.3] +1.1 [-0.0, +2.1] +0.3 [-0.6, +1.2]
+  1 strange boxes: yes
+  2 recognises: yes strange 89.6% (before 93.1%), false alarms 0.0% (before 0.0%)
+  3 known boxes: yes 6.66 measurements, before 6.73
+  real topics, random, now - before after 5, 10, 20, 40: -0.9 [-1.7, -0.2] -0.6 [-1.2, -0.0] -0.4 [-0.8, +0.0] -0.2 [-0.8, +0.1]
+  real topics, curious, now - before after 5, 10, 20, 40: -1.0 [-2.0, -0.1] -0.7 [-1.5, +0.0] -0.4 [-1.1, +0.3] -0.4 [-1.1, +0.3]
+  4 real topics: yes -0.7 [-1.5, +0.0]
+The first correction with the networks of the second
+  vapour, right after 3, 4, 5:
+    no memories   52.5  64.4  74.2
+    before        50.5  69.6  75.9
+    now           56.0  67.4  78.3
+    now - before       +5.5 [+1.7, +9.1] -2.2 [-5.3, +0.8] +2.4 [-0.5, +5.6]
+    now - no memories  +3.5 [-1.1, +8.0] +3.0 [-0.9, +6.9] +4.1 [+1.8, +6.5]
+  other and practised, right after 3, 4, 5:
+    no memories   54.6  69.2  78.4
+    before        62.1  74.0  81.8
+    now           60.9  74.6  83.0
+    now - before       -1.2 [-4.5, +2.1] +0.6 [-2.3, +3.5] +1.2 [-1.2, +3.4]
+    now - no memories  +6.3 [+2.3, +10.6] +5.4 [+2.1, +8.7] +4.5 [+2.5, +6.6]
+  1 vapour pressure: yes +5.5 [+1.7, +9.1] +3.5 [-1.1, +8.0]
+  2 other quantities: yes -1.2 [-4.5, +2.1] +6.3 [+2.3, +10.6]
+  3 honest: yes 1.3% 2.4% 0.7% 1.5%
+
+Memories do not choose: IN
+One mind: IN

@@ -8,6 +8,7 @@ It contains texts and experiment data only; the agent's code lives in a separate
 
 - `index.html`: what Aura is and why
 - `versions.html`: every experiment, in the chapters of the roadmap, with what it showed and a link to its results
+- `experiment-improvement-round.html`: can two faults of Aura be corrected without spoiling the rest? (`assets/improvement-round.js`)
 - `experiment-memory-and-concepts.html`: does what Aura studied help it with something new? 300 real things never seen (`assets/memory-and-concepts.js`)
 - `experiment-one-mind.html`: can one small mind study any topic? 800 real topics never seen, against a good classic method (`assets/one-mind.js`)
 - `experiment-real-boxes.html`: Aura 1.0, does Aura understand a real circuit it has never seen? With the twenty circuits and Aura's measurements one by one (`assets/real-boxes.js`)

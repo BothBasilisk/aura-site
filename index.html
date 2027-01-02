@@ -6,7 +6,7 @@
 <title>Aura · an agent that explores out of curiosity</title>
 <meta name="description" content="Aura is a personal research project by Riccardo Farese: a small learning agent, not a language model, that explores its world out of curiosity. Results, data and roadmap.">
 <meta property="og:title" content="Aura · an agent that explores out of curiosity">
-<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: Aura studies ten real things, invents what they have in common and uses it on a new one. It helps, by less than we had asked.">
+<meta property="og:description" content="A personal research project on curiosity-driven learning. Latest result: no new ability, but two faults of Aura looked for and corrected, and one mind that is now enough for topics and boxes.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2f57'/%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E">
 <meta property="og:url" content="https://bothbasilisk.github.io/aura-site/">
@@ -51,7 +51,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <p class="lede">Aura is a personal research project: a small learning program that lives in simple worlds,
         tries things out, and is driven not only by rewards but by the wish to see something new.</p>
         <div class="btns">
-          <a class="btn primary" href="experiment-memory-and-concepts.html">Read the latest experiment</a>
+          <a class="btn primary" href="experiment-improvement-round.html">Read the latest experiment</a>
           <a class="btn ghost" href="roadmap.html">See the roadmap</a>
         </div>
       </div>
@@ -132,7 +132,7 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
         <li class="done"><p class="verb">Remember</p><p class="when"><a href="roadmap.html#v0-8">Since version 0.8 · done</a></p><p class="muted">Keep what was learned between sessions and use it the next day, on a map never seen; since 0.14, also with machines never seen.</p></li>
       </ol>
       <p class="note">Aura is <strong>not</strong> a language model, not a chatbot and not a product. Simple language is
-      an idea for later, and only as something tied to what the agent has actually experienced.</p>
+      the <a href="roadmap.html#first-words">next step</a>, and only as something tied to what the agent has actually experienced.</p>
     </div>
   </section>
 
@@ -140,19 +140,19 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
     <div class="wrap">
       <div class="feature">
         <div>
-          <h2 class="feature-title">Latest result: memories and concepts</h2>
-          <p class="meta">Experiment of 2 January 2027</p>
-          <p class="muted">Aura studies ten real things of the same family, like the density of ten liquids, and invents what they have in common. Then it meets a new one. On 300 of them this added 4.7 points of right predictions after 3 measurements and 0.9 after 5.
-          We had asked for 5 and 3, so the answer is no. The concept works, though: without it, the same memories do not help.</p>
-          <a class="more" href="experiment-memory-and-concepts.html">See the results<span class="arr" aria-hidden="true">→</span></a>
+          <h2 class="feature-title">Latest result: two faults corrected</h2>
+          <p class="meta">Improvement round of 2 January 2027</p>
+          <p class="muted">Before teaching Aura anything new, we looked for the cause of two faults. Memories were good at answering but bad at choosing where to measure: now they only answer, and on vapour pressure, where they seemed to do harm, Aura gains more than 5 points of right predictions after 3 measurements.
+          And one mind is now enough for topics and electric boxes. Both corrections met the rules fixed before, but the proof on vapour pressure is weak and the boxes are simulated.</p>
+          <a class="more" href="experiment-improvement-round.html">See the results<span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div id="home-chart" class="chart-inline"></div>
       </div>
       <div class="earlier">
-        <p><strong>Before that, one mind for every topic:</strong> a small mind that can read any set of measurements beat a good classic method on 800 real topics never seen, by 13.7 points after 5 measurements and by 3.7 after 10. After 10 we had asked for at least 5: another no.
+        <p><strong>Before that, memories and concepts:</strong> Aura studies ten real things of the same family and invents what they have in common, then meets a new one. It helps, by 4.7 points after 3 measurements and 0.9 after 5. We had asked for 5 and 3: a no.
+        <a class="more" href="experiment-memory-and-concepts.html">See the results<span class="arr" aria-hidden="true">→</span></a></p>
+        <p><strong>And one mind for every topic:</strong> a small mind that can read any set of measurements beat a good classic method on 800 real topics never seen, by 13.7 points after 5 measurements and by 3.7 after 10. After 10 we had asked for at least 5: another no.
         <a class="more" href="experiment-one-mind.html">See the results<span class="arr" aria-hidden="true">→</span></a></p>
-        <p><strong>In Aura 1.0, with real boxes:</strong> in front of twenty electric circuits built by hand and never seen, Aura understood 11 of the 12 near to a law it knows, and of the 8 strange ones it said that it did not know them.
-        <a class="more" href="experiment-real-boxes.html">Go through the twenty circuits<span class="arr" aria-hidden="true">→</span></a></p>
         <p><a class="more" style="display:inline" href="versions.html">All the experiments, from the first maze<span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
@@ -192,9 +192,9 @@ for (const a of document.querySelectorAll("nav.lang a")) a.addEventListener("cli
 
 <script type="module">
   import { renderMaps } from "./assets/charts.js";
-  import { renderHome } from "./assets/memory-and-concepts.js";
+  import { renderThings } from "./assets/improvement-round.js";
   renderMaps(document.querySelector(".hero"));
-  renderHome(document.getElementById("home-chart"));
+  renderThings(document.getElementById("home-chart"), { only: "vapour" });
 </script>
 <script data-goatcounter="https://aura-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
